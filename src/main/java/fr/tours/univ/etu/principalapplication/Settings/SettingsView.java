@@ -1,6 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Settings;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -47,6 +48,25 @@ public class SettingsView implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         textAreaIPAndPort.setEditable(false);
+        textAreaIPAndPort.setText(SettingsUtil.IP_ADDRESS + "\n" + SettingsUtil.PORT);
+
         System.out.println("Initialize Principal View");
+    }
+
+    public String getIP() {
+        return ipTextField.getText();
+    }
+
+    public String getPort() {
+        return portTextField.getText();
+    }
+
+    public void clearTextFields(){
+        ipTextField.clear();
+        portTextField.clear();
+    }
+
+    public void fillTextArea(String stringIP, String stringPort) {
+        textAreaIPAndPort.setText(SettingsUtil.IP_ADDRESS + stringIP+ "\n" + SettingsUtil.PORT + stringPort);
     }
 }

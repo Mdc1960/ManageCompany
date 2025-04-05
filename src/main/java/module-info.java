@@ -9,6 +9,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Server;
     exports fr.tours.univ.etu.principalapplication.Settings;
     exports fr.tours.univ.etu.principalapplication.MainPrincipalApp;
+    exports fr.tours.univ.etu.principalapplication.AlertMessage;
 
 
 
@@ -18,4 +19,5 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Server to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Settings to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.MainPrincipalApp to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.AlertMessage to javafx.fxml;
 }

@@ -13,6 +13,17 @@ public class SettingsUtil {
 
     public static final String CANCEL = "Cancel";
     public static final String OPEN_CONNEXION = "Open Connexion";
+    public static final String IP_ADDRESS = "Current IP Address : ";
+    public static final String PORT = "Current Port : ";
+
+    public static final int MIN_PORT_LENGTH = 4;
+    public static final int ZERO = 0;
+    public static final int ONE = 1;
+    public static final String IP_STRING_PATTERN = "[a-z]+";
+    public static final String IP_STRING_UP_PATTERN = "[A-Z]+";
+    public static final String IP_NUMBER_PATTERN = "[0-9.]+";
+    public static final String IP_CANNOT_START_WITH_ZERO = "0";
+    public static final String IP_CANNOT_START_OR_END_WITH_DOT = ".";
 
 
     private static AnchorPane anchorPane;

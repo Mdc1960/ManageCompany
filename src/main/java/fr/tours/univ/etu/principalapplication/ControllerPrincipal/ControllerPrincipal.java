@@ -1,9 +1,13 @@
 package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
+import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class ControllerPrincipal {
 
@@ -11,6 +15,9 @@ public class ControllerPrincipal {
     private SettingsModel settingsModel;
     private Stage settingStage;
     private String settingsRequest;
+    private String stringIP;
+    private String stringPort;
+    private int settingsPort;
 
 
     private static ControllerPrincipal instance;
@@ -31,16 +38,67 @@ public class ControllerPrincipal {
 
     public void takeRequest(String request) {
         setSettingsRequest(request);
-        manageRequest();
+        manageSettingsRequest();
     }
 
-    private void manageRequest() {
+    private void manageSettingsRequest() {
+
         switch (settingsRequest){
             case SettingsUtil.CANCEL :
+                closeSettings();
                 System.out.println("CANCEL");
                 break;
 
             case SettingsUtil.OPEN_CONNEXION :
+
+                stringIP = settingsView.getIP();
+                stringPort = settingsView.getPort();
+                settingsModel = new SettingsModel();
+
+                if (!stringIP.isEmpty() && !stringPort.isEmpty()) {
+
+                    if (isIPCorrect(stringIP)){
+                        settingsModel.setIpAddress(stringIP);
+                    }else{
+                        System.err.println("Please enter IP address and Port !!!");
+                        AlertMessage.setAlert(Alert.AlertType.WARNING,"IP Issue",null,"Please enter an valid IP address !!!");
+                    }
+
+                    try{
+                        if (stringPort.length() >= SettingsUtil.MIN_PORT_LENGTH){
+
+                            settingsPort = Integer.parseInt(stringPort);
+
+                            settingsModel.setPort(settingsPort);
+
+                            settingsView.fillTextArea(stringIP,stringPort);
+
+                            OpenConnexion();
+
+                            settingsView.clearTextFields();
+
+                        }else{
+                            throw new IllegalArgumentException("Port number is composite at least on four digits. Please try again !!!");
+                        }
+                    }catch (NumberFormatException e){
+                        settingsView.clearTextFields();
+                        System.err.println("Invalid Port Number. Port number should be composite at least on three digits !!!");
+                        AlertMessage.setAlert(Alert.AlertType.WARNING,"Port Number Issue",null,"Invalid Port Number. Port number should be composite at least on four digits !!!");
+                    }catch (IllegalArgumentException e){
+                        settingsView.clearTextFields();
+                        System.err.println(e.getMessage());
+                        AlertMessage.setAlert(Alert.AlertType.WARNING,"Port Number Issue",null,e.getMessage());
+                    }
+
+                    System.out.println(settingsModel);
+
+                }else {
+                    settingsView.clearTextFields();
+                    System.err.println("Please enter IP address and Port !!!");
+                    AlertMessage.setAlert(Alert.AlertType.WARNING,"IP and Port Issue",null,"Please enter IP address and Port !!!");
+                }
+
+                //closeSettings();
                 System.out.println("OPEN CONNEXION");
                 break;
 
@@ -49,8 +107,40 @@ public class ControllerPrincipal {
         }
     }
 
+    private void OpenConnexion() {
+        System.out.println("Server Open the Connexion");
+    }
+
+
+    private boolean isIPCorrect(String ip) {
+
+        if (ip.matches(SettingsUtil.IP_STRING_PATTERN) || ip.matches(SettingsUtil.IP_STRING_UP_PATTERN)){
+            return true;
+        }else if (ip.matches(SettingsUtil.IP_NUMBER_PATTERN)){
+            return !ipStartWithZero(ip) && !ipStartWithDotAndNotEndWithDot(ip);
+        }else {
+            return false;
+        }
+
+    }
+
+    private boolean ipStartWithDotAndNotEndWithDot(String ip) {
+        char[] list = ip.toCharArray();
+        return String.valueOf(list[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT) ||
+                String.valueOf(list[list.length-SettingsUtil.ONE]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT);
+    }
+
+    private boolean ipStartWithZero(String ip) {
+        return String.valueOf(ip.toCharArray()[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_WITH_ZERO);
+    }
+
+
     public void setSettingsView(SettingsView settingsView) {
         this.settingsView = settingsView;
+    }
+
+    private void closeSettings(){
+        settingStage.close();
     }
 
 

@@ -31,6 +31,6 @@ public class SettingsModel implements Serializable {
 
     @Override
     public String toString() {
-        return "SettingsModel [ipAddress=" + ipAddress + ", port=" + port + "]\n";
+        return "Settings [ipAddress=" + ipAddress + ", port=" + port + "]\n";
     }
 }
