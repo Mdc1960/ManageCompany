@@ -1,8 +1,8 @@
 package fr.tours.univ.etu.principalapplication.MainPrincipalApp;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 
 public class MainPrincipalApp extends Application {
@@ -12,7 +12,19 @@ public class MainPrincipalApp extends Application {
 
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
 
-        controllerPrincipal.initAndShowSettingsView();
+        controllerPrincipal.initAndShowSettingsView(primaryStage);
+
+        primaryStage.setOnCloseRequest(e -> {
+
+            if (!controllerPrincipal.isConnexionOpen()){
+                controllerPrincipal.closeConnexion();
+            }
+
+
+            e.consume();
+            Platform.exit();
+        });
+
 
     }
 

@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
+import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
 import javafx.scene.control.Alert;
@@ -19,6 +20,7 @@ public class ControllerPrincipal {
     private String stringPort;
     private int settingsPort;
 
+    private Server server;
 
     private static ControllerPrincipal instance;
     private ControllerPrincipal() {
@@ -73,9 +75,21 @@ public class ControllerPrincipal {
 
                             settingsView.fillTextArea(stringIP,stringPort);
 
-                            OpenConnexion();
-
                             settingsView.clearTextFields();
+
+                            new Thread(() -> {
+                                OpenConnexion();
+                                if (server.isConnected()){
+
+                                    System.out.println("Server Open the Connexion");
+
+                                    server.receiveMessageFromClient();
+                                    server.sendMessageToClient("Server receive your message");
+                                }
+                            }).start();
+
+
+
 
                         }else{
                             throw new IllegalArgumentException("Port number is composite at least on four digits. Please try again !!!");
@@ -108,7 +122,9 @@ public class ControllerPrincipal {
     }
 
     private void OpenConnexion() {
-        System.out.println("Server Open the Connexion");
+
+        server = new Server(settingsModel);
+
     }
 
 
@@ -144,9 +160,18 @@ public class ControllerPrincipal {
     }
 
 
-    public void initAndShowSettingsView(){
-        settingStage = new Stage();
+    public void initAndShowSettingsView(Stage stage){
+        settingStage = stage;
         SettingsUtil.initSettingsView(this);
         SettingsUtil.showSettingsView(settingStage);
+    }
+
+    public void closeConnexion() {
+        server.closeConnexion();
+    }
+
+    public boolean isConnexionOpen() {
+        return server == null;
+
     }
 }

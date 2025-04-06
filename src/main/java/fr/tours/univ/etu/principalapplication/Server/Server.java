@@ -2,9 +2,7 @@ package fr.tours.univ.etu.principalapplication.Server;
 
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -13,8 +11,9 @@ public class Server {
     private ServerSocket serverSocket;
     private Socket clientSocket;
 
-    private BufferedInputStream bufferedInputStream;
-    private BufferedOutputStream bufferedOutputStream;
+    private BufferedReader bufferedReader;
+    private BufferedWriter bufferedWriter;
+
 
     public Server(SettingsModel settings) {
 
@@ -27,8 +26,8 @@ public class Server {
             clientSocket = serverSocket.accept();
 
             System.out.println("Client connected");
-            bufferedInputStream = new BufferedInputStream(clientSocket.getInputStream());
-            bufferedOutputStream = new BufferedOutputStream(clientSocket.getOutputStream());
+            bufferedReader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+            bufferedWriter = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()));
 
 
         }catch(IOException e){
@@ -36,4 +35,56 @@ public class Server {
         }
 
     }
+
+    public void sendMessageToClient(String message) {
+        try{
+            bufferedWriter.write(message);
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
+        } catch (IOException e) {
+            closeConnexion();
+        }
+    }
+
+
+    public void receiveMessageFromClient() {
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+
+                if(clientSocket.isConnected()){
+
+                    String message;
+                    try{
+
+                        while((message = bufferedReader.readLine()) != null){
+                            System.out.println("Server received: " + message);
+                        }
+
+                    } catch (IOException e) {
+                        closeConnexion();
+                    }
+                }
+
+            }
+        }).start();
+
+    }
+
+    public boolean isConnected() {
+        return clientSocket.isConnected();
+    }
+
+    public void closeConnexion(){
+        try{
+            bufferedWriter.close();
+            bufferedReader.close();
+            clientSocket.close();
+            serverSocket.close();
+        } catch (IOException e) {
+            System.err.println("Error while closing connection : " + e.getMessage() + " : " + e.getCause());
+        }
+    }
+
 }
