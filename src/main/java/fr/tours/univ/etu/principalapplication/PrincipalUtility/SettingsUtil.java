@@ -8,6 +8,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class SettingsUtil {
 
@@ -24,6 +26,8 @@ public class SettingsUtil {
     public static final String IP_NUMBER_PATTERN = "[0-9.]+";
     public static final String IP_CANNOT_START_WITH_ZERO = "0";
     public static final String IP_CANNOT_START_OR_END_WITH_DOT = ".";
+
+    //public static final String pattern = "{e21e7683-917b-432e-850f-0d28a3e1a67b={OUT=10-04-2025, 07:30}}";
 
 
     private static AnchorPane anchorPane;
@@ -54,6 +58,29 @@ public class SettingsUtil {
         stage.setResizable(false);
         stage.show();
 
+    }
+
+    public static ArrayList<String> parseEmployeePointing(String stringPointing){
+        ArrayList<String> currentList = new ArrayList<>();
+
+        String[] strings = stringPointing.split("=");
+        String[] dateTime = {};
+
+        for (String s : strings){
+            if (s.contains("{")){
+                s = s.replace("{","");
+                currentList.add(s);
+            }
+            if (s.contains("}")){
+                s = s.replace("}","");
+                if (s.contains(",")){
+                    dateTime = s.split(",");
+                    currentList.addAll(Arrays.asList(dateTime));
+                }
+            }
+
+        }
+        return currentList;
     }
 
     public static AnchorPane getAnchorPane() {

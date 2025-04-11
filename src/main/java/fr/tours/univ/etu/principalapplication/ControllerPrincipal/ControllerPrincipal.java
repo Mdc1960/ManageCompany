@@ -9,6 +9,7 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class ControllerPrincipal {
 
@@ -21,6 +22,7 @@ public class ControllerPrincipal {
     private int settingsPort;
 
     private Server server;
+
 
     private static ControllerPrincipal instance;
     private ControllerPrincipal() {
@@ -87,7 +89,6 @@ public class ControllerPrincipal {
                                     server.sendMessageToClient("Server receive your message");
                                 }
                             }).start();
-
 
 
 
@@ -174,4 +175,6 @@ public class ControllerPrincipal {
         return server == null;
 
     }
+
+
 }

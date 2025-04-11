@@ -1,10 +1,12 @@
 package fr.tours.univ.etu.principalapplication.Server;
 
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
 
 public class Server {
 
@@ -60,6 +62,10 @@ public class Server {
 
                         while((message = bufferedReader.readLine()) != null){
                             System.out.println("Server received: " + message);
+                            if (message.contains("{") && message.contains("}") && message.contains("=")) {
+                                ArrayList<String> list = SettingsUtil.parseEmployeePointing(message);
+                                System.out.println("Settings My list : " + list);
+                            }
                         }
 
                     } catch (IOException e) {
