@@ -84,10 +84,12 @@ public class Server {
 
     public void closeConnexion(){
         try{
+
             bufferedWriter.close();
             bufferedReader.close();
             clientSocket.close();
             serverSocket.close();
+
         } catch (IOException e) {
             System.err.println("Error while closing connection : " + e.getMessage() + " : " + e.getCause());
         }

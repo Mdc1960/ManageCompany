@@ -21,6 +21,7 @@ public class MainPrincipalApp extends Application {
 
             if (!controllerPrincipal.isConnexionOpen()){
                 controllerPrincipal.closeConnexion();
+
             }
 
 

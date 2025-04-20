@@ -37,7 +37,7 @@ public class SettingsUtil {
         try{
 
             FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(SettingsUtil.class.getResource("/PrincipalFxml/Settings.fxml"));
+            fxmlLoader.setLocation(SettingsUtil.class.getResource("/ViewPrincipalFxml/Settings.fxml"));
 
             anchorPane = fxmlLoader.load();
             settingsView = (SettingsView) fxmlLoader.getController();
