@@ -1,6 +1,8 @@
 module fr.tours.univ.etu.principalapplication {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.graphics;
+
 
 
     exports fr.tours.univ.etu.principalapplication.ControllerPrincipal;
