@@ -1,138 +1,140 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import javafx.application.Application;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.*;
+import javafx.geometry.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import javafx.geometry.*;
 
 public class ViewPrincipal extends Application {
 
+    ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
+    TableView<ObservableList<String>> tableView = new TableView<>();
+
     @Override
     public void start(Stage primaryStage) {
-        VBox mainLayout = new VBox(10);
+
+        /**Table View**/
+        TableColumn<ObservableList<String>, String> nameCol = new TableColumn<>("Name");
+        nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(0)));
+
+        TableColumn<ObservableList<String>, String> surnameCol = new TableColumn<>("Surname");
+        surnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(1)));
+
+        /**TableColumn<ObservableList<String>, String> dep = new TableColumn<>("departement");
+        surnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(2)));**/
+
+        tableView.getColumns().addAll(nameCol, surnameCol);
+        tableView.setItems(data);
+        tableView.setPrefWidth(250);
+
+        data.add(FXCollections.observableArrayList("Ayoub", "El Hatri"));
+        data.add(FXCollections.observableArrayList("Mohamed", ""));
+        //data.add(FXCollections.observableArrayList("informatique"));
+
+        // --- Formulaire à droite ---
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(10));
+        grid.setHgap(20);
+        grid.setVgap(10);
+        grid.setAlignment(Pos.TOP_LEFT);
+
+        TextField nameField = new TextField();
+        TextField surnameField = new TextField();
+        ComboBox<String> deptBox = new ComboBox<>();
+        deptBox.getItems().addAll("Informatique", "DMS", "DAE");
+
+        ComboBox<String> statusBox = new ComboBox<>();
+        statusBox.getItems().addAll("Actif", "Inactif");
+
+        TextField arrivalField = new TextField();
+        arrivalField.setPromptText("Ex: 08:00");
+
+        TextField departureField = new TextField();
+        departureField.setPromptText("Ex: 17:00");
+
+        grid.add(new Label("Name:"), 0, 0); grid.add(nameField, 1, 0);
+        grid.add(new Label("Surname:"), 0, 1); grid.add(surnameField, 1, 1);
+        grid.add(new Label("Department:"), 0, 2); grid.add(deptBox, 1, 2);
+        grid.add(new Label("Status:"), 0, 3); grid.add(statusBox, 1, 3);
+        grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalField, 1, 4);
+        grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureField, 1, 5);
+
+        // --- Boutons ---
+        Button addButton = new Button("Add Employee");
+        Button deleteButton = new Button("Delete Employee");
+        Button updateButton = new Button("Update Employee");
+        Button afficherButton = new Button("Afficher Pointage");
+
+        grid.add(addButton, 1, 6);
+        grid.add(deleteButton, 1, 7);
+        grid.add(updateButton, 1, 8);
+        grid.add(afficherButton, 1, 9);
+
+        // --- Actions des boutons ---
+        addButton.setOnAction(e -> {
+            ObservableList<String> newEmp = FXCollections.observableArrayList(
+                    nameField.getText(),
+                    surnameField.getText()
+            );
+            data.add(newEmp);
+            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+        });
+
+        deleteButton.setOnAction(e -> {
+            ObservableList<String> selected = tableView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                data.remove(selected);
+                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            }
+        });
+
+        updateButton.setOnAction(e -> {
+            ObservableList<String> selected = tableView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                selected.set(0, nameField.getText());
+                selected.set(1, surnameField.getText());
+                tableView.refresh();
+            }
+        });
+
+        afficherButton.setOnAction(e -> showPointageWindow());
+
+        // --- Sélection depuis le tableau ---
+        tableView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selectedRow) -> {
+            if (selectedRow != null) {
+                nameField.setText(selectedRow.get(0));
+                surnameField.setText(selectedRow.get(1));
+                // Les autres champs sont fictifs ici, donc on ne remplit pas
+            }
+        });
+
+        // --- Layout principal ---
+        BorderPane mainLayout = new BorderPane();
         mainLayout.setPadding(new Insets(10));
+        mainLayout.setCenter(tableView);
+        mainLayout.setLeft(grid);
 
-        /**Création des sections**/
-        mainLayout.getChildren().addAll(
-                createNameSection(),
-                createSurnameSection(),
-                createDepartmentNameSection(),
-                createStatusSection(),
-                createArrivalTimeSection(),
-                createDepartureTimeSection(),
-                createAddEmployeeButton(),
-                createDeleteEmployeeButton(),
-                createUpdateEmployeeButton(),
-                createAfficherPointageButton()
-        );
-
-        /**Création de la scène**/
-        Scene scene = new Scene(mainLayout, 800, 600);
+        Scene scene = new Scene(mainLayout, 900, 600);
         primaryStage.setTitle("Application de Suivi des Employés");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
 
-    /**Créer une section avec un label et un champ de texte**/
-    private HBox createSection(String labelText, javafx.scene.Node inputField) {
-        HBox section = new HBox(10);
-        section.setAlignment(Pos.CENTER_LEFT);
-        Label label = new Label(labelText + ":");
-        section.getChildren().addAll(label, inputField);
-        return section;
+    private void clearFields(TextField name, TextField surname, ComboBox<?> dept,
+                             ComboBox<?> status, TextField arrival, TextField departure) {
+        name.clear();
+        surname.clear();
+        dept.getSelectionModel().clearSelection();
+        status.getSelectionModel().clearSelection();
+        arrival.clear();
+        departure.clear();
     }
 
-    /**Section pour le nom de l'employé**/
-    private VBox createNameSection() {
-        return new VBox(10, createSection("Name", new TextField()));
-    }
-
-    /**Section pour le prénom de l'employé**/
-    private VBox createSurnameSection() {
-        return new VBox(10, createSection("Surname", new TextField()));
-    }
-
-    /**Section pour le nom du département (avec un ComboBox)**/
-    private VBox createDepartmentNameSection() {
-        ComboBox<String> departmentComboBox = new ComboBox<>();
-        departmentComboBox.getItems().addAll("Informatique", "DMS", "DAE");
-        return new VBox(10, createSection("Department Name", departmentComboBox));
-    }
-
-    /**Section pour le statut de l'employé (avec un ComboBox)**/
-    private VBox createStatusSection() {
-        ComboBox<String> statusComboBox = new ComboBox<>();
-        statusComboBox.getItems().addAll("Actif", "Inactif");
-        return new VBox(10, createSection("Status", statusComboBox));
-    }
-
-    /**Section pour l'heure d'arrivée de l'employé**/
-    private VBox createArrivalTimeSection() {
-        TextField arrivalTimeField = new TextField();
-        arrivalTimeField.setPromptText("Ex: 08:00");
-        return new VBox(10, createSection("Arrival Time", arrivalTimeField));
-    }
-
-    /**Section pour l'heure de départ de l'employé**/
-    private VBox createDepartureTimeSection() {
-        TextField departureTimeField = new TextField();
-        departureTimeField.setPromptText("Ex: 17:00");
-        return new VBox(10, createSection("Departure Time", departureTimeField));
-    }
-
-    /**Bouton pour ajouter un employé**/
-    private VBox createAddEmployeeButton() {
-        Button addButton = new Button("Add Employee");
-        addButton.setOnAction(e -> addEmployee());
-        VBox vbox = new VBox(10, addButton);
-        return vbox;
-    }
-
-    /**Bouton pour supprimer un employé**/
-    private VBox createDeleteEmployeeButton() {
-        Button deleteButton = new Button("Delete Employee");
-        deleteButton.setOnAction(e -> deleteEmployee());
-        VBox vbox = new VBox(10, deleteButton);
-        return vbox;
-    }
-
-    /**Bouton pour mettre à jour un employé**/
-    private VBox createUpdateEmployeeButton() {
-        Button updateButton = new Button("Update Employee");
-        updateButton.setOnAction(e -> updateEmployee());
-        VBox vbox = new VBox(10, updateButton);
-        return vbox;
-    }
-
-    /**Bouton pour afficher le pointage**/
-    private VBox createAfficherPointageButton() {
-        Button afficherButton = new Button("Afficher Pointage");
-        afficherButton.setOnAction(e -> showPointageWindow());
-        VBox vbox = new VBox(10, afficherButton);
-        return vbox;
-    }
-
-    /**Méthode qui simule l'ajout d'un employé**/
-    private void addEmployee() {
-        /**Ajouter l'employé ici en récupérant les informations des champs (ex: nom, prénom, département, etc.)**/
-        System.out.println("Ajout de l'employé...");
-    }
-
-    /**Méthode qui simule la suppression d'un employé**/
-    private void deleteEmployee() {
-        /**Supprimer l'employé ici en utilisant les informations des champs**/
-        System.out.println("Suppression de l'employé...");
-    }
-
-    /**Méthode qui simule la mise à jour des informations d'un employé**/
-    private void updateEmployee() {
-        /**Mettre à jour l'employé ici en utilisant les informations des champs**/
-        System.out.println("Mise à jour de l'employé...");
-    }
-
-    /**Afficher la fenêtre des pointages**/
     private void showPointageWindow() {
         Stage pointageWindow = new Stage();
         VBox pointageContent = new VBox(10);
@@ -151,4 +153,3 @@ public class ViewPrincipal extends Application {
         launch(args);
     }
 }
-
