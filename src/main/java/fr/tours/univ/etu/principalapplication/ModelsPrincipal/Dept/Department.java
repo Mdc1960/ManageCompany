@@ -31,9 +31,6 @@ public class Department {
     public void setName(String ParamName){
         DeptName=ParamName;
     }
-    public void AjoutDept(){
-        CompDept.AddDept(this);
-    }
     public void addEmp(Employee ParamEmp){
         EmployeeList.add(ParamEmp);
     }
