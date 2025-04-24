@@ -8,7 +8,7 @@ public class Employee {
     private String EmpName;
     private String EmpSurname;
     private enum TypeEmp{
-        DG,DRH,Simple;
+        DG,DRH,Simple
     }
     private TypeEmp Status;
     public Employee(Long ParamID,Department ParamDept, String ParamName, String ParamSurname, TypeEmp ParamType){

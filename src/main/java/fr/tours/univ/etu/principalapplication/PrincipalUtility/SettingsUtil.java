@@ -15,10 +15,10 @@ public class SettingsUtil {
 
     public static final String CANCEL = "Cancel";
     public static final String OPEN_CONNEXION = "Open Connexion";
-    public static final String IP_ADDRESS = "Current IP Address : ";
-    public static final String PORT = "Current Port : ";
+    public static final String IP_ADDRESS = "Last IP Address : ";
+    public static final String PORT = "Last Port : ";
 
-    public static final int MIN_PORT_LENGTH = 4;
+    public static final int MIN_PORT_LENGTH = 1;
     public static final int ZERO = 0;
     public static final int ONE = 1;
     public static final String IP_STRING_PATTERN = "[a-z]+";

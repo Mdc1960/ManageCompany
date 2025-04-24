@@ -1,6 +1,7 @@
 package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
@@ -12,6 +13,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControllerPrincipal {
+
+
+    /*-----------------------SETTINGS---------------------------*/
 
     private SettingsView settingsView;
     private SettingsModel settingsModel;
@@ -69,7 +73,7 @@ public class ControllerPrincipal {
                     }
 
                     try{
-                        if (stringPort.length() >= SettingsUtil.MIN_PORT_LENGTH){
+                        if (!stringPort.isEmpty()){
 
                             settingsPort = Integer.parseInt(stringPort);
 
@@ -82,6 +86,8 @@ public class ControllerPrincipal {
                             new Thread(() -> {
                                 OpenConnexion();
                                 if (server.isConnected()){
+
+                                    saveSettingsInfo();
 
                                     System.out.println("Server Open the Connexion");
 
@@ -175,6 +181,21 @@ public class ControllerPrincipal {
         return server == null;
 
     }
+
+    private void saveSettingsInfo(){
+        ArrayList<SettingsModel> listToSerialize = new ArrayList<>();
+
+        ArrayList<SettingsModel> listSettings = DataUtil.deserialize(DataUtil.SETTING_PATH);
+
+        if (listSettings != null && !listSettings.isEmpty()) {
+            listToSerialize.addAll(listSettings);
+        }
+        listToSerialize.add(settingsModel);
+
+        DataUtil.serialize(listToSerialize,DataUtil.SETTING_PATH);
+    }
+
+    /*-----------------------SETTINGS---------------------------*/
 
 
 }

@@ -4,12 +4,8 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 
 public class MainPrincipalApp extends Application {
 

@@ -22,6 +22,7 @@ public class Company {
         CompName=ParamName;
         ListeDept.clear();
     }
+
     public int getIdentifier(){
         return CompIdentifier;
     }

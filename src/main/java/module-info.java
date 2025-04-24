@@ -1,8 +1,8 @@
 module fr.tours.univ.etu.principalapplication {
-    requires javafx.controls;
-    requires javafx.fxml;
-    requires javafx.graphics;
 
+    requires javafx.fxml;
+    requires javafx.controls;
+    requires javafx.graphics;
 
 
     exports fr.tours.univ.etu.principalapplication.ControllerPrincipal;
@@ -12,6 +12,12 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Settings;
     exports fr.tours.univ.etu.principalapplication.MainPrincipalApp;
     exports fr.tours.univ.etu.principalapplication.AlertMessage;
+    exports fr.tours.univ.etu.principalapplication.DataCenter.DataInterface;
+    exports fr.tours.univ.etu.principalapplication.DataCenter.DataManager;
+    exports fr.tours.univ.etu.principalapplication.DataCenter.Decorator;
+    exports fr.tours.univ.etu.principalapplication.DataCenter.FileManager;
+    exports fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
+
 
 
 
@@ -22,4 +28,10 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Settings to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.MainPrincipalApp to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.AlertMessage to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.DataCenter.DataManager to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.DataCenter.DataInterface to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.DataCenter.FileManager to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.DataCenter.Decorator to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.DataCenter.DataUtil to javafx.fxml;
+
 }
