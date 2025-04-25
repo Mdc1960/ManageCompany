@@ -7,9 +7,9 @@ import java.util.ArrayList;
 
 public abstract class Decorator implements DataInterface {
 
-    private FileManager fileManager;
+    private DataInterface fileManager;
 
-    public Decorator(FileManager fileManager) {
+    public Decorator(DataInterface fileManager) {
         setFileManager(fileManager);
     }
 
@@ -24,7 +24,7 @@ public abstract class Decorator implements DataInterface {
     }
 
 
-    private void setFileManager(FileManager fileManager){
+    private void setFileManager(DataInterface fileManager){
         this.fileManager = fileManager;
     }
 }

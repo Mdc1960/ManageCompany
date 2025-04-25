@@ -8,15 +8,41 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 
+/**
+ * Class representing a <code><b>Sever</b></code> which will be use to<br>
+ * connect to <i>Pointing Application</i>.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
+
 public class Server {
 
+    /**
+     * ServerSocket.
+     * */
     private ServerSocket serverSocket;
+
+    /**
+     * Socket representing <i>Client socket</i>.
+     * */
     private Socket clientSocket;
 
+    /**
+     * Read <i>InputStream</i> from <code>clientSocket.</code>
+     * */
     private BufferedReader bufferedReader;
+
+    /**
+     * Write into <code>clientSocket</code> <i>OutputStream.</i>
+     * */
     private BufferedWriter bufferedWriter;
 
 
+    /**
+     * Comfort constructor.
+     * @param settings Parameter representing a SettingsModel: SettingsModel.
+     * */
     public Server(SettingsModel settings) {
 
         try{
@@ -25,6 +51,7 @@ public class Server {
 
             System.out.println("Server listening on port .... " + settings.getPort());
 
+            /*Wait for client connexion and accept connexion when a client is connected.*/
             clientSocket = serverSocket.accept();
 
             System.out.println("Client connected");
@@ -38,6 +65,10 @@ public class Server {
 
     }
 
+    /**
+     * Method used to send message to client socket in <i>Pointing Application</i>.
+     * @param message : String.
+     * */
     public void sendMessageToClient(String message) {
         try{
             bufferedWriter.write(message);
@@ -48,7 +79,10 @@ public class Server {
         }
     }
 
-
+    /**
+     * Method to receive message from client socket. i.e(Employee Pointing from <i>Pointing Application</i>).<br>
+     * This method use a <i>Thread</i> to run this action in parallel with the <i>Principal Application</i>.
+     * */
     public void receiveMessageFromClient() {
 
         new Thread(new Runnable() {
@@ -78,10 +112,16 @@ public class Server {
 
     }
 
+    /**
+     * Method used to check if server is connected with client socket.
+     * */
     public boolean isConnected() {
         return clientSocket.isConnected();
     }
 
+    /**
+     * Close connexion with client.
+     * */
     public void closeConnexion(){
         try{
 
