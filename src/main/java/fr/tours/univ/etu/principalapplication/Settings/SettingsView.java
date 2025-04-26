@@ -64,7 +64,7 @@ public class SettingsView implements Initializable {
      * Method called when user click on cancel button.
      * */
     @FXML
-    void handleCancel(ActionEvent event) {
+    void handleCancel() {
         controller.takeRequest("Cancel");
     }
 
@@ -72,7 +72,7 @@ public class SettingsView implements Initializable {
      * Method called when user click on openConnexion button.
      * */
     @FXML
-    void handleOpenConnexion(ActionEvent event) {
+    void handleOpenConnexion() {
         controller.takeRequest("Open Connexion");
     }
 

@@ -15,6 +15,19 @@ import java.util.ArrayList;
 public class ControllerPrincipal {
 
 
+    private static ControllerPrincipal instance;
+    private ControllerPrincipal() {
+
+    }
+
+    public static ControllerPrincipal getInstance() {
+        if (instance == null) {
+            instance = new ControllerPrincipal();
+        }
+        return instance;
+    }
+
+
     /*-----------------------SETTINGS---------------------------*/
 
     private SettingsView settingsView;
@@ -28,17 +41,7 @@ public class ControllerPrincipal {
     private Server server;
 
 
-    private static ControllerPrincipal instance;
-    private ControllerPrincipal() {
 
-    }
-
-    public static ControllerPrincipal getInstance() {
-        if (instance == null) {
-            instance = new ControllerPrincipal();
-        }
-        return instance;
-    }
 
     private void setSettingsRequest(String settingsRequest) {
         this.settingsRequest = settingsRequest;

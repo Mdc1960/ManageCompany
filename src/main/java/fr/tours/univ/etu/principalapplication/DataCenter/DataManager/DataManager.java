@@ -6,17 +6,42 @@ import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager
 
 import java.util.ArrayList;
 
+/**
+ * Class used to <b><i>Serialize</i></b> and <b><i>Deserialize</i></b> data.<br>
+ * This class <i>extends</i> the abstract class <i>Decorator</i>.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class DataManager extends Decorator {
 
-    public DataManager(FileManager fileManager) {
-        super(fileManager);
+    /**
+     * Comfort constructor to instantiate <i>DataManager</i>.<br>
+     * This class use <i>FileManager</i> class which performs all the<br>
+     * tasks. i.e : save data or read data.
+     * @param dataInterface : FileManager.
+     * */
+    public DataManager(DataInterface dataInterface) {
+        super(dataInterface);
     }
 
+    /**
+     * Method used to <i>serialize</i> data in a specific file.
+     * @param <T> : Generic type.
+     * @param data : T.
+     * @param path : String representing the path.
+     * */
     public <T> void serialize(T data,String path){
         this.write(data,path);
         System.out.println("Data Serialized !!!");
     }
 
+    /**
+     * Method used to <i>deserialize</i> data in a specific file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
     public <T> ArrayList<T> deserialize(String path){
         return this.read(path);
     }

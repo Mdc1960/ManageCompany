@@ -1,30 +1,60 @@
 package fr.tours.univ.etu.principalapplication.DataCenter.Decorator;
 
 import fr.tours.univ.etu.principalapplication.DataCenter.DataInterface.DataInterface;
-import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
 
 import java.util.ArrayList;
 
+/**
+ * Decorator, an abstract class which implements <i>DataInterface</i><br> and use it
+ * in order to write in a file or read from a file.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public abstract class Decorator implements DataInterface {
 
-    private DataInterface fileManager;
+    /**
+     * Instance of <i>DataInterface</i>
+     * */
+    private DataInterface dataInterface;
 
-    public Decorator(DataInterface fileManager) {
-        setFileManager(fileManager);
+    /**
+     * Comfort constructor used to instantiate subclasses.<br>
+     * This class use <i>DataInterface</i> interface which performs all the<br>
+     * tasks. i.e : save data or read data.
+     * @param dataInterface : DataInterface.
+     * */
+    public Decorator(DataInterface dataInterface) {
+        setDataInterface(dataInterface);
     }
 
+    /**
+     * Write <i>data</i> into a specific file.
+     * @param <T> : Generic type.
+     * @param data : T
+     * @param path : String representing the path.
+     * */
     @Override
     public <T> void write(T data, String path){
-        fileManager.write(data, path);
+        dataInterface.write(data, path);
     }
 
+    /**
+     * Read data inside a specific file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
     @Override
     public <T> ArrayList<T> read(String path){
-        return fileManager.read(path);
+        return dataInterface.read(path);
     }
 
 
-    private void setFileManager(DataInterface fileManager){
-        this.fileManager = fileManager;
+    /**
+     * Setter for dataInterface (<i>DataInterface</i>).
+     * */
+    private void setDataInterface(DataInterface dataInterface){
+        this.dataInterface = dataInterface;
     }
 }

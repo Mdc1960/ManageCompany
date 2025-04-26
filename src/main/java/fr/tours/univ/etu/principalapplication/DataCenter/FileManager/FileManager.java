@@ -5,19 +5,51 @@ import fr.tours.univ.etu.principalapplication.DataCenter.DataInterface.DataInter
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Class representing a <i>FileManager</i> which implements the interface<br>
+ * <i>DataInterface</i> to performs <i>Serialization</i> and <i>Deserialization</i> tasks.<br>
+ * This class is a <b><i>Singleton</i></b> one.
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class FileManager implements DataInterface {
 
+    /**
+     * BufferedInputStream to stock an <i>InputStream</i> inside a <i>Buffer</i>.
+     * */
     private BufferedInputStream bufferedInputStream;
+
+    /**
+     * BufferedOutputStream to stock an <i>OutputStream</i> inside a <i>Buffer</i>.
+     * */
     private BufferedOutputStream bufferedOutputStream;
 
+    /**
+     * ObjectOutputStream, an <i>out Flow</i> to write data in a file in <b><i>binary</i></b> format.
+     * */
     private ObjectOutputStream objectOutputStream;
+
+    /**
+     * ObjectInputStream, an <i>input Flow</i> to read data from a file and rebuilt in the memory.
+     * */
     private ObjectInputStream objectInputStream;
 
+    /**
+     * An instance of FileManager.
+     * */
+    private static FileManager instance;
+
+
+    /**
+     * Default constructor.
+     * */
     private FileManager() {
     }
 
-    private static FileManager instance;
-
+    /**
+     * Get the unique <i>FileManager</i> instance.
+     * @return instance : FileManager.
+     * */
     public static FileManager getInstance() {
         if (instance == null) {
             instance = new FileManager();
@@ -26,7 +58,12 @@ public class FileManager implements DataInterface {
     }
 
 
-
+    /**
+     * Method used to <i>serialize</i> data in a specific file.
+     * @param <T> : Generic type.
+     * @param data : T.
+     * @param path : String representing the path.
+     * */
     @Override
     public <T> void write(T data, String path) {
         try{
@@ -51,6 +88,12 @@ public class FileManager implements DataInterface {
         }
     }
 
+    /**
+     * Method used to <i>deserialize</i> data in a specific file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
     @Override
     public <T> ArrayList<T> read(String path) {
         ArrayList<T> listData = new ArrayList<>();
