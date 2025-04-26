@@ -13,10 +13,7 @@ public class MainPrincipalApp extends Application {
     public void start(Stage primaryStage) {
 
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
-
-        controllerPrincipal.initAndShowSettingsView(primaryStage);
-
-        PrincipalUtil.addIcon(primaryStage,PrincipalUtil.ICON_IMAGE_PATH);
+        controllerPrincipal.initAndShowPrincipalView(primaryStage);
 
         primaryStage.setOnCloseRequest(e -> {
 

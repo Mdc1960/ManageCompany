@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -13,6 +14,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class ViewPrincipalApp implements Initializable {
+
+    private ControllerPrincipal controllerPrincipal;
 
     private Stage stage;
     @FXML
@@ -26,29 +29,31 @@ public class ViewPrincipalApp implements Initializable {
     @FXML
     private Button employeButton;
 
+    public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
+        this.controllerPrincipal = controllerPrincipal;
+    }
+
     @FXML
     void handleCheckInOut() {
-
+        controllerPrincipal.takePrincipalRequest("CheckInOut");
         System.out.println("Check In Out");
-
     }
 
     @FXML
     void handleSettings() {
-        stage  = new Stage();
-        ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
+        controllerPrincipal.takePrincipalRequest("Settings");
+        System.out.println("Settings");
 
-        controllerPrincipal.initAndShowSettingsView(stage);
-
-        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH);
     }
     @FXML
     void handleDepartement() {
+        controllerPrincipal.takePrincipalRequest("Department");
         System.out.println("Departement");
     }
 
     @FXML
     void handleEmploye() {
+        controllerPrincipal.takePrincipalRequest("Employee");
         System.out.println("Employe");
 
     }

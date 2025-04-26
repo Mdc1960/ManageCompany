@@ -27,6 +27,8 @@ public class SettingsUtil {
     public static final String IP_CANNOT_START_WITH_ZERO = "0";
     public static final String IP_CANNOT_START_OR_END_WITH_DOT = ".";
 
+    public static final Stage settingStage = new Stage() ;
+
     //public static final String pattern = "{e21e7683-917b-432e-850f-0d28a3e1a67b={OUT=10-04-2025, 07:30}}";
 
 
@@ -56,6 +58,7 @@ public class SettingsUtil {
         stage.setScene(scene);
         stage.setTitle("Settings");
         stage.setResizable(false);
+
         stage.show();
 
     }

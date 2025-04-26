@@ -2,10 +2,12 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
@@ -14,6 +16,8 @@ import java.util.ArrayList;
 
 public class ControllerPrincipal {
 
+    private ViewPrincipalApp viewPrincipalApp;
+    private String principalRequest;
 
     private static ControllerPrincipal instance;
     private ControllerPrincipal() {
@@ -27,12 +31,63 @@ public class ControllerPrincipal {
         return instance;
     }
 
+    private void setPrincipalRequest(String principalRequest) {
+        this.principalRequest = principalRequest;
+    }
+
+    public void takePrincipalRequest(String request) {
+        setPrincipalRequest(request);
+        managePrincipalRequest();
+    }
+
+    private void managePrincipalRequest(){
+        switch(principalRequest){
+            case PrincipalUtil.SETTING :
+                answerSettingsRequest();
+                System.out.println("Principal Settings");
+                break;
+            case PrincipalUtil.CHECK_IN_OUT:
+                answerCheckInOutRequest();
+                System.out.println("Principal CheckInOut");
+                break;
+            case PrincipalUtil.DEPARTMENT:
+                answerDepartmentRequest();
+                System.out.println("Principal Department");
+                break;
+            case PrincipalUtil.EMPLOYEE:
+                answerEmployeeRequest();
+                System.out.println("Principal Employee");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void answerSettingsRequest(){
+        initAndShowSettingsView();
+    }
+    private void answerCheckInOutRequest(){
+
+    }
+    private void answerDepartmentRequest(){}
+    private void answerEmployeeRequest(){}
+
+
+    public void setViewPrincipal(ViewPrincipalApp viewPrincipalApp) {
+        this.viewPrincipalApp = viewPrincipalApp;
+    }
+
+    public void initAndShowPrincipalView(Stage primaryStage) {
+        PrincipalUtil.initPrincipalView(this);
+        PrincipalUtil.showPrincipalView(primaryStage);
+    }
+
 
     /*-----------------------SETTINGS---------------------------*/
 
     private SettingsView settingsView;
     private SettingsModel settingsModel;
-    private Stage settingStage;
+
     private String settingsRequest;
     private String stringIP;
     private String stringPort;
@@ -166,14 +221,14 @@ public class ControllerPrincipal {
     }
 
     private void closeSettings(){
-        settingStage.close();
+        SettingsUtil.settingStage.close();
     }
 
 
-    public void initAndShowSettingsView(Stage stage){
-        settingStage = stage;
+    public void initAndShowSettingsView(){
         SettingsUtil.initSettingsView(this);
-        SettingsUtil.showSettingsView(settingStage);
+        SettingsUtil.showSettingsView(SettingsUtil.settingStage);
+        PrincipalUtil.addIcon(SettingsUtil.settingStage, PrincipalUtil.ICON_IMAGE_PATH);
     }
 
     public void closeConnexion() {
@@ -197,6 +252,10 @@ public class ControllerPrincipal {
 
         DataUtil.serialize(listToSerialize,DataUtil.SETTING_PATH);
     }
+
+
+
+
 
     /*-----------------------SETTINGS---------------------------*/
 
