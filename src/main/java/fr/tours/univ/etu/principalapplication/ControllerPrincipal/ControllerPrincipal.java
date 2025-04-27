@@ -11,19 +11,45 @@ import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * ControllerPrincipal class representing a <i>Mediator</i> between <i>View</i><br>
+ * and <i>Model</i> in order to manage <i>Principal Application</i> actions.<br>
+ * This is a <i>Singleton</i> class.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ControllerPrincipal {
 
+    /**
+     * An attribute representing ViewPrincipalApp.
+     * */
     private ViewPrincipalApp viewPrincipalApp;
+
+    /**
+     * String representing a request in order to perform a related action<br>
+     * when user click on a button i.e : settings button ....
+     * */
     private String principalRequest;
 
+    /**
+     * An instance of ControllerPrincipal.
+     * */
     private static ControllerPrincipal instance;
+
+    /**
+     * Default constructor.
+     * */
     private ControllerPrincipal() {
 
     }
 
+    /**
+     * Get the unique instance of the ControllerPrincipal class.
+     * @return instance : ControllerPrincipal
+     * */
     public static ControllerPrincipal getInstance() {
         if (instance == null) {
             instance = new ControllerPrincipal();
@@ -31,15 +57,27 @@ public class ControllerPrincipal {
         return instance;
     }
 
+    /**
+     * Setter for principalRequest (String).
+     * */
     private void setPrincipalRequest(String principalRequest) {
         this.principalRequest = principalRequest;
     }
 
+    /**
+     * Method used to take the request corresponding to user interaction.<br>
+     * in Principal Application.
+     *
+     * @param request : String
+     * */
     public void takePrincipalRequest(String request) {
         setPrincipalRequest(request);
         managePrincipalRequest();
     }
 
+    /**
+     * Method used to perform the request action according to principalRequest value.
+     * */
     private void managePrincipalRequest(){
         switch(principalRequest){
             case PrincipalUtil.SETTING :
@@ -63,20 +101,46 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method called when user click on <i>Settings</i> button<br>
+     * in order to answer a related action.
+     * */
     private void answerSettingsRequest(){
         initAndShowSettingsView();
     }
+
+    /**
+     * Method called when user click on <i>Check in/out</i> button<br>
+     * in order to answer a related action.
+     * */
     private void answerCheckInOutRequest(){
 
     }
+
+    /**
+     * Method called when user click on <i>Department</i> button<br>
+     * in order to answer a related action.
+     * */
     private void answerDepartmentRequest(){}
+
+    /**
+     * Method called when user click on <i>Employee</i> button<br>
+     * in order to answer a related action.
+     * */
     private void answerEmployeeRequest(){}
 
-
+    /**
+     * Setter for viewPrincipalApp (ViewPrincipalApp)
+     * */
     public void setViewPrincipal(ViewPrincipalApp viewPrincipalApp) {
         this.viewPrincipalApp = viewPrincipalApp;
     }
 
+    /**
+     * Method used to init and show the <i>Principal Application</i> interface.
+     *
+     * @param primaryStage : Stage
+     * */
     public void initAndShowPrincipalView(Stage primaryStage) {
         PrincipalUtil.initPrincipalView(this);
         PrincipalUtil.showPrincipalView(primaryStage);
@@ -85,28 +149,66 @@ public class ControllerPrincipal {
 
     /*-----------------------SETTINGS---------------------------*/
 
+    /**
+     * Attribute for settingsView (SettingsView).
+     * */
     private SettingsView settingsView;
+
+    /**
+     * Attribute for settingsModel (SettingsModel).
+     * */
     private SettingsModel settingsModel;
 
+    /**
+     * String representing settings request.
+     * */
     private String settingsRequest;
+
+    /**
+     * IP address.
+     * */
     private String stringIP;
+
+    /**
+     * Port number (String).
+     * */
     private String stringPort;
+
+    /**
+     * Port number (Integer).
+     * */
     private int settingsPort;
 
+    /**
+     * A <i>Sever</i> used to establish connexion with <i>Pointing Application</i><br>
+     * in order to exchange data through <i>Socket</i> using the <b><i>TCP</i></b> protocol.
+     * */
     private Server server;
 
 
-
-
+    /**
+     * Setter for settingsRequest.
+     * */
     private void setSettingsRequest(String settingsRequest) {
         this.settingsRequest = settingsRequest;
     }
 
-    public void takeRequest(String request) {
+    /**
+     * Method used to take the request corresponding to user interaction.<br>
+     * in Settings interface.
+     *
+     * @param request : String
+     * */
+    public void takeSettingsRequest(String request) {
         setSettingsRequest(request);
         manageSettingsRequest();
     }
 
+    /**
+     * Method used to perform the request action according to settingsRequest value.<br>
+     * If settingsRequest is equal to <i>Open Connexion</i> connexion will be opened in order<br>
+     * to connect to a <i>Client</i>.
+     * */
     private void manageSettingsRequest() {
 
         switch (settingsRequest){
@@ -186,13 +288,19 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to <i>Open Connexion</i>.
+     * */
     private void OpenConnexion() {
 
         server = new Server(settingsModel);
 
     }
 
-
+    /**
+     * Method used to check if an <i>IP address</i> is a valid one.
+     * @return true if IP address is valid, false otherwise.
+     * */
     private boolean isIPCorrect(String ip) {
 
         if (ip.matches(SettingsUtil.IP_STRING_PATTERN) || ip.matches(SettingsUtil.IP_STRING_UP_PATTERN)){
@@ -205,41 +313,69 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to check if an <i>IP address</i> doesn't start or end with a dot.
+     * @return true if IP address start or end with a dot, false otherwise.
+     * */
     private boolean ipStartWithDotAndNotEndWithDot(String ip) {
         char[] list = ip.toCharArray();
         return String.valueOf(list[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT) ||
                 String.valueOf(list[list.length-SettingsUtil.ONE]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT);
     }
 
+    /**
+     * Method used to check if an <i>IP address</i> doesn't start with a zero.
+     * @return true if IP address doesn't start with zero, false otherwise.
+     * */
     private boolean ipStartWithZero(String ip) {
         return String.valueOf(ip.toCharArray()[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_WITH_ZERO);
     }
 
-
+    /**
+     * Setter for settingsView (SettingsView).
+     * */
     public void setSettingsView(SettingsView settingsView) {
         this.settingsView = settingsView;
     }
 
+    /**
+     * Method used to close <i>Settings</i> interface.
+     * */
     private void closeSettings(){
         SettingsUtil.settingStage.close();
     }
 
 
+    /**
+     * Method used to init and show <i>Settings</i> interface when user click<br>
+     * on <i>Settings</i> button.
+     * */
     public void initAndShowSettingsView(){
         SettingsUtil.initSettingsView(this);
         SettingsUtil.showSettingsView(SettingsUtil.settingStage);
         PrincipalUtil.addIcon(SettingsUtil.settingStage, PrincipalUtil.ICON_IMAGE_PATH);
     }
 
+    /**
+     * Method used to close connexion with <i>Pointing Application</i>.
+     * */
     public void closeConnexion() {
         server.closeConnexion();
     }
 
+    /**
+     * Method used to check if <i>server</i> is null.
+     * @return true if <i>server</i> is null, false otherwise.
+     * */
     public boolean isConnexionOpen() {
         return server == null;
 
     }
 
+    /**
+     * Method used to <i>serialize</i> settings information when connexion<br>
+     * is established with Pointing Application.
+     * */
     private void saveSettingsInfo(){
         ArrayList<SettingsModel> listToSerialize = new ArrayList<>();
 

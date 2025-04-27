@@ -48,8 +48,8 @@ public class PrincipalUtil {
 
         Scene scene = new Scene(borderPane);
         stage.setScene(scene);
-        stage.setTitle("Settings");
-        stage.setResizable(false);
+        stage.setTitle("Principal Application");
+
         stage.show();
 
     }

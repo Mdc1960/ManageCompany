@@ -4,7 +4,6 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -65,7 +64,7 @@ public class SettingsView implements Initializable {
      * */
     @FXML
     void handleCancel() {
-        controller.takeRequest("Cancel");
+        controller.takeSettingsRequest("Cancel");
     }
 
     /**
@@ -73,7 +72,7 @@ public class SettingsView implements Initializable {
      * */
     @FXML
     void handleOpenConnexion() {
-        controller.takeRequest("Open Connexion");
+        controller.takeSettingsRequest("Open Connexion");
     }
 
     /**
