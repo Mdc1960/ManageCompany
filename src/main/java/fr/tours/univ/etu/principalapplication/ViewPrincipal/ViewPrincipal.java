@@ -3,40 +3,52 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.*;
+import javafx.collections.transformation.FilteredList;
 import javafx.geometry.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 public class ViewPrincipal extends Application {
 
-    ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
+    ObservableList<ObservableList<String>> masterData = FXCollections.observableArrayList();
+    FilteredList<ObservableList<String>> filteredData;
     TableView<ObservableList<String>> tableView = new TableView<>();
 
     @Override
     public void start(Stage primaryStage) {
 
-        /**Table View**/
+        /** TableView avec 6 colonnes **/
         TableColumn<ObservableList<String>, String> nameCol = new TableColumn<>("Name");
         nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(0)));
 
         TableColumn<ObservableList<String>, String> surnameCol = new TableColumn<>("Surname");
         surnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(1)));
 
-        /**TableColumn<ObservableList<String>, String> dep = new TableColumn<>("departement");
-        surnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(2)));**/
+        TableColumn<ObservableList<String>, String> deptCol = new TableColumn<>("Department");
+        deptCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(2)));
 
-        tableView.getColumns().addAll(nameCol, surnameCol);
-        tableView.setItems(data);
-        tableView.setPrefWidth(250);
+        TableColumn<ObservableList<String>, String> statusCol = new TableColumn<>("Status");
+        statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(3)));
 
-        data.add(FXCollections.observableArrayList("Ayoub", "El Hatri"));
-        data.add(FXCollections.observableArrayList("Mohamed", ""));
-        //data.add(FXCollections.observableArrayList("informatique"));
+        TableColumn<ObservableList<String>, String> arrivalCol = new TableColumn<>("Arrival Time");
+        arrivalCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(4)));
 
-        // --- Formulaire à droite ---
+        TableColumn<ObservableList<String>, String> departureCol = new TableColumn<>("Departure Time");
+        departureCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().get(5)));
+
+        tableView.getColumns().addAll(nameCol, surnameCol, deptCol, statusCol, arrivalCol, departureCol);
+        tableView.setPrefWidth(800);
+
+        /** Données **/
+        masterData.add(FXCollections.observableArrayList("Ayoub", "El Hatri", "Informatique", "Actif", "08:00", "17:00"));
+        masterData.add(FXCollections.observableArrayList("Mohamed", "Ali", "DAE", "Inactif", "09:00", "18:00"));
+
+        filteredData = new FilteredList<>(masterData, p -> true);
+        tableView.setItems(filteredData);
+
+        /**     À gauche **/
         GridPane grid = new GridPane();
         grid.setPadding(new Insets(10));
         grid.setHgap(20);
@@ -64,7 +76,7 @@ public class ViewPrincipal extends Application {
         grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalField, 1, 4);
         grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureField, 1, 5);
 
-        // --- Boutons ---
+        /** Boutons **/
         Button addButton = new Button("Add Employee");
         Button deleteButton = new Button("Delete Employee");
         Button updateButton = new Button("Update Employee");
@@ -75,20 +87,41 @@ public class ViewPrincipal extends Application {
         grid.add(updateButton, 1, 8);
         grid.add(afficherButton, 1, 9);
 
-        // --- Actions des boutons ---
+        /** Filtre par nom **/
+        TextField searchField = new TextField();
+        searchField.setPromptText("Search by Name...");
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(emp -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+                String lowerCaseFilter = newValue.toLowerCase();
+                return emp.get(0).toLowerCase().contains(lowerCaseFilter); // emp.get(0) = Name
+            });
+        });
+
+        /** Actions des boutons **/
         addButton.setOnAction(e -> {
-            ObservableList<String> newEmp = FXCollections.observableArrayList(
-                    nameField.getText(),
-                    surnameField.getText()
-            );
-            data.add(newEmp);
-            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
+                ObservableList<String> newEmp = FXCollections.observableArrayList(
+                        nameField.getText(),
+                        surnameField.getText(),
+                        deptBox.getValue() != null ? deptBox.getValue() : "",
+                        statusBox.getValue() != null ? statusBox.getValue() : "",
+                        arrivalField.getText(),
+                        departureField.getText()
+                );
+                masterData.add(newEmp);
+                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            } else {
+                showAlert("Erreur", "Le nom et le prénom sont obligatoires !");
+            }
         });
 
         deleteButton.setOnAction(e -> {
             ObservableList<String> selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                data.remove(selected);
+                masterData.remove(selected);
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
             }
         });
@@ -98,28 +131,38 @@ public class ViewPrincipal extends Application {
             if (selected != null) {
                 selected.set(0, nameField.getText());
                 selected.set(1, surnameField.getText());
+                selected.set(2, deptBox.getValue() != null ? deptBox.getValue() : "");
+                selected.set(3, statusBox.getValue() != null ? statusBox.getValue() : "");
+                selected.set(4, arrivalField.getText());
+                selected.set(5, departureField.getText());
                 tableView.refresh();
             }
         });
 
         afficherButton.setOnAction(e -> showPointageWindow());
 
-        // --- Sélection depuis le tableau ---
+        /** Sélection **/
         tableView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selectedRow) -> {
             if (selectedRow != null) {
                 nameField.setText(selectedRow.get(0));
                 surnameField.setText(selectedRow.get(1));
-                // Les autres champs sont fictifs ici, donc on ne remplit pas
+                deptBox.setValue(selectedRow.get(2));
+                statusBox.setValue(selectedRow.get(3));
+                arrivalField.setText(selectedRow.get(4));
+                departureField.setText(selectedRow.get(5));
             }
         });
 
-        // --- Layout principal ---
+        /** Layout principal **/
+        VBox tableWithSearch = new VBox(10, searchField, tableView);
+        tableWithSearch.setPadding(new Insets(10));
+
         BorderPane mainLayout = new BorderPane();
         mainLayout.setPadding(new Insets(10));
-        mainLayout.setCenter(tableView);
+        mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
 
-        Scene scene = new Scene(mainLayout, 900, 600);
+        Scene scene = new Scene(mainLayout, 1100, 600);
         primaryStage.setTitle("Application de Suivi des Employés");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -147,6 +190,13 @@ public class ViewPrincipal extends Application {
         pointageWindow.setTitle("Pointages des Employés");
         pointageWindow.setScene(pointageScene);
         pointageWindow.show();
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     public static void main(String[] args) {
