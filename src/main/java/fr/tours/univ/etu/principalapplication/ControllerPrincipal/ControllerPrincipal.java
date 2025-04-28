@@ -164,6 +164,18 @@ public class ControllerPrincipal {
 
     ViewPrincipalEmployee viewPrincipalEmployee;
 
+    public void sendNewEmployeeToPointing(String employeeUuid) {
+
+        new Thread(() -> {
+
+            if (server.isConnected()){
+
+                server.sendMessageToClient(employeeUuid);
+            }
+        }).start();
+
+    }
+
 
 
 
@@ -411,6 +423,8 @@ public class ControllerPrincipal {
 
         DataUtil.serialize(listToSerialize,DataUtil.SETTING_PATH);
     }
+
+
 
 
 

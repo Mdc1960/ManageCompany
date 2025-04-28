@@ -316,6 +316,11 @@ public class ViewPrincipalEmployee {
                 );
                 masterData.add(newEmp);
                 tableView.setItems(masterData);
+
+                String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
+
+                controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
+
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
             } else {
                 AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
