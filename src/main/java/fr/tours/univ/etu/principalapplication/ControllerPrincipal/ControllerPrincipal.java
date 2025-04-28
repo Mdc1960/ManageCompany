@@ -7,6 +7,7 @@ import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 import javafx.scene.control.Alert;
@@ -122,7 +123,11 @@ public class ControllerPrincipal {
      * Method called when user click on <i>Department</i> button<br>
      * in order to answer a related action.
      * */
-    private void answerDepartmentRequest(){}
+    private void answerDepartmentRequest(){
+        viewDepartment = new ViewDepartment();
+        viewDepartment.initialize();
+        viewDepartment.showDepartmentView(new Stage());
+    }
 
     /**
      * Method called when user click on <i>Employee</i> button<br>
@@ -169,6 +174,11 @@ public class ControllerPrincipal {
 
     /*-----------------------EMPLOYEE---------------------------*/
 
+    /*-----------------------DEPARTMENT---------------------------*/
+
+    ViewDepartment viewDepartment;
+
+    /*-----------------------DEPARTMENT---------------------------*/
 
     /*-----------------------SETTINGS---------------------------*/
 
