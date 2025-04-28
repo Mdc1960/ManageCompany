@@ -1,0 +1,367 @@
+package fr.tours.univ.etu.principalapplication.ViewPrincipal;
+
+import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
+import javafx.application.Application;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ObservableValue;
+import javafx.beans.value.ObservableValueBase;
+import javafx.collections.*;
+import javafx.collections.transformation.FilteredList;
+import javafx.geometry.*;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+import javafx.util.Callback;
+
+import java.util.ArrayList;
+import java.util.UUID;
+
+public class ViewPrincipalEmployee {
+
+    ControllerPrincipal controllerPrincipal;
+
+    ObservableList<Employee> masterData = FXCollections.observableArrayList();
+    FilteredList<Employee> filteredData;
+    TableView<Employee> tableView;
+
+
+    TextField nameField;
+    TextField surnameField;
+    ComboBox<String> deptBox;
+
+    TableColumn<Employee, UUID> uuidCol;
+    TableColumn<Employee, String> nameCol;
+    TableColumn<Employee, String> surnameCol;
+    TableColumn<Employee, String> deptCol;
+    TableColumn<Employee, Status> statusCol;
+    TableColumn<Employee, String> arrivalCol;
+    TableColumn<Employee, String> departureCol;
+
+    GridPane grid;
+    ComboBox<Status> statusBox;
+    TextField arrivalField;
+    TextField departureField;
+
+    /** Boutons **/
+    Button addButton;
+    Button deleteButton;
+    Button updateButton;
+    Button afficherButton;
+
+    /** Filtre par nom **/
+    TextField searchField;
+
+    /** Layout principal **/
+    VBox tableWithSearch;
+
+    BorderPane mainLayout;
+
+    Stage primaryStage;
+
+    public void initialize(){
+
+        nameField = new TextField();
+        surnameField = new TextField();
+        deptBox = new ComboBox<>();
+
+        tableView = new TableView<>();
+        searchField = new TextField();
+
+        uuidCol = new TableColumn<>("Employee UUID");
+        nameCol = new TableColumn<>("Name");
+        surnameCol = new TableColumn<>("Surname");
+        deptCol = new TableColumn<>("Department");
+        statusCol = new TableColumn<>("Status");
+        arrivalCol = new TableColumn<>("Arrival Time");
+        departureCol = new TableColumn<>("Departure Time");
+
+        grid = new GridPane();
+        statusBox = new ComboBox<>();
+        arrivalField = new TextField();
+        departureField = new TextField();
+
+        addButton = new Button("Add Employee");
+        deleteButton = new Button("Delete Employee");
+        updateButton = new Button("Update Employee");
+        afficherButton = new Button("Afficher Pointage");
+
+
+        /** TableView avec 6 colonnes **/
+
+        uuidCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, UUID>, ObservableValue<UUID>>() {
+            @Override
+            public ObservableValue<UUID> call(TableColumn.CellDataFeatures<Employee, UUID> employeeUUIDCellDataFeatures) {
+                return new ObservableValueBase<UUID>() {
+                    @Override
+                    public UUID getValue() {
+                        return employeeUUIDCellDataFeatures.getValue().getID();
+                    }
+                };
+            }
+        });
+
+        nameCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Employee, String> employeeStringCellDataFeatures) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return employeeStringCellDataFeatures.getValue().getName();
+                    }
+                };
+            }
+        });
+
+
+        surnameCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Employee, String> employeeStringCellDataFeatures) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return employeeStringCellDataFeatures.getValue().getSurname();
+                    }
+                };
+            }
+        });
+
+
+        deptCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Employee, String> employeeStringCellDataFeatures) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return employeeStringCellDataFeatures.getValue().getDept();
+                    }
+                };
+            }
+        });
+
+
+        statusCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, Status>, ObservableValue<Status>>() {
+            @Override
+            public ObservableValue<Status> call(TableColumn.CellDataFeatures<Employee, Status> employeeStatusCellDataFeatures) {
+                return new ObservableValueBase<Status>() {
+                    @Override
+                    public Status getValue() {
+                        return employeeStatusCellDataFeatures.getValue().getStatus();
+                    }
+                };
+            }
+        });
+
+
+        arrivalCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Employee, String> employeeStringCellDataFeatures) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return employeeStringCellDataFeatures.getValue().getArrivalTime();
+                    }
+                };
+            }
+        });
+
+
+        departureCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<Employee, String> employeeStringCellDataFeatures) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return employeeStringCellDataFeatures.getValue().getDepartureTime();
+                    }
+                };
+            }
+        });
+
+        tableView.getColumns().addAll(uuidCol,nameCol, surnameCol, deptCol, statusCol, arrivalCol, departureCol);
+        tableView.setPrefWidth(800);
+
+
+        mainLayout = new BorderPane();
+
+        /** Données **/
+        masterData.add(new Employee("Informatique","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00"));
+        masterData.add(new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00"));
+
+
+        tableView.getItems().addAll(masterData);
+
+        /**     À gauche **/
+
+        grid.setPadding(new Insets(10));
+        grid.setHgap(20);
+        grid.setVgap(10);
+        grid.setAlignment(Pos.TOP_LEFT);
+
+
+        deptBox.getItems().addAll("Informatique", "DMS", "DAE");
+
+
+        statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
+
+
+        arrivalField.setPromptText("Ex: 08:00");
+
+
+        departureField.setPromptText("Ex: 17:00");
+
+        grid.add(new Label("Name:"), 0, 0); grid.add(nameField, 1, 0);
+        grid.add(new Label("Surname:"), 0, 1); grid.add(surnameField, 1, 1);
+        grid.add(new Label("Department:"), 0, 2); grid.add(deptBox, 1, 2);
+        grid.add(new Label("Status:"), 0, 3); grid.add(statusBox, 1, 3);
+        grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalField, 1, 4);
+        grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureField, 1, 5);
+
+
+        grid.add(addButton, 1, 6);
+        grid.add(deleteButton, 1, 7);
+        grid.add(updateButton, 1, 8);
+        grid.add(afficherButton, 1, 9);
+
+        tableWithSearch = new VBox(10, searchField, tableView);
+
+
+        searchField.setPromptText("Search by Name...");
+
+        tableWithSearch.setPadding(new Insets(10));
+
+
+        mainLayout.setPadding(new Insets(10));
+        mainLayout.setCenter(tableWithSearch);
+        mainLayout.setLeft(grid);
+
+
+    }
+
+    public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
+        this.controllerPrincipal = controllerPrincipal;
+    }
+
+    public void setSelectionModel(){
+        /** Sélection **/
+        tableView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selectedRow) -> {
+            if (selectedRow != null) {
+                nameField.setText(selectedRow.getName());
+                surnameField.setText(selectedRow.getSurname());
+                deptBox.setValue(selectedRow.getDept());
+                statusBox.setValue(selectedRow.getStatus());
+                arrivalField.setText(selectedRow.getArrivalTime());
+                departureField.setText(selectedRow.getDepartureTime());
+            }
+        });
+    }
+
+    public void handleFilter(){
+        filteredData = new FilteredList<>(masterData, p -> true);
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(emp -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+                String lowerCaseFilter = newValue.toLowerCase();
+                return emp.toString().toLowerCase().contains(lowerCaseFilter); // emp.get(0) = Name
+            });
+        });
+    }
+
+    public void handleShowPointing(){
+        afficherButton.setOnAction(e -> showPointageWindow());
+    }
+
+    public void handleDeleteAction(){
+        deleteButton.setOnAction(e -> {
+            Employee selected = tableView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                masterData.remove(selected);
+                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            }
+        });
+    }
+
+    public void handleUpdateButtonAction(){
+        updateButton.setOnAction(e -> {
+            Employee selected = tableView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                selected.setName(nameField.getText());
+                selected.setSurname(surnameField.getText());
+                selected.setDept(deptBox.getValue() != null ? deptBox.getValue() : "");
+                selected.setStatus(statusBox.getValue());
+                selected.setArrivalTime(arrivalField.getText());
+                selected.setDepartureTime(departureField.getText());
+                tableView.refresh();
+            }
+        });
+    }
+
+    public void handleAddButtonAction(){
+        /** Actions des boutons **/
+        addButton.setOnAction(e -> {
+            if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
+                Employee newEmp = new Employee(
+                        nameField.getText(),
+                        surnameField.getText(),
+                        deptBox.getValue() != null ? deptBox.getValue() : "",
+                        statusBox.getValue(),
+                        arrivalField.getText(),
+                        departureField.getText()
+                );
+                masterData.add(newEmp);
+                tableView.setItems(masterData);
+                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            } else {
+                AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
+            }
+        });
+    }
+
+    public void showEmployeeView(Stage stage){
+        primaryStage = stage;
+        Scene scene = new Scene(mainLayout, 1100, 600);
+        primaryStage.setTitle("Employee Management");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    private void showPointageWindow() {
+        Stage pointageWindow = new Stage();
+        VBox pointageContent = new VBox(10);
+        pointageContent.setPadding(new Insets(10));
+
+        pointageContent.getChildren().add(new Label("Liste des Pointages des Employés"));
+        pointageContent.getChildren().add(new ListView<>());
+
+        Scene pointageScene = new Scene(pointageContent, 400, 300);
+        pointageWindow.setTitle("Pointages des Employés");
+        pointageWindow.setScene(pointageScene);
+        pointageWindow.show();
+    }
+
+    private void clearFields(TextField name, TextField surname, ComboBox<?> dept,
+                             ComboBox<?> status, TextField arrival, TextField departure) {
+        name.clear();
+        surname.clear();
+        dept.getSelectionModel().clearSelection();
+        status.getSelectionModel().clearSelection();
+        arrival.clear();
+        departure.clear();
+    }
+
+    private void loadTableViewData(){
+
+    }
+
+
+
+
+
+
+    }

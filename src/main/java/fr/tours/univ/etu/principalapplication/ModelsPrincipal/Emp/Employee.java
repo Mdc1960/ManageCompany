@@ -1,46 +1,110 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 
-public class Employee {
-    private Long EmpID;
-    private Department EmpDept;
-    private String EmpName;
-    private String EmpSurname;
-    private enum TypeEmp{
-        DG,DRH,Simple
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.UUID;
+
+public class Employee implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private UUID empID;
+
+    private String empDept;
+    private String empName;
+    private String empSurname;
+
+
+    String arrivalTime;
+    String departureTime;
+
+    private Status status;
+
+    public Employee(){
+        empID = UUID.randomUUID();
+
+        empDept ="";
+        empName ="";
+        empSurname ="";
+        status=Status.SimpleEMP;
+        arrivalTime = "08:15";
+        departureTime = "18:15";
+
     }
-    private TypeEmp Status;
-    public Employee(Long ParamID,Department ParamDept, String ParamName, String ParamSurname, TypeEmp ParamType){
-            EmpID=ParamID;
-            EmpDept=ParamDept;
-            EmpName=ParamName;
-            EmpSurname=ParamSurname;
-            Status=ParamType;
+
+    public Employee(String paramDept, String paramName, String paramSurname, Status paramType, String paramArrivalTime, String paramDepartureTime){
+            empID = UUID.randomUUID();
+            empDept =paramDept;
+            empName =paramName;
+            empSurname =paramSurname;
+            status=paramType;
+
+            arrivalTime = paramArrivalTime;
+
+            departureTime = paramDepartureTime;
     }
-    public Long getID(){
-        return EmpID;
+    public UUID getID(){
+        return empID;
     }
-    public Department getDept(){return EmpDept;}
-    public String getName(){return EmpName;}
+    public String getDept(){return empDept;}
+    public String getName(){return empName;}
 
     public String getSurname() {
-        return EmpSurname;
+        return empSurname;
     }
-    public void setID(Long ParamID){
-        EmpID=ParamID;
+    public void setID(UUID paramID){
+        empID =paramID;
     }
-    public void setDept(Department ParamDept) {
-        EmpDept = ParamDept;
+    public void setDept(String paramDept) {
+        empDept = paramDept;
     }
-    public void setName(String ParamName){
-        EmpName=ParamName;
+    public void setName(String paramName){
+        empName =paramName;
     }
-    public void setSurname(String ParamSurname){
-        EmpSurname=ParamSurname;
+    public void setSurname(String paramSurname){
+        empSurname =paramSurname;
     }
-    public void setStatus(TypeEmp ParamStatus){
-        Status=ParamStatus;
+    public void setStatus(Status paramStatus){
+        status=paramStatus;
     }
 
+    @Override
+    public String toString(){
+        return empID + ", " + empName + empSurname + empDept + status + arrivalTime + departureTime;
+    }
+
+    @Override
+    public boolean equals(Object object){
+        if (this == object) return true;
+        if (object == null || this.getClass() != object.getClass()) return false;
+
+        Employee emp = (Employee)object;
+
+        return this.empID == emp.empID;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public String getArrivalTime() {
+        return arrivalTime;
+    }
+
+    public String getDepartureTime() {
+        return departureTime;
+    }
+
+    public void setArrivalTime(String arrivalTime) {
+        this.arrivalTime = arrivalTime;
+    }
+
+    public void setDepartureTime(String departureTime) {
+        this.departureTime = departureTime;
+    }
 }

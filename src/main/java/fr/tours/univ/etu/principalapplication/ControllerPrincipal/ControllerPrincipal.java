@@ -8,6 +8,7 @@ import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
@@ -127,7 +128,20 @@ public class ControllerPrincipal {
      * Method called when user click on <i>Employee</i> button<br>
      * in order to answer a related action.
      * */
-    private void answerEmployeeRequest(){}
+    private void answerEmployeeRequest(){
+        viewPrincipalEmployee = new ViewPrincipalEmployee();
+        viewPrincipalEmployee.setControllerPrincipal(this);
+        viewPrincipalEmployee.initialize();
+        viewPrincipalEmployee.showEmployeeView(new Stage());
+
+        viewPrincipalEmployee.handleAddButtonAction();
+        viewPrincipalEmployee.handleDeleteAction();
+        viewPrincipalEmployee.handleFilter();
+        viewPrincipalEmployee.handleShowPointing();
+        viewPrincipalEmployee.handleUpdateButtonAction();
+        viewPrincipalEmployee.setSelectionModel();
+
+    }
 
     /**
      * Setter for viewPrincipalApp (ViewPrincipalApp)
@@ -145,6 +159,15 @@ public class ControllerPrincipal {
         PrincipalUtil.initPrincipalView(this);
         PrincipalUtil.showPrincipalView(primaryStage);
     }
+
+    /*-----------------------EMPLOYEE---------------------------*/
+
+    ViewPrincipalEmployee viewPrincipalEmployee;
+
+
+
+
+    /*-----------------------EMPLOYEE---------------------------*/
 
 
     /*-----------------------SETTINGS---------------------------*/
