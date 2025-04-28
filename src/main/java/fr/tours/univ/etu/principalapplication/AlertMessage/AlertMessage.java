@@ -30,4 +30,12 @@ public class AlertMessage {
 
         alert.showAndWait();
     }
+
+    public static void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
 }

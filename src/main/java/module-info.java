@@ -17,6 +17,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.DataCenter.Decorator;
     exports fr.tours.univ.etu.principalapplication.DataCenter.FileManager;
     exports fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
+    exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status;
 
 
 
@@ -33,5 +34,6 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.DataCenter.FileManager to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.DataCenter.Decorator to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.DataCenter.DataUtil to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status to javafx.fxml;
 
 }
