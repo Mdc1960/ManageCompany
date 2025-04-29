@@ -10,13 +10,13 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="1353.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp">
    <top>
-      <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #10143E;" BorderPane.alignment="CENTER">
          <children>
             <HBox prefHeight="100.0" prefWidth="1215.0" spacing="10.0">
                <children>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="checkInOut" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleCheckInOut" style="-fx-background-color: transparent;" text="Check in/out">
+                        <Button fx:id="checkInOut" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleCheckInOut" style="-fx-background-color: transparent;" text="Check in/out" textFill="#f2e9e9">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
@@ -31,7 +31,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="departementButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleDepartement" style="-fx-background-color: transparent;" text="Departement">
+                        <Button fx:id="departementButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleDepartement" style="-fx-background-color: transparent;" text="Department" textFill="#f2e9e9">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
@@ -46,7 +46,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="employeButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleEmploye" style="-fx-background-color: transparent;" text="Employe">
+                        <Button fx:id="employeButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleEmploye" style="-fx-background-color: transparent;" text="Employee" textFill="#f2e9e9">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
@@ -70,7 +70,7 @@
                   </HBox>
                   <VBox alignment="CENTER" prefHeight="100.0" prefWidth="136.0">
                      <children>
-                        <Button contentDisplay="TOP" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Create Company">
+                        <Button contentDisplay="TOP" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Create Company" textFill="#f2e9e9">
                            <cursor>
                               <Cursor fx:constant="HAND" />
                            </cursor>
@@ -88,7 +88,7 @@
             </HBox>
             <VBox prefHeight="200.0" prefWidth="100.0">
                <children>
-                  <Button id="settingsButton" fx:id="settingsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleSettings" style="-fx-background-color: transparent;" text="Settings">
+                  <Button id="settingsButton" fx:id="settingsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleSettings" style="-fx-background-color: transparent;" text="Settings" textFill="#f2e9e9">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
