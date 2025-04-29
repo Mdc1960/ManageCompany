@@ -1,7 +1,8 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
-import fr.tours.univ.etu.principalapplication.Connexion.ConnexionView;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +12,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -27,11 +29,16 @@ public class PrincipalUtil {
     public static final String DEPARTMENT = "Department";
     public static final String CHECK_IN_OUT = "CheckInOut";
 
+    public static Stage detailStage;
+
 
     private static BorderPane borderPane;
     private static ViewPrincipalApp viewPrincipalApp;
 
     private static AnchorPane anchorPane;
+
+    private static AnchorPane detailAnchorPane;
+    private static EmployeeDetailController employeeDetailController;
 
     public static void initPrincipalView(ControllerPrincipal controllerPrincipal) {
         try{
@@ -74,6 +81,36 @@ public class PrincipalUtil {
         }
     }
 
+    public static void initEmployeeDetailView() {
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/EmployeeDetail.fxml"));
+            detailAnchorPane = (AnchorPane) loader.load();
+
+            employeeDetailController = loader.getController();
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void showEmployeeDetailView(Stage stage){
+        detailStage = stage;
+        Scene scene = new Scene(detailAnchorPane);
+        detailStage.setScene(scene);
+        detailStage.setTitle("Employee Detail");
+        detailStage.initStyle(StageStyle.UNDECORATED);
+        detailStage.show();
+    }
+
+    public static void fillTextsField(Employee employee) {
+        employeeDetailController.fillTextsFieldAndLabels(employee);
+    }
+
+    public static void closeDetail() {
+        detailStage.close();
+    }
+
     public static void setCenterBorderPane(BorderPane centerBorderPane){
         borderPane.setCenter(centerBorderPane);
     }
@@ -97,4 +134,7 @@ public class PrincipalUtil {
             }
         });
     }
+
+
+
 }

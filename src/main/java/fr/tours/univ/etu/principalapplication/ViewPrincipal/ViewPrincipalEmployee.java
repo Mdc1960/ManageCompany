@@ -53,6 +53,7 @@ public class ViewPrincipalEmployee {
     Button deleteButton;
     Button updateButton;
     Button afficherButton;
+    private static Button employeeDetail;
 
     /** Filtre par nom **/
     TextField searchField;
@@ -92,6 +93,7 @@ public class ViewPrincipalEmployee {
         deleteButton = new Button("Delete Employee");
         updateButton = new Button("Update Employee");
         afficherButton = new Button("Afficher Pointage");
+        employeeDetail = new Button("Employee Detail");
 
 
         /** TableView avec 6 colonnes **/
@@ -229,6 +231,7 @@ public class ViewPrincipalEmployee {
         grid.add(deleteButton, 1, 7);
         grid.add(updateButton, 1, 8);
         grid.add(afficherButton, 1, 9);
+        grid.add(employeeDetail, 1, 10);
 
         tableWithSearch = new VBox(10, searchField, tableView);
 
@@ -288,6 +291,31 @@ public class ViewPrincipalEmployee {
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
             }
         });
+    }
+
+    public void handleEmployeeDetail(){
+
+        employeeDetail.setOnAction(e->{
+
+            Employee employee = tableView.getSelectionModel().getSelectedItem();
+            if (employee != null){
+                PrincipalUtil.initEmployeeDetailView();
+                PrincipalUtil.showEmployeeDetailView(new Stage());
+                PrincipalUtil.fillTextsField(employee);
+                System.out.println("Show Employee Details");
+                employeeDetail.setDisable(true);
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Detail Issue",null,"You have to select an employee first !!!");
+            }
+
+        });
+
+
+
+    }
+
+    public static void setDetailAble(){
+        employeeDetail.setDisable(false);
     }
 
     public void handleUpdateButtonAction(){

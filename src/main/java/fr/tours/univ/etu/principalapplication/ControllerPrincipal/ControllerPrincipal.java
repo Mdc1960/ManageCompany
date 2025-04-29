@@ -145,6 +145,7 @@ public class ControllerPrincipal {
         viewPrincipalEmployee.handleShowPointing();
         viewPrincipalEmployee.handleUpdateButtonAction();
         viewPrincipalEmployee.setSelectionModel();
+        viewPrincipalEmployee.handleEmployeeDetail();
 
     }
 
