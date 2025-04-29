@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
@@ -71,6 +72,8 @@ public class ViewPrincipalEmployee {
 
         tableView = new TableView<>();
         searchField = new TextField();
+
+        tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 
         uuidCol = new TableColumn<>("Employee UUID");
         nameCol = new TableColumn<>("Name");
@@ -329,11 +332,12 @@ public class ViewPrincipalEmployee {
     }
 
     public void showEmployeeView(Stage stage){
-        primaryStage = stage;
+        /*primaryStage = stage;
         Scene scene = new Scene(mainLayout, 1100, 600);
         primaryStage.setTitle("Employee Management");
         primaryStage.setScene(scene);
-        primaryStage.show();
+        primaryStage.show();*/
+        PrincipalUtil.setCenterBorderPane(mainLayout);
     }
 
     private void showPointageWindow() {

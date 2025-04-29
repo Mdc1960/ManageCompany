@@ -1,12 +1,15 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
+import fr.tours.univ.etu.principalapplication.Connexion.ConnexionView;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -28,6 +31,8 @@ public class PrincipalUtil {
     private static BorderPane borderPane;
     private static ViewPrincipalApp viewPrincipalApp;
 
+    private static AnchorPane anchorPane;
+
     public static void initPrincipalView(ControllerPrincipal controllerPrincipal) {
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -38,6 +43,8 @@ public class PrincipalUtil {
             viewPrincipalApp.setControllerPrincipal(controllerPrincipal);
 
             controllerPrincipal.setViewPrincipal(viewPrincipalApp);
+
+            viewPrincipalApp.showLogin();
 
         }catch(IOException e){
             e.printStackTrace();
@@ -52,6 +59,27 @@ public class PrincipalUtil {
 
         stage.show();
 
+    }
+
+    public static void initConnexionPrincipalView() {
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
+            anchorPane = (AnchorPane) loader.load();
+
+            borderPane.setCenter(anchorPane);
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void setCenterBorderPane(BorderPane centerBorderPane){
+        borderPane.setCenter(centerBorderPane);
+    }
+
+    public static void setCenterHBox(HBox hBox){
+        borderPane.setCenter(hBox);
     }
 
 

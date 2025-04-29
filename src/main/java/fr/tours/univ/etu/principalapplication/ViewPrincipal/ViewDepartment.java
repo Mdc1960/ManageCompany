@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -158,15 +159,18 @@ public class ViewDepartment {
         );
 
         // Layout principal
-        hbox = new HBox(10);
+        hbox = new HBox(50);
         hbox.setStyle("-fx-padding: 10;");
-        spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
+        //spacer = new Region();
+        //HBox.setHgrow(spacer, Priority.ALWAYS);
+
+
+
 
         // Zone principale avec filtre + table
         VBox tableZone = new VBox(10, filterField, affichage);
 
-        hbox.getChildren().addAll(vbox, spacer, tableZone);
+        hbox.getChildren().addAll(vbox,tableZone);
     }
 
     private void showError(String message) {
@@ -179,9 +183,10 @@ public class ViewDepartment {
 
     public void showDepartmentView(Stage stage) {
         initialize();
-        Scene scene = new Scene(hbox, 700, 400);
+        PrincipalUtil.setCenterHBox(hbox);
+        /*Scene scene = new Scene(hbox, 700, 400);
         stage.setTitle("Gestion des Départements");
         stage.setScene(scene);
-        stage.show();
+        stage.show();*/
     }
 }
