@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
@@ -172,16 +173,42 @@ public class ControllerPrincipal {
 
     public void sendNewEmployeeToPointing(String employeeUuid) {
 
-        new Thread(() -> {
+        if (server != null){
+            new Thread(() -> {
 
-            if (server.isConnected()){
+                if (server.isConnected()){
 
-                server.sendMessageToClient(employeeUuid);
-            }
-        }).start();
+                    server.sendMessageToClient(employeeUuid);
+                }
+            }).start();
+        }else{
+            saveEmployeeUuidNotSendToPointingApplication(employeeUuid);
+        }
+
 
     }
 
+    private void saveEmployeeUuidNotSendToPointingApplication(String employeeUuid){
+        DataUtil.loadAndSaveData(employeeUuid,DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+    }
+
+    public void sendEmployeeUuidToPointingApplication(){
+
+        if (server != null){
+            ArrayList<String> list = DataUtil.deserialize(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+
+            if (list != null && !list.isEmpty()){
+                if (server.isConnected()){
+                    for (String s : list){
+                        server.sendMessageToClient(s);
+                    }
+
+                    FileManager.clearFile(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+                }
+            }
+        }
+
+    }
 
 
 
@@ -303,6 +330,9 @@ public class ControllerPrincipal {
 
                                     server.receiveMessageFromClient();
                                     server.sendMessageToClient("Server receive your message");
+
+                                    sendEmployeeUuidToPointingApplication();
+
                                 }
                             }).start();
 

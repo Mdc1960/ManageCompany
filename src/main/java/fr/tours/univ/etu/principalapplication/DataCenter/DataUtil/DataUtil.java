@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
 
 import fr.tours.univ.etu.principalapplication.DataCenter.DataManager.DataManager;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -19,6 +20,26 @@ public class DataUtil {
      * Path to the settings serialized file.
      * */
     public static final String SETTING_PATH = "CompanyData" + File.separator + "settings.ser";
+
+    /**
+     * Path to the employee serialized file.
+     * */
+    public static final String EMPLOYEE_PATH = "CompanyData" + File.separator + "employee.ser";
+
+    /**
+     * Path to the employee UUID not send to Pointing Application file.
+     * */
+    public static final String UUID_EMPLOYEE_NOT_SEND_PATH = "CompanyData" + File.separator + "employeeUuidNotSend.ser";
+
+    /**
+     * Path to the department serialized file.
+     * */
+    public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "department.ser";
+
+    /**
+     * Path to the check In/Out serialized file.
+     * */
+    public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "checkInOut.ser";
 
     /**
      * Instance of DataManager.
@@ -43,5 +64,18 @@ public class DataUtil {
      * */
     public static <T> ArrayList<T> deserialize(String path){
         return dataManager.deserialize(path);
+    }
+
+    public static <T> void loadAndSaveData(T data,String path){
+        ArrayList<T> listToSerialize = new ArrayList<>();
+        ArrayList<T> list = DataUtil.deserialize(path);
+
+        if (list != null && !list.isEmpty()){
+            listToSerialize.addAll(list);
+        }
+
+        listToSerialize.add(data);
+
+        DataUtil.serialize(listToSerialize,path);
     }
 }

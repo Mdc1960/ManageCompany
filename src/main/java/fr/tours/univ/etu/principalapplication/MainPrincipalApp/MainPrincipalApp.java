@@ -16,6 +16,8 @@ public class MainPrincipalApp extends Application {
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
 
 
+
+
         primaryStage.setOnCloseRequest(e -> {
 
             if (!controllerPrincipal.isConnexionOpen()){

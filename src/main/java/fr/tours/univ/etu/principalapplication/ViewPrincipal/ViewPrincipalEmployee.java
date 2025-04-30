@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -338,15 +339,17 @@ public class ViewPrincipalEmployee {
         addButton.setOnAction(e -> {
             if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
                 Employee newEmp = new Employee(
+                        deptBox.getValue() != null ? deptBox.getValue() : "",
                         nameField.getText(),
                         surnameField.getText(),
-                        deptBox.getValue() != null ? deptBox.getValue() : "",
                         statusBox.getValue(),
                         arrivalField.getText(),
                         departureField.getText()
                 );
                 masterData.add(newEmp);
                 tableView.setItems(masterData);
+
+                saveEmployee(newEmp);
 
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
@@ -360,11 +363,6 @@ public class ViewPrincipalEmployee {
     }
 
     public void showEmployeeView(Stage stage){
-        /*primaryStage = stage;
-        Scene scene = new Scene(mainLayout, 1100, 600);
-        primaryStage.setTitle("Employee Management");
-        primaryStage.setScene(scene);
-        primaryStage.show();*/
         PrincipalUtil.setCenterBorderPane(mainLayout);
     }
 
@@ -396,7 +394,9 @@ public class ViewPrincipalEmployee {
 
     }
 
-
+    private void saveEmployee(Employee employee){
+        DataUtil.loadAndSaveData(employee,DataUtil.EMPLOYEE_PATH);
+    }
 
 
 

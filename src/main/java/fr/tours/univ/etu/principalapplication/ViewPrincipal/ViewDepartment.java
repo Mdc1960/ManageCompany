@@ -184,9 +184,5 @@ public class ViewDepartment {
     public void showDepartmentView(Stage stage) {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
-        /*Scene scene = new Scene(hbox, 700, 400);
-        stage.setTitle("Gestion des Départements");
-        stage.setScene(scene);
-        stage.show();*/
     }
 }
