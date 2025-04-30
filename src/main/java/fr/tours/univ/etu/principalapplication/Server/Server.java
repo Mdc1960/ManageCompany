@@ -116,7 +116,10 @@ public class Server {
      * Method used to check if server is connected with client socket.
      * */
     public boolean isConnected() {
-        return clientSocket.isConnected();
+        if (clientSocket != null){
+            return clientSocket.isConnected();
+        }
+        return false;
     }
 
     /**

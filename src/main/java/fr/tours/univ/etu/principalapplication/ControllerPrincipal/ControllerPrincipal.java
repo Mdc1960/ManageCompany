@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
@@ -192,9 +193,12 @@ public class ControllerPrincipal {
         DataUtil.loadAndSaveData(employeeUuid,DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
     }
 
+    /**
+     * Method use to send new employee not send to <i>Pointing Application</i>.
+     * */
     public void sendEmployeeUuidToPointingApplication(){
 
-        if (server != null){
+        /*if (server != null){
             ArrayList<String> list = DataUtil.deserialize(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
 
             if (list != null && !list.isEmpty()){
@@ -206,8 +210,65 @@ public class ControllerPrincipal {
                     FileManager.clearFile(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
                 }
             }
-        }
+        }*/
 
+        sendChangesToPointingApplication(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+
+    }
+
+    /**
+     * Method use to send changes which are not sent to <i>Pointing Application</i>.
+     * */
+    public void sendChangesToPointingApplication(String path){
+        if (server != null){
+            ArrayList<String> list = DataUtil.deserialize(path);
+
+            if (list != null && !list.isEmpty()){
+                if (server.isConnected()){
+                    for (String s : list){
+                        server.sendMessageToClient(s);
+                    }
+
+                    FileManager.clearFile(path);
+                }
+            }
+        }
+    }
+
+    /**
+     * Method use to send delete employee not send to <i>Pointing Application</i>.
+     * */
+    public void sendDeleteEmployeeToPointingApplication(){
+        /*if (server != null){
+            ArrayList<String> list = DataUtil.deserialize(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+
+            if (list != null && !list.isEmpty()){
+                if (server.isConnected()){
+                    for (String s : list){
+                        server.sendMessageToClient(s);
+                    }
+
+                    FileManager.clearFile(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
+                }
+            }
+        }*/
+
+        sendChangesToPointingApplication(DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
+    }
+
+    public void sendUpdateUuidToPointingApplication(ArrayList<String> listToSerialize) {
+        if (server != null){
+
+            new Thread(() -> {
+
+                if (server.isConnected()){
+                    server.sendMessageToClient(listToSerialize.toString());
+
+                }
+            }).start();
+        }else{
+            DataUtil.serialize(listToSerialize,DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
+        }
     }
 
 
@@ -332,6 +393,7 @@ public class ControllerPrincipal {
                                     server.sendMessageToClient("Server receive your message");
 
                                     sendEmployeeUuidToPointingApplication();
+                                    sendDeleteEmployeeToPointingApplication();
 
                                 }
                             }).start();
@@ -468,6 +530,8 @@ public class ControllerPrincipal {
 
         DataUtil.serialize(listToSerialize,DataUtil.SETTING_PATH);
     }
+
+
 
 
 

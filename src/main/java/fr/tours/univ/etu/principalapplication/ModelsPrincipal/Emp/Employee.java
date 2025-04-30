@@ -75,7 +75,7 @@ public class Employee implements Serializable {
 
     @Override
     public String toString(){
-        return empID + ", " + empName + empSurname + empDept + status + arrivalTime + departureTime;
+        return empID + ", " + empName + ", " + empSurname + ", " + empDept + ", " + status + ", " + arrivalTime + ", " + departureTime;
     }
 
     @Override
@@ -85,7 +85,9 @@ public class Employee implements Serializable {
 
         Employee emp = (Employee)object;
 
-        return this.empID == emp.empID;
+        return empID.equals(emp.empID) && empName.equals(emp.empName) && empSurname.equals(emp.empSurname) &&
+                empDept.equals(emp.empDept) && status.equals(emp.status) && arrivalTime.equals(emp.arrivalTime) &&
+                departureTime.equals(emp.departureTime);
     }
 
     public Status getStatus() {

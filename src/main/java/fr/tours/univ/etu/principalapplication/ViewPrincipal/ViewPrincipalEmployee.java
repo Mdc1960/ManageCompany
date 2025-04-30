@@ -246,6 +246,8 @@ public class ViewPrincipalEmployee {
         mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
 
+        loadDataToTableViewData();
+
 
     }
 
@@ -289,7 +291,11 @@ public class ViewPrincipalEmployee {
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 masterData.remove(selected);
+                deleteEmployee(selected);
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                tableView.refresh();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Error",null,"You have to select an employee first !!!");
             }
         });
     }
@@ -390,12 +396,45 @@ public class ViewPrincipalEmployee {
         departure.clear();
     }
 
-    private void loadTableViewData(){
+    private void loadDataToTableViewData(){
+        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
+        if (list != null && !list.isEmpty()){
+            for (Employee employee : list){
+                if (!masterData.contains(employee)){
+                    masterData.add(employee);
+                }
+            }
+            tableView.setItems(masterData);
+
+        }
     }
 
     private void saveEmployee(Employee employee){
         DataUtil.loadAndSaveData(employee,DataUtil.EMPLOYEE_PATH);
+    }
+
+    private void deleteEmployee(Employee employee){
+        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        if (list != null && !list.isEmpty()){
+
+            list.remove(employee);
+            ArrayList<Employee> listToSerialize = new ArrayList<>(list);
+
+            ArrayList<String> listToSend = new ArrayList<>();
+
+
+            String employeeUuid = "Delete " + "; " + employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
+
+            listToSend.add(employeeUuid);
+
+
+            DataUtil.serialize(listToSerialize,DataUtil.EMPLOYEE_PATH);
+            controllerPrincipal.sendUpdateUuidToPointingApplication(listToSend);
+
+        }
+
     }
 
 
