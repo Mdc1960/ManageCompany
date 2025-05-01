@@ -11,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
@@ -36,6 +37,9 @@ public class PrincipalUtil {
     public static final String DI_DEPARTMENT = "DI";
     public static final String DMS_DEPARTMENT = "DMS";
     public static final String DAE_DEPARTMENT = "DAE";
+
+    public static final String CLOSE_POINTING = "Close Button";
+    public static final String ADD_POINTING = "Add Button";
 
     public static Stage detailStage;
 
@@ -82,6 +86,7 @@ public class PrincipalUtil {
             loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
             anchorPane = (AnchorPane) loader.load();
 
+
             borderPane.setCenter(anchorPane);
 
         }catch(IOException e){
@@ -125,6 +130,10 @@ public class PrincipalUtil {
 
     public static void setCenterHBox(HBox hBox){
         borderPane.setCenter(hBox);
+    }
+
+    public static void setCenterVBox(VBox vbox) {
+        borderPane.setCenter(vbox);
     }
 
 

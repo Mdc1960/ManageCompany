@@ -15,9 +15,6 @@ public class MainPrincipalApp extends Application {
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
 
-
-
-
         primaryStage.setOnCloseRequest(e -> {
 
             if (!controllerPrincipal.isConnexionOpen()){
@@ -25,12 +22,9 @@ public class MainPrincipalApp extends Application {
 
             }
 
-
             e.consume();
             Platform.exit();
         });
-
-
 
     }
 

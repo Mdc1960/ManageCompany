@@ -286,7 +286,16 @@ public class ViewPrincipalEmployee {
     }
 
     public void handleShowPointing(){
-        afficherButton.setOnAction(e -> showPointageWindow());
+        afficherButton.setOnAction(e ->{
+            Employee selected = tableView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                showPointageWindow();
+                tableView.getSelectionModel().clearSelection();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Pointing Issue",null,"You have to select an employee first !!!");
+            }
+
+        });
     }
 
     public void handleDeleteAction(){
@@ -320,6 +329,7 @@ public class ViewPrincipalEmployee {
                 PrincipalUtil.fillTextsField(employee);
                 System.out.println("Show Employee Details");
                 employeeDetail.setDisable(true);
+                tableView.getSelectionModel().clearSelection();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Detail Issue",null,"You have to select an employee first !!!");
             }

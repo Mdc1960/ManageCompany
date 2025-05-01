@@ -9,6 +9,7 @@ import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewAddPointing;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
@@ -118,7 +119,10 @@ public class ControllerPrincipal {
      * in order to answer a related action.
      * */
     private void answerCheckInOutRequest(){
-
+        viewAddPointing = new ViewAddPointing();
+        viewAddPointing.initAddPointing();
+        viewAddPointing.setControllerPrincipal(this);
+        viewAddPointing.showAddPointing();
     }
 
     /**
@@ -146,7 +150,6 @@ public class ControllerPrincipal {
         viewPrincipalEmployee.handleFilter();
         viewPrincipalEmployee.handleShowPointing();
         viewPrincipalEmployee.handleUpdateButtonAction();
-        //viewPrincipalEmployee.setSelectionModel();
         viewPrincipalEmployee.handleEmployeeDetail();
 
     }
@@ -543,20 +546,41 @@ public class ControllerPrincipal {
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     /*-----------------------SETTINGS---------------------------*/
+
+
+
+    /*-----------------------ADD POINTING---------------------------*/
+
+    private ViewAddPointing viewAddPointing;
+
+    private String stringAddPointingRequest;
+
+    private void setAddPointingRequest(String stringAddPointingRequest) {
+        this.stringAddPointingRequest = stringAddPointingRequest;
+    }
+
+    public void takeAddPointingRequest(String request) {
+        setAddPointingRequest(request);
+        manageAddPointingRequest();
+    }
+
+    private void manageAddPointingRequest() {
+        switch (stringAddPointingRequest){
+            case PrincipalUtil.ADD_POINTING :
+                System.out.println("Add Pointing");
+                break;
+            case PrincipalUtil.CLOSE_POINTING:
+                ViewAddPointing.stage.close();
+                System.out.println("Close Pointing");
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    /*-----------------------ADD POINTING---------------------------*/
 
 
 }
