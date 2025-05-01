@@ -265,8 +265,20 @@ public class ControllerPrincipal {
                 }
             }).start();
         }else{
-            DataUtil.serialize(deteleString,DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
+            saveUpdateToDeleteInPointingApplication(deteleString);
+
         }
+    }
+
+    private void saveUpdateToDeleteInPointingApplication(String deteleString){
+        DataUtil.loadAndSaveData(deteleString,DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
+    }
+
+    private void sendOldValueOfEmployeeUpdate(){
+
+        sendChangesToPointingApplication(DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
+        System.out.println("Old value");
+
     }
 
 
@@ -392,6 +404,7 @@ public class ControllerPrincipal {
 
                                     sendEmployeeUuidToPointingApplication();
                                     sendDeleteEmployeeToPointingApplication();
+                                    sendOldValueOfEmployeeUpdate();
 
                                 }
                             }).start();

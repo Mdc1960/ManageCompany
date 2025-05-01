@@ -16,6 +16,7 @@ import javafx.geometry.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Callback;
@@ -211,7 +212,7 @@ public class ViewPrincipalEmployee {
         grid.setAlignment(Pos.TOP_LEFT);
 
 
-        deptBox.getItems().addAll("Informatique", "DMS", "DAE");
+        deptBox.getItems().addAll(PrincipalUtil.DI_DEPARTMENT, PrincipalUtil.DMS_DEPARTMENT, PrincipalUtil.DAE_DEPARTMENT);
 
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
@@ -292,9 +293,14 @@ public class ViewPrincipalEmployee {
         deleteButton.setOnAction(e -> {
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                masterData.remove(selected);
-                deleteEmployee(selected);
-                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to delete this employee ?");
+
+                if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
+                    masterData.remove(selected);
+                    deleteEmployee(selected);
+                    clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+
+                }
                 tableView.getSelectionModel().clearSelection();
 
             }else{
@@ -328,31 +334,45 @@ public class ViewPrincipalEmployee {
         employeeDetail.setDisable(false);
     }
 
-    private final AtomicInteger counter = new AtomicInteger(0);
+    private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 
     public void handleUpdateButtonAction(){
         updateButton.setOnAction(e -> {
 
+
+
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
+
+
+
                 counter.incrementAndGet();
-                if (counter.get() == 1){
-                    nameField.setText(selected.getName());
-                    surnameField.setText(selected.getSurname());
-                    deptBox.setValue(selected.getDept());
-                    statusBox.setValue(selected.getStatus());
-                    arrivalField.setText(selected.getArrivalTime());
-                    departureField.setText(selected.getDepartureTime());
+                if (counter.get() == PrincipalUtil.ONE){
 
-                    tableView.refresh();
-                    setDisableTableView(true);
+                    AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this employee ?");
+
+                    if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+
+                        nameField.setText(selected.getName());
+                        surnameField.setText(selected.getSurname());
+                        deptBox.setValue(selected.getDept());
+                        statusBox.setValue(selected.getStatus());
+                        arrivalField.setText(selected.getArrivalTime());
+                        departureField.setText(selected.getDepartureTime());
+
+                        tableView.refresh();
+                        setDisableTableView(true);
+                        setDisableButtonsExceptUpdateButton(true);
+
+                        System.out.println("Update Employee");
+                    }else{
+                        counter.set(PrincipalUtil.ZERO);
+                        tableView.getSelectionModel().clearSelection();
+                    }
 
 
-                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
-
-                    //counter.incrementAndGet();
                 }else{
-                    if (counter.get() == 2){
+                    if (counter.get() == PrincipalUtil.TWO){
 
                         if (sameValueWithTextFields(selected)){
                             System.out.println("Same Value");
@@ -371,9 +391,11 @@ public class ViewPrincipalEmployee {
                             System.out.println("Different Value");
                             clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
                         }
+                        controllerPrincipal.takePrincipalRequest("Employee");
                         setDisableTableView(false);
+                        setDisableButtonsExceptUpdateButton(false);
                         tableView.getSelectionModel().clearSelection();
-                        counter.set(0);
+                        counter.set(PrincipalUtil.ZERO);
                     }
                 }
 
@@ -406,11 +428,7 @@ public class ViewPrincipalEmployee {
                 listToSerialize.add(emp);
             }
 
-
-            System.out.println("Send ?");
             DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
-
-            controllerPrincipal.takePrincipalRequest("Employee");
 
         }
     }
@@ -523,6 +541,13 @@ public class ViewPrincipalEmployee {
 
     public void setDisableTableView(boolean bool){
         tableView.setDisable(bool);
+    }
+
+    private void setDisableButtonsExceptUpdateButton(boolean bool){
+        deleteButton.setDisable(bool);
+        addButton.setDisable(bool);
+        afficherButton.setDisable(bool);
+        employeeDetail.setDisable(bool);
     }
 
 

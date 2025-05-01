@@ -29,6 +29,14 @@ public class PrincipalUtil {
     public static final String DEPARTMENT = "Department";
     public static final String CHECK_IN_OUT = "CheckInOut";
 
+    public static final int ZERO = 0;
+    public static final int ONE = 1;
+    public static final int TWO = 2;
+
+    public static final String DI_DEPARTMENT = "DI";
+    public static final String DMS_DEPARTMENT = "DMS";
+    public static final String DAE_DEPARTMENT = "DAE";
+
     public static Stage detailStage;
 
 

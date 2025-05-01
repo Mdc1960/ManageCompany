@@ -78,6 +78,13 @@ public class DataUtil {
         return dataManager.deserialize(path);
     }
 
+
+    /**
+     * Method used to <i>deserialize and serialize</i> data in a specific file.
+     * @param <T> : Generic type.
+     * @param data : T.
+     * @param path : String representing the path.
+     * */
     public static <T> void loadAndSaveData(T data,String path){
         ArrayList<T> listToSerialize = new ArrayList<>();
         ArrayList<T> list = DataUtil.deserialize(path);
