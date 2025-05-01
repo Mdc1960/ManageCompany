@@ -146,7 +146,7 @@ public class ControllerPrincipal {
         viewPrincipalEmployee.handleFilter();
         viewPrincipalEmployee.handleShowPointing();
         viewPrincipalEmployee.handleUpdateButtonAction();
-        viewPrincipalEmployee.setSelectionModel();
+        //viewPrincipalEmployee.setSelectionModel();
         viewPrincipalEmployee.handleEmployeeDetail();
 
     }
@@ -197,23 +197,7 @@ public class ControllerPrincipal {
      * Method use to send new employee not send to <i>Pointing Application</i>.
      * */
     public void sendEmployeeUuidToPointingApplication(){
-
-        /*if (server != null){
-            ArrayList<String> list = DataUtil.deserialize(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
-
-            if (list != null && !list.isEmpty()){
-                if (server.isConnected()){
-                    for (String s : list){
-                        server.sendMessageToClient(s);
-                    }
-
-                    FileManager.clearFile(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
-                }
-            }
-        }*/
-
         sendChangesToPointingApplication(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
-
     }
 
     /**
@@ -239,20 +223,6 @@ public class ControllerPrincipal {
      * Method use to send delete employee not send to <i>Pointing Application</i>.
      * */
     public void sendDeleteEmployeeToPointingApplication(){
-        /*if (server != null){
-            ArrayList<String> list = DataUtil.deserialize(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
-
-            if (list != null && !list.isEmpty()){
-                if (server.isConnected()){
-                    for (String s : list){
-                        server.sendMessageToClient(s);
-                    }
-
-                    FileManager.clearFile(DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
-                }
-            }
-        }*/
-
         sendChangesToPointingApplication(DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
     }
 
@@ -268,6 +238,34 @@ public class ControllerPrincipal {
             }).start();
         }else{
             DataUtil.serialize(listToSerialize,DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
+        }
+    }
+
+    /**
+     * Method used to send Update employee to <i>Pointing Application</i> in order to save the changes.
+     * */
+    public void sendUpdateEmployeeToPointingApplication(Employee emp) {
+        String employeeUuid = emp.getID() + " : " + emp.getName() + " " + emp.getSurname();
+
+        sendNewEmployeeToPointing(employeeUuid);
+    }
+
+
+    /**
+     * Method used to send Updated employee to <i>Pointing Application</i> in order to delete it.
+     * */
+    public void sendDeleteUuidToPointingApplication(String deteleString) {
+        if (server != null){
+
+            new Thread(() -> {
+
+                if (server.isConnected()){
+                    server.sendMessageToClient(deteleString);
+
+                }
+            }).start();
+        }else{
+            DataUtil.serialize(deteleString,DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
         }
     }
 
@@ -530,6 +528,10 @@ public class ControllerPrincipal {
 
         DataUtil.serialize(listToSerialize,DataUtil.SETTING_PATH);
     }
+
+
+
+
 
 
 

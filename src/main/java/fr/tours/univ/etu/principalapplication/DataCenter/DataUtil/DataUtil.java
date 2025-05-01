@@ -39,6 +39,11 @@ public class DataUtil {
 
 
     /**
+     * Path to the update employee UUID not send to Pointing Application file.
+     * */
+    public static final String UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH = "CompanyData" + File.separator + "updateEmployeeUuidNotSend.ser";
+
+    /**
      * Path to the department serialized file.
      * */
     public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "department.ser";

@@ -21,7 +21,9 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ViewPrincipalEmployee {
 
@@ -293,7 +295,8 @@ public class ViewPrincipalEmployee {
                 masterData.remove(selected);
                 deleteEmployee(selected);
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
-                tableView.refresh();
+                tableView.getSelectionModel().clearSelection();
+
             }else{
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Error",null,"You have to select an employee first !!!");
             }
@@ -325,19 +328,100 @@ public class ViewPrincipalEmployee {
         employeeDetail.setDisable(false);
     }
 
+    private final AtomicInteger counter = new AtomicInteger(0);
+
     public void handleUpdateButtonAction(){
         updateButton.setOnAction(e -> {
+
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                selected.setName(nameField.getText());
-                selected.setSurname(surnameField.getText());
-                selected.setDept(deptBox.getValue() != null ? deptBox.getValue() : "");
-                selected.setStatus(statusBox.getValue());
-                selected.setArrivalTime(arrivalField.getText());
-                selected.setDepartureTime(departureField.getText());
-                tableView.refresh();
+                counter.incrementAndGet();
+                if (counter.get() == 1){
+                    nameField.setText(selected.getName());
+                    surnameField.setText(selected.getSurname());
+                    deptBox.setValue(selected.getDept());
+                    statusBox.setValue(selected.getStatus());
+                    arrivalField.setText(selected.getArrivalTime());
+                    departureField.setText(selected.getDepartureTime());
+
+                    tableView.refresh();
+                    setDisableTableView(true);
+
+
+                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+
+                    //counter.incrementAndGet();
+                }else{
+                    if (counter.get() == 2){
+
+                        if (sameValueWithTextFields(selected)){
+                            System.out.println("Same Value");
+                            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                        }else{
+
+                            String deteleString = "Delete " + "; " + selected.getID() + " : " + selected.getName() + " " + selected.getSurname();
+
+                            fillEmployee(selected);
+                            System.out.println("New ?= " + selected);
+
+                            saveUpdate(selected);
+
+                            controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
+
+                            System.out.println("Different Value");
+                            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                        }
+                        setDisableTableView(false);
+                        tableView.getSelectionModel().clearSelection();
+                        counter.set(0);
+                    }
+                }
+
+
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Update Issue", null,"You have to select an employee first !!!");
             }
         });
+    }
+
+    private void fillEmployee(Employee employee){
+        employee.setName(nameField.getText());
+        employee.setSurname(surnameField.getText());
+        employee.setDept(deptBox.getValue());
+        employee.setStatus(statusBox.getValue());
+        employee.setArrivalTime(arrivalField.getText());
+        employee.setDepartureTime(departureField.getText());
+    }
+
+    private void saveUpdate(Employee employee){
+        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        ArrayList<Employee> listToSerialize = new ArrayList<>();
+        if (list != null && !list.isEmpty()) {
+            for (Employee emp : list) {
+                if (employee.getID().equals(emp.getID())) {
+                    emp.setEmployee(employee);
+                    controllerPrincipal.sendUpdateEmployeeToPointingApplication(emp);
+                }
+
+                listToSerialize.add(emp);
+            }
+
+
+            System.out.println("Send ?");
+            DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
+
+            controllerPrincipal.takePrincipalRequest("Employee");
+
+        }
+    }
+
+    private boolean sameValueWithTextFields(Employee employee){
+        return  employee.getName().equals(nameField.getText()) &&
+                employee.getSurname().equals(surnameField.getText()) &&
+                employee.getDept().equals(deptBox.getValue()) &&
+                employee.getStatus().equals(statusBox.getValue()) &&
+                employee.getArrivalTime().equals(arrivalField.getText()) &&
+                employee.getDepartureTime().equals(departureField.getText());
     }
 
     public void handleAddButtonAction(){
@@ -435,6 +519,10 @@ public class ViewPrincipalEmployee {
 
         }
 
+    }
+
+    public void setDisableTableView(boolean bool){
+        tableView.setDisable(bool);
     }
 
 

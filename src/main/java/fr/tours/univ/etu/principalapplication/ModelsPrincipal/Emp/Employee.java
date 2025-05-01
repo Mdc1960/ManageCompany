@@ -109,4 +109,14 @@ public class Employee implements Serializable {
     public void setDepartureTime(String departureTime) {
         this.departureTime = departureTime;
     }
+
+    public void setEmployee(Employee employee) {
+        this.empID = employee.empID;
+        this.empDept = employee.empDept;
+        this.empName = employee.empName;
+        this.empSurname = employee.empSurname;
+        this.status = employee.status;
+        this.arrivalTime = employee.arrivalTime;
+        this.departureTime = employee.departureTime;
+    }
 }
