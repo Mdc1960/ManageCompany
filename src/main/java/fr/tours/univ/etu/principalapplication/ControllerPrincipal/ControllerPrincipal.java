@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
@@ -143,7 +144,7 @@ public class ControllerPrincipal {
         viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.setControllerPrincipal(this);
         viewPrincipalEmployee.initialize();
-        viewPrincipalEmployee.showEmployeeView(new Stage());
+        viewPrincipalEmployee.showEmployeeView();
 
         viewPrincipalEmployee.handleAddButtonAction();
         viewPrincipalEmployee.handleDeleteAction();
@@ -553,6 +554,7 @@ public class ControllerPrincipal {
     /*-----------------------ADD POINTING---------------------------*/
 
     private ViewAddPointing viewAddPointing;
+    private AddNewPointing addNewPointingModel;
 
     private String stringAddPointingRequest;
 
@@ -568,6 +570,7 @@ public class ControllerPrincipal {
     private void manageAddPointingRequest() {
         switch (stringAddPointingRequest){
             case PrincipalUtil.ADD_POINTING :
+                answerAddNewPointing();
                 System.out.println("Add Pointing");
                 break;
             case PrincipalUtil.CLOSE_POINTING:
@@ -577,6 +580,44 @@ public class ControllerPrincipal {
             default:
                 break;
         }
+    }
+
+    private void answerAddNewPointing() {
+        addNewPointingModel = new AddNewPointing();
+
+        String uuid = viewAddPointing.getUuidEmployee();
+        int inHour = viewAddPointing.getInHour();
+        int inMinute = viewAddPointing.getInMinute();
+        int outHour = viewAddPointing.getOutHour();
+        int outMinute = viewAddPointing.getOutMinute();
+
+        if (uuid != null){
+            addNewPointingModel.setUuidEmployee(uuid);
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
+        }
+
+        if (isWorkingTimeValid(inHour,outHour)){
+            addNewPointingModel.setInHour(inHour);
+            addNewPointingModel.setInMinute(inMinute);
+            addNewPointingModel.setOutHour(outHour);
+            addNewPointingModel.setOutMinute(outMinute);
+
+            System.out.println("New Pointing : " + addNewPointingModel.toString());
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Working Time Error",null,"Working time is not correct !!!");
+        }
+
+    }
+
+    private boolean isWorkingTimeValid(int inHour, int outHour) {
+
+        if (inHour > 15 && outHour <= 7) return false;
+        if (inHour > 16 && outHour >= 20) return true;
+
+        if (inHour <= 15) return inHour < outHour;
+        else return false;
+
     }
 
 

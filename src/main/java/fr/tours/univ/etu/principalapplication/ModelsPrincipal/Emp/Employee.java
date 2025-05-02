@@ -20,8 +20,8 @@ public class Employee implements Serializable {
     private String empSurname;
 
 
-    String arrivalTime;
-    String departureTime;
+    private String arrivalTime;
+    private String departureTime;
 
     private Status status;
 

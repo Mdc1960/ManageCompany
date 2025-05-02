@@ -1,14 +1,11 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -25,8 +22,12 @@ public class ViewAddPointing {
     private HBox hBoxForEmployeeId;
     private HBox hBoxButton;
     private HBox hBoxTitle;
+    private HBox hBoxGrid;
     private ComboBox<String> comboBoxForEmployeeId;
     private Label labelForTitle;
+
+    private Label inTimeLabel;
+    private Label outTimeLabel;
 
     private Spinner<Integer> inHourSpinner;
     private Spinner<Integer> inMinuteSpinner;
@@ -38,6 +39,45 @@ public class ViewAddPointing {
     private Button addPointingButton;
     private Button closeButton;
 
+    private static final int minHour = 0;
+    private static final int maxHour = 23;
+    private static final int initHourValue = 8;
+    private static final int stepHour = 1;
+
+    private static final int minMinute = 0;
+    private static final int maxMinute = 55;
+    private static final int initMinuteValue = 15;
+    private static final int stepMinute = 5;
+
+
+    private static final int firstColumn = 0;
+    private static final int secondColumn = 1;
+    private static final int thirdColumn = 2;
+
+    private static final int firstRow = 0;
+    private static final int secondRow = 1;
+
+
+    private static final int insetValue = 5;
+    private static final int spinnerWidth = 75;
+
+
+    private static final int gridHGap = 10;
+    private static final int gridVGap = 10;
+
+
+    private static final int hBoxForIdSpacing = 10;
+    private static final int hBoxTitleSpacing = 10;
+    private static final int hBoxButtonSpacing = 50;
+    private static final int hBoxGridSpacing = 10;
+    private static final int vBoxSpacing = 25;
+
+
+    private static final int buttonWidth = 90;
+    private static final int stageWidth = 450;
+    private static final int stageHeight = 300;
+
+
 
     public void initAddPointing(){
         initContent();
@@ -45,6 +85,7 @@ public class ViewAddPointing {
         initComboBoxForEmployeeId();
         fillGridPane();
         fillHBoxForEmployeeId();
+        fillHBoxGrid();
         fillHBoxTitle();
         fillHBoxButton();
         fillVBox();
@@ -57,8 +98,11 @@ public class ViewAddPointing {
         hBoxForEmployeeId = new HBox();
         hBoxButton = new HBox();
         hBoxTitle = new HBox();
+        hBoxGrid = new HBox();
         comboBoxForEmployeeId =  new ComboBox<>();
         labelForTitle = new Label("Add New Pointing");
+        inTimeLabel = new Label("Start Time : ");
+        outTimeLabel = new Label("End Time : ");
         inHourSpinner = new Spinner<>();
         inMinuteSpinner = new Spinner<>();
         outHourSpinner = new Spinner<>();
@@ -70,17 +114,17 @@ public class ViewAddPointing {
 
     private void fillTimeSpinner(){
         inHourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
+                minHour,maxHour,initHourValue,stepHour
         ));
         inMinuteSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,55,15, 5
+                minMinute,maxMinute,initMinuteValue, stepMinute
         ));
 
         outHourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
+                minHour,maxHour,initHourValue,stepHour
         ));
         outMinuteSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,55,15, 5
+                minMinute,maxMinute,initMinuteValue, stepMinute
         ));
     }
 
@@ -90,44 +134,59 @@ public class ViewAddPointing {
     }
 
     private void fillGridPane(){
-        grid.add(inHourSpinner, 0, 0);
-        grid.add(inMinuteSpinner, 1, 0);
-        grid.add(outHourSpinner, 0, 1);
-        grid.add(outMinuteSpinner, 1, 1);
+        grid.add(inTimeLabel, firstColumn, firstRow);
+        grid.add(outTimeLabel, firstColumn, secondRow);
+        grid.add(inHourSpinner, secondColumn, firstRow);
+        grid.add(inMinuteSpinner, thirdColumn, firstRow);
+        grid.add(outHourSpinner, secondColumn, secondRow);
+        grid.add(outMinuteSpinner, thirdColumn, secondRow);
 
-        inHourSpinner.setPadding(new Insets(5,5,5,5));
-        inMinuteSpinner.setPadding(new Insets(5,5,5,5));
-        outHourSpinner.setPadding(new Insets(5,5,5,5));
-        outMinuteSpinner.setPadding(new Insets(5,5,5,5));
+        inHourSpinner.setPadding(new Insets(insetValue));
+        inMinuteSpinner.setPadding(new Insets(insetValue));
+        outHourSpinner.setPadding(new Insets(insetValue));
+        outMinuteSpinner.setPadding(new Insets(insetValue));
 
+        inHourSpinner.setPrefWidth(spinnerWidth);
+        inMinuteSpinner.setPrefWidth(spinnerWidth);
+        outHourSpinner.setPrefWidth(spinnerWidth);
+        outMinuteSpinner.setPrefWidth(spinnerWidth);
+
+        grid.setHgap(gridHGap);
+        grid.setVgap(gridVGap);
 
         grid.setAlignment(Pos.CENTER);
     }
 
     private void fillHBoxForEmployeeId(){
         hBoxForEmployeeId.getChildren().add(comboBoxForEmployeeId);
-        hBoxForEmployeeId.setSpacing(10);
+        hBoxForEmployeeId.setSpacing(hBoxForIdSpacing);
         hBoxForEmployeeId.setAlignment(Pos.CENTER);
         comboBoxForEmployeeId.setCursor(Cursor.HAND);
     }
 
     private void fillHBoxTitle(){
         hBoxTitle.getChildren().add(labelForTitle);
-        hBoxTitle.setSpacing(10);
+        hBoxTitle.setSpacing(hBoxTitleSpacing);
         hBoxTitle.setAlignment(Pos.CENTER);
 
         labelForTitle.setStyle("-fx-font-family: Elephant;" +
                 "-fx-font-size: 15px");
     }
 
+    private void fillHBoxGrid(){
+        hBoxGrid.getChildren().add(grid);
+        hBoxGrid.setSpacing(hBoxGridSpacing);
+        hBoxGrid.setAlignment(Pos.CENTER);
+    }
+
     private void fillHBoxButton(){
 
         hBoxButton.getChildren().addAll(addPointingButton, closeButton);
-        hBoxButton.setSpacing(50);
+        hBoxButton.setSpacing(hBoxButtonSpacing);
         hBoxButton.setAlignment(Pos.CENTER);
 
-        addPointingButton.setPrefWidth(90);
-        closeButton.setPrefWidth(90);
+        addPointingButton.setPrefWidth(buttonWidth);
+        closeButton.setPrefWidth(buttonWidth);
 
         addPointingButton.setCursor(Cursor.HAND);
         closeButton.setCursor(Cursor.HAND);
@@ -145,11 +204,11 @@ public class ViewAddPointing {
         vbox.getChildren().addAll(
                 hBoxTitle,
                 hBoxForEmployeeId,
-                grid,
+                hBoxGrid,
                 hBoxButton
         );
         vbox.setAlignment(Pos.CENTER);
-        vbox.setSpacing(25);
+        vbox.setSpacing(vBoxSpacing);
         vbox.setStyle("-fx-background-color: #AE25");
     }
 
@@ -162,8 +221,8 @@ public class ViewAddPointing {
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Add Pointing");
-        stage.setHeight(300);
-        stage.setWidth(350);
+        stage.setHeight(stageHeight);
+        stage.setWidth(stageWidth);
         stage.setResizable(false);
         stage.show();
     }
@@ -180,4 +239,23 @@ public class ViewAddPointing {
         });
     }
 
+    public String getUuidEmployee() {
+        return comboBoxForEmployeeId.getValue();
+    }
+
+    public int getInHour() {
+        return inHourSpinner.getValue();
+    }
+
+    public int getInMinute() {
+        return inMinuteSpinner.getValue();
+    }
+
+    public int getOutHour() {
+        return outHourSpinner.getValue();
+    }
+
+    public int getOutMinute() {
+        return outMinuteSpinner.getValue();
+    }
 }

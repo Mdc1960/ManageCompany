@@ -480,7 +480,7 @@ public class ViewPrincipalEmployee {
         });
     }
 
-    public void showEmployeeView(Stage stage){
+    public void showEmployeeView(){
         PrincipalUtil.setCenterBorderPane(mainLayout);
     }
 

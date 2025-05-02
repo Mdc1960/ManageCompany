@@ -1,0 +1,61 @@
+@startuml
+
+class Department{
+  - DeptIdentifier : int
+  - DeptName : String
+  - EmployeeList : ArrayList<Employee>
+
+}
+
+class Employee <<Serializable>>{
+  - empID : UUID
+  - empDept : String
+  - empName : String
+  - empSurname : String
+  - arrivalTime : String
+  - departureTime : String
+  - status : Status
+  + Employee()
+}
+
+enum Status{
+  DG
+  DRH
+  SimpleEMP
+}
+
+class ViewPrincipalEmployee{
+  - controllerPrincipal : ControllerPrincipal
+  # tableView : TableView<Employee>
+  # tableColumns : TableColumns<Employee.att1,...>
+  # addButton, deleteButton, updateButton : Button
+  # afficherButton : Button
+  - <u><i>employeeDetail : Button</i></u>
+  + initialize() : <i>void</i>
+  + showEmployeeView() : <i>void</i>
+  + handleShowPointing() : <i>void</i>
+  + handleDeleteAction() : <i>void</i>
+  + handleEmployeeDetail() : <i>void</i>
+  + handleUpdateButtonAction() : <i>void</i>
+  + handleAddButtonAction() : <i>void</i>
+}
+
+class ViewPrincipalApp{
+  - controllerPrincipal : ControllerPrincipal
+  - checkInOut, settingsButton : Button
+  - departementButton, employeButton : Button
+
+  + handleCheckInOut() : <i>void</i>
+  + handleSettings() : <i>void</i>
+  + handleDepartement() : <i>void</i>
+  + handleEmploye() : <i>void</i>
+  + showLogin() : <i>void</i>
+}
+
+class ControllerPrincipal{
+
+}
+
+
+
+@enduml
