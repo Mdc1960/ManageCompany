@@ -24,6 +24,16 @@ enum Status{
   SimpleEMP
 }
 
+class AddNewPointing{
+  - uuidEmployee : String
+  - inHour : int
+  - inMinute : int
+  - outHour : int
+  - outMinute : int
+
+  + AddNewPointing()
+}
+
 class ViewPrincipalEmployee{
   - controllerPrincipal : ControllerPrincipal
   # tableView : TableView<Employee>
@@ -40,7 +50,7 @@ class ViewPrincipalEmployee{
   + handleAddButtonAction() : <i>void</i>
 }
 
-class ViewPrincipalApp{
+class ViewPrincipalApp <<Initializable>>{
   - controllerPrincipal : ControllerPrincipal
   - checkInOut, settingsButton : Button
   - departementButton, employeButton : Button
@@ -52,10 +62,50 @@ class ViewPrincipalApp{
   + showLogin() : <i>void</i>
 }
 
+class ViewDepartment{
+
+}
+
+class ViewAddPointing{
+  - controllerPrincipal : ControllerPrincipal
+  - comboBoxForEmployeeId : ComboBox<String>
+  - inHourSpinner : Spinner<Integer>
+  - inMinuteSpinner : Spinner<Integer>
+  - outHourSpinner : Spinner<Integer>
+  - outMinuteSpinner : Spinner<Integer>
+  - addPointingButton, closeButton : Button
+
+  + initAddPointing() : <i>void</i>
+  + showAddPointing() : <i>void</i>
+  + setOnActionAddPointingButton() : <i>void</i>
+  + setOnActionCloseButton() : <i>void</i>
+}
+
+class EmployeeDetailController <<Initializable>>{
+  - employeeInfo : TextField
+  - workDayLabels : Label
+  - plusTimeTextField : TextField
+  - dueTimeTextField : TextField
+  - durationTextField : TextField
+  - close : Button
+
+  + handleClose() : <i>void</i>
+  + fillTextsFieldAndLabels(employee : Employee) : <i>void</i>
+  + setTextFieldEditable(bool : Boolean) : <i>void</i>
+}
+
 class ControllerPrincipal{
 
 }
 
-
+Employee "1,*"<--* Department
+Status <. Employee : <i>Uses</i>
+Employee "*"<-o "1" ViewPrincipalEmployee
+Department "*"<-o "1" ViewDepartment
+ViewPrincipalEmployee <-- ControllerPrincipal
+ViewAddPointing <- ControllerPrincipal
+ControllerPrincipal -> EmployeeDetailController
+ViewPrincipalApp <-- ControllerPrincipal
+AddNewPointing <-- ControllerPrincipal
 
 @enduml
