@@ -21,9 +21,25 @@ import java.util.Objects;
 public class PrincipalUtil {
 
     /**
-     * Path to find Icon for our PointingApplication.
+     * Path to find Icon for our Principal Application.
      * */
     public static final String ICON_IMAGE_PATH = "/Images/iconPolytech.jpg";
+
+    /**
+     * Path to find Icon for our Principal Application.
+     * */
+    public static final String ICON_IMAGE_PATHS = "/Images/Polytech.png";
+
+    /**
+     * Path to find Icon for our add button.
+     * */
+    public static final String ADD_IMAGE_PATHS = "/Images/Add.jpeg";
+
+    /**
+     * Path to find Icon for our close button.
+     * */
+    public static final String CLOSE_IMAGE_PATHS = "/Images/Close.jpeg";
+
 
     public static final String SETTING = "Settings";
     public static final String EMPLOYEE = "Employee";

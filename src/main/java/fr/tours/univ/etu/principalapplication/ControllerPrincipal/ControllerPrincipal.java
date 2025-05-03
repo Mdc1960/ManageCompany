@@ -593,19 +593,20 @@ public class ControllerPrincipal {
 
         if (uuid != null){
             addNewPointingModel.setUuidEmployee(uuid);
+
+            if (isWorkingTimeValid(inHour,outHour)){
+                addNewPointingModel.setInHour(inHour);
+                addNewPointingModel.setInMinute(inMinute);
+                addNewPointingModel.setOutHour(outHour);
+                addNewPointingModel.setOutMinute(outMinute);
+
+                System.out.println("New Pointing : " + addNewPointingModel.toString());
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Working Time Error",null,"Working time is not correct !!!");
+            }
+
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
-        }
-
-        if (isWorkingTimeValid(inHour,outHour)){
-            addNewPointingModel.setInHour(inHour);
-            addNewPointingModel.setInMinute(inMinute);
-            addNewPointingModel.setOutHour(outHour);
-            addNewPointingModel.setOutMinute(outMinute);
-
-            System.out.println("New Pointing : " + addNewPointingModel.toString());
-        }else{
-            AlertMessage.setAlert(Alert.AlertType.ERROR,"Working Time Error",null,"Working time is not correct !!!");
         }
 
     }

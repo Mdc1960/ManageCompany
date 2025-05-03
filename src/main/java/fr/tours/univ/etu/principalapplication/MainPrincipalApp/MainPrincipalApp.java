@@ -14,6 +14,7 @@ public class MainPrincipalApp extends Application {
 
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
+        PrincipalUtil.addIcon(primaryStage,PrincipalUtil.ICON_IMAGE_PATHS);
 
         primaryStage.setOnCloseRequest(e -> {
 

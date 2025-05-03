@@ -1,16 +1,20 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public class ViewAddPointing {
@@ -72,6 +76,9 @@ public class ViewAddPointing {
     private static final int hBoxGridSpacing = 10;
     private static final int vBoxSpacing = 25;
 
+    private static final int buttonImageWidth = 25;
+    private static final int buttonImageHeight = 20;
+
 
     private static final int buttonWidth = 90;
     private static final int stageWidth = 450;
@@ -108,8 +115,13 @@ public class ViewAddPointing {
         outHourSpinner = new Spinner<>();
         outMinuteSpinner = new Spinner<>();
         grid = new GridPane();
-        addPointingButton = new Button("Add Pointing");
-        closeButton = new Button("Close");
+        if (getImageView(PrincipalUtil.ADD_IMAGE_PATHS) != null){
+            addPointingButton = new Button("Add",getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
+        }
+        if (getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS) != null){
+            closeButton = new Button("Close",getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS));
+        }
+
     }
 
     private void fillTimeSpinner(){
@@ -198,6 +210,24 @@ public class ViewAddPointing {
         closeButton.setStyle("-fx-font-family: Georgia;" +
                 "-fx-title-side: 10px;" +
                 "-fx-background-color: #FA2");
+
+        addPointingButton.setContentDisplay(ContentDisplay.LEFT);
+        closeButton.setContentDisplay(ContentDisplay.LEFT);
+
+
+    }
+
+    private ImageView getImageView(String path){
+        ImageView imageView = null;
+        try{
+            imageView = new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream(path))));
+            imageView.setFitHeight(buttonImageHeight);
+            imageView.setFitWidth(buttonImageWidth);
+
+        }catch (NullPointerException e){
+            System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
+        }
+        return imageView;
     }
 
     private void fillVBox(){
@@ -224,6 +254,7 @@ public class ViewAddPointing {
         stage.setHeight(stageHeight);
         stage.setWidth(stageWidth);
         stage.setResizable(false);
+        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 
