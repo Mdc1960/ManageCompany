@@ -133,7 +133,7 @@ public class ControllerPrincipal {
     private void answerDepartmentRequest(){
         viewDepartment = new ViewDepartment();
         viewDepartment.initialize();
-        viewDepartment.showDepartmentView(new Stage());
+        viewDepartment.showDepartmentView();
     }
 
     /**
@@ -295,7 +295,7 @@ public class ControllerPrincipal {
 
     /*-----------------------DEPARTMENT---------------------------*/
 
-    ViewDepartment viewDepartment;
+    private ViewDepartment viewDepartment;
 
     /*-----------------------DEPARTMENT---------------------------*/
 

@@ -181,7 +181,7 @@ public class ViewDepartment {
         alert.showAndWait();
     }
 
-    public void showDepartmentView(Stage stage) {
+    public void showDepartmentView() {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }

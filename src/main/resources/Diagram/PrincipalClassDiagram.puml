@@ -24,6 +24,7 @@ enum Status{
   SimpleEMP
 }
 
+
 class AddNewPointing{
   - uuidEmployee : String
   - inHour : int
@@ -63,7 +64,15 @@ class ViewPrincipalApp <<Initializable>>{
 }
 
 class ViewDepartment{
-
+  - tableView : TableView<Department>
+  - idCol : TableColumn<Department\n, Integer>
+  - nameCol : TableColumn<Department\n, String>
+  - add : Button
+  - update : Button
+  - delete : Button
+  - showEmp : Button
+  + initialize() : <i>void</i>
+  + showDepartmentView() : <i>void</i>
 }
 
 class ViewAddPointing{
@@ -184,18 +193,43 @@ class MainPrincipalApp<extends Application>{
 }
 
 class PrincipalUtil<<Utility Class>>{
-
+  - ALL_CONSTANT : String
+  + <u>addIcon(stage : Stage, path : String) : <i>void</i></u>
+  + <u>initConnexionPrincipalView() : <i>void</i></u>
+  + <u>showPrincipalView(stage : Stage) : <i>void</i></u>
+  + <u>void initPrincipalView(controllerPrincipal : \n<u>ControllerPrincipal) : <i>void</i></u>
 }
 
 class SettingsUtil<<Utility Class>>{
-
+  - ALL_CONSTANT : String
+  + <u>initSettingsView(controllerPrincipal : \n<u>ControllerPrincipal) : <i>void</i></u>
+  + <u>showSettingsView(stage : Stage) : <i>void</i></u>
+  + <u>parseEmployeePointing(stringPointing :\n<u> String) : ArrayList<String>
 }
 
-class ControllerPrincipal{
-
+class ControllerPrincipal <<Singleton>>{
+  - viewPrincipalApp : ViewPrincipalApp
+  - viewDepartment : ViewDepartment
+  - settingsView : SettingsView
+  - server : Server
+  - viewAddPointing : ViewAddPointing
+  - <u>instance : ControllerPrincipal</u>
+  - <u>ControllerPrincipal()</u>
+  + <u>getInstance() : ControllerPrincipal</u>
+  + <u>viewPrincipalEmployee : \n<u>ViewPrincipalEmployee</u>
+  - OpenConnexion() : <i>void</i>
+  + closeConnexion() : <i>void</i>
 }
 
-Employee "1,*"<--o Department
+class Company{
+  - id : int
+  - name : String
+  - listDept : ArrayList<Department>
+  + Company(ParamName : String)
+}
+
+Employee "1,*"<--o "1" Department
+Department <--* Company
 Status <. Employee : <i>Uses</i>
 Employee "*"<-o "1" ViewPrincipalEmployee
 Department "*"<-o "1" ViewDepartment
@@ -214,6 +248,7 @@ AlertMessage <... ControllerPrincipal : <i>Uses</i>
 MainPrincipalApp ...> ControllerPrincipal : <i>Uses</i>
 ControllerPrincipal <..> PrincipalUtil : <i>Uses</i>
 SettingsUtil <..> ControllerPrincipal : <i>Uses</i>
+ViewDepartment <- ControllerPrincipal
 FileManager ..> DataInterface : <b><i>Implements</i></b>
 DataInterface <.. Decorator : <b><i>Implements</i></b>
 DataInterface <-- Decorator
