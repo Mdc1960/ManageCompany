@@ -3,6 +3,8 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
+import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
@@ -15,6 +17,8 @@ import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewAddPointing;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
@@ -116,10 +120,19 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method called when user click on <i>Company</i> button<br>
+     * in order to answer a related action such as creating a fictive<br>
+     * company with some employee.
+     * */
     private void answerCompany(){
 
     }
 
+    /**
+     * Method called when user click on <i>Issues</i> button<br>
+     * in order to answer a related action. i.e : Show all issues.
+     * */
     private void answerIssues(){
         showIssueView();
     }
@@ -174,6 +187,7 @@ public class ControllerPrincipal {
 
     /**
      * Setter for viewPrincipalApp (ViewPrincipalApp)
+     * @param viewPrincipalApp : ViewPrincipalApp
      * */
     public void setViewPrincipal(ViewPrincipalApp viewPrincipalApp) {
         this.viewPrincipalApp = viewPrincipalApp;
@@ -191,8 +205,18 @@ public class ControllerPrincipal {
 
     /*-----------------------EMPLOYEE---------------------------*/
 
+    /**
+     * Attribute representing viewPrincipalEmployee (ViewPrincipalEmployee).
+     * */
     ViewPrincipalEmployee viewPrincipalEmployee;
 
+    /**
+     * Method used to send new employee to <i>Pointing Application</i><br>
+     * when connexion is established with <i>Pointing Application</i>; otherwise the <br>
+     * employee is <i>Serialized</i> in a file and as soon as connexion is established<br>
+     * the contents of the file are sent to <i>Pointing Application</i>.
+     * @param employeeUuid : String
+     * */
     public void sendNewEmployeeToPointing(String employeeUuid) {
 
         if (server != null){
@@ -210,6 +234,10 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to save employee not send to <i>Pointing Application</i>.
+     * @param employeeUuid : String
+     * */
     private void saveEmployeeUuidNotSendToPointingApplication(String employeeUuid){
         DataUtil.loadAndSaveData(employeeUuid,DataUtil.UUID_EMPLOYEE_NOT_SEND_PATH);
     }
@@ -223,6 +251,7 @@ public class ControllerPrincipal {
 
     /**
      * Method use to send changes which are not sent to <i>Pointing Application</i>.
+     * @param path : String
      * */
     public void sendChangesToPointingApplication(String path){
         if (server != null){
@@ -247,6 +276,13 @@ public class ControllerPrincipal {
         sendChangesToPointingApplication(DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
     }
 
+    /**
+     * Method used to send updated employee to <i>Pointing Application</i><br>
+     * when connexion is established with <i>Pointing Application</i>; otherwise the <br>
+     * employee is <i>Serialized</i> in a file and as soon as connexion is established<br>
+     * the contents of the file are sent to <i>Pointing Application</i>.
+     * @param listToSerialize : ArrayList<String>
+     * */
     public void sendUpdateUuidToPointingApplication(ArrayList<String> listToSerialize) {
         if (server != null){
 
@@ -264,6 +300,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to send Update employee to <i>Pointing Application</i> in order to save the changes.
+     * @param emp : Employee
      * */
     public void sendUpdateEmployeeToPointingApplication(Employee emp) {
         String employeeUuid = emp.getID() + " : " + emp.getName() + " " + emp.getSurname();
@@ -274,27 +311,35 @@ public class ControllerPrincipal {
 
     /**
      * Method used to send Updated employee to <i>Pointing Application</i> in order to delete it.
+     * @param deleteString : String
      * */
-    public void sendDeleteUuidToPointingApplication(String deteleString) {
+    public void sendDeleteUuidToPointingApplication(String deleteString) {
         if (server != null){
 
             new Thread(() -> {
 
                 if (server.isConnected()){
-                    server.sendMessageToClient(deteleString);
+                    server.sendMessageToClient(deleteString);
 
                 }
             }).start();
         }else{
-            saveUpdateToDeleteInPointingApplication(deteleString);
+            saveUpdateToDeleteInPointingApplication(deleteString);
 
         }
     }
 
-    private void saveUpdateToDeleteInPointingApplication(String deteleString){
-        DataUtil.loadAndSaveData(deteleString,DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
+    /**
+     * Method used to save updated employee not send to <i>Pointing Application</i>.
+     * @param deleteString : String
+     * */
+    private void saveUpdateToDeleteInPointingApplication(String deleteString){
+        DataUtil.loadAndSaveData(deleteString,DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
     }
 
+    /**
+     * Method used to send updated employee which are not sent to <i>Pointing Application</i>.
+     * */
     private void sendOldValueOfEmployeeUpdate(){
 
         sendChangesToPointingApplication(DataUtil.UPDATE_UUID_EMPLOYEE_NOT_SEND_PATH);
@@ -312,6 +357,9 @@ public class ControllerPrincipal {
 
     /*-----------------------DEPARTMENT---------------------------*/
 
+    /**
+     * Attribute representing viewDepartment (ViewDepartment).
+     * */
     private ViewDepartment viewDepartment;
 
     /*-----------------------DEPARTMENT---------------------------*/
@@ -357,6 +405,7 @@ public class ControllerPrincipal {
 
     /**
      * Setter for settingsRequest.
+     * @param settingsRequest :String
      * */
     private void setSettingsRequest(String settingsRequest) {
         this.settingsRequest = settingsRequest;
@@ -453,7 +502,6 @@ public class ControllerPrincipal {
                     AlertMessage.setAlert(Alert.AlertType.WARNING,"IP and Port Issue",null,"Please enter IP address and Port !!!");
                 }
 
-                //closeSettings();
                 System.out.println("OPEN CONNEXION");
                 break;
 
@@ -473,6 +521,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to check if an <i>IP address</i> is a valid one.
+     * @param ip : String
      * @return true if IP address is valid, false otherwise.
      * */
     private boolean isIPCorrect(String ip) {
@@ -489,6 +538,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to check if an <i>IP address</i> doesn't start or end with a dot.
+     * @param ip : String
      * @return true if IP address start or end with a dot, false otherwise.
      * */
     private boolean ipStartWithDotAndNotEndWithDot(String ip) {
@@ -499,6 +549,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to check if an <i>IP address</i> doesn't start with a zero.
+     * @param ip : String
      * @return true if IP address doesn't start with zero, false otherwise.
      * */
     private boolean ipStartWithZero(String ip) {
@@ -507,6 +558,7 @@ public class ControllerPrincipal {
 
     /**
      * Setter for settingsView (SettingsView).
+     * @param settingsView : SettingsView
      * */
     public void setSettingsView(SettingsView settingsView) {
         this.settingsView = settingsView;
@@ -570,20 +622,41 @@ public class ControllerPrincipal {
 
     /*-----------------------ADD POINTING---------------------------*/
 
+    /**
+     * Attribute representing viewAddPointing (ViewAddPointing).
+     * */
     private ViewAddPointing viewAddPointing;
+
+    /**
+     * Attribute representing addNewPointingModel (AddNewPointing).
+     * */
     private AddNewPointing addNewPointingModel;
 
+    /**
+     * String representing Add new pointing request.
+     * */
     private String stringAddPointingRequest;
 
+    /**
+     * Setter for add new pointing request.
+     * @param stringAddPointingRequest : String
+     * */
     private void setAddPointingRequest(String stringAddPointingRequest) {
         this.stringAddPointingRequest = stringAddPointingRequest;
     }
 
+    /**
+     * Method used to take request when user click on Add pointing button.
+     * @param request : String
+     * */
     public void takeAddPointingRequest(String request) {
         setAddPointingRequest(request);
         manageAddPointingRequest();
     }
 
+    /**
+     * Action performed when user click on Add pointing button.
+     * */
     private void manageAddPointingRequest() {
         switch (stringAddPointingRequest){
             case PrincipalUtil.ADD_POINTING :
@@ -591,7 +664,6 @@ public class ControllerPrincipal {
                 System.out.println("Add Pointing");
                 break;
             case PrincipalUtil.CLOSE_POINTING:
-
                 ViewAddPointing.stage.close();
                 System.out.println("Close Pointing");
                 break;
@@ -601,7 +673,9 @@ public class ControllerPrincipal {
     }
 
 
-
+    /**
+     * Action performed when user click in Add button in Add new pointing interface.
+     * */
     private void answerAddNewPointing() {
         addNewPointingModel = new AddNewPointing();
 
@@ -631,6 +705,12 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to check if working times are correct.
+     * @param inHour : int
+     * @param outHour : int
+     * @return true if working times are correct; false otherwise.
+     * */
     private boolean isWorkingTimeValid(int inHour, int outHour) {
 
         if (inHour > 15 && outHour <= 7) return false;
@@ -646,12 +726,61 @@ public class ControllerPrincipal {
 
 
     /*-----------------------ISSUES---------------------------*/
-    ViewIssue viewIssue;
+
+    /**
+     * Attribute representing viewIssue (ViewIssue).
+     * */
+    private ViewIssue viewIssue;
+
+    public static final ObservableList<ModelIssue> modelIssueObservableList = FXCollections.observableArrayList();
+
+
+    /**
+     * Method used to show Issues interface.
+     * */
     private void showIssueView() {
         viewIssue = new ViewIssue();
         viewIssue.initialize();
         viewIssue.setControllerPrincipal(this);
+        viewIssue.fillTableView(modelIssueObservableList);
         viewIssue.showIssueView();
+    }
+
+    private static final ModelIssue modelIssue = new ModelIssue();
+    private TypeIssue typeIssue;
+
+    public void takeIssueRequest(TypeIssue typeIssue,Object object) {
+        new Thread(()->{
+            this.typeIssue = typeIssue;
+            modelIssue.setIssues(object);
+            manageIssues();
+        }).start();
+
+    }
+
+    private void manageIssues() {
+        if (modelIssue.getIssues() instanceof Employee emp){
+            switch(typeIssue.getType()){
+                case 1:
+                    if (emp.getDept().isEmpty()){
+                        typeIssue.setMessage("This employee doesn't have department");
+                    }else if(emp.getStatus() == null){
+                        typeIssue.setMessage("This employee doesn't have a status");
+                    }
+                    if(emp.getDept().isEmpty() && emp.getStatus() == null){
+                        typeIssue.setMessage("This employee doesn't have a status and department");
+                    }
+                    break;
+                case 2:
+                    //TODO : Department.
+                    break;
+                default:
+                    break;
+            }
+            modelIssue.setTypeIssue(typeIssue);
+
+        }
+        modelIssueObservableList.add(modelIssue);
     }
     /*-----------------------ISSUES---------------------------*/
 

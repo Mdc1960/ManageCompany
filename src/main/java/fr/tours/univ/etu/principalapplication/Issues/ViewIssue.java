@@ -3,13 +3,13 @@ package fr.tours.univ.etu.principalapplication.Issues;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
+import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -119,7 +119,7 @@ public class ViewIssue {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
-                        return param.getValue().getTypeIssue();
+                        return param.getValue().getTypeIssue().toString();
                     }
                 };
             }
@@ -131,7 +131,7 @@ public class ViewIssue {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
-                        return param.getValue().getMessage();
+                        return param.getValue().getIssues().toString();
                     }
                 };
             }
@@ -142,9 +142,13 @@ public class ViewIssue {
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("ISSUES");
+        stage.setResizable(false);
         stage.setWidth(600);
         stage.setHeight(450);
         stage.show();
     }
 
+    public void fillTableView(ObservableList<ModelIssue> modelIssueObservableList) {
+        tableView.setItems(modelIssueObservableList);
+    }
 }

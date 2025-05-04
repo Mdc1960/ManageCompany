@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -472,6 +473,7 @@ public class ViewPrincipalEmployee {
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
                 controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
+                controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
 
                 clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
             } else {

@@ -1,5 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Issues;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.io.Serial;
 import java.io.Serializable;
 
@@ -8,26 +11,30 @@ public class ModelIssue implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private String typeIssue;
-    private String message;
+
+    private TypeIssue typeIssue;
+
+    private Object issues;
+
     public ModelIssue() {
-        this.typeIssue = "";
-        this.message = "";
+        this.typeIssue = null;
     }
 
-    public String getTypeIssue() {
+    public Object getIssues() {
+        return issues;
+    }
+
+    public void setIssues(Object issues) {
+        this.issues = issues;
+    }
+
+    public TypeIssue getTypeIssue() {
         return typeIssue;
     }
 
-    public void setTypeIssue(String typeIssue) {
+    public void setTypeIssue(TypeIssue typeIssue) {
         this.typeIssue = typeIssue;
     }
 
-    public String getMessage() {
-        return message;
-    }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
 }

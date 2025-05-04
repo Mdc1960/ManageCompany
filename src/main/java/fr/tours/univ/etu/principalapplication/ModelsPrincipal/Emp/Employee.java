@@ -85,9 +85,8 @@ public class Employee implements Serializable {
 
         Employee emp = (Employee)object;
 
-        return empID.equals(emp.empID) && empName.equals(emp.empName) && empSurname.equals(emp.empSurname) &&
-                empDept.equals(emp.empDept) && status.equals(emp.status) && arrivalTime.equals(emp.arrivalTime) &&
-                departureTime.equals(emp.departureTime);
+        return empID.equals(emp.empID) && empName.equals(emp.empName) && empSurname.equals(emp.empSurname);
+
     }
 
     public Status getStatus() {
