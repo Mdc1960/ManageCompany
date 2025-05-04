@@ -113,7 +113,22 @@
          <children>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="170.0">
                <children>
-                  <Button fx:id="issues" mnemonicParsing="false" onAction="#handleIssues" style="-fx-background-color: transparent;" text="Issues" textFill="#eeebeb">
+                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Add Poiting" textFill="#f2ebeb">
+                     <graphic>
+                        <ImageView fitHeight="26.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/CheckInOut.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="issues" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleIssues" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Issues" textFill="#eeebeb">
                      <graphic>
                         <ImageView fitHeight="28.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -122,7 +137,7 @@
                         </ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets top="15.0" />
+                        <Insets top="10.0" />
                      </VBox.margin>
                      <cursor>
                         <Cursor fx:constant="HAND" />

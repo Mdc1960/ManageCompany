@@ -1,19 +1,26 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Control;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.util.Callback;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -47,6 +54,7 @@ public class PrincipalUtil {
     public static final String CHECK_IN_OUT = "CheckInOut";
     public static final String COMPANY = "Company";
     public static final String ISSUES = "Issues";
+    public static final String MANUAL_ADD_POINTING = "AddPointing";
 
     public static final int ZERO = 0;
     public static final int ONE = 1;
@@ -152,6 +160,30 @@ public class PrincipalUtil {
 
     public static void setCenterVBox(VBox vbox) {
         borderPane.setCenter(vbox);
+    }
+
+    public static void wrappingTableViewColumn(TableColumn<ModelIssue,String> tableColumn){
+        tableColumn.setCellFactory(new Callback<TableColumn<ModelIssue, String>, TableCell<ModelIssue, String>>() {
+            @Override
+            public TableCell<ModelIssue, String> call(TableColumn<ModelIssue, String> param) {
+
+                return new TableCell<ModelIssue, String>() {
+                    @Override
+                    protected void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        Text text = new Text();
+
+                        text.wrappingWidthProperty().bind(param.widthProperty().subtract(5));
+                        text.setText(item);
+                        setVisible(true);
+                        setGraphic(text);
+                        setPrefHeight(Control.USE_COMPUTED_SIZE);
+
+                    }
+                };
+
+            };
+        });
     }
 
 

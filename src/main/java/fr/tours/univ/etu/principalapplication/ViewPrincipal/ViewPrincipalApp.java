@@ -40,6 +40,9 @@ public class ViewPrincipalApp implements Initializable {
     @FXML
     private Label timeLabel;
 
+    @FXML
+    private Button addPointingButton;
+
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
         this.controllerPrincipal = controllerPrincipal;
     }
@@ -79,6 +82,12 @@ public class ViewPrincipalApp implements Initializable {
     void handleIssues() {
         controllerPrincipal.takePrincipalRequest("Issues");
         System.out.println("Issues");
+    }
+
+    @FXML
+    void handleAddPointingButton() {
+        controllerPrincipal.takePrincipalRequest("AddPointing");
+        System.out.println("Add New Pointing");
     }
 
 

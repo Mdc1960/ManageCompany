@@ -1,17 +1,16 @@
 package fr.tours.univ.etu.principalapplication.Issues;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
@@ -101,6 +100,7 @@ public class ViewIssue {
     private void fillHBoxTableView(){
 
         initColumn();
+
         tableView.getColumns().addAll(
                 titleColumn,
                 descriptionColumn
@@ -119,7 +119,8 @@ public class ViewIssue {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
-                        return param.getValue().getTypeIssue().toString();
+                        return param.getValue().getIssues().toString();
+
                     }
                 };
             }
@@ -131,11 +132,17 @@ public class ViewIssue {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
-                        return param.getValue().getIssues().toString();
+                        return param.getValue().getTypeIssue().toString();
                     }
                 };
             }
         });
+
+        PrincipalUtil.wrappingTableViewColumn(titleColumn);
+        PrincipalUtil.wrappingTableViewColumn(descriptionColumn);
+
+
+
     }
 
     public void showIssueView(){

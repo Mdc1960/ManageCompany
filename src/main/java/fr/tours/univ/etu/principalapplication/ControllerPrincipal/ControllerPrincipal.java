@@ -115,9 +115,24 @@ public class ControllerPrincipal {
                 answerIssues();
                 System.out.println("Principal Issues");
                 break;
+            case PrincipalUtil.MANUAL_ADD_POINTING:
+                answerManualAddPointing();
+                System.out.println("Principal Issues");
+                break;
             default:
                 break;
         }
+    }
+
+    /**
+     * Method called when user click on <i>Add Pointing</i> button<br>
+     * in order to answer a related action.
+     * */
+    private void answerManualAddPointing(){
+        viewAddPointing = new ViewAddPointing();
+        viewAddPointing.initAddPointing();
+        viewAddPointing.setControllerPrincipal(this);
+        viewAddPointing.showAddPointing();
     }
 
     /**
@@ -150,10 +165,7 @@ public class ControllerPrincipal {
      * in order to answer a related action.
      * */
     private void answerCheckInOutRequest(){
-        viewAddPointing = new ViewAddPointing();
-        viewAddPointing.initAddPointing();
-        viewAddPointing.setControllerPrincipal(this);
-        viewAddPointing.showAddPointing();
+
     }
 
     /**
@@ -742,6 +754,7 @@ public class ControllerPrincipal {
         viewIssue = new ViewIssue();
         viewIssue.initialize();
         viewIssue.setControllerPrincipal(this);
+        loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
         viewIssue.fillTableView(modelIssueObservableList);
         viewIssue.showIssueView();
     }
@@ -759,9 +772,10 @@ public class ControllerPrincipal {
     }
 
     private void manageIssues() {
-        if (modelIssue.getIssues() instanceof Employee emp){
-            switch(typeIssue.getType()){
-                case 1:
+
+        switch(typeIssue.getType()){
+            case 1:
+                if (modelIssue.getIssues() instanceof Employee emp){
                     if (emp.getDept().isEmpty()){
                         typeIssue.setMessage("This employee doesn't have department");
                     }else if(emp.getStatus() == null){
@@ -770,18 +784,35 @@ public class ControllerPrincipal {
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
                         typeIssue.setMessage("This employee doesn't have a status and department");
                     }
-                    break;
-                case 2:
-                    //TODO : Department.
-                    break;
-                default:
-                    break;
-            }
-            modelIssue.setTypeIssue(typeIssue);
-
+                    modelIssue.setTypeIssue(typeIssue);
+                    DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                }
+                break;
+            case 2:
+                //TODO : Department.
+                break;
+            default:
+                break;
         }
-        modelIssueObservableList.add(modelIssue);
+
+        loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+        //modelIssueObservableList.add(modelIssue);
     }
+
+    private void loadIssues(String path){
+        new Thread(()->{
+            ArrayList<ModelIssue> list = DataUtil.deserialize(path);
+
+            if (list != null && !list.isEmpty()){
+                modelIssueObservableList.clear();
+                modelIssueObservableList.addAll(list);
+            }
+        }).start();
+
+    }
+
+
+
     /*-----------------------ISSUES---------------------------*/
 
 

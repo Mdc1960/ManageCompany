@@ -1,6 +1,12 @@
 package fr.tours.univ.etu.principalapplication.Issues;
 
-public class TypeIssue {
+import java.io.Serial;
+import java.io.Serializable;
+
+public class TypeIssue implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private int type;
     private String message;
