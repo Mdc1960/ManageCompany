@@ -23,6 +23,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing;
+    exports fr.tours.univ.etu.principalapplication.Issues;
 
 
 
@@ -46,5 +47,6 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Issues to javafx.fxml;
 
 }

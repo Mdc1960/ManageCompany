@@ -45,6 +45,8 @@ public class PrincipalUtil {
     public static final String EMPLOYEE = "Employee";
     public static final String DEPARTMENT = "Department";
     public static final String CHECK_IN_OUT = "CheckInOut";
+    public static final String COMPANY = "Company";
+    public static final String ISSUES = "Issues";
 
     public static final int ZERO = 0;
     public static final int ONE = 1;

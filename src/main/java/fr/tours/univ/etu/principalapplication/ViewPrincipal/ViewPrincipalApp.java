@@ -7,6 +7,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TitledPane;
 import javafx.stage.Stage;
@@ -25,10 +26,19 @@ public class ViewPrincipalApp implements Initializable {
     @FXML
     private Button settingsButton;
     @FXML
-    private Button departementButton;
+    private Button departmentButton;
 
     @FXML
-    private Button employeButton;
+    private Button employeeButton;
+
+    @FXML
+    private Button company;
+
+    @FXML
+    private Button issues;
+
+    @FXML
+    private Label timeLabel;
 
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
         this.controllerPrincipal = controllerPrincipal;
@@ -47,16 +57,28 @@ public class ViewPrincipalApp implements Initializable {
 
     }
     @FXML
-    void handleDepartement() {
+    void handleDepartment() {
         controllerPrincipal.takePrincipalRequest("Department");
-        System.out.println("Departement");
+        System.out.println("Department");
     }
 
     @FXML
-    void handleEmploye() {
+    void handleEmployee() {
         controllerPrincipal.takePrincipalRequest("Employee");
-        System.out.println("Employe");
+        System.out.println("Employee");
 
+    }
+
+    @FXML
+    void handleCompany() {
+        controllerPrincipal.takePrincipalRequest("Company");
+        System.out.println("Company");
+    }
+
+    @FXML
+    void handleIssues() {
+        controllerPrincipal.takePrincipalRequest("Issues");
+        System.out.println("Issues");
     }
 
 

@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -102,9 +103,25 @@ public class ControllerPrincipal {
                 answerEmployeeRequest();
                 System.out.println("Principal Employee");
                 break;
+            case PrincipalUtil.COMPANY:
+                answerCompany();
+                System.out.println("Principal Company");
+                break;
+            case PrincipalUtil.ISSUES:
+                answerIssues();
+                System.out.println("Principal Issues");
+                break;
             default:
                 break;
         }
+    }
+
+    private void answerCompany(){
+
+    }
+
+    private void answerIssues(){
+        showIssueView();
     }
 
     /**
@@ -574,6 +591,7 @@ public class ControllerPrincipal {
                 System.out.println("Add Pointing");
                 break;
             case PrincipalUtil.CLOSE_POINTING:
+
                 ViewAddPointing.stage.close();
                 System.out.println("Close Pointing");
                 break;
@@ -581,6 +599,8 @@ public class ControllerPrincipal {
                 break;
         }
     }
+
+
 
     private void answerAddNewPointing() {
         addNewPointingModel = new AddNewPointing();
@@ -623,6 +643,17 @@ public class ControllerPrincipal {
 
 
     /*-----------------------ADD POINTING---------------------------*/
+
+
+    /*-----------------------ISSUES---------------------------*/
+    ViewIssue viewIssue;
+    private void showIssueView() {
+        viewIssue = new ViewIssue();
+        viewIssue.initialize();
+        viewIssue.setControllerPrincipal(this);
+        viewIssue.showIssueView();
+    }
+    /*-----------------------ISSUES---------------------------*/
 
 
 }
