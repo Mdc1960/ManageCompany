@@ -119,7 +119,7 @@ public class EmployeeDetailController implements Initializable {
         nameTextField.setText(employee.getName());
         surnameTextField.setText(employee.getSurname());
         deptmentTextField.setText(employee.getDept());
-        statusTextField.setText(employee.getStatus().toString());
+        statusTextField.setText(employee.getStatus() != null ? employee.getStatus().toString() : "");
         arrivalTimeTextField.setText(employee.getArrivalTime());
         departureTextField.setText(employee.getDepartureTime());
         fillAllLabel(employee.getArrivalTime(),employee.getDepartureTime());

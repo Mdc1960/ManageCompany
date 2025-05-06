@@ -167,7 +167,9 @@ public class ViewDepartment {
 
 
 
-        // Zone principale avec filtre + table
+        /**
+         * Zone principale avec filtre + table
+         * */
         VBox tableZone = new VBox(10, filterField, affichage);
 
         hbox.getChildren().addAll(vbox,tableZone);

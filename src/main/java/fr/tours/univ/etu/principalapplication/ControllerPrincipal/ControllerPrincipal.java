@@ -759,6 +759,32 @@ public class ControllerPrincipal {
         viewIssue.showIssueView();
     }
 
+    private String actionIssuesRequest;
+
+    public void takeActionIssuesRequest(String actionIssuesRequest) {
+        this.actionIssuesRequest = actionIssuesRequest;
+        manageActionIssuesRequest();
+    }
+
+    private void manageActionIssuesRequest(){
+        switch (actionIssuesRequest){
+            case "Settle":
+                System.out.println("Settle");
+                break;
+            case "Reset":
+                System.out.println("Reset");
+                break;
+            case "Delete":
+                System.out.println("Delete");
+                break;
+            case "Cancel":
+                System.out.println("Cancel");
+                break;
+            default:
+                break;
+        }
+    }
+
     private static final ModelIssue modelIssue = new ModelIssue();
     private TypeIssue typeIssue;
 
@@ -771,6 +797,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to manage an Issue type according to the type <i>Object</i>.
+     * */
     private void manageIssues() {
 
         switch(typeIssue.getType()){
@@ -800,14 +829,12 @@ public class ControllerPrincipal {
     }
 
     private void loadIssues(String path){
-        new Thread(()->{
-            ArrayList<ModelIssue> list = DataUtil.deserialize(path);
+        ArrayList<ModelIssue> list = DataUtil.deserialize(path);
 
-            if (list != null && !list.isEmpty()){
-                modelIssueObservableList.clear();
-                modelIssueObservableList.addAll(list);
-            }
-        }).start();
+        if (list != null && !list.isEmpty()){
+            modelIssueObservableList.clear();
+            modelIssueObservableList.addAll(list);
+        }
 
     }
 

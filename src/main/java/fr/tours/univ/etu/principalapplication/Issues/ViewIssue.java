@@ -65,10 +65,18 @@ public class ViewIssue {
     }
 
     private void setButtonsOnAction(){
-        settleIssueButton.setOnAction(e -> {});
-        resetIssueButton.setOnAction(e -> {});
-        deleteIssueButton.setOnAction(e -> {});
-        cancelIssueButton.setOnAction(e -> {});
+        settleIssueButton.setOnAction(e -> {
+            controllerPrincipal.takeActionIssuesRequest("Settle");
+        });
+        resetIssueButton.setOnAction(e -> {
+            controllerPrincipal.takeActionIssuesRequest("Reset");
+        });
+        deleteIssueButton.setOnAction(e -> {
+            controllerPrincipal.takeActionIssuesRequest("Delete");
+        });
+        cancelIssueButton.setOnAction(e -> {
+            controllerPrincipal.takeActionIssuesRequest("Cancel");
+        });
     }
 
     private void fillHBoxTitle(){
