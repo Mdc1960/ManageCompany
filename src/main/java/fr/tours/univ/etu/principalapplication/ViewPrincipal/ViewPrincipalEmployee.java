@@ -45,13 +45,17 @@ public class ViewPrincipalEmployee {
     TableColumn<Employee, String> surnameCol;
     TableColumn<Employee, String> deptCol;
     TableColumn<Employee, Status> statusCol;
-    TableColumn<Employee, String> arrivalCol;
     TableColumn<Employee, String> departureCol;
+    TableColumn<Employee, String> arrivalCol;
+    Spinner<Integer> arrivalColHour;
+    Spinner<Integer> arrivalColMinute;
+    Spinner<Integer> departureColHour;
+    Spinner<Integer> departureColMinute;
 
     GridPane grid;
     ComboBox<Status> statusBox;
-    TextField arrivalField;
-    TextField departureField;
+    //TextField arrivalField;
+    //TextField departureField;
 
     /** Boutons **/
     Button addButton;
@@ -59,6 +63,8 @@ public class ViewPrincipalEmployee {
     Button updateButton;
     Button afficherButton;
     private static Button employeeDetail;
+    HBox arrivalHbox;
+    HBox departureHbox;
 
     /** Filtre par nom **/
     TextField searchField;
@@ -79,7 +85,9 @@ public class ViewPrincipalEmployee {
         initData();
         fillMainLayout();
         loadDataToTableViewData();
-
+        fillTimeSpinner();
+        fillArrivalHBox();
+        fillDepartureHBox();
 
     }
 
@@ -94,8 +102,8 @@ public class ViewPrincipalEmployee {
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
-        arrivalField.setPromptText("Ex: 08:00");
-        departureField.setPromptText("Ex: 17:00");
+        //arrivalField.setPromptText("Ex: 08:00");
+        //departureField.setPromptText("Ex: 17:00");
 
         masterData.add(new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00"));
         masterData.add(new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00"));
@@ -115,8 +123,10 @@ public class ViewPrincipalEmployee {
         grid.add(new Label("Surname:"), 0, 1); grid.add(surnameField, 1, 1);
         grid.add(new Label("Department:"), 0, 2); grid.add(deptBox, 1, 2);
         grid.add(new Label("Status:"), 0, 3); grid.add(statusBox, 1, 3);
-        grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalField, 1, 4);
-        grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureField, 1, 5);
+        grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalHbox, 1, 4);
+        //grid.add(arrivalColMinute, 2, 4);
+        grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureHbox, 1, 5);
+        //grid.add(departureColMinute, 2, 5);
 
         grid.add(addButton, 1, 6);
         grid.add(deleteButton, 1, 7);
@@ -153,11 +163,17 @@ public class ViewPrincipalEmployee {
         statusCol = new TableColumn<>("Status");
         arrivalCol = new TableColumn<>("Arrival Time");
         departureCol = new TableColumn<>("Departure Time");
+        arrivalColHour = new Spinner<>() ;
+        arrivalColMinute = new Spinner<>() ;
+        departureColHour = new Spinner<>();
+        departureColMinute = new Spinner<>();
+        arrivalHbox = new HBox();
+        departureHbox = new HBox();
 
         grid = new GridPane();
         statusBox = new ComboBox<>();
-        arrivalField = new TextField();
-        departureField = new TextField();
+        //arrivalField = new TextField();
+        //departureField = new TextField();
 
         addButton = new Button("Add Employee");
         deleteButton = new Button("Delete Employee");
@@ -175,6 +191,13 @@ public class ViewPrincipalEmployee {
 
     private void setButtonWidth(){
 
+    }
+
+    private void fillArrivalHBox(){
+            arrivalHbox.getChildren().addAll(arrivalColHour, arrivalColMinute);
+    }
+    private void fillDepartureHBox(){
+            departureHbox.getChildren().addAll(departureColHour, departureColMinute);
     }
 
     private void initAndFillTableViewColumn(){
@@ -286,8 +309,8 @@ public class ViewPrincipalEmployee {
                 surnameField.setText(selectedRow.getSurname());
                 deptBox.setValue(selectedRow.getDept());
                 statusBox.setValue(selectedRow.getStatus());
-                arrivalField.setText(selectedRow.getArrivalTime());
-                departureField.setText(selectedRow.getDepartureTime());
+                //arrivalField.setText(selectedRow.getArrivalTime());
+                //departureField.setText(selectedRow.getDepartureTime());
             }
         });
     }
@@ -327,7 +350,7 @@ public class ViewPrincipalEmployee {
                 if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
                     masterData.remove(selected);
                     deleteEmployee(selected);
-                    clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
 
                 }
                 tableView.getSelectionModel().clearSelection();
@@ -383,8 +406,8 @@ public class ViewPrincipalEmployee {
                         surnameField.setText(selected.getSurname());
                         deptBox.setValue(selected.getDept());
                         statusBox.setValue(selected.getStatus());
-                        arrivalField.setText(selected.getArrivalTime());
-                        departureField.setText(selected.getDepartureTime());
+                        //arrivalField.setText(selected.getArrivalTime());
+                        //departureField.setText(selected.getDepartureTime());
 
                         tableView.refresh();
                         setDisableTableView(true);
@@ -402,7 +425,7 @@ public class ViewPrincipalEmployee {
 
                         if (sameValueWithTextFields(selected)){
                             System.out.println("Same Value");
-                            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
                         }else{
 
                             String deteleString = "Delete " + "; " + selected.getID() + " : " + selected.getName() + " " + selected.getSurname();
@@ -415,7 +438,7 @@ public class ViewPrincipalEmployee {
                             controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
 
                             System.out.println("Different Value");
-                            clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
                         }
                         controllerPrincipal.takePrincipalRequest("Employee");
                         setDisableTableView(false);
@@ -437,8 +460,8 @@ public class ViewPrincipalEmployee {
         employee.setSurname(surnameField.getText());
         employee.setDept(deptBox.getValue());
         employee.setStatus(statusBox.getValue());
-        employee.setArrivalTime(arrivalField.getText());
-        employee.setDepartureTime(departureField.getText());
+        //employee.setArrivalTime(arrivalField.getText());
+        //employee.setDepartureTime(departureField.getText());
     }
 
     private void saveUpdate(Employee employee){
@@ -463,22 +486,23 @@ public class ViewPrincipalEmployee {
         return  employee.getName().equals(nameField.getText()) &&
                 employee.getSurname().equals(surnameField.getText()) &&
                 employee.getDept().equals(deptBox.getValue()) &&
-                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue())) &&
-                employee.getArrivalTime().equals(arrivalField.getText()) &&
-                employee.getDepartureTime().equals(departureField.getText());
+                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue()));
+                //employee.getArrivalTime().equals(arrivalField.getText()) &&
+                //employee.getDepartureTime().equals(departureField.getText());
     }
 
     public void handleAddButtonAction(){
         /** Actions des boutons **/
         addButton.setOnAction(e -> {
             if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
+                String arrivalTime = String.format("%02d",arrivalColHour.getValue())  + ":" + String.format("%02d",arrivalColMinute.getValue());
+                String departureTime = String.format("%02d",departureColHour.getValue()) + ":" + String.format("%02d", departureColMinute.getValue());
                 Employee newEmp = new Employee(
                         deptBox.getValue() != null ? deptBox.getValue() : "",
                         nameField.getText(),
                         surnameField.getText(),
-                        statusBox.getValue(),
-                        arrivalField.getText(),
-                        departureField.getText()
+                        statusBox.getValue(),arrivalTime,departureTime
+
                 );
                 masterData.add(newEmp);
                 tableView.setItems(masterData);
@@ -490,7 +514,7 @@ public class ViewPrincipalEmployee {
                 controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
                 controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
 
-                clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
             } else {
                 AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
             }
@@ -574,6 +598,32 @@ public class ViewPrincipalEmployee {
         addButton.setDisable(bool);
         afficherButton.setDisable(bool);
         employeeDetail.setDisable(bool);
+    }
+
+    private void fillTimeSpinner(){
+        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
+
+        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
+        arrivalColHour.setPadding(new Insets(5));
+        arrivalColMinute.setPadding(new Insets(5));
+        departureColHour.setPadding(new Insets(5));
+        departureColMinute.setPadding(new Insets((5)));
+
+        arrivalColHour.setPrefWidth(75);
+        arrivalColMinute.setPrefWidth(75);
+        departureColHour.setPrefWidth(75);
+        departureColMinute.setPrefWidth(75);
+
     }
 
 }
