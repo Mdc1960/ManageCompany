@@ -2,46 +2,33 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
-import javafx.application.Platform;
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TitledPane;
 import javafx.stage.Stage;
 
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
 public class ViewPrincipalApp implements Initializable {
 
     private ControllerPrincipal controllerPrincipal;
-
     private Stage stage;
-    @FXML
-    private Button checkInOut;
 
-    @FXML
-    private Button settingsButton;
-    @FXML
-    private Button departmentButton;
+    @FXML private Button checkInOut;
+    @FXML private Button settingsButton;
+    @FXML private Button departmentButton;
+    @FXML private Button employeeButton;
+    @FXML private Button company;
+    @FXML private Button issues;
+    @FXML private Button addPointingButton;
+    @FXML private Label timeLabel;
 
-    @FXML
-    private Button employeeButton;
-
-    @FXML
-    private Button company;
-
-    @FXML
-    private Button issues;
-
-    @FXML
-    private Label timeLabel;
-
-    @FXML
-    private Button addPointingButton;
+    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
         this.controllerPrincipal = controllerPrincipal;
@@ -57,8 +44,8 @@ public class ViewPrincipalApp implements Initializable {
     void handleSettings() {
         controllerPrincipal.takePrincipalRequest("Settings");
         System.out.println("Settings");
-
     }
+
     @FXML
     void handleDepartment() {
         controllerPrincipal.takePrincipalRequest("Department");
@@ -69,7 +56,6 @@ public class ViewPrincipalApp implements Initializable {
     void handleEmployee() {
         controllerPrincipal.takePrincipalRequest("Employee");
         System.out.println("Employee");
-
     }
 
     @FXML
@@ -90,10 +76,17 @@ public class ViewPrincipalApp implements Initializable {
         System.out.println("Add New Pointing");
     }
 
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initializing ViewPrincipalApp");
+
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                timeLabel.setText(LocalDateTime.now().format(formatter));
+            }
+        };
+        timer.start();
     }
 
     public void showLogin() {

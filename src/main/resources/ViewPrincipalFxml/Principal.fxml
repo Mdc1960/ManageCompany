@@ -147,7 +147,7 @@
             </VBox>
             <VBox alignment="BOTTOM_CENTER" prefHeight="320.0" prefWidth="170.0">
                <children>
-                  <Label fx:id="timeLabel" alignment="CENTER" prefHeight="51.0" prefWidth="151.0" text="HH:MM:SS">
+                  <Label fx:id="timeLabel" alignment="CENTER" prefHeight="51.0" prefWidth="151.0" >
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>
