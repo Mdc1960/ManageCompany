@@ -463,7 +463,7 @@ public class ViewPrincipalEmployee {
         return  employee.getName().equals(nameField.getText()) &&
                 employee.getSurname().equals(surnameField.getText()) &&
                 employee.getDept().equals(deptBox.getValue()) &&
-                employee.getStatus().equals(statusBox.getValue()) &&
+                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue())) &&
                 employee.getArrivalTime().equals(arrivalField.getText()) &&
                 employee.getDepartureTime().equals(departureField.getText());
     }
@@ -494,6 +494,7 @@ public class ViewPrincipalEmployee {
             } else {
                 AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
             }
+            tableView.getSelectionModel().clearSelection();
         });
     }
 
