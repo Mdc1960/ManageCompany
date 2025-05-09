@@ -31,7 +31,7 @@ public class ViewPrincipalEmployee {
 
     ControllerPrincipal controllerPrincipal;
 
-    ObservableList<Employee> masterData = FXCollections.observableArrayList();
+    public static final ObservableList<Employee> masterData = FXCollections.observableArrayList();
     FilteredList<Employee> filteredData;
     TableView<Employee> tableView;
 

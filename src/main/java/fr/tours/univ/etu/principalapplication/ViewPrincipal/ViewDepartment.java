@@ -10,39 +10,43 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
-
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 public class ViewDepartment {
-    private final ObservableList<Department> departementList = FXCollections.observableArrayList();
-    private final FilteredList<Department> filteredList = new FilteredList<>(departementList, p -> true);
+    private final ObservableList<Department> departmentList = FXCollections.observableArrayList();
+    private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
     TextField textid;
     TextField textname;
     TextField filterField;
-
-    TableView<Department> affichage;
+    TableView<Department> display;
     TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
-
     Button btnadd;
     Button btnmod;
-    Button btnsupp;
-    Button btnaff;
+    Button btndel;
+    Button btndisplay;
 
     VBox vbox;
     VBox mainVBox;
     HBox hbox;
     Region spacer;
+    Stage stage;
 
     public void initialize() {
-        // Zones de texte
+        /**
+         * text area
+         * */
         textid = new TextField();
-        textid.setPromptText("Entrer ID");
+        textid.setPromptText("ID");
         textname = new TextField();
-        textname.setPromptText("Entrer le nom");
+        textname.setPromptText("Name");
 
-        // Filtre
+        /**
+         * filter
+         * */
         filterField = new TextField();
-        filterField.setPromptText("Filtrer par ID ou nom...");
+        filterField.setPromptText("search by ID or name...");
         filterField.textProperty().addListener((obs, oldVal, newVal) -> {
             filteredList.setPredicate(dept -> {
                 if (newVal == null || newVal.isEmpty()) return true;
@@ -52,28 +56,34 @@ public class ViewDepartment {
             });
         });
 
-        // TableView
-        affichage = new TableView<>();
-        affichage.setEditable(true);
+        /**
+         * TableView
+         * */
+        display = new TableView<>();
+        display.setEditable(true);
 
         idColumn = new TableColumn<>("ID");
         idColumn.setCellValueFactory(cellData -> cellData.getValue().deptIdentifierProperty().asObject());
 
-        nameColumn = new TableColumn<>("Nom Département");
+        nameColumn = new TableColumn<>("Name Départment");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
 
-        affichage.getColumns().addAll(idColumn, nameColumn);
-        affichage.setItems(filteredList);
+        display.getColumns().addAll(idColumn, nameColumn);
+        display.setItems(filteredList);
         idColumn.setPrefWidth(100);
         nameColumn.setPrefWidth(250);
 
-        // Boutons
-        btnadd = new Button("Ajouter Département");
-        btnmod = new Button("Modifier Département");
-        btnsupp = new Button("Supprimer Département");
-        btnaff = new Button("Afficher Liste");
+        /**
+         * Buttons
+         * */
+        btnadd = new Button("Add Départment");
+        btnmod = new Button("Update Départment");
+        btndel = new Button("Delete Départment");
+        btndisplay = new Button("Show Liste");
 
-        // Action Ajouter
+        /**
+         * add action
+         * */
         btnadd.setOnAction(e -> {
             String idText = textid.getText();
             String name = textname.getText();
@@ -81,84 +91,101 @@ public class ViewDepartment {
             if (!idText.isEmpty() && !name.isEmpty()) {
                 try {
                     int deptId = Integer.parseInt(idText);
-                    boolean idExists = departementList.stream()
+                    boolean idExists = departmentList.stream()
                             .anyMatch(dept -> dept.getIdentifier() == deptId);
                     if (idExists) {
-                        showError("Un département avec cet ID existe déjà.");
+                        showError("this id is already used.");
                         return;
                     }
 
-                    departementList.add(new Department(name, deptId));
+                    departmentList.add(new Department(name, deptId));
                     textid.clear();
                     textname.clear();
                 } catch (NumberFormatException ex) {
-                    showError("ID doit être un nombre valide.");
+                    showError("Id must to be a valide number");
                 }
             } else {
-                showError("Tous les champs doivent être remplis.");
+                showError("please, all fields must to be full.");
             }
         });
 
-        // Action Modifier
+        /**
+         * modify action
+         * */
         btnmod.setOnAction(e -> {
-            Department selected = affichage.getSelectionModel().getSelectedItem();
+            Department selected = display.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 String newName = textname.getText();
                 String newIdText = textid.getText();
                 try {
                     int newId = Integer.parseInt(newIdText);
-                    boolean idExists = departementList.stream()
+                    boolean idExists = departmentList.stream()
                             .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
                     if (idExists) {
-                        showError("Un autre département possède déjà cet ID.");
+                        showError("this id is already used..");
                         return;
                     }
 
                     selected.setName(newName);
                     selected.setIdentifier(newId);
-                    affichage.refresh();
+                    display.refresh();
                     textid.clear();
                     textname.clear();
                 } catch (NumberFormatException ex) {
-                    showError("ID doit être un nombre valide.");
+                    showError("Id must to be a valide number.");
                 }
             } else {
-                showError("Veuillez sélectionner un département à modifier.");
+                showError("please, choose the departement to modify.");
             }
         });
 
-        // Action Supprimer
-        btnsupp.setOnAction(e -> {
-            Department selected = affichage.getSelectionModel().getSelectedItem();
+        /**
+         * Delete action
+         * */
+        btndel.setOnAction(e -> {
+            Department selected = display.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                departementList.remove(selected);
+                departmentList.remove(selected);
                 textid.clear();
                 textname.clear();
             } else {
-                showError("Veuillez sélectionner un département à supprimer.");
+                showError("please, choose the departement to delete.");
             }
         });
 
-        // Action Afficher
-        btnaff.setOnAction(e -> affichage.setItems(filteredList));
+        /**
+         * display action
+         * */
+        btndisplay.setOnAction(e -> {
+            Department selected = display.getSelectionModel().getSelectedItem();
+            if (selected == null) {
+                showError("Please select a department.");
+            } else {
+                showEmployeesInNewWindow(selected);
+            }
+        });
 
         // Sélectionner et pré-remplir les champs
-        affichage.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+        display.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 textid.setText(String.valueOf(newVal.getIdentifier()));
                 textname.setText(newVal.getName());
             }
         });
 
-        // Layout de gauche (formulaire)
+        /**
+         * left layout
+         * */
         vbox = new VBox(10);
         vbox.getChildren().addAll(
                 new Label("ID :"), textid,
-                new Label("Nom :"), textname,
-                btnadd, btnmod, btnsupp, btnaff
+                new Label("Name :"), textname,
+                btnadd, btnmod, btndel, btndisplay
         );
 
-        // Layout principal
+        /**
+         * main layout
+         * */
         hbox = new HBox(50);
         hbox.setStyle("-fx-padding: 10;");
         //spacer = new Region();
@@ -168,16 +195,16 @@ public class ViewDepartment {
 
 
         /**
-         * Zone principale avec filtre + table
+         * main area + filter
          * */
-        VBox tableZone = new VBox(10, filterField, affichage);
+        VBox tableZone = new VBox(10, filterField, display);
 
         hbox.getChildren().addAll(vbox,tableZone);
     }
 
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur");
+        alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
@@ -187,4 +214,27 @@ public class ViewDepartment {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
-}
+    private void showEmployeesInNewWindow(Department department) {
+        stage = new Stage();
+        stage.setTitle("Employees in Department: " + department.getName());
+
+        TableView<Employee> employeeTable = new TableView<>();
+        ObservableList<Employee> filteredEmployees = FXCollections.observableArrayList(
+                ViewPrincipalEmployee.masterData.filtered(emp -> emp.getDept().equals(department.getName()))
+        );
+
+        TableColumn<Employee, String> nameCol = new TableColumn<>("Full Name");
+        nameCol.setCellValueFactory(data -> Bindings.createStringBinding(data.getValue()::toString));
+        nameCol.setPrefWidth(200);
+
+        employeeTable.setItems(filteredEmployees);
+        employeeTable.getColumns().add(nameCol);
+
+        VBox layout = new VBox(10, new Label("Employees in " + department.getName() + ":"), employeeTable);
+        layout.setStyle("-fx-padding: 10;");
+
+        Scene scene = new Scene(layout, 300, 400);
+        stage.setScene(scene);
+        stage.show();
+}}
+
