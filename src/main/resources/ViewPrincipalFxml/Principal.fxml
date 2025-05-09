@@ -1,37 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="862.0" prefWidth="1353.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="1353.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp">
    <top>
-      <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #10143E;" BorderPane.alignment="CENTER">
          <children>
-            <HBox prefHeight="100.0" prefWidth="1295.0" spacing="10.0">
+            <HBox prefHeight="100.0" prefWidth="1215.0" spacing="10.0">
                <children>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="checkInOut" mnemonicParsing="false" onAction="#handleCheckInOut" text="Check in/out" />
+                        <Button fx:id="checkInOut" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleCheckInOut" style="-fx-background-color: transparent;" text="Check in/out" textFill="#f2e9e9">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="48.0" fitWidth="79.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/InOut.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic></Button>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="departementButton" mnemonicParsing="false" onAction="#handleDepartement" text="Departement" />
+                        <Button fx:id="departmentButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleDepartment" style="-fx-background-color: transparent;" text="Department" textFill="#f2e9e9">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="45.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/Department.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic></Button>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button fx:id="employeButton" mnemonicParsing="false" onAction="#handleEmploye" text="Employe" />
+                        <Button fx:id="employeeButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleEmployee" style="-fx-background-color: transparent;" text="Employee" textFill="#f2e9e9">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="44.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/Manager.jpeg" />
+                                 </image>
+                              </ImageView>
+                           </graphic></Button>
                      </children>
                   </HBox>
+                  <HBox prefHeight="100.0" prefWidth="384.0">
+                     <children>
+                        <ImageView fitHeight="100.0" fitWidth="366.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/Polytech.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER" prefHeight="100.0" prefWidth="136.0">
+                     <children>
+                        <Button fx:id="company" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleCompany" style="-fx-background-color: transparent;" text="Create Company" textFill="#f2e9e9">
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                           <graphic>
+                              <ImageView fitHeight="44.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../Images/Company.jpeg" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </VBox>
                </children>
             </HBox>
-            <Button id="settingsButton" fx:id="settingsButton" mnemonicParsing="false" onAction="#handleSettings" text="Settings" />
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Button id="settingsButton" fx:id="settingsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleSettings" style="-fx-background-color: transparent;" text="Settings" textFill="#f2e9e9">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="35.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/Settings.jpeg" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </VBox>
          </children>
       </HBox>
    </top>
    <left>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+      <VBox prefHeight="619.0" prefWidth="170.0" spacing="100.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="170.0">
+               <children>
+                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Add Poiting" textFill="#f2ebeb">
+                     <graphic>
+                        <ImageView fitHeight="26.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/CheckInOut.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+                  <Button fx:id="issues" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleIssues" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Issues" textFill="#eeebeb">
+                     <graphic>
+                        <ImageView fitHeight="28.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/Error.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </VBox>
+            <VBox alignment="BOTTOM_CENTER" prefHeight="320.0" prefWidth="170.0">
+               <children>
+                  <Label fx:id="timeLabel" alignment="CENTER" prefHeight="51.0" prefWidth="151.0" text="HH:MM:SS">
+                     <font>
+                        <Font name="System Bold" size="25.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
    </left>
 </BorderPane>

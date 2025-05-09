@@ -20,8 +20,8 @@ public class Employee implements Serializable {
     private String empSurname;
 
 
-    String arrivalTime;
-    String departureTime;
+    private String arrivalTime;
+    private String departureTime;
 
     private Status status;
 
@@ -75,7 +75,7 @@ public class Employee implements Serializable {
 
     @Override
     public String toString(){
-        return empID + ", " + empName + empSurname + empDept + status + arrivalTime + departureTime;
+        return empID + ", " + empName + ", " + empSurname + ", " + empDept + ", " + status + ", " + arrivalTime + ", " + departureTime;
     }
 
     @Override
@@ -85,7 +85,8 @@ public class Employee implements Serializable {
 
         Employee emp = (Employee)object;
 
-        return this.empID == emp.empID;
+        return empID.equals(emp.empID) && empName.equals(emp.empName) && empSurname.equals(emp.empSurname);
+
     }
 
     public Status getStatus() {
@@ -106,5 +107,15 @@ public class Employee implements Serializable {
 
     public void setDepartureTime(String departureTime) {
         this.departureTime = departureTime;
+    }
+
+    public void setEmployee(Employee employee) {
+        this.empID = employee.empID;
+        this.empDept = employee.empDept;
+        this.empName = employee.empName;
+        this.empSurname = employee.empSurname;
+        this.status = employee.status;
+        this.arrivalTime = employee.arrivalTime;
+        this.departureTime = employee.departureTime;
     }
 }

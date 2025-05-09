@@ -1,94 +1,121 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
-import javafx.application.Application;
-import javafx.beans.property.SimpleStringProperty;
+
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 
-import java.io.IOException;
-
 public class ViewDepartment {
     private final ObservableList<Department> departementList = FXCollections.observableArrayList();
+    private final FilteredList<Department> filteredList = new FilteredList<>(departementList, p -> true);
+
     TextField textid;
     TextField textname;
-    TableColumn<Department, Integer> idColumn;
+    TextField filterField;
+
     TableView<Department> affichage;
+    TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
+
     Button btnadd;
     Button btnmod;
     Button btnsupp;
     Button btnaff;
-    String id;
-    String name;
+
     VBox vbox;
+    VBox mainVBox;
     HBox hbox;
     Region spacer;
 
-    public void initialize(){
-        // Création des zones de texte
+    public void initialize() {
+        // Zones de texte
         textid = new TextField();
-        textid.setPromptText("entrer id ");
+        textid.setPromptText("Entrer ID");
         textname = new TextField();
-        textname.setPromptText("entrer le nom ");
+        textname.setPromptText("Entrer le nom");
 
-        // Création de la TableView
+        // Filtre
+        filterField = new TextField();
+        filterField.setPromptText("Filtrer par ID ou nom...");
+        filterField.textProperty().addListener((obs, oldVal, newVal) -> {
+            filteredList.setPredicate(dept -> {
+                if (newVal == null || newVal.isEmpty()) return true;
+                String lower = newVal.toLowerCase();
+                return String.valueOf(dept.getIdentifier()).contains(lower) ||
+                        dept.getName().toLowerCase().contains(lower);
+            });
+        });
+
+        // TableView
         affichage = new TableView<>();
         affichage.setEditable(true);
 
-        // Création des colonnes pour l'affichage
         idColumn = new TableColumn<>("ID");
         idColumn.setCellValueFactory(cellData -> cellData.getValue().deptIdentifierProperty().asObject());
 
-        nameColumn = new TableColumn<>("Nom Departement");
+        nameColumn = new TableColumn<>("Nom Département");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
 
-        affichage.getColumns().clear();
-        // Ajout des colonnes à la TableView
-        affichage.getColumns().add(idColumn);
-        affichage.getColumns().add(nameColumn);
-
-        // Lier la TableView avec les données (observable list)
-        affichage.setItems(departementList);
+        affichage.getColumns().addAll(idColumn, nameColumn);
+        affichage.setItems(filteredList);
         idColumn.setPrefWidth(100);
         nameColumn.setPrefWidth(250);
 
-        // Création des boutons
-        btnadd = new Button("Add departement");
-        btnmod = new Button("Update department");
-        btnsupp = new Button("Delete department");
-        btnaff = new Button("Show employers department");
+        // Boutons
+        btnadd = new Button("Ajouter Département");
+        btnmod = new Button("Modifier Département");
+        btnsupp = new Button("Supprimer Département");
+        btnaff = new Button("Afficher Liste");
 
-        // Action du bouton "Ajouter"
+        // Action Ajouter
         btnadd.setOnAction(e -> {
-            id = textid.getText();
-            name = textname.getText();
-            if (!id.isEmpty() && !name.isEmpty()) {
+            String idText = textid.getText();
+            String name = textname.getText();
+
+            if (!idText.isEmpty() && !name.isEmpty()) {
                 try {
-                    int deptId = Integer.parseInt(id);  // Convertir l'ID en entier
-                    departementList.add(new Department(name, deptId));  // Ajouter le département
+                    int deptId = Integer.parseInt(idText);
+                    boolean idExists = departementList.stream()
+                            .anyMatch(dept -> dept.getIdentifier() == deptId);
+                    if (idExists) {
+                        showError("Un département avec cet ID existe déjà.");
+                        return;
+                    }
+
+                    departementList.add(new Department(name, deptId));
                     textid.clear();
                     textname.clear();
                 } catch (NumberFormatException ex) {
                     showError("ID doit être un nombre valide.");
                 }
             } else {
-                showError("Tous les champs doivent être remplis");
+                showError("Tous les champs doivent être remplis.");
             }
         });
 
-        // Action du bouton "Modifier"
+        // Action Modifier
         btnmod.setOnAction(e -> {
             Department selected = affichage.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                selected.setName(textname.getText());
+                String newName = textname.getText();
+                String newIdText = textid.getText();
                 try {
-                    selected.setIdentifier(Integer.parseInt(textid.getText()));
+                    int newId = Integer.parseInt(newIdText);
+                    boolean idExists = departementList.stream()
+                            .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
+                    if (idExists) {
+                        showError("Un autre département possède déjà cet ID.");
+                        return;
+                    }
+
+                    selected.setName(newName);
+                    selected.setIdentifier(newId);
                     affichage.refresh();
                     textid.clear();
                     textname.clear();
@@ -96,11 +123,11 @@ public class ViewDepartment {
                     showError("ID doit être un nombre valide.");
                 }
             } else {
-                showError("Veuillez sélectionner un département à modifier");
+                showError("Veuillez sélectionner un département à modifier.");
             }
         });
 
-        // Action du bouton "Supprimer"
+        // Action Supprimer
         btnsupp.setOnAction(e -> {
             Department selected = affichage.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -108,42 +135,44 @@ public class ViewDepartment {
                 textid.clear();
                 textname.clear();
             } else {
-                showError("Veuillez sélectionner un département à supprimer");
+                showError("Veuillez sélectionner un département à supprimer.");
             }
         });
 
-        // Action du bouton "Afficher"
-        btnaff.setOnAction(e -> {
-            affichage.setItems(departementList);
-        });
+        // Action Afficher
+        btnaff.setOnAction(e -> affichage.setItems(filteredList));
 
-        // Sélectionner un département dans la TableView pour afficher ses données dans les champs de texte
-        affichage.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) {
-                textid.setText(String.valueOf(newValue.getIdentifier()));
-                textname.setText(newValue.getName());
+        // Sélectionner et pré-remplir les champs
+        affichage.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                textid.setText(String.valueOf(newVal.getIdentifier()));
+                textname.setText(newVal.getName());
             }
         });
 
-        // Création du layout
+        // Layout de gauche (formulaire)
         vbox = new VBox(10);
         vbox.getChildren().addAll(
-                new Label("Entrez l'id :"),
-                textid,
-                new Label("Entrez le nom :"),
-                textname,
-                btnadd,
-                btnmod,
-                btnsupp,
-                btnaff
+                new Label("ID :"), textid,
+                new Label("Nom :"), textname,
+                btnadd, btnmod, btnsupp, btnaff
         );
 
-        hbox = new HBox(10);
+        // Layout principal
+        hbox = new HBox(50);
         hbox.setStyle("-fx-padding: 10;");
-        spacer = new Region();
-        HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
+        //spacer = new Region();
+        //HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        hbox.getChildren().addAll(vbox, spacer, affichage);
+
+
+
+        /**
+         * Zone principale avec filtre + table
+         * */
+        VBox tableZone = new VBox(10, filterField, affichage);
+
+        hbox.getChildren().addAll(vbox,tableZone);
     }
 
     private void showError(String message) {
@@ -154,10 +183,8 @@ public class ViewDepartment {
         alert.showAndWait();
     }
 
-    public void showDepartmentView(Stage stage ){
-        Scene scene = new Scene(hbox, 600, 400);
-        stage.setTitle("Departement");
-        stage.setScene(scene);
-        stage.show();
+    public void showDepartmentView() {
+        initialize();
+        PrincipalUtil.setCenterHBox(hbox);
     }
 }

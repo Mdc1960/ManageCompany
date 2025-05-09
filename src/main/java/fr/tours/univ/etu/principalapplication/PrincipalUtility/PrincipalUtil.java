@@ -1,13 +1,26 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Control;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import javafx.util.Callback;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -15,18 +28,55 @@ import java.util.Objects;
 public class PrincipalUtil {
 
     /**
-     * Path to find Icon for our PointingApplication.
+     * Path to find Icon for our Principal Application.
      * */
     public static final String ICON_IMAGE_PATH = "/Images/iconPolytech.jpg";
+
+    /**
+     * Path to find Icon for our Principal Application.
+     * */
+    public static final String ICON_IMAGE_PATHS = "/Images/Polytech.png";
+
+    /**
+     * Path to find Icon for our add button.
+     * */
+    public static final String ADD_IMAGE_PATHS = "/Images/Add.jpeg";
+
+    /**
+     * Path to find Icon for our close button.
+     * */
+    public static final String CLOSE_IMAGE_PATHS = "/Images/Close.jpeg";
+
 
     public static final String SETTING = "Settings";
     public static final String EMPLOYEE = "Employee";
     public static final String DEPARTMENT = "Department";
     public static final String CHECK_IN_OUT = "CheckInOut";
+    public static final String COMPANY = "Company";
+    public static final String ISSUES = "Issues";
+    public static final String MANUAL_ADD_POINTING = "AddPointing";
+
+    public static final int ZERO = 0;
+    public static final int ONE = 1;
+    public static final int TWO = 2;
+
+    public static final String DI_DEPARTMENT = "DI";
+    public static final String DMS_DEPARTMENT = "DMS";
+    public static final String DAE_DEPARTMENT = "DAE";
+
+    public static final String CLOSE_POINTING = "Close Button";
+    public static final String ADD_POINTING = "Add Button";
+
+    public static Stage detailStage;
 
 
     private static BorderPane borderPane;
     private static ViewPrincipalApp viewPrincipalApp;
+
+    private static AnchorPane anchorPane;
+
+    private static AnchorPane detailAnchorPane;
+    private static EmployeeDetailController employeeDetailController;
 
     public static void initPrincipalView(ControllerPrincipal controllerPrincipal) {
         try{
@@ -38,6 +88,8 @@ public class PrincipalUtil {
             viewPrincipalApp.setControllerPrincipal(controllerPrincipal);
 
             controllerPrincipal.setViewPrincipal(viewPrincipalApp);
+
+            viewPrincipalApp.showLogin();
 
         }catch(IOException e){
             e.printStackTrace();
@@ -52,6 +104,86 @@ public class PrincipalUtil {
 
         stage.show();
 
+    }
+
+    public static void initConnexionPrincipalView() {
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
+            anchorPane = (AnchorPane) loader.load();
+
+
+            borderPane.setCenter(anchorPane);
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void initEmployeeDetailView() {
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/EmployeeDetail.fxml"));
+            detailAnchorPane = (AnchorPane) loader.load();
+
+            employeeDetailController = loader.getController();
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void showEmployeeDetailView(Stage stage){
+        detailStage = stage;
+        Scene scene = new Scene(detailAnchorPane);
+        detailStage.setScene(scene);
+        detailStage.setTitle("Employee Detail");
+        detailStage.initStyle(StageStyle.UNDECORATED);
+        detailStage.show();
+    }
+
+    public static void fillTextsField(Employee employee) {
+        employeeDetailController.fillTextsFieldAndLabels(employee);
+    }
+
+    public static void closeDetail() {
+        detailStage.close();
+    }
+
+    public static void setCenterBorderPane(BorderPane centerBorderPane){
+        borderPane.setCenter(centerBorderPane);
+    }
+
+    public static void setCenterHBox(HBox hBox){
+        borderPane.setCenter(hBox);
+    }
+
+    public static void setCenterVBox(VBox vbox) {
+        borderPane.setCenter(vbox);
+    }
+
+    public static void wrappingTableViewColumn(TableColumn<ModelIssue,String> tableColumn){
+        tableColumn.setCellFactory(new Callback<TableColumn<ModelIssue, String>, TableCell<ModelIssue, String>>() {
+            @Override
+            public TableCell<ModelIssue, String> call(TableColumn<ModelIssue, String> param) {
+
+                return new TableCell<ModelIssue, String>() {
+                    @Override
+                    protected void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        Text text = new Text();
+
+                        text.wrappingWidthProperty().bind(param.widthProperty().subtract(5));
+                        text.setText(item);
+                        setVisible(true);
+                        setGraphic(text);
+                        setPrefHeight(Control.USE_COMPUTED_SIZE);
+
+                    }
+                };
+
+            };
+        });
     }
 
 
@@ -69,4 +201,7 @@ public class PrincipalUtil {
             }
         });
     }
+
+
+
 }

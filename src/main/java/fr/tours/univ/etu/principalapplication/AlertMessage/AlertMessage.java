@@ -2,6 +2,9 @@ package fr.tours.univ.etu.principalapplication.AlertMessage;
 
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+
+import java.util.Optional;
 
 /**
  * Representing a visual <i>alert</i> message. (i.e : Warning alert).
@@ -10,6 +13,8 @@ import javafx.scene.control.Alert;
  * @version 1.0
  * */
 public class AlertMessage {
+
+    public static Optional<ButtonType> option;
 
     /**
      * Method used to display an alert message.
@@ -28,7 +33,7 @@ public class AlertMessage {
 
         alert.getDialogPane().setStyle("-fx-background-color: #EE99");
 
-        alert.showAndWait();
+        option = alert.showAndWait();
     }
 
     public static void showAlert(String title, String message) {

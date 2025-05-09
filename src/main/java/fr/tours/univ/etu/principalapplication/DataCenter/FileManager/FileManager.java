@@ -123,4 +123,28 @@ public class FileManager implements DataInterface {
 
         return listData;
     }
+
+    /**
+     * Delete all contents inside a file.
+     * */
+    public static void clearFile(String path){
+        File file = new File(path);
+
+        if (file.exists()){
+
+            try(FileWriter fw = new FileWriter(file, false);
+                BufferedWriter bw = new BufferedWriter(fw)) {
+
+                bw.write("");
+                bw.newLine();
+                bw.flush();
+
+            } catch (IOException e) {
+                System.err.println("Error while writing file :" + path + " : " + e.getMessage());
+            }
+
+        }else{
+            System.err.println("File not found !!!");
+        }
+    }
 }

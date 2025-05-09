@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class ConnexionView implements Initializable {
@@ -22,9 +23,9 @@ public class ConnexionView implements Initializable {
 
     @FXML
     void handleValidationConnexion() {
-        String password ="password";
-        String identifiant="identifiant";
-        if(passwordController.getText()==password && identifiantController.getText()==identifiant){
+        String password ="admin";
+        String identifiant="admin";
+        if(Objects.equals(passwordController.getText(), password) && Objects.equals(identifiantController.getText(), identifiant)){
             System.out.println("Connexion OK");
 
 
