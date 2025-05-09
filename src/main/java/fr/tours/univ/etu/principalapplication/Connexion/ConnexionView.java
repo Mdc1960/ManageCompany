@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
@@ -16,7 +17,7 @@ public class ConnexionView implements Initializable {
     private TextField identifiantController;
 
     @FXML
-    private TextField passwordController;
+    private PasswordField passwordController;
 
     @FXML
     private Button validateButton;
