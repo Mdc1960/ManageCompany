@@ -49,7 +49,9 @@ public class Department {
         }
     }
 
-    // Méthodes pour convertir les attributs
+    /**
+     * methods for converting attributes
+     * */
     public IntegerProperty deptIdentifierProperty() {
         return new SimpleIntegerProperty(DeptIdentifier);
     }
