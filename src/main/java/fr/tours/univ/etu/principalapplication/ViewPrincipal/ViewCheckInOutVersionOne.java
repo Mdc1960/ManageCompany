@@ -1,7 +1,9 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
@@ -16,6 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Callback;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 public class ViewCheckInOutVersionOne {
@@ -40,9 +43,6 @@ public class ViewCheckInOutVersionOne {
     private Button reset;
     private Button cancel;
 
-    private static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
-
-    private static final CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
 
     public void initialize(){
         initContents();
@@ -71,17 +71,10 @@ public class ViewCheckInOutVersionOne {
     }
 
     private void initialValueInTableView(){
-        checkInOutFirstModel.setEmployeeId(UUID.randomUUID());
-        checkInOutFirstModel.setEmployeeFullName("A B");
-        checkInOutFirstModel.setDayPointing("10-05-2025");
-        checkInOutFirstModel.setCheckIn("03:15");
-        checkInOutFirstModel.setCheckOut("-");
-
-        if (!checkInOutObservableList.contains(checkInOutFirstModel)){
-            checkInOutObservableList.add(checkInOutFirstModel);
-        }
-        tableView.setItems(checkInOutObservableList);
+        tableView.setItems(ControllerPrincipal.checkInOutObservableList);
     }
+
+
 
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
         this.controllerPrincipal = controllerPrincipal;
@@ -212,6 +205,8 @@ public class ViewCheckInOutVersionOne {
     public void showCheckInOut(){
         PrincipalUtil.setCenterVBox(vbox);
     }
+
+
 
 
 }

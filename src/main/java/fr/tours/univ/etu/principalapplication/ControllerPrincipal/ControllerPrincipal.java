@@ -7,6 +7,7 @@ import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
@@ -20,6 +21,7 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 /**
  * ControllerPrincipal class representing a <i>Mediator</i> between <i>View</i><br>
@@ -137,6 +139,7 @@ public class ControllerPrincipal {
         viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
         viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.setControllerPrincipal(this);
+        initValueForCheckInOutTableView();
         viewCheckInOutVersionOne.showCheckInOut();
     }
 
@@ -233,10 +236,75 @@ public class ControllerPrincipal {
     }
 
     /*-----------------------CHECK IN OUT---------------------------*/
-    ViewCheckInOutVersionOne viewCheckInOutVersionOne;
+    private static ViewCheckInOutVersionOne viewCheckInOutVersionOne;
     private String checkInOutRequest;
+
+    public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
+
+    private static final CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+    private static final UUID uuidForInOutModel = UUID.randomUUID();
+
+    public void initValueForCheckInOutTableView(){
+        checkInOutFirstModel.setEmployeeId(uuidForInOutModel);
+        checkInOutFirstModel.setEmployeeFullName("A B");
+        checkInOutFirstModel.setDayPointing("10-05-2025");
+        checkInOutFirstModel.setCheckIn("03:15");
+        checkInOutFirstModel.setCheckOut("-");
+
+        if (!ControllerPrincipal.checkInOutObservableList.contains(checkInOutFirstModel)){
+            ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
+        }
+    }
+
     private void setCheckInOutRequest(String checkInOutRequest) {
         this.checkInOutRequest = checkInOutRequest;
+    }
+
+    public static void fillCheckInOutTableView(ArrayList<String> list){
+
+        int counter = 0;
+
+        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(0)));
+
+        if (employee != null) {
+            CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
+            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(0)));
+            modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
+            modelCheckInOut.setDayPointing(list.get(1));
+            counter = countModelInCheckInOutObservableList(modelCheckInOut);
+            if ((counter % 2) == 0){
+                modelCheckInOut.setCheckIn(list.get(2));
+                modelCheckInOut.setCheckOut("-");
+            }else{
+                modelCheckInOut.setCheckIn("-");
+                modelCheckInOut.setCheckOut(list.get(2));
+            }
+            checkInOutObservableList.add(modelCheckInOut);
+            System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
+        }
+    }
+
+    private static int countModelInCheckInOutObservableList(CheckInOutFirstModel modelCheckInOut){
+        int counter = 0;
+        for (CheckInOutFirstModel model : checkInOutObservableList) {
+            if (model.getEmployeeId().equals(modelCheckInOut.getEmployeeId())) {
+                counter++;
+            }
+        }
+        return counter;
+    }
+
+
+    private static Employee findEmployeeByUUID(UUID uuid){
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        if (listEmployee != null && !listEmployee.isEmpty()){
+            for (Employee employee : listEmployee){
+                if (employee.getID().equals(uuid)){
+                    return employee;
+                }
+            }
+        }
+        return null;
     }
 
     public void takeCheckInOutRequest(String checkInOutRequest) {

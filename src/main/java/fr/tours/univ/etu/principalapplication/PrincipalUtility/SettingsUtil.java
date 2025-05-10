@@ -72,7 +72,10 @@ public class SettingsUtil {
         for (String s : strings){
             if (s.contains("{")){
                 s = s.replace("{","");
-                currentList.add(s);
+                if (!s.equals("IN/OUT")){
+                    currentList.add(s);
+                }
+
             }
             if (s.contains("}")){
                 s = s.replace("}","");
