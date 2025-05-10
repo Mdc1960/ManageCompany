@@ -3,11 +3,9 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -17,6 +15,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.Callback;
+
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -52,6 +51,7 @@ public class ViewCheckInOutVersionOne {
         initTableViewAndTableColumns();
         fillVBox();
         initialValueInTableView();
+        loadCheckInOut();
     }
 
     private void initContents(){
@@ -104,7 +104,7 @@ public class ViewCheckInOutVersionOne {
     private void initButtons(){
         export = new Button("Export");
         reset = new Button("Reset");
-        cancel = new Button("Cancel");
+        cancel = new Button("Import");
     }
 
     private void setOnActionButtons(){
@@ -115,7 +115,7 @@ public class ViewCheckInOutVersionOne {
             controllerPrincipal.takeCheckInOutRequest("Reset");
         });
         cancel.setOnAction(e -> {
-            controllerPrincipal.takeCheckInOutRequest("Cancel");
+            controllerPrincipal.takeCheckInOutRequest("Import");
         });
     }
 
@@ -206,7 +206,21 @@ public class ViewCheckInOutVersionOne {
         PrincipalUtil.setCenterVBox(vbox);
     }
 
+    private void loadCheckInOut(){
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+
+        if (list != null && !list.isEmpty()) {
+            for (CheckInOutFirstModel checkInOutFirstModel : list) {
+                System.out.println("CHECK !=! " + checkInOutFirstModel);
+                ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
+            }
+        }
+        tableView.setItems(ControllerPrincipal.checkInOutObservableList);
+
+    }
 
 
-
+    public ObservableList<CheckInOutFirstModel> getTableViewItems() {
+        return tableView.getItems();
+    }
 }

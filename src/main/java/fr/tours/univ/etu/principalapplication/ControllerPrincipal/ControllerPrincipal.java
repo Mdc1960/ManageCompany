@@ -139,7 +139,7 @@ public class ControllerPrincipal {
         viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
         viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.setControllerPrincipal(this);
-        initValueForCheckInOutTableView();
+        //initValueForCheckInOutTableView();
         viewCheckInOutVersionOne.showCheckInOut();
     }
 
@@ -314,18 +314,31 @@ public class ControllerPrincipal {
 
     private void manageCheckInOutRequest(){
         switch(checkInOutRequest){
-            case "Export":
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
                 System.out.println("Export");
                 break;
-            case "Reset":
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
                 System.out.println("Reset");
                 break;
-            case "Cancel":
-                System.out.println("Cancel");
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
+                System.out.println("Import");
                 break;
             default:
                 break;
         }
+    }
+
+    public void saveCheckInOut(String path){
+
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(path);
+        ArrayList<CheckInOutFirstModel> listToSerialize = new ArrayList<>(viewCheckInOutVersionOne.getTableViewItems());
+
+        if (list != null && !list.isEmpty()){
+            listToSerialize.addAll(list);
+        }
+
+        DataUtil.serialize(listToSerialize, path);
+
     }
 
     /*-----------------------CHECK IN OUT---------------------------*/

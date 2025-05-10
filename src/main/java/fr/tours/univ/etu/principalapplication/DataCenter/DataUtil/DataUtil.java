@@ -51,13 +51,16 @@ public class DataUtil {
     /**
      * Path to the check In/Out serialized file.
      * */
-    public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "checkInOut.ser";
+    public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "checkInOut.ser";
 
 
     /**
      * Path to the new employee issues serialized file.
      * */
     public static final String NEW_EMPLOYEE_ISSUES = "CompanyData" + File.separator + "IssuesData" + File.separator + "newEmployeeIssues.ser";
+
+
+
 
 
     /**

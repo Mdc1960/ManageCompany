@@ -57,6 +57,10 @@ public class PrincipalUtil {
     public static final String ISSUES = "Issues";
     public static final String MANUAL_ADD_POINTING = "AddPointing";
 
+    public static final String FIRST_VERSION_CHECK_IN_OUT_EXPORT = "Export";
+    public static final String FIRST_VERSION_CHECK_IN_OUT_RESET = "Reset";
+    public static final String FIRST_VERSION_CHECK_IN_OUT_IMPORT = "Import";
+
     public static final int ZERO = 0;
     public static final int ONE = 1;
     public static final int TWO = 2;
