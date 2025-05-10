@@ -51,7 +51,8 @@ public class PrincipalUtil {
     public static final String SETTING = "Settings";
     public static final String EMPLOYEE = "Employee";
     public static final String DEPARTMENT = "Department";
-    public static final String CHECK_IN_OUT = "CheckInOut";
+    public static final String FIRST_VERSION_CHECK_IN_OUT = "CheckInOut First Version";
+    public static final String SECOND_VERSION_CHECK_IN_OUT = "CheckInOut Second Version";
     public static final String COMPANY = "Company";
     public static final String ISSUES = "Issues";
     public static final String MANUAL_ADD_POINTING = "AddPointing";

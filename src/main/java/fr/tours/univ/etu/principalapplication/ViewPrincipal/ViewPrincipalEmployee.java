@@ -76,6 +76,9 @@ public class ViewPrincipalEmployee {
 
     Stage primaryStage;
 
+    private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
+    private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");
+
     public void initialize(){
 
         initContents();
@@ -102,14 +105,13 @@ public class ViewPrincipalEmployee {
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
-        //arrivalField.setPromptText("Ex: 08:00");
-        //departureField.setPromptText("Ex: 17:00");
 
-        masterData.add(new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00"));
-        masterData.add(new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00"));
+        if (!masterData.contains(firstEmp) && !masterData.contains(secondEmp)){
+            masterData.add(firstEmp);
+            masterData.add(secondEmp);
 
-        tableView.getItems().addAll(masterData);
-
+        }
+        tableView.setItems(masterData);
 
     }
 

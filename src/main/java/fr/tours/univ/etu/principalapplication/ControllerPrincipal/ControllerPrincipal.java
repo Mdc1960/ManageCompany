@@ -13,10 +13,7 @@ import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewAddPointing;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
@@ -95,10 +92,18 @@ public class ControllerPrincipal {
                 answerSettingsRequest();
                 System.out.println("Principal Settings");
                 break;
-            case PrincipalUtil.CHECK_IN_OUT:
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT:
+                answerFirstVersionCheckInOut();
+                System.out.println("Principal CheckInOut First Version");
+                break;
+            case PrincipalUtil.SECOND_VERSION_CHECK_IN_OUT:
+                answerSecondVersionCheckInOut();
+                System.out.println("Principal CheckInOut Second Version");
+                break;
+            /*case PrincipalUtil.CHECK_IN_OUT:
                 answerCheckInOutRequest();
                 System.out.println("Principal CheckInOut");
-                break;
+                break;*/
             case PrincipalUtil.DEPARTMENT:
                 answerDepartmentRequest();
                 System.out.println("Principal Department");
@@ -122,6 +127,25 @@ public class ControllerPrincipal {
             default:
                 break;
         }
+    }
+
+    /**
+     * Method called when user click on <i>Check in/out</i> button<br>
+     * and the <i>First Version</i> menu item in order to answer a related action.
+     * */
+    private void answerFirstVersionCheckInOut(){
+        viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
+        viewCheckInOutVersionOne.initialize();
+        viewCheckInOutVersionOne.setControllerPrincipal(this);
+        viewCheckInOutVersionOne.showCheckInOut();
+    }
+
+    /**
+     * Method called when user click on <i>Check in/out</i> button<br>
+     * and the <i>Second Version</i> menu item in order to answer a related action.
+     * */
+    private void answerSecondVersionCheckInOut(){
+
     }
 
     /**
@@ -160,13 +184,6 @@ public class ControllerPrincipal {
         initAndShowSettingsView();
     }
 
-    /**
-     * Method called when user click on <i>Check in/out</i> button<br>
-     * in order to answer a related action.
-     * */
-    private void answerCheckInOutRequest(){
-
-    }
 
     /**
      * Method called when user click on <i>Department</i> button<br>
@@ -214,6 +231,37 @@ public class ControllerPrincipal {
         PrincipalUtil.initPrincipalView(this);
         PrincipalUtil.showPrincipalView(primaryStage);
     }
+
+    /*-----------------------CHECK IN OUT---------------------------*/
+    ViewCheckInOutVersionOne viewCheckInOutVersionOne;
+    private String checkInOutRequest;
+    private void setCheckInOutRequest(String checkInOutRequest) {
+        this.checkInOutRequest = checkInOutRequest;
+    }
+
+    public void takeCheckInOutRequest(String checkInOutRequest) {
+        setCheckInOutRequest(checkInOutRequest);
+        manageCheckInOutRequest();
+    }
+
+    private void manageCheckInOutRequest(){
+        switch(checkInOutRequest){
+            case "Export":
+                System.out.println("Export");
+                break;
+            case "Reset":
+                System.out.println("Reset");
+                break;
+            case "Cancel":
+                System.out.println("Cancel");
+                break;
+            default:
+                break;
+        }
+    }
+
+    /*-----------------------CHECK IN OUT---------------------------*/
+
 
     /*-----------------------EMPLOYEE---------------------------*/
 
