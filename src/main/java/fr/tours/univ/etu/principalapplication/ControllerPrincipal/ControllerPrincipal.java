@@ -102,10 +102,6 @@ public class ControllerPrincipal {
                 answerSecondVersionCheckInOut();
                 System.out.println("Principal CheckInOut Second Version");
                 break;
-            /*case PrincipalUtil.CHECK_IN_OUT:
-                answerCheckInOutRequest();
-                System.out.println("Principal CheckInOut");
-                break;*/
             case PrincipalUtil.DEPARTMENT:
                 answerDepartmentRequest();
                 System.out.println("Principal Department");
@@ -240,21 +236,9 @@ public class ControllerPrincipal {
     private String checkInOutRequest;
 
     public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
+    public static final ObservableList<CheckInOutFirstModel> filterCheckInOutObservableList = FXCollections.observableArrayList();
 
-    private static final CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
-    private static final UUID uuidForInOutModel = UUID.randomUUID();
 
-    public void initValueForCheckInOutTableView(){
-        checkInOutFirstModel.setEmployeeId(uuidForInOutModel);
-        checkInOutFirstModel.setEmployeeFullName("A B");
-        checkInOutFirstModel.setDayPointing("10-05-2025");
-        checkInOutFirstModel.setCheckIn("03:15");
-        checkInOutFirstModel.setCheckOut("-");
-
-        if (!ControllerPrincipal.checkInOutObservableList.contains(checkInOutFirstModel)){
-            ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
-        }
-    }
 
     private void setCheckInOutRequest(String checkInOutRequest) {
         this.checkInOutRequest = checkInOutRequest;
@@ -280,6 +264,7 @@ public class ControllerPrincipal {
                 modelCheckInOut.setCheckOut(list.get(2));
             }
             checkInOutObservableList.add(modelCheckInOut);
+            filterCheckInOutObservableList.add(modelCheckInOut);
             System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
         }
     }
@@ -330,12 +315,7 @@ public class ControllerPrincipal {
 
     public void saveCheckInOut(String path){
 
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(path);
-        ArrayList<CheckInOutFirstModel> listToSerialize = new ArrayList<>(viewCheckInOutVersionOne.getTableViewItems());
-
-        if (list != null && !list.isEmpty()){
-            listToSerialize.addAll(list);
-        }
+        ArrayList<CheckInOutFirstModel> listToSerialize = new ArrayList<>(checkInOutObservableList);
 
         DataUtil.serialize(listToSerialize, path);
 
@@ -954,7 +934,7 @@ public class ControllerPrincipal {
         }
 
         loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
-        //modelIssueObservableList.add(modelIssue);
+
     }
 
     private void loadIssues(String path){

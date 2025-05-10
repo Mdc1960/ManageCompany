@@ -54,8 +54,7 @@ public class ViewPrincipalEmployee {
 
     GridPane grid;
     ComboBox<Status> statusBox;
-    //TextField arrivalField;
-    //TextField departureField;
+
 
     /** Boutons **/
     Button addButton;
@@ -334,7 +333,11 @@ public class ViewPrincipalEmployee {
         afficherButton.setOnAction(e ->{
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
-                showPointageWindow();
+                ViewCheckInOutVersionOne view = new ViewCheckInOutVersionOne();
+                view.initializeFilterByEmployeeUUID();
+                view.filteredByEmployeeUUID(selected.getID());
+
+                //showPointageWindow();
                 tableView.getSelectionModel().clearSelection();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Pointing Issue",null,"You have to select an employee first !!!");
@@ -403,13 +406,17 @@ public class ViewPrincipalEmployee {
                     AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this employee ?");
 
                     if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-
+                        String[] arrivalTime = selected.getArrivalTime().split(":");
+                        String[] departureTime = selected.getDepartureTime().split(":");
                         nameField.setText(selected.getName());
                         surnameField.setText(selected.getSurname());
                         deptBox.setValue(selected.getDept());
                         statusBox.setValue(selected.getStatus());
-                        //arrivalField.setText(selected.getArrivalTime());
-                        //departureField.setText(selected.getDepartureTime());
+
+                        arrivalColHour.getValueFactory().setValue(Integer.parseInt(arrivalTime[0]));
+                        arrivalColMinute.getValueFactory().setValue(Integer.parseInt(arrivalTime[1]));
+                        departureColHour.getValueFactory().setValue(Integer.parseInt(departureTime[0]));
+                        departureColMinute.getValueFactory().setValue(Integer.parseInt(departureTime[1]));
 
                         tableView.refresh();
                         setDisableTableView(true);
@@ -429,6 +436,7 @@ public class ViewPrincipalEmployee {
                             System.out.println("Same Value");
                            // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
                         }else{
+
 
                             String deteleString = "Delete " + "; " + selected.getID() + " : " + selected.getName() + " " + selected.getSurname();
 
@@ -458,12 +466,16 @@ public class ViewPrincipalEmployee {
     }
 
     private void fillEmployee(Employee employee){
+
+        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
+
         employee.setName(nameField.getText());
         employee.setSurname(surnameField.getText());
         employee.setDept(deptBox.getValue());
         employee.setStatus(statusBox.getValue());
-        //employee.setArrivalTime(arrivalField.getText());
-        //employee.setDepartureTime(departureField.getText());
+        employee.setArrivalTime(arrivalTime);
+        employee.setDepartureTime(departureTime);
     }
 
     private void saveUpdate(Employee employee){
@@ -485,25 +497,31 @@ public class ViewPrincipalEmployee {
     }
 
     private boolean sameValueWithTextFields(Employee employee){
+
+        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
+
         return  employee.getName().equals(nameField.getText()) &&
                 employee.getSurname().equals(surnameField.getText()) &&
                 employee.getDept().equals(deptBox.getValue()) &&
-                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue()));
-                //employee.getArrivalTime().equals(arrivalField.getText()) &&
-                //employee.getDepartureTime().equals(departureField.getText());
+                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue())) &&
+                employee.getArrivalTime().equals(arrivalTime) &&
+                employee.getDepartureTime().equals(departureTime);
     }
 
     public void handleAddButtonAction(){
         /** Actions des boutons **/
         addButton.setOnAction(e -> {
             if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
-                String arrivalTime = String.format("%02d",arrivalColHour.getValue())  + ":" + String.format("%02d",arrivalColMinute.getValue());
-                String departureTime = String.format("%02d",departureColHour.getValue()) + ":" + String.format("%02d", departureColMinute.getValue());
+                String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+                String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
                 Employee newEmp = new Employee(
                         deptBox.getValue() != null ? deptBox.getValue() : "",
                         nameField.getText(),
                         surnameField.getText(),
-                        statusBox.getValue(),arrivalTime,departureTime
+                        statusBox.getValue(),
+                        arrivalTime,
+                        departureTime
 
                 );
                 masterData.add(newEmp);

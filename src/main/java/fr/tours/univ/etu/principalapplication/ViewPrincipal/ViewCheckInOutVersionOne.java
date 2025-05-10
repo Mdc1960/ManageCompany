@@ -3,17 +3,21 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.util.Callback;
 
 
@@ -38,9 +42,11 @@ public class ViewCheckInOutVersionOne {
     private TableColumn<CheckInOutFirstModel, String> checkIn;
     private TableColumn<CheckInOutFirstModel, String> checkOut;
 
-    private Button export;
-    private Button reset;
-    private Button cancel;
+    private Button exportButton;
+    private Button resetButton;
+    private Button importButton;
+
+    private static final Stage stage = new Stage();
 
 
     public void initialize(){
@@ -93,28 +99,28 @@ public class ViewCheckInOutVersionOne {
 
     private void fillHBoxButtons(){
         hBoxButtons.getChildren().addAll(
-                export,
-                reset,
-                cancel
+                exportButton,
+                resetButton,
+                importButton
         );
         hBoxButtons.setAlignment(Pos.CENTER);
         hBoxButtons.setSpacing(200);
     }
 
     private void initButtons(){
-        export = new Button("Export");
-        reset = new Button("Reset");
-        cancel = new Button("Import");
+        exportButton = new Button("Export");
+        resetButton = new Button("Reset");
+        importButton = new Button("Import");
     }
 
     private void setOnActionButtons(){
-        export.setOnAction(e -> {
+        exportButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Export");
         });
-        reset.setOnAction(e -> {
+        resetButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Reset");
         });
-        cancel.setOnAction(e -> {
+        importButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Import");
         });
     }
@@ -210,6 +216,7 @@ public class ViewCheckInOutVersionOne {
         ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (list != null && !list.isEmpty()) {
+            ControllerPrincipal.checkInOutObservableList.clear();
             for (CheckInOutFirstModel checkInOutFirstModel : list) {
                 System.out.println("CHECK !=! " + checkInOutFirstModel);
                 ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
@@ -219,8 +226,58 @@ public class ViewCheckInOutVersionOne {
 
     }
 
+    public void filteredByEmployeeUUID(UUID uuid){
+        ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
+        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
-    public ObservableList<CheckInOutFirstModel> getTableViewItems() {
-        return tableView.getItems();
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
+                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
+                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
+                    System.out.println("OK !");
+                    observableList.add(checkInOutFirstModel);
+                }
+            }
+        }
+
+        if (!ControllerPrincipal.filterCheckInOutObservableList.isEmpty()){
+            for (CheckInOutFirstModel checkInOutFirstModel : ControllerPrincipal.filterCheckInOutObservableList) {
+                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
+                    System.out.println("OK !");
+                    observableList.add(checkInOutFirstModel);
+                }
+            }
+        }
+
+        tableView.setItems(observableList);
+
+        showFilterByEmployeeUUIDView();
     }
+
+    public void initializeFilterByEmployeeUUID(){
+        initContents();
+        fillHBoxTitle();
+        fillHBoxButtons();
+        fillHBoxTableView();
+        initTableViewAndTableColumns();
+        fillVBox();
+        initialValueInTableView();
+        setVisibleAllContentExceptTableView(false);
+    }
+
+    private void showFilterByEmployeeUUIDView() {
+        Scene scene = new Scene(vbox);
+        stage.setScene(scene);
+        stage.setTitle("Filter Check In Out By Employee UUID");
+        stage.show();
+    }
+
+    private void setVisibleAllContentExceptTableView(boolean boll) {
+        titleLabel.setVisible(boll);
+        exportButton.setVisible(boll);
+        resetButton.setVisible(boll);
+        importButton.setVisible(boll);
+    }
+
+
 }

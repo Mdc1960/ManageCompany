@@ -191,6 +191,10 @@ public class PrincipalUtil {
         });
     }
 
+    public static String changeIntegersToHourMinute(int hour, int minute){
+        return String.format("%02d",hour)  + ":" + String.format("%02d",minute);
+    }
+
 
     /**
      * Add an icon on a stage.
