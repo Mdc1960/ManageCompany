@@ -15,6 +15,7 @@ import javafx.beans.value.ObservableValueBase;
 import javafx.collections.*;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.*;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -176,20 +177,43 @@ public class ViewPrincipalEmployee {
 
         grid = new GridPane();
         statusBox = new ComboBox<>();
-        //arrivalField = new TextField();
-        //departureField = new TextField();
 
-        addButton = new Button("Add Employee");
-        deleteButton = new Button("Delete Employee");
-        updateButton = new Button("Update Employee");
-        afficherButton = new Button("Show Pointing");
-        employeeDetail = new Button("Employee Detail");
 
-        addButton.setPrefWidth(120);
-        deleteButton.setPrefWidth(120);
-        updateButton.setPrefWidth(120);
-        afficherButton.setPrefWidth(120);
-        employeeDetail.setPrefWidth(120);
+        addButton = new Button("Add Employee",PrincipalUtil.getImageView(PrincipalUtil.PLUS_IMAGE_PATHS));
+        deleteButton = new Button("Delete Employee",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
+        updateButton = new Button("Update Employee",PrincipalUtil.getImageView(PrincipalUtil.UPDATE_IMAGE_PATHS));
+        afficherButton = new Button("Show Pointing",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
+        employeeDetail = new Button("Employee Detail",PrincipalUtil.getImageView(PrincipalUtil.DETAIL_IMAGE_PATHS));
+
+        addButton.setPrefWidth(140);
+        deleteButton.setPrefWidth(140);
+        updateButton.setPrefWidth(140);
+        afficherButton.setPrefWidth(140);
+        employeeDetail.setPrefWidth(140);
+
+        addButton.setPrefHeight(30);
+        deleteButton.setPrefHeight(30);
+        updateButton.setPrefHeight(30);
+        afficherButton.setPrefHeight(30);
+        employeeDetail.setPrefHeight(30);
+
+        addButton.setCursor(Cursor.HAND);
+        deleteButton.setCursor(Cursor.HAND);
+        updateButton.setCursor(Cursor.HAND);
+        afficherButton.setCursor(Cursor.HAND);
+        employeeDetail.setCursor(Cursor.HAND);
+
+        addButton.setContentDisplay(ContentDisplay.LEFT);
+        deleteButton.setContentDisplay(ContentDisplay.LEFT);
+        updateButton.setContentDisplay(ContentDisplay.LEFT);
+        afficherButton.setContentDisplay(ContentDisplay.LEFT);
+        employeeDetail.setContentDisplay(ContentDisplay.LEFT);
+
+        addButton.setAlignment(Pos.CENTER_LEFT);
+        deleteButton.setAlignment(Pos.CENTER_LEFT);
+        updateButton.setAlignment(Pos.CENTER_LEFT);
+        afficherButton.setAlignment(Pos.CENTER_LEFT);
+        employeeDetail.setAlignment(Pos.CENTER_LEFT);
 
     }
 

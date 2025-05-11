@@ -13,6 +13,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -50,6 +51,49 @@ public class PrincipalUtil {
     public static final String CLOSE_IMAGE_PATHS = "/Images/Close.jpeg";
 
     /**
+     * Path to find Icon for our export button.
+     * */
+    public static final String EXPORT_IMAGE_PATHS = "/Images/export.png";
+
+    /**
+     * Path to find Icon for our import button.
+     * */
+    public static final String IMPORT_IMAGE_PATHS = "/Images/import.png";
+
+    /**
+     * Path to find Icon for our reset button.
+     * */
+    public static final String RESET_IMAGE_PATHS = "/Images/reset.png";
+
+    /**
+     * Path to find Icon for our add button.
+     * */
+    public static final String PLUS_IMAGE_PATHS = "/Images/plus.png";
+
+    /**
+     * Path to find Icon for our delete button.
+     * */
+    public static final String DELETE_IMAGE_PATHS = "/Images/delete.png";
+
+    /**
+     * Path to find Icon for our update button.
+     * */
+    public static final String UPDATE_IMAGE_PATHS = "/Images/update.png";
+
+
+    /**
+     * Path to find Icon for our show pointing button.
+     * */
+    public static final String SHOW_IMAGE_PATHS = "/Images/show.png";
+
+    /**
+     * Path to find Icon for our employee detail button.
+     * */
+    public static final String DETAIL_IMAGE_PATHS = "/Images/info.png";
+
+
+
+    /**
      * Formating the date with the pattern <code>dd-MM-yyyy</code> in <code>Locale.ENGLISH</code>.<br>
      * This format is uses when we send Employee pointing to Principal Application.
      * */
@@ -80,6 +124,9 @@ public class PrincipalUtil {
 
     public static final String CLOSE_POINTING = "Close Button";
     public static final String ADD_POINTING = "Add Button";
+
+    private static final int buttonImageWidth = 25;
+    private static final int buttonImageHeight = 20;
 
     public static Stage detailStage;
 
@@ -202,6 +249,20 @@ public class PrincipalUtil {
 
     public static String changeIntegersToHourMinute(int hour, int minute){
         return String.format("%02d",hour)  + ":" + String.format("%02d",minute);
+    }
+
+
+    public static ImageView getImageView(String path){
+        ImageView imageView = null;
+        try{
+            imageView = new ImageView(new Image(Objects.requireNonNull(PrincipalUtil.class.getResourceAsStream(path))));
+            imageView.setFitHeight(buttonImageHeight);
+            imageView.setFitWidth(buttonImageWidth);
+
+        }catch (NullPointerException e){
+            System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
+        }
+        return imageView;
     }
 
 

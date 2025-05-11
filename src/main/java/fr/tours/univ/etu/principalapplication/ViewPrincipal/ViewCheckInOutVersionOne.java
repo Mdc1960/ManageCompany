@@ -9,11 +9,9 @@ import javafx.beans.value.ObservableValueBase;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -107,9 +105,23 @@ public class ViewCheckInOutVersionOne {
     }
 
     private void initButtons(){
-        exportButton = new Button("Export");
-        resetButton = new Button("Reset");
-        importButton = new Button("Import");
+
+        exportButton = new Button("Export",PrincipalUtil.getImageView(PrincipalUtil.EXPORT_IMAGE_PATHS));
+        resetButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
+        importButton = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
+
+
+        exportButton.setCursor(Cursor.HAND);
+        resetButton.setCursor(Cursor.HAND);
+        importButton.setCursor(Cursor.HAND);
+
+        exportButton.setContentDisplay(ContentDisplay.LEFT);
+        resetButton.setContentDisplay(ContentDisplay.LEFT);
+        importButton.setContentDisplay(ContentDisplay.LEFT);
+
+        exportButton.setPrefWidth(90);
+        resetButton.setPrefWidth(90);
+        importButton.setPrefWidth(90);
     }
 
     private void setOnActionButtons(){

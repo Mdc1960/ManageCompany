@@ -73,8 +73,7 @@ public class ViewAddPointing {
     private static final int hBoxGridSpacing = 10;
     private static final int vBoxSpacing = 25;
 
-    private static final int buttonImageWidth = 25;
-    private static final int buttonImageHeight = 20;
+
 
 
     private static final int buttonWidth = 90;
@@ -109,12 +108,8 @@ public class ViewAddPointing {
         hourSpinner = new Spinner<>();
         minuteSpinner = new Spinner<>();
         grid = new GridPane();
-        if (getImageView(PrincipalUtil.ADD_IMAGE_PATHS) != null){
-            addPointingButton = new Button("Add",getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
-        }
-        if (getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS) != null){
-            closeButton = new Button("Close",getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS));
-        }
+        addPointingButton = new Button("Add",PrincipalUtil.getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
+        closeButton = new Button("Close",PrincipalUtil.getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS));
 
     }
 
@@ -200,18 +195,6 @@ public class ViewAddPointing {
 
     }
 
-    private ImageView getImageView(String path){
-        ImageView imageView = null;
-        try{
-            imageView = new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream(path))));
-            imageView.setFitHeight(buttonImageHeight);
-            imageView.setFitWidth(buttonImageWidth);
-
-        }catch (NullPointerException e){
-            System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
-        }
-        return imageView;
-    }
 
     private void fillVBox(){
         vbox.getChildren().addAll(
