@@ -20,6 +20,7 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -865,13 +866,42 @@ public class ControllerPrincipal {
         String uuid = viewAddPointing.getUuidEmployee();
         int inHour = viewAddPointing.getInHour();
         int inMinute = viewAddPointing.getInMinute();
-
+        int counter;
 
         if (uuid != null){
             addNewPointingModel.setUuidEmployee(uuid);
 
             addNewPointingModel.setHour(inHour);
             addNewPointingModel.setMinute(inMinute);
+
+            String[] employeeId = uuid.split(" : ");
+
+            System.out.println("ID :: " + employeeId[0]);
+            System.out.println("FULL NAME :: " + employeeId[1]);
+
+            String date = LocalDate.now().format(PrincipalUtil.dateFormatter);
+
+            System.out.println("DATE :: " + date);
+            System.out.println("Time :: " + addNewPointingModel.getTime());
+            System.out.println("UUID ?=? " + UUID.fromString(employeeId[0]));
+
+            CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+            checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[0]));
+            checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
+            checkInOutFirstModel.setDayPointing(date);
+
+            counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
+            if ((counter % 2) == 0){
+                checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                checkInOutFirstModel.setCheckOut("-");
+            }else{
+                checkInOutFirstModel.setCheckIn("-");
+                checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+            }
+            checkInOutObservableList.add(checkInOutFirstModel);
+
+            DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
 
             System.out.println("New Pointing : " + addNewPointingModel.toString());
 

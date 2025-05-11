@@ -23,6 +23,8 @@ import javafx.stage.StageStyle;
 import javafx.util.Callback;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Objects;
 
 public class PrincipalUtil {
@@ -46,6 +48,13 @@ public class PrincipalUtil {
      * Path to find Icon for our close button.
      * */
     public static final String CLOSE_IMAGE_PATHS = "/Images/Close.jpeg";
+
+    /**
+     * Formating the date with the pattern <code>dd-MM-yyyy</code> in <code>Locale.ENGLISH</code>.<br>
+     * This format is uses when we send Employee pointing to Principal Application.
+     * */
+    public static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH);
+
 
 
     public static final String SETTING = "Settings";

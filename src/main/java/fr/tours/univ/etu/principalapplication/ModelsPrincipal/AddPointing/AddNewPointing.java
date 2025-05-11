@@ -33,7 +33,7 @@ public class AddNewPointing {
 
 
     public String getTime(){
-        return hour + ":" + minute;
+        return String.format("%02d", hour)  + ":" + String.format("%02d", minute);
     }
 
 
