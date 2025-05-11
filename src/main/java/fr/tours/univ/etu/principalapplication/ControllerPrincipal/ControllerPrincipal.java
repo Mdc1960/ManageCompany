@@ -135,7 +135,6 @@ public class ControllerPrincipal {
         viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
         viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.setControllerPrincipal(this);
-        //initValueForCheckInOutTableView();
         viewCheckInOutVersionOne.showCheckInOut();
     }
 
@@ -232,21 +231,38 @@ public class ControllerPrincipal {
     }
 
     /*-----------------------CHECK IN OUT---------------------------*/
+
+    /**
+     * Attribute representing an instance of the first version of <i>CheckInOut</i> interface.
+     * */
     private static ViewCheckInOutVersionOne viewCheckInOutVersionOne;
+
+    /**
+     * A String representing task to be performed when user click on <i>Check in/out</i> button<br>
+     * and the <i>First Version</i> option.
+     * */
     private String checkInOutRequest;
 
+    /**
+     * Temporary <i>ObservableList</i> to stock employee <i>Check In/Out</i>.
+     * */
     public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
-    public static final ObservableList<CheckInOutFirstModel> filterCheckInOutObservableList = FXCollections.observableArrayList();
 
-
-
+    /**
+     * Setter for check in/out request.
+     * @param checkInOutRequest : String
+     * */
     private void setCheckInOutRequest(String checkInOutRequest) {
         this.checkInOutRequest = checkInOutRequest;
     }
 
+    /**
+     * Method used to fill check in/out <i>tableView</i> with items.
+     * @param list : ArrayList<String> containing pointing information
+     * */
     public static void fillCheckInOutTableView(ArrayList<String> list){
 
-        int counter = 0;
+        int counter;
 
         Employee employee = findEmployeeByUUID(UUID.fromString(list.get(0)));
 
@@ -264,11 +280,17 @@ public class ControllerPrincipal {
                 modelCheckInOut.setCheckOut(list.get(2));
             }
             checkInOutObservableList.add(modelCheckInOut);
-            filterCheckInOutObservableList.add(modelCheckInOut);
+
+            DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.FIRST_CHECK_IN_OUT_PATH);
             System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
         }
     }
 
+    /**
+     * Method use to count pointing related to an employee.
+     * @param modelCheckInOut : CheckInOutFirstModel
+     * @return counter : int
+     * */
     private static int countModelInCheckInOutObservableList(CheckInOutFirstModel modelCheckInOut){
         int counter = 0;
         for (CheckInOutFirstModel model : checkInOutObservableList) {
@@ -279,7 +301,11 @@ public class ControllerPrincipal {
         return counter;
     }
 
-
+    /**
+     * Method used to find an employee using the employee UUID.
+     * @param uuid : UUID
+     * @return An employee with the giving UUID if found; otherwise null.
+     * */
     private static Employee findEmployeeByUUID(UUID uuid){
         ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         if (listEmployee != null && !listEmployee.isEmpty()){
@@ -292,11 +318,18 @@ public class ControllerPrincipal {
         return null;
     }
 
+    /**
+     * Method used to take a request when user click on <i>Check in/out</i> button.
+     * @param checkInOutRequest : String
+     * */
     public void takeCheckInOutRequest(String checkInOutRequest) {
         setCheckInOutRequest(checkInOutRequest);
         manageCheckInOutRequest();
     }
 
+    /**
+     * Method used to perform tasks related to <i>checkInOutRequest</i>.
+     * */
     private void manageCheckInOutRequest(){
         switch(checkInOutRequest){
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
@@ -313,13 +346,7 @@ public class ControllerPrincipal {
         }
     }
 
-    public void saveCheckInOut(String path){
 
-        ArrayList<CheckInOutFirstModel> listToSerialize = new ArrayList<>(checkInOutObservableList);
-
-        DataUtil.serialize(listToSerialize, path);
-
-    }
 
     /*-----------------------CHECK IN OUT---------------------------*/
 
@@ -853,6 +880,9 @@ public class ControllerPrincipal {
      * */
     private ViewIssue viewIssue;
 
+    /**
+     * Temporary <i>ObservableList</i> to stock <i>Issues</i> related to an employee or department.
+     * */
     public static final ObservableList<ModelIssue> modelIssueObservableList = FXCollections.observableArrayList();
 
 
@@ -868,13 +898,23 @@ public class ControllerPrincipal {
         viewIssue.showIssueView();
     }
 
+    /**
+     * A String representing a task to be performed when click on a button in the <i>ViewIssue</i> interface.
+     * */
     private String actionIssuesRequest;
 
+    /**
+     * Method used to take the request of the user.
+     * @param actionIssuesRequest : String
+     * */
     public void takeActionIssuesRequest(String actionIssuesRequest) {
         this.actionIssuesRequest = actionIssuesRequest;
         manageActionIssuesRequest();
     }
 
+    /**
+     * Method used to manage the request coming from <i>ViewIssue</i> interface.
+     * */
     private void manageActionIssuesRequest(){
         switch (actionIssuesRequest){
             case "Settle":
@@ -894,9 +934,21 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * An attribute representing an <i>ModelIssue</i>.
+     * */
     private static final ModelIssue modelIssue = new ModelIssue();
+
+    /**
+     * Attribute representing the <i>TypeIssue</i>.
+     * */
     private TypeIssue typeIssue;
 
+    /**
+     * Method used to take an issue on an <i>Object</i>.
+     * @param typeIssue : TypeIssue
+     * @param object : Object
+     * */
     public void takeIssueRequest(TypeIssue typeIssue,Object object) {
         new Thread(()->{
             this.typeIssue = typeIssue;
@@ -937,6 +989,10 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to load all issues save in a file.
+     * @param path : String
+     * */
     private void loadIssues(String path){
         ArrayList<ModelIssue> list = DataUtil.deserialize(path);
 

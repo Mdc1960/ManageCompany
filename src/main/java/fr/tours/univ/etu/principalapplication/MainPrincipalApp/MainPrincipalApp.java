@@ -23,7 +23,7 @@ public class MainPrincipalApp extends Application {
                 controllerPrincipal.closeConnexion();
 
             }
-            controllerPrincipal.saveCheckInOut(DataUtil.CHECK_IN_OUT_PATH);
+
 
             e.consume();
             Platform.exit();

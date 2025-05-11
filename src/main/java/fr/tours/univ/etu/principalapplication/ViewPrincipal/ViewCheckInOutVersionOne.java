@@ -213,7 +213,7 @@ public class ViewCheckInOutVersionOne {
     }
 
     private void loadCheckInOut(){
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
         if (list != null && !list.isEmpty()) {
             ControllerPrincipal.checkInOutObservableList.clear();
@@ -228,7 +228,7 @@ public class ViewCheckInOutVersionOne {
 
     public void filteredByEmployeeUUID(UUID uuid){
         ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
-        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
             for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
@@ -240,14 +240,6 @@ public class ViewCheckInOutVersionOne {
             }
         }
 
-        if (!ControllerPrincipal.filterCheckInOutObservableList.isEmpty()){
-            for (CheckInOutFirstModel checkInOutFirstModel : ControllerPrincipal.filterCheckInOutObservableList) {
-                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
-                    System.out.println("OK !");
-                    observableList.add(checkInOutFirstModel);
-                }
-            }
-        }
 
         tableView.setItems(observableList);
 
