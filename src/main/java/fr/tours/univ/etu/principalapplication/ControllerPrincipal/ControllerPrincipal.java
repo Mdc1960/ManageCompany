@@ -133,8 +133,8 @@ public class ControllerPrincipal {
      * */
     private void answerFirstVersionCheckInOut(){
         viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
-        viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.setControllerPrincipal(this);
+        viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.showCheckInOut();
     }
 
@@ -152,8 +152,8 @@ public class ControllerPrincipal {
      * */
     private void answerManualAddPointing(){
         viewAddPointing = new ViewAddPointing();
-        viewAddPointing.initAddPointing();
         viewAddPointing.setControllerPrincipal(this);
+        viewAddPointing.initAddPointing();
         viewAddPointing.showAddPointing();
     }
 
@@ -325,6 +325,41 @@ public class ControllerPrincipal {
     public void takeCheckInOutRequest(String checkInOutRequest) {
         setCheckInOutRequest(checkInOutRequest);
         manageCheckInOutRequest();
+    }
+
+    /**
+     * Method used to load employee pointing saved in a file.
+     * */
+    public void loadFirstVersionCheckInOut(){
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (list != null && !list.isEmpty()) {
+            ControllerPrincipal.checkInOutObservableList.clear();
+            for (CheckInOutFirstModel checkInOutFirstModel : list) {
+                System.out.println("CHECK !=! " + checkInOutFirstModel);
+                ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
+            }
+        }
+    }
+
+    /**
+     * Method used to filter employee <i>CheckInOut</i> using his UUID.
+     * @param uuid : UUID
+     * */
+    public ObservableList<CheckInOutFirstModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
+        ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
+        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
+                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
+                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
+                    System.out.println("OK !");
+                    observableList.add(checkInOutFirstModel);
+                }
+            }
+        }
+        return observableList;
     }
 
     /**
@@ -830,27 +865,32 @@ public class ControllerPrincipal {
         String uuid = viewAddPointing.getUuidEmployee();
         int inHour = viewAddPointing.getInHour();
         int inMinute = viewAddPointing.getInMinute();
-        int outHour = viewAddPointing.getOutHour();
-        int outMinute = viewAddPointing.getOutMinute();
+
 
         if (uuid != null){
             addNewPointingModel.setUuidEmployee(uuid);
 
-            if (isWorkingTimeValid(inHour,outHour)){
-                addNewPointingModel.setInHour(inHour);
-                addNewPointingModel.setInMinute(inMinute);
-                addNewPointingModel.setOutHour(outHour);
-                addNewPointingModel.setOutMinute(outMinute);
+            addNewPointingModel.setHour(inHour);
+            addNewPointingModel.setMinute(inMinute);
 
-                System.out.println("New Pointing : " + addNewPointingModel.toString());
-            }else{
-                AlertMessage.setAlert(Alert.AlertType.ERROR,"Working Time Error",null,"Working time is not correct !!!");
-            }
+            System.out.println("New Pointing : " + addNewPointingModel.toString());
+
 
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
         }
 
+    }
+
+    public void fillComboBoxWithEmployee(){
+        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        if (list != null && !list.isEmpty()){
+            for (Employee employee : list){
+                String empId = employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
+                viewAddPointing.addEmployeeToComboBox(empId);
+            }
+        }
     }
 
     /**

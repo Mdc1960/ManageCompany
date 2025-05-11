@@ -15,7 +15,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.util.Objects;
-import java.util.UUID;
 
 public class ViewAddPointing {
 
@@ -30,13 +29,11 @@ public class ViewAddPointing {
     private ComboBox<String> comboBoxForEmployeeId;
     private Label labelForTitle;
 
-    private Label inTimeLabel;
-    private Label outTimeLabel;
+    private Label timeLabel;
 
-    private Spinner<Integer> inHourSpinner;
-    private Spinner<Integer> inMinuteSpinner;
-    private Spinner<Integer> outHourSpinner;
-    private Spinner<Integer> outMinuteSpinner;
+    private Spinner<Integer> hourSpinner;
+    private Spinner<Integer> minuteSpinner;
+
 
     private GridPane grid;
 
@@ -108,12 +105,9 @@ public class ViewAddPointing {
         hBoxGrid = new HBox();
         comboBoxForEmployeeId =  new ComboBox<>();
         labelForTitle = new Label("Add New Pointing");
-        inTimeLabel = new Label("Start Time : ");
-        outTimeLabel = new Label("End Time : ");
-        inHourSpinner = new Spinner<>();
-        inMinuteSpinner = new Spinner<>();
-        outHourSpinner = new Spinner<>();
-        outMinuteSpinner = new Spinner<>();
+        timeLabel = new Label("Pointing Time : ");
+        hourSpinner = new Spinner<>();
+        minuteSpinner = new Spinner<>();
         grid = new GridPane();
         if (getImageView(PrincipalUtil.ADD_IMAGE_PATHS) != null){
             addPointingButton = new Button("Add",getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
@@ -125,43 +119,32 @@ public class ViewAddPointing {
     }
 
     private void fillTimeSpinner(){
-        inHourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+        hourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
                 minHour,maxHour,initHourValue,stepHour
         ));
-        inMinuteSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+        minuteSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
                 minMinute,maxMinute,initMinuteValue, stepMinute
         ));
 
-        outHourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                minHour,maxHour,initHourValue,stepHour
-        ));
-        outMinuteSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                minMinute,maxMinute,initMinuteValue, stepMinute
-        ));
     }
 
     private void initComboBoxForEmployeeId(){
-        String uuid = UUID.randomUUID() + " : " + "A " + "B";
-        comboBoxForEmployeeId.getItems().add(uuid);
+        fillComboBoxWithEmployee();
     }
 
     private void fillGridPane(){
-        grid.add(inTimeLabel, firstColumn, firstRow);
-        grid.add(outTimeLabel, firstColumn, secondRow);
-        grid.add(inHourSpinner, secondColumn, firstRow);
-        grid.add(inMinuteSpinner, thirdColumn, firstRow);
-        grid.add(outHourSpinner, secondColumn, secondRow);
-        grid.add(outMinuteSpinner, thirdColumn, secondRow);
+        grid.add(timeLabel, firstColumn, firstRow);
+        grid.add(hourSpinner, secondColumn, firstRow);
+        grid.add(minuteSpinner, thirdColumn, firstRow);
 
-        inHourSpinner.setPadding(new Insets(insetValue));
-        inMinuteSpinner.setPadding(new Insets(insetValue));
-        outHourSpinner.setPadding(new Insets(insetValue));
-        outMinuteSpinner.setPadding(new Insets(insetValue));
 
-        inHourSpinner.setPrefWidth(spinnerWidth);
-        inMinuteSpinner.setPrefWidth(spinnerWidth);
-        outHourSpinner.setPrefWidth(spinnerWidth);
-        outMinuteSpinner.setPrefWidth(spinnerWidth);
+        hourSpinner.setPadding(new Insets(insetValue));
+        minuteSpinner.setPadding(new Insets(insetValue));
+
+
+        hourSpinner.setPrefWidth(spinnerWidth);
+        minuteSpinner.setPrefWidth(spinnerWidth);
+
 
         grid.setHgap(gridHGap);
         grid.setVgap(gridVGap);
@@ -270,23 +253,26 @@ public class ViewAddPointing {
         });
     }
 
+    private void fillComboBoxWithEmployee(){
+
+        controllerPrincipal.fillComboBoxWithEmployee();
+
+    }
+
+    public void addEmployeeToComboBox(String employeeInfo){
+        comboBoxForEmployeeId.getItems().add(employeeInfo);
+    }
+
     public String getUuidEmployee() {
         return comboBoxForEmployeeId.getValue();
     }
 
     public int getInHour() {
-        return inHourSpinner.getValue();
+        return hourSpinner.getValue();
     }
 
     public int getInMinute() {
-        return inMinuteSpinner.getValue();
+        return minuteSpinner.getValue();
     }
 
-    public int getOutHour() {
-        return outHourSpinner.getValue();
-    }
-
-    public int getOutMinute() {
-        return outMinuteSpinner.getValue();
-    }
 }

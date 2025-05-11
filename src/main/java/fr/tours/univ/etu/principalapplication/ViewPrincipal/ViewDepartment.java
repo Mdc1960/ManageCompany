@@ -215,7 +215,12 @@ public class ViewDepartment {
         PrincipalUtil.setCenterHBox(hbox);
     }
     private void showEmployeesInNewWindow(Department department) {
-        stage = new Stage();
+
+        ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
+        viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
+        viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
+
+        /*stage = new Stage();
         stage.setTitle("Employees in Department: " + department.getName());
 
         TableView<Employee> employeeTable = new TableView<>();
@@ -235,6 +240,7 @@ public class ViewDepartment {
 
         Scene scene = new Scene(layout, 300, 400);
         stage.setScene(scene);
-        stage.show();
-}}
+        stage.show();*/
+    }
+}
 

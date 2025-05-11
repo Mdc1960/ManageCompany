@@ -3,7 +3,6 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
@@ -213,35 +212,14 @@ public class ViewCheckInOutVersionOne {
     }
 
     private void loadCheckInOut(){
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
-
-        if (list != null && !list.isEmpty()) {
-            ControllerPrincipal.checkInOutObservableList.clear();
-            for (CheckInOutFirstModel checkInOutFirstModel : list) {
-                System.out.println("CHECK !=! " + checkInOutFirstModel);
-                ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
-            }
-        }
+        controllerPrincipal.loadFirstVersionCheckInOut();
         tableView.setItems(ControllerPrincipal.checkInOutObservableList);
 
     }
 
     public void filteredByEmployeeUUID(UUID uuid){
-        ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
-        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
-        if (listEmployee != null && !listEmployee.isEmpty()) {
-            for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
-                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
-                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
-                    System.out.println("OK !");
-                    observableList.add(checkInOutFirstModel);
-                }
-            }
-        }
-
-
-        tableView.setItems(observableList);
+        tableView.setItems(controllerPrincipal.filterFirstVersionCheckInOutTableViewByUUID(uuid));
 
         showFilterByEmployeeUUIDView();
     }

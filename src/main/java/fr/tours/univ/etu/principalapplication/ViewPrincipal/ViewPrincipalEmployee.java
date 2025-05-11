@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -73,7 +74,9 @@ public class ViewPrincipalEmployee {
 
     BorderPane mainLayout;
 
-    Stage primaryStage;
+
+
+    private static final Stage stage = new Stage();
 
     private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
     private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");
@@ -334,10 +337,9 @@ public class ViewPrincipalEmployee {
             Employee selected = tableView.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 ViewCheckInOutVersionOne view = new ViewCheckInOutVersionOne();
+                view.setControllerPrincipal(ControllerPrincipal.getInstance());
                 view.initializeFilterByEmployeeUUID();
                 view.filteredByEmployeeUUID(selected.getID());
-
-                //showPointageWindow();
                 tableView.getSelectionModel().clearSelection();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Pointing Issue",null,"You have to select an employee first !!!");
@@ -644,6 +646,49 @@ public class ViewPrincipalEmployee {
         departureColHour.setPrefWidth(75);
         departureColMinute.setPrefWidth(75);
 
+    }
+
+    public void filterEmployeeByDepartmentName(String name){
+        ObservableList<Employee> observableList = FXCollections.observableArrayList();
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (Employee employee : listEmployee) {
+                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
+                if (name.equals(employee.getDept())){
+                    System.out.println("OK !");
+                    observableList.add(employee);
+                }
+            }
+        }
+        tableView.setItems(observableList);
+
+        showFilterEmployeeTableView();
+    }
+
+    public void initializeFilterEmployeeByDepartmentName(){
+        initContents();
+        initAndFillTableViewColumn();
+        fillTableViewSearch();
+        fillGrid();
+        fillMainLayout();
+        fillTimeSpinner();
+        fillArrivalHBox();
+        fillDepartureHBox();
+        setVisibleAllContentExceptEmployeeTableView(false);
+    }
+
+    private void showFilterEmployeeTableView(){
+        Scene scene = new Scene(mainLayout);
+        stage.setScene(scene);
+        stage.setTitle("Filter Employee Table By Department Name");
+        stage.show();
+    }
+
+    private void setVisibleAllContentExceptEmployeeTableView(boolean boll){
+        grid.setVisible(boll);
+        searchField.setVisible(boll);
+        mainLayout.setLeft(null);
     }
 
 }
