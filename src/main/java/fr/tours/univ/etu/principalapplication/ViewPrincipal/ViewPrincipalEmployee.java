@@ -539,28 +539,37 @@ public class ViewPrincipalEmployee {
         /** Actions des boutons **/
         addButton.setOnAction(e -> {
             if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
-                String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
-                String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
-                Employee newEmp = new Employee(
-                        deptBox.getValue() != null ? deptBox.getValue() : "",
-                        nameField.getText(),
-                        surnameField.getText(),
-                        statusBox.getValue(),
-                        arrivalTime,
-                        departureTime
 
-                );
-                masterData.add(newEmp);
-                tableView.setItems(masterData);
+                if (PrincipalUtil.isWorkingTimeValid(arrivalColHour.getValue(),departureColHour.getValue())){
 
-                saveEmployee(newEmp);
+                    String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+                    String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
+                    Employee newEmp = new Employee(
+                            deptBox.getValue() != null ? deptBox.getValue() : "",
+                            nameField.getText(),
+                            surnameField.getText(),
+                            statusBox.getValue(),
+                            arrivalTime,
+                            departureTime
 
-                String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
+                    );
+                    masterData.add(newEmp);
+                    tableView.setItems(masterData);
 
-                controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
-                controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
+                    saveEmployee(newEmp);
 
-                //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                    String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
+
+                    controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
+                    controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
+
+                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+
+                }else{
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Work Time Error",null, "Please enter a correct Work Time !");
+                }
+
+
             } else {
                 AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
             }

@@ -92,6 +92,23 @@ public class PrincipalUtil {
     public static final String DETAIL_IMAGE_PATHS = "/Images/info.png";
 
 
+    /**
+     * Path to find Icon for our settle button.
+     * */
+    public static final String SETTLE_IMAGE_PATHS = "/Images/settle.png";
+
+    /**
+     * Path to find Icon for our lock button.
+     * */
+    public static final String LOCK_IMAGE_PATHS = "/Images/lock.png";
+
+
+    /**
+     * Path to find Icon for our search button.
+     * */
+    public static final String SEARCH_IMAGE_PATHS = "/Images/search.png";
+
+
 
     /**
      * Formating the date with the pattern <code>dd-MM-yyyy</code> in <code>Locale.ENGLISH</code>.<br>
@@ -263,6 +280,23 @@ public class PrincipalUtil {
             System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
         }
         return imageView;
+    }
+
+
+    /**
+     * Method used to check if working times are correct.
+     * @param inHour : int
+     * @param outHour : int
+     * @return true if working times are correct; false otherwise.
+     * */
+    public static boolean isWorkingTimeValid(int inHour, int outHour) {
+
+        if (inHour > 15 && outHour <= 7) return false;
+        if (inHour > 16 && outHour >= 20) return true;
+
+        if (inHour <= 15) return inHour < outHour;
+        else return false;
+
     }
 
 

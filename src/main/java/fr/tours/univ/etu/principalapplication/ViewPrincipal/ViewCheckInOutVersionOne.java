@@ -8,6 +8,9 @@ import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
@@ -29,6 +32,10 @@ public class ViewCheckInOutVersionOne {
     private HBox hBoxTitle;
     private HBox hBoxTableView;
     private HBox hBoxButtons;
+    private HBox hBoxFilter;
+
+    private TextField filterTextField;
+    private Button filterButton;
 
     private Label titleLabel;
     private TableView<CheckInOutFirstModel> tableView;
@@ -50,10 +57,13 @@ public class ViewCheckInOutVersionOne {
         initContents();
         fillHBoxTitle();
         fillHBoxButtons();
+        fillHBoxFilter();
         fillHBoxTableView();
         initTableViewAndTableColumns();
         fillVBox();
         initialValueInTableView();
+        handleFilteredCheckInOutVersionOneTableView();
+        unHideFilterTextField(false);
         loadCheckInOut();
     }
 
@@ -62,7 +72,9 @@ public class ViewCheckInOutVersionOne {
         hBoxTitle = new HBox();
         hBoxTableView = new HBox();
         hBoxButtons = new HBox();
+        hBoxFilter = new HBox();
         titleLabel = new Label("MANAGE CHECK IN OUT");
+        filterTextField = new TextField();
         tableView = new TableView<>();
         employeeId = new TableColumn<>("EMPLOYEE UUID");
         employeeFullName = new TableColumn<>("FULL NAME");
@@ -104,11 +116,27 @@ public class ViewCheckInOutVersionOne {
         hBoxButtons.setSpacing(200);
     }
 
+    private void fillHBoxFilter(){
+        hBoxFilter.getChildren().addAll(
+                filterTextField,
+                filterButton
+        );
+        filterButton.setCursor(Cursor.HAND);
+        filterTextField.setPromptText("Filter");
+        hBoxFilter.setAlignment(Pos.TOP_LEFT);
+        hBoxFilter.setSpacing(10);
+        hBoxFilter.setPadding(new Insets(5,5,5,150));
+    }
+
     private void initButtons(){
 
         exportButton = new Button("Export",PrincipalUtil.getImageView(PrincipalUtil.EXPORT_IMAGE_PATHS));
         resetButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
         importButton = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
+
+        filterButton = new Button("",PrincipalUtil.getImageView(PrincipalUtil.SEARCH_IMAGE_PATHS));
+        filterButton.setStyle("-fx-background-color: transparent;");
+
 
 
         exportButton.setCursor(Cursor.HAND);
@@ -134,6 +162,28 @@ public class ViewCheckInOutVersionOne {
         importButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Import");
         });
+        filterButton.setOnAction(e -> {
+            controllerPrincipal.takeCheckInOutRequest("Filter Button");
+        });
+
+    }
+
+    public void unHideFilterTextField(boolean bool){
+        filterTextField.setVisible(bool);
+    }
+
+    private void handleFilteredCheckInOutVersionOneTableView(){
+
+        controllerPrincipal.handleFilterCheckInOutVersionOne();
+
+    }
+
+    public TextField getFilterTextField(){
+        return filterTextField;
+    }
+
+    public ObservableList<CheckInOutFirstModel> getTableViewItem(){
+        return tableView.getItems();
     }
 
     private void initTableViewAndTableColumns(){
@@ -212,6 +262,7 @@ public class ViewCheckInOutVersionOne {
     private void fillVBox(){
         vbox.getChildren().addAll(
                 hBoxTitle,
+                hBoxFilter,
                 hBoxTableView,
                 hBoxButtons
         );
@@ -262,4 +313,8 @@ public class ViewCheckInOutVersionOne {
     }
 
 
+    public void bindSortedListWhitTableView(SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList) {
+        checkInOutFirstModelSortedList.comparatorProperty().bind(tableView.comparatorProperty());
+        tableView.setItems(checkInOutFirstModelSortedList);
+    }
 }

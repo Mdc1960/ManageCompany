@@ -17,12 +17,15 @@ import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * ControllerPrincipal class representing a <i>Mediator</i> between <i>View</i><br>
@@ -249,6 +252,9 @@ public class ControllerPrincipal {
      * */
     public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
 
+
+    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(1);
+
     /**
      * Setter for check in/out request.
      * @param checkInOutRequest : String
@@ -363,6 +369,41 @@ public class ControllerPrincipal {
         return observableList;
     }
 
+
+    /**
+     * Method used to filter <i>CheckInOutVersionOne tableView</i> items.<br>
+     * We can filter using <i>employee Full Name, pointing date, check In or Out</i>.
+     * */
+    public void handleFilterCheckInOutVersionOne() {
+
+        FilteredList<CheckInOutFirstModel> filteredList = new FilteredList<>(viewCheckInOutVersionOne.getTableViewItem());
+
+        viewCheckInOutVersionOne.getFilterTextField().textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredList.setPredicate(check -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String value = newValue.toLowerCase();
+
+                if (check.getEmployeeFullName().toLowerCase().contains(value)) {
+                    return true;
+                }else if (check.getDayPointing().toLowerCase().contains(value)) {
+                    return true;
+                }else if (check.getCheckIn().toLowerCase().contains(value)) {
+                    return true;
+                }else{
+                    return check.getCheckOut().toLowerCase().contains(value);
+                }
+
+            });
+            SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList = new SortedList<>(filteredList);
+            viewCheckInOutVersionOne.bindSortedListWhitTableView(checkInOutFirstModelSortedList);
+
+        });
+
+    }
+
     /**
      * Method used to perform tasks related to <i>checkInOutRequest</i>.
      * */
@@ -376,6 +417,25 @@ public class ControllerPrincipal {
                 break;
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
                 System.out.println("Import");
+                break;
+            case "Filter Button":
+                answerFilterButtonAction();
+                System.out.println("Filter Button");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void answerFilterButtonAction(){
+        switch(atomicIntegerForFilter.get()){
+            case 1:
+                viewCheckInOutVersionOne.unHideFilterTextField(true);
+                atomicIntegerForFilter.incrementAndGet();
+                break;
+            case 2:
+                viewCheckInOutVersionOne.unHideFilterTextField(false);
+                atomicIntegerForFilter.decrementAndGet();
                 break;
             default:
                 break;
@@ -923,21 +983,7 @@ public class ControllerPrincipal {
         }
     }
 
-    /**
-     * Method used to check if working times are correct.
-     * @param inHour : int
-     * @param outHour : int
-     * @return true if working times are correct; false otherwise.
-     * */
-    private boolean isWorkingTimeValid(int inHour, int outHour) {
 
-        if (inHour > 15 && outHour <= 7) return false;
-        if (inHour > 16 && outHour >= 20) return true;
-
-        if (inHour <= 15) return inHour < outHour;
-        else return false;
-
-    }
 
 
     /*-----------------------ADD POINTING---------------------------*/
@@ -964,7 +1010,7 @@ public class ControllerPrincipal {
         viewIssue.initialize();
         viewIssue.setControllerPrincipal(this);
         loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
-        viewIssue.fillTableView(modelIssueObservableList);
+        viewIssue.fillTableView();
         viewIssue.showIssueView();
     }
 
@@ -997,6 +1043,7 @@ public class ControllerPrincipal {
                 System.out.println("Delete");
                 break;
             case "Cancel":
+                ViewIssue.stage.close();
                 System.out.println("Cancel");
                 break;
             default:
@@ -1038,14 +1085,19 @@ public class ControllerPrincipal {
                 if (modelIssue.getIssues() instanceof Employee emp){
                     if (emp.getDept().isEmpty()){
                         typeIssue.setMessage("This employee doesn't have department");
+                        modelIssue.setTypeIssue(typeIssue);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
                     }else if(emp.getStatus() == null){
                         typeIssue.setMessage("This employee doesn't have a status");
+                        modelIssue.setTypeIssue(typeIssue);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
                     }
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
                         typeIssue.setMessage("This employee doesn't have a status and department");
+                        modelIssue.setTypeIssue(typeIssue);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
                     }
-                    modelIssue.setTypeIssue(typeIssue);
-                    DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+
                 }
                 break;
             case 2:
@@ -1072,6 +1124,8 @@ public class ControllerPrincipal {
         }
 
     }
+
+
 
 
 

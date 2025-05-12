@@ -6,6 +6,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -106,6 +107,7 @@ public class ViewIssue {
 
     /**
      * Setter for controllerPrincipal : <i>ControllerPrincipal</i>.
+     * @param controllerPrincipal : ControllerPrincipal
      * */
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
         this.controllerPrincipal = controllerPrincipal;
@@ -123,10 +125,10 @@ public class ViewIssue {
         tableView = new TableView<>();
         titleColumn = new TableColumn<>("ISSUE TITLE");
         descriptionColumn = new TableColumn<>("DESCRIPTION");
-        settleIssueButton = new Button("Settle");
-        resetIssueButton = new Button("Reset");
-        deleteIssueButton = new Button("Delete");
-        cancelIssueButton = new Button("Cancel");
+        settleIssueButton = new Button("Settle",PrincipalUtil.getImageView(PrincipalUtil.SETTLE_IMAGE_PATHS));
+        resetIssueButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
+        deleteIssueButton = new Button("Delete",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
+        cancelIssueButton = new Button("Cancel",PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
     }
 
     /**
@@ -159,6 +161,47 @@ public class ViewIssue {
      * Method used to fill buttons HBox.
      * */
     private void fillHBoxButtons(){
+
+        settleIssueButton.setPrefWidth(85);
+        resetIssueButton.setPrefWidth(85);
+        deleteIssueButton.setPrefWidth(85);
+        cancelIssueButton.setPrefWidth(85);
+
+
+        settleIssueButton.setPrefHeight(25);
+        resetIssueButton.setPrefHeight(25);
+        deleteIssueButton.setPrefHeight(25);
+        cancelIssueButton.setPrefHeight(25);
+
+
+        settleIssueButton.setCursor(Cursor.HAND);
+        resetIssueButton.setCursor(Cursor.HAND);
+        deleteIssueButton.setCursor(Cursor.HAND);
+        cancelIssueButton.setCursor(Cursor.HAND);
+
+
+        settleIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        resetIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        deleteIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        cancelIssueButton.setContentDisplay(ContentDisplay.LEFT);
+
+
+        settleIssueButton.setAlignment(Pos.CENTER_LEFT);
+        resetIssueButton.setAlignment(Pos.CENTER_LEFT);
+        deleteIssueButton.setAlignment(Pos.CENTER_LEFT);
+        cancelIssueButton.setAlignment(Pos.CENTER_LEFT);
+
+        settleIssueButton.setStyle("-fx-background-color: #546E7A;" +
+                "-fx-text-fill: white");
+        resetIssueButton.setStyle("-fx-background-color: #8BC34A;" +
+                "-fx-text-fill: white");
+        deleteIssueButton.setStyle("-fx-background-color: #FFCDD2;" +
+                "-fx-text-fill: black");
+        cancelIssueButton.setStyle("-fx-background-color: #546E7A;" +
+                "-fx-text-fill: white");
+
+
+
         hBoxButtons.getChildren().addAll(
                 settleIssueButton,
                 resetIssueButton,
@@ -253,7 +296,7 @@ public class ViewIssue {
     /**
      * Method used to fill tableView with items.
      * */
-    public void fillTableView(ObservableList<ModelIssue> modelIssueObservableList) {
-        tableView.setItems(modelIssueObservableList);
+    public void fillTableView() {
+        tableView.setItems(ControllerPrincipal.modelIssueObservableList);
     }
 }
