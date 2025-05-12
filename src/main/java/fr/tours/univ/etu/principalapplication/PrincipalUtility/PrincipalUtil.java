@@ -1,7 +1,10 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
@@ -24,7 +27,12 @@ import javafx.stage.StageStyle;
 import javafx.util.Callback;
 
 import java.io.IOException;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -112,10 +120,11 @@ public class PrincipalUtil {
 
     /**
      * Formating the date with the pattern <code>dd-MM-yyyy</code> in <code>Locale.ENGLISH</code>.<br>
-     * This format is uses when we send Employee pointing to Principal Application.
+     * This format is used when we send Employee pointing to Principal Application.
      * */
     public static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH);
 
+    public static final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
 
 
     public static final String SETTING = "Settings";
@@ -221,7 +230,68 @@ public class PrincipalUtil {
     }
 
     public static void fillTextsField(Employee employee) {
+
         employeeDetailController.fillTextsFieldAndLabels(employee);
+
+        LocalDate startDate;
+        LocalDate endDate;
+
+        ArrayList<CheckInOutFirstModel> listAllPointing = new ArrayList<>();
+
+        EmployeeWorkDuration employeeWorkDuration = new EmployeeWorkDuration(employee);
+
+        ArrayList<CheckInOutFirstModel> listCheckInOut = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (listCheckInOut != null && !listCheckInOut.isEmpty()) {
+            for (CheckInOutFirstModel checkInOutFirstModel : listCheckInOut) {
+                if (employee.getID().equals(checkInOutFirstModel.getEmployeeId())){
+                    listAllPointing.add(checkInOutFirstModel);
+                }
+            }
+        }
+
+        if (!listAllPointing.isEmpty()) {
+            startDate = LocalDate.parse(listAllPointing.getFirst().getDayPointing(),dateFormatter);
+            endDate = LocalDate.parse(listAllPointing.getLast().getDayPointing(),dateFormatter);
+
+            employeeWorkDuration.setStartDate(startDate);
+            employeeWorkDuration.setEndDate(endDate);
+
+            employeeWorkDuration.determineTotalDays();
+            employeeWorkDuration.determineExpectedWorkDuration();
+
+            employeeWorkDuration.setActualWorkDuration(getPointingTime(listAllPointing));
+
+            employeeDetailController.fillTimeBalance(employeeWorkDuration);
+
+        }
+
+    }
+
+    private static long getPointingTime(ArrayList<CheckInOutFirstModel> listCheckInOut) {
+
+        long sum = 0;
+        if (listCheckInOut.size() >= 2){
+            int index;
+            for (index = 0; index < listCheckInOut.size(); index += 2){
+
+                if (index + 1 < listCheckInOut.size()){
+
+                    if (!listCheckInOut.get(index).getCheckIn().contains("-") &&
+                            !listCheckInOut.get(index+1).getCheckOut().contains("-")){
+                        LocalTime inTime = LocalTime.parse(listCheckInOut.get(index).getCheckIn().replace(" ",""), timeFormatter);
+                        LocalTime outTime = LocalTime.parse(listCheckInOut.get(index+1).getCheckOut().replace(" ",""), timeFormatter);
+
+                        sum += (Duration.between(outTime,inTime).toMinutes() > 0) ?
+                                Duration.between(outTime,inTime).toMinutes() : Duration.between(inTime,outTime).toMinutes();
+
+                    }
+
+                }
+            }
+
+        }
+        return sum;
     }
 
     public static void closeDetail() {

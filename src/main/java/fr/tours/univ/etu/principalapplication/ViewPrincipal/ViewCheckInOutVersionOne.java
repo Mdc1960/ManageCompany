@@ -170,6 +170,7 @@ public class ViewCheckInOutVersionOne {
 
     public void unHideFilterTextField(boolean bool){
         filterTextField.setVisible(bool);
+        filterTextField.clear();
     }
 
     private void handleFilteredCheckInOutVersionOneTableView(){
