@@ -724,4 +724,11 @@ public class ViewPrincipalEmployee {
         mainLayout.setLeft(null);
     }
 
+    public void setItemSelected(Employee employee){
+        tableView.getSelectionModel().select(employee);
+    }
+
+    public void fireHandleUpDate() {
+        updateButton.fire();
+    }
 }

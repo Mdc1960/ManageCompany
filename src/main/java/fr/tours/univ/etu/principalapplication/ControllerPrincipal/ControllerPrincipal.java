@@ -20,6 +20,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
@@ -1034,12 +1035,15 @@ public class ControllerPrincipal {
     private void manageActionIssuesRequest(){
         switch (actionIssuesRequest){
             case "Settle":
+                settleAnIssue();
                 System.out.println("Settle");
                 break;
             case "Reset":
+                resetAllIssue();
                 System.out.println("Reset");
                 break;
             case "Delete":
+                deleteAnIssue();
                 System.out.println("Delete");
                 break;
             case "Cancel":
@@ -1048,6 +1052,57 @@ public class ControllerPrincipal {
                 break;
             default:
                 break;
+        }
+    }
+
+    private void settleAnIssue(){
+        ModelIssue modelIssue = viewIssue.getSelectedItem();
+
+        if (modelIssue != null){
+            ViewIssue.stage.close();
+            answerEmployeeRequest();
+
+            if (modelIssue.getIssues() instanceof Employee employee){
+                viewPrincipalEmployee.setItemSelected(employee);
+                viewPrincipalEmployee.fireHandleUpDate();
+            }
+
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue Error",null,"You have to select an issue first !!!");
+        }
+    }
+
+    private void resetAllIssue(){
+
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to all issues ?");
+
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+            FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
+            modelIssueObservableList.clear();
+        }
+
+
+    }
+
+    private void deleteAnIssue(){
+        ModelIssue modelIssue = viewIssue.getSelectedItem();
+
+        if (modelIssue != null){
+            ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_ISSUES);
+
+            if (list != null && !list.isEmpty()){
+                if (list.contains(modelIssue)){
+                    System.out.println("Issue is found !!!");
+
+                    list.remove(modelIssue);
+
+                }
+            }
+            DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_ISSUES);
+            loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Issue Error",null,"You have to select an issue first !!!");
         }
     }
 
@@ -1083,19 +1138,23 @@ public class ControllerPrincipal {
         switch(typeIssue.getType()){
             case 1:
                 if (modelIssue.getIssues() instanceof Employee emp){
-                    if (emp.getDept().isEmpty()){
-                        typeIssue.setMessage("This employee doesn't have department");
-                        modelIssue.setTypeIssue(typeIssue);
-                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
-                    }else if(emp.getStatus() == null){
-                        typeIssue.setMessage("This employee doesn't have a status");
-                        modelIssue.setTypeIssue(typeIssue);
-                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
-                    }
+
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
+
                         typeIssue.setMessage("This employee doesn't have a status and department");
                         modelIssue.setTypeIssue(typeIssue);
                         DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+
+                    }else{
+                        if (emp.getDept().isEmpty()){
+                            typeIssue.setMessage("This employee doesn't have department");
+                            modelIssue.setTypeIssue(typeIssue);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                        }else if(emp.getStatus() == null){
+                            typeIssue.setMessage("This employee doesn't have a status");
+                            modelIssue.setTypeIssue(typeIssue);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                        }
                     }
 
                 }

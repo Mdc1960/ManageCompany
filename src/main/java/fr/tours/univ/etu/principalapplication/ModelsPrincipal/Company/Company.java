@@ -1,48 +1,52 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Company {
-    private int CompIdentifier;
-    private static int NumberOfCompanies=0;
+    private int compIdentifier;
+    private static int numberOfCompanies =0;
     private String CompName;
     private int numberDept;
-    private ArrayList<Department> ListeDept=new ArrayList<>();
+    private ArrayList<Department> listeDept = new ArrayList<>();
+    private HashMap<Department, ArrayList<Employee>> listeEmployeeByDept = new HashMap<>();
+
     public Company(){//
-        NumberOfCompanies++;
-        CompIdentifier=NumberOfCompanies;
+        numberOfCompanies++;
+        compIdentifier = numberOfCompanies;
         CompName="NULL";
-        ListeDept.clear();
+        listeDept.clear();
     }
     public Company(String ParamName){
-        NumberOfCompanies++;
-        CompIdentifier=NumberOfCompanies;
+        numberOfCompanies++;
+        compIdentifier = numberOfCompanies;
         CompName=ParamName;
-        ListeDept.clear();
+        listeDept.clear();
     }
 
     public int getIdentifier(){
-        return CompIdentifier;
+        return compIdentifier;
     }
     public String getName(){
         return CompName;
     }
     public ArrayList<Department> getListeDept(){
-        return ListeDept;
+        return listeDept;
     }
     public void setName(String ParamName){
         CompName=ParamName;
     }
     public void DeleteDept(Department ParamDept){
-        int IndexToRemove= ListeDept.indexOf(ParamDept);
+        int IndexToRemove= listeDept.indexOf(ParamDept);
         if(IndexToRemove!=(-1)){
-            ListeDept.remove(IndexToRemove);}
+            listeDept.remove(IndexToRemove);}
     }
     public void AddDept(Department ParamDept){
         numberDept++;
-        ListeDept.add(ParamDept);
+        listeDept.add(ParamDept);
     }
 
 }

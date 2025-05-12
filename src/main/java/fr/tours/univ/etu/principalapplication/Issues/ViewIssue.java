@@ -299,4 +299,8 @@ public class ViewIssue {
     public void fillTableView() {
         tableView.setItems(ControllerPrincipal.modelIssueObservableList);
     }
+
+    public ModelIssue getSelectedItem(){
+        return tableView.getSelectionModel().getSelectedItem();
+    }
 }
