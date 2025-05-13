@@ -3,6 +3,8 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Export.ExportController;
+import fr.tours.univ.etu.principalapplication.Export.ExportView;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
@@ -411,6 +413,7 @@ public class ControllerPrincipal {
     private void manageCheckInOutRequest(){
         switch(checkInOutRequest){
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
+                answerExportCheckInOut();
                 System.out.println("Export");
                 break;
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
@@ -426,6 +429,15 @@ public class ControllerPrincipal {
             default:
                 break;
         }
+    }
+
+    private void answerExportCheckInOut(){
+        ExportView exportView = new ExportView();
+        exportView.initialize();
+        ExportController exportController = ExportController.getInstance();
+        exportController.setView(exportView);
+        exportView.setExportController(exportController);
+        exportView.showExportView();
     }
 
     private void answerFilterButtonAction(){

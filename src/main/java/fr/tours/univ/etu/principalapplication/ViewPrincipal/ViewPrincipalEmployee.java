@@ -385,8 +385,10 @@ public class ViewPrincipalEmployee {
 
                 }
                 tableView.getSelectionModel().clearSelection();
+                clearFields();
 
             }else{
+                clearFields();
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Error",null,"You have to select an employee first !!!");
             }
         });
@@ -460,7 +462,7 @@ public class ViewPrincipalEmployee {
 
                         if (sameValueWithTextFields(selected)){
                             System.out.println("Same Value");
-                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                            clearFields();
                         }else{
 
 
@@ -474,7 +476,7 @@ public class ViewPrincipalEmployee {
                             controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
 
                             System.out.println("Different Value");
-                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                            clearFields();
                         }
                         controllerPrincipal.takePrincipalRequest("Employee");
                         setDisableTableView(false);
@@ -486,6 +488,7 @@ public class ViewPrincipalEmployee {
 
 
             }else{
+                clearFields();
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Update Issue", null,"You have to select an employee first !!!");
             }
         });
@@ -563,14 +566,16 @@ public class ViewPrincipalEmployee {
                     controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
                     controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
 
-                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+                    clearFields();
 
                 }else{
+
                     AlertMessage.setAlert(Alert.AlertType.ERROR,"Work Time Error",null, "Please enter a correct Work Time !");
                 }
 
 
             } else {
+                clearFields();
                 AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
             }
             tableView.getSelectionModel().clearSelection();
@@ -595,14 +600,30 @@ public class ViewPrincipalEmployee {
         pointageWindow.show();
     }
 
-    private void clearFields(TextField name, TextField surname, ComboBox<?> dept,
-                             ComboBox<?> status, TextField arrival, TextField departure) {
-        name.clear();
-        surname.clear();
-        dept.getSelectionModel().clearSelection();
-        status.getSelectionModel().clearSelection();
-        arrival.clear();
-        departure.clear();
+    private void clearFields() {
+        nameField.clear();
+        surnameField.clear();
+        deptBox.getSelectionModel().clearSelection();
+        statusBox.getSelectionModel().clearSelection();
+
+        initSpinners();
+
+    }
+
+    private void initSpinners(){
+        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
+
+        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
     }
 
     private void loadDataToTableViewData(){
@@ -656,19 +677,9 @@ public class ViewPrincipalEmployee {
     }
 
     private void fillTimeSpinner(){
-        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
 
-        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
+        initSpinners();
+
         arrivalColHour.setPadding(new Insets(5));
         arrivalColMinute.setPadding(new Insets(5));
         departureColHour.setPadding(new Insets(5));

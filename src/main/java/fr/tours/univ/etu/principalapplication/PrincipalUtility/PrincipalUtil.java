@@ -116,6 +116,16 @@ public class PrincipalUtil {
      * */
     public static final String SEARCH_IMAGE_PATHS = "/Images/search.png";
 
+    /**
+     * Path to find Icon for our save button.
+     * */
+    public static final String SAVE_IMAGE_PATHS = "/Images/save.png";
+
+    /**
+     * Pattern for export file name.
+     * */
+    public static final String EXPORT_FILE_NAME_STRING_PATTERN = "[a-zA-Z]+";
+
 
 
     /**
