@@ -207,15 +207,13 @@ public class ControllerPrincipal {
     private void answerEmployeeRequest(){
         viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.setControllerPrincipal(this);
+
+        ControllerEmployee controllerEmployee = ControllerEmployee.getInstance();
+        controllerEmployee.setView(viewPrincipalEmployee);
+        viewPrincipalEmployee.setControllerEmployee(controllerEmployee);
+
         viewPrincipalEmployee.initialize();
         viewPrincipalEmployee.showEmployeeView();
-
-        viewPrincipalEmployee.handleAddButtonAction();
-        viewPrincipalEmployee.handleDeleteAction();
-        viewPrincipalEmployee.handleFilter();
-        viewPrincipalEmployee.handleShowPointing();
-        viewPrincipalEmployee.handleUpdateButtonAction();
-        viewPrincipalEmployee.handleEmployeeDetail();
 
     }
 

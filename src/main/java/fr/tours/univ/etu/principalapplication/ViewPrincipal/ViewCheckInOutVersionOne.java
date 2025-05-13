@@ -1,14 +1,11 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
-import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,7 +18,6 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 
 
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class ViewCheckInOutVersionOne {
@@ -187,6 +183,7 @@ public class ViewCheckInOutVersionOne {
         return tableView.getItems();
     }
 
+    @SuppressWarnings("unchecked")
     private void initTableViewAndTableColumns(){
         tableView.getColumns().addAll(
                 employeeId,
@@ -317,5 +314,9 @@ public class ViewCheckInOutVersionOne {
     public void bindSortedListWhitTableView(SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList) {
         checkInOutFirstModelSortedList.comparatorProperty().bind(tableView.comparatorProperty());
         tableView.setItems(checkInOutFirstModelSortedList);
+    }
+
+    public void clearSelectionTableView() {
+        tableView.getSelectionModel().clearSelection();
     }
 }

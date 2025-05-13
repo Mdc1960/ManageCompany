@@ -4,14 +4,12 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
-import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
@@ -229,6 +227,7 @@ public class ViewIssue {
     /**
      * Method ued to fill tableView HBox.
      * */
+    @SuppressWarnings("unchecked")
     private void fillHBoxTableView(){
 
         initColumn();
