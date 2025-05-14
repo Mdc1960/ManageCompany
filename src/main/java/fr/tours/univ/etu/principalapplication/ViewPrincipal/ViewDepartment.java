@@ -156,14 +156,14 @@ public class ViewDepartment {
         /**
          * display action
          * */
-        btndisplay.setOnAction(e -> {
+        /*btndisplay.setOnAction(e -> {
             Department selected = display.getSelectionModel().getSelectedItem();
             if (selected == null) {
                 showError("Please select a department.");
             } else {
                 showEmployeesInNewWindow(selected);
             }
-        });
+        });*/
 
         // Sélectionner et pré-remplir les champs
         display.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
@@ -214,7 +214,7 @@ public class ViewDepartment {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
-    private void showEmployeesInNewWindow(Department department) {
+    /*private void showEmployeesInNewWindow(Department department) {
         stage = new Stage();
         stage.setTitle("Employees in Department: " + department.getName());
 
@@ -236,5 +236,5 @@ public class ViewDepartment {
         Scene scene = new Scene(layout, 300, 400);
         stage.setScene(scene);
         stage.show();
-}}
+}*/}
 
