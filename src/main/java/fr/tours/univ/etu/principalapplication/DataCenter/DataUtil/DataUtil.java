@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataManager.DataManager;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import javafx.scene.control.TableView;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -66,6 +67,11 @@ public class DataUtil {
     public static final String NEW_EMPLOYEE_ISSUES = "CompanyData" + File.separator + "IssuesData" + File.separator + "newEmployeeIssues.ser";
 
 
+    /**
+     * Path to the reset checkInOut serialized file.
+     * */
+    public static final String PATH_TO_RESET = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOut.csv";
+
 
 
 
@@ -112,5 +118,9 @@ public class DataUtil {
         listToSerialize.add(data);
 
         DataUtil.serialize(listToSerialize,path);
+    }
+
+    public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
+        dataManager.exportInCsvFormat(path,tableView);
     }
 }

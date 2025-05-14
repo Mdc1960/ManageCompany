@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.DataCenter.DataManager;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataInterface.DataInterface;
 import fr.tours.univ.etu.principalapplication.DataCenter.Decorator.Decorator;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import javafx.scene.control.TableView;
 
 import java.util.ArrayList;
 
@@ -44,5 +45,11 @@ public class DataManager extends Decorator {
      * */
     public <T> ArrayList<T> deserialize(String path){
         return this.read(path);
+    }
+
+    public <T> void exportInCsvFormat(String path, TableView<T> tableView){
+        if (this.dataInterface instanceof FileManager fileManager){
+            fileManager.exportDataInCsvFormat(path,tableView);
+        }
     }
 }

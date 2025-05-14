@@ -319,4 +319,8 @@ public class ViewCheckInOutVersionOne {
     public void clearSelectionTableView() {
         tableView.getSelectionModel().clearSelection();
     }
+
+    public TableView<CheckInOutFirstModel> getTableView() {
+        return tableView;
+    }
 }

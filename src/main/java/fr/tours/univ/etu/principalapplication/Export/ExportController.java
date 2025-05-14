@@ -1,11 +1,17 @@
 package fr.tours.univ.etu.principalapplication.Export;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ExportController {
@@ -73,9 +79,18 @@ public class ExportController {
         String path = "CompanyData" + File.separator + "ExportImportData" + File.separator +
                                     model.getFileName() + model.getFileType();
         System.out.println("Saved : " + path);
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
-        DataUtil.serialize(list, path);
+
+        TableView<CheckInOutFirstModel> tableView = ControllerPrincipal.getInstance().getCheckInOutVersionOneTableView();
+
+        if (!tableView.getItems().isEmpty()){
+            DataUtil.exportDataInCsvFormat(path,tableView);
+            ExportView.stage.close();
+        }else{
+            ExportView.stage.close();
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Export Issue",null,"You cannot export an empty checkInOutTableView");
+        }
+
     }
 
     private void saveInSerFormat() {
@@ -84,8 +99,14 @@ public class ExportController {
         System.out.println("Saved : " + path);
 
         ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        if (!list.isEmpty()){
+            DataUtil.serialize(list, path);
+            ExportView.stage.close();
+        }else{
+            ExportView.stage.close();
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Export Issue",null,"You cannot export an empty checkInOutTableView");
+        }
 
-        DataUtil.serialize(list, path);
 
     }
 

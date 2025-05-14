@@ -1,6 +1,9 @@
 package fr.tours.univ.etu.principalapplication.DataCenter.FileManager;
 
 import fr.tours.univ.etu.principalapplication.DataCenter.DataInterface.DataInterface;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -148,4 +151,61 @@ public class FileManager implements DataInterface {
             System.err.println("File not found !!!");
         }
     }
+    
+    public <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
+        boolean isFileCreated;
+
+        File file = new File(path);
+
+        if (!file.exists()) {
+            try{
+                isFileCreated = file.createNewFile();
+
+                if (isFileCreated) {
+                    System.out.println("File created : " + path);
+                }else{
+                    System.err.println("File not created : " + path);
+                }
+
+            }catch (IOException e){
+                System.err.println("Error while creating file :" + path + " : " + e.getMessage() + " : " + e.getCause());
+            }
+
+        }
+
+        try(BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file,true))){
+
+            for (TableColumn<T,?> tableColumn : tableView.getColumns()) {
+                if (!tableColumn.equals(tableView.getColumns().getLast())){
+                    bufferedWriter.write(tableColumn.getText() + ",");
+                }else{
+                    bufferedWriter.write(tableColumn.getText());
+                }
+            }
+
+            bufferedWriter.newLine();
+
+            for (Object object : tableView.getItems()) {
+                if (object instanceof CheckInOutFirstModel check){
+                    bufferedWriter.write(check.getEmployeeId() + ",");
+                    bufferedWriter.write(check.getEmployeeFullName() + ",");
+                    bufferedWriter.write(check.getDayPointing() + ",");
+                    bufferedWriter.write(check.getCheckIn() + ",");
+                    bufferedWriter.write(check.getCheckOut());
+                    bufferedWriter.newLine();
+                }
+
+            }
+
+            bufferedWriter.close();
+
+            System.out.println("File exported in csv format : " + path);
+
+        }catch(IOException e){
+            System.err.println("Error while writing into a file :" + path + " : " + e.getMessage() + " : " + e.getCause());
+        }
+    }
+
+
+
 }

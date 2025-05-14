@@ -104,10 +104,15 @@ public class ExportView {
     }
 
     private void fillChoiceBox() {
-        choiceObservableList.addAll(
-                ".ser",
-                ".csv"
-        );
+        String csv = ".csv";
+        String ser = ".ser";
+        if (!choiceObservableList.contains(csv) && !choiceObservableList.contains(ser)) {
+            choiceObservableList.addAll(
+                    ser,
+                    csv
+            );
+        }
+
         choiceBoxFileType.setCursor(Cursor.HAND);
         choiceBoxFileType.setValue(choiceObservableList.getFirst());
         choiceBoxFileType.setItems(choiceObservableList);

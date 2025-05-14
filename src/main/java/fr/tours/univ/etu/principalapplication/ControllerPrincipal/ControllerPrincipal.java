@@ -23,8 +23,10 @@ import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -346,10 +348,8 @@ public class ControllerPrincipal {
 
         if (list != null && !list.isEmpty()) {
             ControllerPrincipal.checkInOutObservableList.clear();
-            for (CheckInOutFirstModel checkInOutFirstModel : list) {
-                System.out.println("CHECK !=! " + checkInOutFirstModel);
-                ControllerPrincipal.checkInOutObservableList.add(checkInOutFirstModel);
-            }
+            //System.out.println("CHECK !=! " + checkInOutFirstModel);
+            ControllerPrincipal.checkInOutObservableList.addAll(list);
         }
     }
 
@@ -418,9 +418,11 @@ public class ControllerPrincipal {
                 System.out.println("Export");
                 break;
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
+                answerResetCheckInOut();
                 System.out.println("Reset");
                 break;
             case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
+                answerImportCheckInOut();
                 System.out.println("Import");
                 break;
             case "Filter Button":
@@ -430,6 +432,29 @@ public class ControllerPrincipal {
             default:
                 break;
         }
+    }
+
+    private void answerResetCheckInOut(){
+
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Reset CheckInOut",null,"Are you sure you want to reset check in/out tableView items ?");
+
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+            TableView<CheckInOutFirstModel> tableView = getCheckInOutVersionOneTableView();
+
+            if (!tableView.getItems().isEmpty()){
+                DataUtil.exportDataInCsvFormat(DataUtil.PATH_TO_RESET,tableView);
+
+                clearCheckInOutVersionOneTableView();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty checkInOutTableView");
+            }
+
+        }
+
+    }
+
+    private void answerImportCheckInOut(){
+
     }
 
     private void answerExportCheckInOut(){
@@ -454,6 +479,16 @@ public class ControllerPrincipal {
             default:
                 break;
         }
+    }
+
+
+    public TableView<CheckInOutFirstModel> getCheckInOutVersionOneTableView() {
+        return viewCheckInOutVersionOne.getTableView();
+    }
+
+    public void clearCheckInOutVersionOneTableView() {
+        checkInOutObservableList.clear();
+        FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
     }
 
 
@@ -1095,8 +1130,13 @@ public class ControllerPrincipal {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to all issues ?");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-            FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
-            modelIssueObservableList.clear();
+            if (!modelIssueObservableList.isEmpty()){
+                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
+                modelIssueObservableList.clear();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty issueTableView");
+            }
+
         }
 
 
