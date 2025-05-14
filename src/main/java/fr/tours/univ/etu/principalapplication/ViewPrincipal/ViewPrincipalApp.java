@@ -90,6 +90,7 @@ public class ViewPrincipalApp implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initializing ViewPrincipalApp");
 
+        /* Initialization of the time  */
         AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -97,9 +98,25 @@ public class ViewPrincipalApp implements Initializable {
             }
         };
         timer.start();
+        disableALLButtons(true);
     }
 
     public void showLogin() {
         PrincipalUtil.initConnexionPrincipalView();
     }
+
+    public void disableALLButtons(boolean disable){
+        versionCheckInOut.setDisable(disable);
+        firstVersion.setDisable(disable);
+        secondVersion.setDisable(disable);
+        settingsButton.setDisable(disable);
+        departmentButton.setDisable(disable);
+        employeeButton.setDisable(disable);
+        company.setDisable(disable);
+        issues.setDisable(disable);
+        addPointingButton.setDisable(disable);
+
+        //controllerPrincipal.disableAllButtons(disable);
+    }
+
 }

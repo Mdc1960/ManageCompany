@@ -379,6 +379,11 @@ public class PrincipalUtil {
 
     }
 
+    public static void clearCenterItem(){
+        borderPane.setCenter(null);
+
+    }
+
 
     /**
      * Add an icon on a stage.

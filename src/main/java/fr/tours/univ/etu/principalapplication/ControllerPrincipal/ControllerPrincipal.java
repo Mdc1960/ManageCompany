@@ -1244,7 +1244,10 @@ public class ControllerPrincipal {
 
     }
 
+    public void disableAllButtons(boolean disable){
+        viewPrincipalApp.disableALLButtons(disable);
 
+    }
 
 
 
