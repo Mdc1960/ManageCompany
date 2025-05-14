@@ -336,17 +336,24 @@ public class ViewPrincipalEmployee {
 
 
 
-    public void handleFilter(){
+    public void handleFilter() {
         filteredData = new FilteredList<>(masterData, p -> true);
+
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredData.setPredicate(emp -> {
                 if (newValue == null || newValue.isEmpty()) {
                     return true;
                 }
+
                 String lowerCaseFilter = newValue.toLowerCase();
-                return emp.toString().toLowerCase().contains(lowerCaseFilter); // emp.get(0) = Name
+
+
+                return emp.getName().toLowerCase().contains(lowerCaseFilter) ||
+                        emp.getSurname().toLowerCase().contains(lowerCaseFilter);
             });
         });
+
+        tableView.setItems(filteredData);
     }
 
     public void handleShowPointing(){
@@ -537,7 +544,7 @@ public class ViewPrincipalEmployee {
         PrincipalUtil.setCenterBorderPane(mainLayout);
     }
 
-    private void showPointageWindow() {
+   /* private void showPointageWindow() {
         Stage pointageWindow = new Stage();
         VBox pointageContent = new VBox(10);
         pointageContent.setPadding(new Insets(10));
@@ -549,7 +556,7 @@ public class ViewPrincipalEmployee {
         pointageWindow.setTitle("Pointages des Employés");
         pointageWindow.setScene(pointageScene);
         pointageWindow.show();
-    }
+    }*/
 
     public void clearFields() {
         nameField.clear();
@@ -663,6 +670,9 @@ public class ViewPrincipalEmployee {
         tableView.setItems(observableList);
 
         showFilterEmployeeTableView();
+    }
+    public void filterEmployee(){
+
     }
 
     public void initializeFilterEmployeeByDepartmentName(){

@@ -37,6 +37,8 @@ public class Employee implements Serializable {
 
     }
 
+
+
     public Employee(String paramDept, String paramName, String paramSurname, Status paramType, String paramArrivalTime, String paramDepartureTime){
             empID = UUID.randomUUID();
             empDept =paramDept;
