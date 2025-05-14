@@ -1,5 +1,7 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
+import java.util.ArrayList;
 
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
@@ -12,13 +14,15 @@ import javafx.stage.Stage;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 public class ViewDepartment {
     private final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
     TextField textid;
     TextField textname;
-    TextField textResponsible;
+    ComboBox<String> comboResponsible;
+    ObservableList<String> employeeNames = FXCollections.observableArrayList();
     TextField filterField;
     TableView<Department> display;
     TableColumn<Department, Integer> idColumn;
@@ -43,8 +47,12 @@ public class ViewDepartment {
         textid.setPromptText("ID");
         textname = new TextField();
         textname.setPromptText("Name");
-        textResponsible = new TextField(); // Champ pour le responsable
-        textResponsible.setPromptText("Responsible Name");
+
+        comboResponsible = new ComboBox<>();
+        comboResponsible.setPromptText("Select Responsible");
+        comboResponsible.setItems(employeeNames);
+
+        loadEmployeesFromFile();
 
         /**
          * filter
@@ -60,6 +68,7 @@ public class ViewDepartment {
                         || dept.getNameRes().toLowerCase().contains(lower);
             });
         });
+
         /**
          * TableView
          * */
@@ -73,14 +82,13 @@ public class ViewDepartment {
         nameColumn = new TableColumn<>("Name Départment");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
         nameColumn.setPrefWidth(250);
+
         responsableColumn = new TableColumn<>("Name responsible");
         responsableColumn.setCellValueFactory(cellData -> cellData.getValue().nameResponsibleProperty());
         responsableColumn.setPrefWidth(200);
 
         display.getColumns().addAll(idColumn, nameColumn, responsableColumn);
         display.setItems(filteredList);
-
-
 
         /**
          * Buttons
@@ -96,9 +104,9 @@ public class ViewDepartment {
         btnadd.setOnAction(e -> {
             String idText = textid.getText();
             String name = textname.getText();
-            String responsible = textResponsible.getText();
+            String responsible = comboResponsible.getValue();
 
-            if (!idText.isEmpty() && !name.isEmpty() && !responsible.isEmpty()) {
+            if (!idText.isEmpty() && !name.isEmpty() && responsible != null && !responsible.isEmpty()) {
                 try {
                     int deptId = Integer.parseInt(idText);
                     boolean idExists = departmentList.stream()
@@ -111,7 +119,7 @@ public class ViewDepartment {
                     departmentList.add(new Department(name, deptId, responsible));
                     textid.clear();
                     textname.clear();
-                    textResponsible.clear();
+                    comboResponsible.getSelectionModel().clearSelection();
                 } catch (NumberFormatException ex) {
                     showError("Id must to be a valide number");
                 }
@@ -128,7 +136,7 @@ public class ViewDepartment {
             if (selected != null) {
                 String newName = textname.getText();
                 String newIdText = textid.getText();
-                String newResp = textResponsible.getText();
+                String newResp = comboResponsible.getValue();
                 try {
                     int newId = Integer.parseInt(newIdText);
                     boolean idExists = departmentList.stream()
@@ -144,7 +152,7 @@ public class ViewDepartment {
                     display.refresh();
                     textid.clear();
                     textname.clear();
-                    textResponsible.clear();
+                    comboResponsible.getSelectionModel().clearSelection();
                 } catch (NumberFormatException ex) {
                     showError("Id must to be a valide number.");
                 }
@@ -162,7 +170,7 @@ public class ViewDepartment {
                 departmentList.remove(selected);
                 textid.clear();
                 textname.clear();
-                textResponsible.clear();
+                comboResponsible.getSelectionModel().clearSelection();
             } else {
                 showError("please, choose the departement to delete.");
             }
@@ -185,7 +193,7 @@ public class ViewDepartment {
             if (newVal != null) {
                 textid.setText(String.valueOf(newVal.getIdentifier()));
                 textname.setText(newVal.getName());
-                textResponsible.setText(newVal.getNameRes());
+                comboResponsible.setValue(newVal.getNameRes());
             }
         });
 
@@ -196,7 +204,7 @@ public class ViewDepartment {
         vbox.getChildren().addAll(
                 new Label("ID :"), textid,
                 new Label("Name :"), textname,
-                new Label("Responsible :"), textResponsible,
+                new Label("Responsible :"), comboResponsible,
                 btnadd, btnmod, btndel, btndisplay
         );
 
@@ -205,18 +213,31 @@ public class ViewDepartment {
          * */
         hbox = new HBox(50);
         hbox.setStyle("-fx-padding: 10;");
-        //spacer = new Region();
-        //HBox.setHgrow(spacer, Priority.ALWAYS);
-
-
-
 
         /**
          * main area + filter
          * */
         VBox tableZone = new VBox(10, filterField, display);
 
-        hbox.getChildren().addAll(vbox,tableZone);
+        hbox.getChildren().addAll(vbox, tableZone);
+    }
+
+    private void loadEmployeesFromFile() {
+        ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        // Vider la liste avant de la remplir avec de nouveaux employés
+        employeeNames.clear();
+        employeeNames.add("John Doe");
+        employeeNames.add("Jane Smith");
+        employeeNames.add("Michael Johnson");
+        employeeNames.add("Alice Williams");
+        // Ajouter les employés à la liste observable
+        for (Employee emp : employees) {
+            employeeNames.add(emp.getName() + " " + emp.getSurname());
+        }
+
+        // Associer la liste d'employés à la ComboBox
+        comboResponsible.setItems(employeeNames);
     }
 
     private void showError(String message) {
@@ -231,10 +252,10 @@ public class ViewDepartment {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
+
     private void showEmployeesInNewWindow(Department department) {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }
 }
-
