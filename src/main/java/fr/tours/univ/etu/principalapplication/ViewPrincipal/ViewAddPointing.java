@@ -142,6 +142,7 @@ public class ViewAddPointing {
 
         hourSpinner.setPadding(new Insets(insetValue));
         minuteSpinner.setPadding(new Insets(insetValue));
+        datePicker.setPadding(new Insets(10));
 
 
         hourSpinner.setPrefWidth(spinnerWidth);
