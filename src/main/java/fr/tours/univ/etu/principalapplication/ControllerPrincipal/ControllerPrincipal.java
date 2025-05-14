@@ -28,6 +28,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -962,7 +963,12 @@ public class ControllerPrincipal {
     private void manageAddPointingRequest() {
         switch (stringAddPointingRequest){
             case PrincipalUtil.ADD_POINTING :
-                answerAddNewPointing();
+                try{
+                    answerAddNewPointing();
+                }catch (IllegalArgumentException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Time Error",null,e.getMessage());
+                }
+
                 System.out.println("Add Pointing");
                 break;
             case PrincipalUtil.CLOSE_POINTING:
@@ -996,6 +1002,19 @@ public class ControllerPrincipal {
         if (uuid != null ){
             if(!isDayAfterCurrentDate(checkLocalDate,selectLocalDate)){
                 addNewPointingModel.setUuidEmployee(uuid);
+
+                if (checkLocalDate.format(PrincipalUtil.dateFormatter).equals(
+                        checkLocalDate.format(PrincipalUtil.dateFormatter)
+                )){
+                    if (LocalDateTime.now().getHour() < inHour){
+                        throw new IllegalArgumentException("For the same date, hour should be behind current day hour.");
+                    }
+                    if(LocalDateTime.now().getMinute() < inMinute){
+                        throw new IllegalArgumentException("For the same date, minute should be behind current minute.");
+                    }
+                }
+
+
 
                 addNewPointingModel.setHour(inHour);
                 addNewPointingModel.setMinute(inMinute);
