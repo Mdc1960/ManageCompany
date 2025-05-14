@@ -24,6 +24,12 @@ import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * This class represents the main view for managing employees in the application.
+ * It handles the display, input, filtering, and interaction components related to employee data.
+ * @author SUPER CODEURS
+ * @version 1.0
+ */
 public class ViewPrincipalEmployee {
 
     ControllerPrincipal controllerPrincipal;
@@ -79,6 +85,11 @@ public class ViewPrincipalEmployee {
     private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
     private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");
 
+    /**
+     * Initializes the employee view by setting up components,
+     * populating data, configuring controls and layout,
+     * and preparing the user interface for interaction.
+     */
     public void initialize(){
 
         initContents();
@@ -95,7 +106,11 @@ public class ViewPrincipalEmployee {
 
     }
 
-    private void setOnActionAllButton(){
+    /**
+     * Sets the action handlers for all buttons in the UI.
+     * This method links each button's action to its corresponding handler method.
+     */
+    private void setOnActionAllButton() {
         handleAddButtonAction();
         handleDeleteAction();
         handleFilter();
@@ -104,12 +119,21 @@ public class ViewPrincipalEmployee {
         handleEmployeeDetail();
     }
 
+    /**
+     * Configures the main layout of the view.
+     * Sets the padding and arranges the main components
+     */
     private void fillMainLayout(){
         mainLayout.setPadding(new Insets(10));
         mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
     }
 
+    /**
+     * Initializes the data for the UI components.
+     * This method populates the department and status combo boxes with predefined values,
+     * and adds two default employees to the master data list if they are not already present.
+     */
     private void initData(){
         deptBox.getItems().addAll(PrincipalUtil.DI_DEPARTMENT, PrincipalUtil.DMS_DEPARTMENT, PrincipalUtil.DAE_DEPARTMENT);
 
@@ -125,18 +149,27 @@ public class ViewPrincipalEmployee {
 
     }
 
-    private void fillGrid(){
+    /**
+     * Configures and populates the grid layout with form fields and action buttons.
+     */
+    private void fillGrid() {
         grid.setPadding(new Insets(10));
         grid.setHgap(20);
         grid.setVgap(10);
         grid.setAlignment(Pos.TOP_LEFT);
 
-        grid.add(new Label("Name:"), 0, 0); grid.add(nameField, 1, 0);
-        grid.add(new Label("Surname:"), 0, 1); grid.add(surnameField, 1, 1);
-        grid.add(new Label("Department:"), 0, 2); grid.add(deptBox, 1, 2);
-        grid.add(new Label("Status:"), 0, 3); grid.add(statusBox, 1, 3);
-        grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalHbox, 1, 4);
-        grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureHbox, 1, 5);
+        grid.add(new Label("Name:"), 0, 0);
+        grid.add(nameField, 1, 0);
+        grid.add(new Label("Surname:"), 0, 1);
+        grid.add(surnameField, 1, 1);
+        grid.add(new Label("Department:"), 0, 2);
+        grid.add(deptBox, 1, 2);
+        grid.add(new Label("Status:"), 0, 3);
+        grid.add(statusBox, 1, 3);
+        grid.add(new Label("Arrival Time:"), 0, 4);
+        grid.add(arrivalHbox, 1, 4);
+        grid.add(new Label("Departure Time:"), 0, 5);
+        grid.add(departureHbox, 1, 5);
 
         grid.add(addButton, 1, 6);
         grid.add(deleteButton, 1, 7);
@@ -146,6 +179,9 @@ public class ViewPrincipalEmployee {
 
     }
 
+    /**
+     * Sets up the layout that contains the search field and the employee table.
+     */
     private void fillTableViewSearch(){
         tableWithSearch = new VBox(10, searchField, tableView);
 
@@ -154,6 +190,10 @@ public class ViewPrincipalEmployee {
         tableWithSearch.setPadding(new Insets(10));
     }
 
+    /**
+     * Initializes all UI components used in the employee view,
+     * including input fields, table columns, layout containers, and buttons.
+     */
     private void initContents(){
         nameField = new TextField();
         surnameField = new TextField();
@@ -222,14 +262,26 @@ public class ViewPrincipalEmployee {
 
     }
 
-
+    /**
+     * Adds the arrival time hour and minute spinners to the arrival HBox.
+     */
     private void fillArrivalHBox(){
             arrivalHbox.getChildren().addAll(arrivalColHour, arrivalColMinute);
     }
+
+    /**
+     * Adds the departure time hour and minute spinners to the departure HBox.
+     */
     private void fillDepartureHBox(){
             departureHbox.getChildren().addAll(departureColHour, departureColMinute);
     }
 
+    /**
+     * Initializes and populates the table columns with employee data.
+     * <p>
+     * Sets the columns for employee ID, name, surname, department, status, arrival time, and departure time.
+     * </p>
+     */
     @SuppressWarnings("unchecked")
     private void initAndFillTableViewColumn(){
         tableView.getColumns().addAll(uuidCol,nameCol, surnameCol, deptCol, statusCol, arrivalCol, departureCol);
@@ -326,16 +378,30 @@ public class ViewPrincipalEmployee {
 
     }
 
+    /**
+     * Sets the controller for the main view.
+     *
+     * @param controllerPrincipal The controller to be set.
+     */
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
         this.controllerPrincipal = controllerPrincipal;
     }
 
+    /**
+     * Sets the controller for the employee view.
+     *
+     * @param controllerEmployee The controller to be set.
+     */
     public void setControllerEmployee(ControllerEmployee controllerEmployee){
         this.controllerEmployee = controllerEmployee;
     }
 
-
-
+    /**
+     * Filters the employee table based on the search input in the search field.
+     * <p>
+     * Updates the displayed employees in the table as the user types in the search field.
+     * </p>
+     */
     public void handleFilter() {
         filteredData = new FilteredList<>(masterData, p -> true);
 
@@ -356,6 +422,12 @@ public class ViewPrincipalEmployee {
         tableView.setItems(filteredData);
     }
 
+    /**
+     * Handles the action when the "Show Pointing" button is clicked.
+     * <p>
+     * Triggers the controller to process the employee request related to the "Show Pointing" action.
+     * </p>
+     */
     public void handleShowPointing(){
         showPointingButton.setOnAction(e ->{
 
@@ -364,6 +436,12 @@ public class ViewPrincipalEmployee {
         });
     }
 
+    /**
+     * Handles the action when the "Delete Employee" button is clicked.
+     * <p>
+     * Triggers the controller to process the employee request related to the "Delete Employee" action.
+     * </p>
+     */
     public void handleDeleteAction(){
         deleteButton.setOnAction(e -> {
 
@@ -372,6 +450,12 @@ public class ViewPrincipalEmployee {
         });
     }
 
+    /**
+     * Handles the action when the "Employee Detail" button is clicked.
+     * <p>
+     * Triggers the controller to process the employee request related to the "Employee Detail" action.
+     * </p>
+     */
     public void handleEmployeeDetail(){
 
         employeeDetail.setOnAction(e->{
@@ -382,15 +466,29 @@ public class ViewPrincipalEmployee {
 
     }
 
+    /**
+     * Returns the currently selected employee in the table view.
+     *
+     * @return The selected employee, or null if no employee is selected.
+     */
     public Employee getSelectedItem(){
         return tableView.getSelectionModel().getSelectedItem();
     }
 
+    /**
+     * Enables the "Employee Detail" button.
+     */
     public static void setDetailAble(){
         employeeDetail.setDisable(false);
     }
 
 
+    /**
+     * Handles the action when the "Update Employee" button is clicked.
+     * <p>
+     * Triggers the controller to process the employee request related to the "Update Employee" action.
+     * </p>
+     */
     public void handleUpdateButtonAction(){
         updateButton.setOnAction(e -> {
 
@@ -399,14 +497,29 @@ public class ViewPrincipalEmployee {
         });
     }
 
+    /**
+     * Sends a delete request with the specified UUID string to the pointing application through the controller.
+     *
+     * @param deteleString The UUID string representing the employee to be deleted.
+     */
     public void sendDeleteUuidToPointingApplication(String deteleString){
         controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
     }
 
+    /**
+     * Forwards the given request to the principal controller for processing.
+     *
+     * @param request The request to be handled by the principal controller.
+     */
     public void takePrincipalEmployeeRequest(String request){
         controllerPrincipal.takePrincipalRequest(request);
     }
 
+    /**
+     * Fills the provided employee object with data from the input fields.
+     *
+     * @param employee The employee to be populated with values from the input fields.
+     */
     private void fillEmployee(Employee employee){
 
         String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
@@ -420,6 +533,11 @@ public class ViewPrincipalEmployee {
         employee.setDepartureTime(departureTime);
     }
 
+    /**
+     * Updates the provided employee in the serialized employee list and sends the updated employee to the pointing application.
+     *
+     * @param employee The employee to be updated in the list and synchronized with the pointing application.
+     */
     private void saveUpdate(Employee employee){
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         ArrayList<Employee> listToSerialize = new ArrayList<>();
@@ -438,10 +556,21 @@ public class ViewPrincipalEmployee {
         }
     }
 
+    /**
+     * Forwards the updated employee data to the principal controller for synchronization with the pointing application.
+     *
+     * @param employee The employee whose updated data is to be sent to the pointing application.
+     */
     public void sendUpdateEmployeeToPointingApplication(Employee employee){
         controllerPrincipal.sendUpdateEmployeeToPointingApplication(employee);
     }
 
+    /**
+     * Compares the values of the given employee with the data currently entered the input fields.
+     *
+     * @param employee The employee whose data is to be compared with the input fields.
+     * @return {@code true} if the employee's data matches the input fields, {@code false} otherwise.
+     */
     private boolean sameValueWithTextFields(Employee employee){
 
         String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
@@ -455,70 +584,155 @@ public class ViewPrincipalEmployee {
                 employee.getDepartureTime().equals(departureTime);
     }
 
+    /**
+     * Retrieves the name entered the name input field.
+     *
+     * @return The text from the name input field.
+     */
     public String getNameFromTextField(){
         return nameField.getText();
     }
 
-    public void setNameTextField(String name){
+    /**
+     * Sets the name in the name input field.
+     *
+     * @param name The name to set.
+     */
+    public void setNameTextField(String name) {
         this.nameField.setText(name);
     }
 
-    public String getSurnameFromTextField(){
+    /**
+     * Retrieves the surname entered the surname input field.
+     *
+     * @return The text from the surname input field.
+     */
+    public String getSurnameFromTextField() {
         return surnameField.getText();
     }
 
-    public void setSurnameTextField(String surname){
+    /**
+     * Sets the surname in the surname input field.
+     *
+     * @param surname The surname to set.
+     */
+    public void setSurnameTextField(String surname) {
         this.surnameField.setText(surname);
     }
 
-    public String getDeptFromComboBox(){
+    /**
+     * Retrieves the department selected in the department combo box.
+     *
+     * @return The selected department from the combo box.
+     */
+    public String getDeptFromComboBox() {
         return deptBox.getValue();
     }
 
-    public void setDeptComboBox(String dept){
+    /**
+     * Sets the department in the department combo box.
+     *
+     * @param dept The department to set.
+     */
+    public void setDeptComboBox(String dept) {
         this.deptBox.setValue(dept);
     }
 
-    public Status getStatusFromComboBox(){
+    /**
+     * Retrieves the status selected in the status combo box.
+     *
+     * @return The selected status from the combo box.
+     */
+    public Status getStatusFromComboBox() {
         return statusBox.getValue();
     }
 
-    public void setStatusComboBox(Status status){
+    /**
+     * Sets the status in the status combo box.
+     *
+     * @param status The status to set.
+     */
+    public void setStatusComboBox(Status status) {
         this.statusBox.setValue(status);
     }
 
-    public int getArrivalHour(){
+    /**
+     * Retrieves the arrival hour selected in the arrival hour spinner.
+     *
+     * @return The selected arrival hour.
+     */
+    public int getArrivalHour() {
         return arrivalColHour.getValue();
     }
 
-    public void setArrivalHour(int hour){
+    /**
+     * Sets the arrival hour in the arrival hour spinner.
+     *
+     * @param hour The hour to set.
+     */
+    public void setArrivalHour(int hour) {
         this.arrivalColHour.getValueFactory().setValue(hour);
     }
 
-    public int getArrivalMinute(){
+    /**
+     * Retrieves the arrival minute selected in the arrival minute spinner.
+     *
+     * @return The selected arrival minute.
+     */
+    public int getArrivalMinute() {
         return arrivalColMinute.getValue();
     }
 
-    public void setArrivalMinute(int minute){
+    /**
+     * Sets the arrival minute in the arrival minute spinner.
+     *
+     * @param minute The minute to set.
+     */
+    public void setArrivalMinute(int minute) {
         this.arrivalColMinute.getValueFactory().setValue(minute);
     }
 
-    public int getDepartureHour(){
+    /**
+     * Retrieves the departure hour selected in the departure hour spinner.
+     *
+     * @return The selected departure hour.
+     */
+    public int getDepartureHour() {
         return departureColHour.getValue();
     }
 
-    public void setDepartureHour(int hour){
+    /**
+     * Sets the departure hour in the departure hour spinner.
+     *
+     * @param hour The hour to set.
+     */
+    public void setDepartureHour(int hour) {
         this.departureColHour.getValueFactory().setValue(hour);
     }
 
-    public int getDepartureMinute(){
+    /**
+     * Retrieves the departure minute selected in the departure minute spinner.
+     *
+     * @return The selected departure minute.
+     */
+    public int getDepartureMinute() {
         return departureColMinute.getValue();
     }
 
-    public void setDepartureMinute(int minute){
+    /**
+     * Sets the departure minute in the departure minute spinner.
+     *
+     * @param minute The minute to set.
+     */
+    public void setDepartureMinute(int minute) {
         this.departureColMinute.getValueFactory().setValue(minute);
     }
 
+
+    /**
+     * Handles the action of the "Add Employee" button.
+     * When clicked, it triggers a request to the controller to add an employee.
+     */
     public void handleAddButtonAction(){
         /** Actions des boutons **/
         addButton.setOnAction(e -> {
@@ -528,154 +742,170 @@ public class ViewPrincipalEmployee {
         });
     }
 
-    public void sendNewEmployeeToPointing(String employeeUuid){
+    /**
+     * Sends the UUID of a new employee to the pointing application.
+     *
+     * @param employeeUuid the UUID of the new employee
+     */
+    public void sendNewEmployeeToPointing(String employeeUuid) {
         controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
     }
 
-    public void takeIssueRequest(TypeIssue typeIssue,Employee employee){
-        controllerPrincipal.takeIssueRequest(typeIssue,employee);
+    /**
+     * Takes an issue request and forwards it to the principal controller.
+     *
+     * @param typeIssue the type of issue
+     * @param employee the employee related to the issue
+     */
+    public void takeIssueRequest(TypeIssue typeIssue, Employee employee) {
+        controllerPrincipal.takeIssueRequest(typeIssue, employee);
     }
 
-    public void setItemsToTableView(){
+    /**
+     * Sets the data to be displayed in the table view.
+     */
+    public void setItemsToTableView() {
         tableView.setItems(masterData);
     }
 
-    public void showEmployeeView(){
+    /**
+     * Displays the employee view by setting the main layout in the center pane.
+     */
+    public void showEmployeeView() {
         PrincipalUtil.setCenterBorderPane(mainLayout);
     }
 
-   /* private void showPointageWindow() {
-        Stage pointageWindow = new Stage();
-        VBox pointageContent = new VBox(10);
-        pointageContent.setPadding(new Insets(10));
-
-        pointageContent.getChildren().add(new Label("Liste des Pointages des Employés"));
-        pointageContent.getChildren().add(new ListView<>());
-
-        Scene pointageScene = new Scene(pointageContent, 400, 300);
-        pointageWindow.setTitle("Pointages des Employés");
-        pointageWindow.setScene(pointageScene);
-        pointageWindow.show();
-    }*/
-
+    /**
+     * Clears the input fields for name, surname, department, and status.
+     */
     public void clearFields() {
         nameField.clear();
         surnameField.clear();
         deptBox.getSelectionModel().clearSelection();
         statusBox.getSelectionModel().clearSelection();
-
         initSpinners();
-
     }
 
-    private void initSpinners(){
-        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
-
-        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
+    /**
+     * Initializes the spinner controls for arrival and departure time.
+     */
+    private void initSpinners() {
+        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 8, 1));
+        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 15, 5));
+        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 8, 1));
+        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 15, 5));
     }
 
-    private void loadDataToTableViewData(){
+    /**
+     * Loads employee data into the table view from the serialized data.
+     */
+    private void loadDataToTableViewData() {
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-
-        if (list != null && !list.isEmpty()){
-            for (Employee employee : list){
-                if (!masterData.contains(employee)){
+        if (list != null && !list.isEmpty()) {
+            for (Employee employee : list) {
+                if (!masterData.contains(employee)) {
                     masterData.add(employee);
                 }
             }
             tableView.setItems(masterData);
-
         }
     }
 
-    private void saveEmployee(Employee employee){
-        DataUtil.loadAndSaveData(employee,DataUtil.EMPLOYEE_PATH);
+    /**
+     * Saves the given employee data to the serialized file.
+     *
+     * @param employee the employee to save
+     */
+    private void saveEmployee(Employee employee) {
+        DataUtil.loadAndSaveData(employee, DataUtil.EMPLOYEE_PATH);
     }
 
-    private void deleteEmployee(Employee employee){
+    /**
+     * Deletes the specified employee from the list and updates the serialized data.
+     *
+     * @param employee the employee to delete
+     */
+    private void deleteEmployee(Employee employee) {
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-
-        if (list != null && !list.isEmpty()){
-
+        if (list != null && !list.isEmpty()) {
             list.remove(employee);
             ArrayList<Employee> listToSerialize = new ArrayList<>(list);
-
             ArrayList<String> listToSend = new ArrayList<>();
-
             String employeeUuid = "Delete " + "; " + employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
-
             listToSend.add(employeeUuid);
-
-            DataUtil.serialize(listToSerialize,DataUtil.EMPLOYEE_PATH);
+            DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
             controllerPrincipal.sendUpdateUuidToPointingApplication(listToSend);
-
         }
-
     }
 
-    public void sendUpdateToPointingApplication(ArrayList<String> list){
+    /**
+     * Sends the list of updated UUIDs to the pointing application.
+     *
+     * @param list the list of updated UUIDs
+     */
+    public void sendUpdateToPointingApplication(ArrayList<String> list) {
         controllerPrincipal.sendUpdateUuidToPointingApplication(list);
     }
 
-    public void setDisableTableView(boolean bool){
+    /**
+     * Disables or enables the table view based on the provided boolean value.
+     *
+     * @param bool true to disable, false to enable
+     */
+    public void setDisableTableView(boolean bool) {
         tableView.setDisable(bool);
     }
 
-    public void setDisableButtonsExceptUpdateButton(boolean bool){
+    /**
+     * Disables or enables all buttons except for the update button.
+     *
+     * @param bool true to disable, false to enable
+     */
+    public void setDisableButtonsExceptUpdateButton(boolean bool) {
         deleteButton.setDisable(bool);
         addButton.setDisable(bool);
         showPointingButton.setDisable(bool);
         employeeDetail.setDisable(bool);
     }
 
-    private void fillTimeSpinner(){
-
+    /**
+     * Fills and adjusts the time-related spinner controls.
+     */
+    private void fillTimeSpinner() {
         initSpinners();
-
         arrivalColHour.setPadding(new Insets(5));
         arrivalColMinute.setPadding(new Insets(5));
         departureColHour.setPadding(new Insets(5));
-        departureColMinute.setPadding(new Insets((5)));
-
+        departureColMinute.setPadding(new Insets(5));
         arrivalColHour.setPrefWidth(75);
         arrivalColMinute.setPrefWidth(75);
         departureColHour.setPrefWidth(75);
         departureColMinute.setPrefWidth(75);
-
     }
 
-    public void filterEmployeeByDepartmentName(String name){
+    /**
+     * Filters the employees based on the department name and displays the results in the table view.
+     *
+     * @param name the department name to filter by
+     */
+    public void filterEmployeeByDepartmentName(String name) {
         ObservableList<Employee> observableList = FXCollections.observableArrayList();
         ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-
         if (listEmployee != null && !listEmployee.isEmpty()) {
             for (Employee employee : listEmployee) {
-                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
-                if (name.equals(employee.getDept())){
-                    System.out.println("OK !");
+                if (name.equals(employee.getDept())) {
                     observableList.add(employee);
                 }
             }
         }
         tableView.setItems(observableList);
-
         showFilterEmployeeTableView();
     }
-    public void filterEmployee(){
 
-    }
-
-    public void initializeFilterEmployeeByDepartmentName(){
+    /**
+     * Initializes the content for filtering employees by department.
+     */
+    public void initializeFilterEmployeeByDepartmentName() {
         initContents();
         initAndFillTableViewColumn();
         fillTableViewSearch();
@@ -687,33 +917,56 @@ public class ViewPrincipalEmployee {
         setVisibleAllContentExceptEmployeeTableView(false);
     }
 
-    private void showFilterEmployeeTableView(){
+    /**
+     * Displays the table view of filtered employees by department name.
+     */
+    private void showFilterEmployeeTableView() {
         Scene scene = new Scene(mainLayout);
         stage.setScene(scene);
         stage.setTitle("Filter Employee Table By Department Name");
         stage.show();
     }
 
-    private void setVisibleAllContentExceptEmployeeTableView(boolean boll){
+    /**
+     * Sets visibility for all content except the employee table view.
+     *
+     * @param boll true to hide, false to show
+     */
+    private void setVisibleAllContentExceptEmployeeTableView(boolean boll) {
         grid.setVisible(boll);
         searchField.setVisible(boll);
         mainLayout.setLeft(null);
     }
 
-    public void setItemSelected(Employee employee){
+    /**
+     * Selects the specified employee in the table view.
+     *
+     * @param employee the employee to select
+     */
+    public void setItemSelected(Employee employee) {
         tableView.getSelectionModel().select(employee);
     }
 
+    /**
+     * Fires the update button action programmatically.
+     */
     public void fireHandleUpDate() {
         updateButton.fire();
     }
 
+    /**
+     * Disables the employee detail button.
+     *
+     * @param b true to disable, false to enable
+     */
     public void setEmployeeDetailButtonDisable(boolean b) {
         employeeDetail.setDisable(b);
-
     }
 
+    /**
+     * Clears the selection in the employee table view.
+     */
     public void clearSelectionTableView() {
         tableView.getSelectionModel().clearSelection();
     }
-}
+};

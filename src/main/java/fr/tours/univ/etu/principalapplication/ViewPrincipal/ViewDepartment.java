@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+
 public class ViewDepartment {
     private final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
