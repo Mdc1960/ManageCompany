@@ -9,7 +9,7 @@ import java.util.HashMap;
 public class Company {
     private int compIdentifier;
     private static int numberOfCompanies =0;
-    private String CompName;
+    private String compName;
     private int numberDept;
     private ArrayList<Department> listeDept = new ArrayList<>();
     private HashMap<Department, ArrayList<Employee>> listeEmployeeByDept = new HashMap<>();
@@ -17,36 +17,37 @@ public class Company {
     public Company(){//
         numberOfCompanies++;
         compIdentifier = numberOfCompanies;
-        CompName="NULL";
-        listeDept.clear();
+        compName ="NULL";
+
     }
     public Company(String ParamName){
         numberOfCompanies++;
         compIdentifier = numberOfCompanies;
-        CompName=ParamName;
-        listeDept.clear();
+        compName =ParamName;
+
     }
 
     public int getIdentifier(){
         return compIdentifier;
     }
     public String getName(){
-        return CompName;
+        return compName;
     }
-    public ArrayList<Department> getListeDept(){
+    public ArrayList<Department> getListDept(){
         return listeDept;
     }
-    public void setName(String ParamName){
-        CompName=ParamName;
+    public void setName(String name){
+        compName = name;
     }
-    public void DeleteDept(Department ParamDept){
-        int IndexToRemove= listeDept.indexOf(ParamDept);
-        if(IndexToRemove!=(-1)){
-            listeDept.remove(IndexToRemove);}
+    public void DeleteDept(Department department){
+        int indexToRemove = listeDept.indexOf(department);
+        if(indexToRemove !=(-1)){
+            listeDept.remove(indexToRemove);
+        }
     }
-    public void AddDept(Department ParamDept){
+    public void AddDept(Department department){
         numberDept++;
-        listeDept.add(ParamDept);
+        listeDept.add(department);
     }
 
 }

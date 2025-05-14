@@ -172,7 +172,11 @@ public class ControllerPrincipal {
      * company with some employee.
      * */
     private void answerCompany(){
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Create New Company",null,"Are you sure you want to create a new Company ?");
 
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.YES) {
+
+        }
     }
 
     /**
