@@ -980,45 +980,58 @@ public class ControllerPrincipal {
         String uuid = viewAddPointing.getUuidEmployee();
         int inHour = viewAddPointing.getInHour();
         int inMinute = viewAddPointing.getInMinute();
+
+
+
+        LocalDate selectLocalDate = viewAddPointing.getSelectDate();
+        LocalDate checkLocalDate = LocalDate.now();
+
+
         int counter;
 
-        if (uuid != null){
-            addNewPointingModel.setUuidEmployee(uuid);
+        if (uuid != null ){
+            if(!isDayAfterCurrentDate(checkLocalDate,selectLocalDate)){
+                addNewPointingModel.setUuidEmployee(uuid);
 
-            addNewPointingModel.setHour(inHour);
-            addNewPointingModel.setMinute(inMinute);
+                addNewPointingModel.setHour(inHour);
+                addNewPointingModel.setMinute(inMinute);
 
-            String[] employeeId = uuid.split(" : ");
+                String[] employeeId = uuid.split(" : ");
 
-            System.out.println("ID :: " + employeeId[0]);
-            System.out.println("FULL NAME :: " + employeeId[1]);
+                System.out.println("ID :: " + employeeId[0]);
+                System.out.println("FULL NAME :: " + employeeId[1]);
 
-            String date = LocalDate.now().format(PrincipalUtil.dateFormatter);
+                //String date = LocalDate.now().format(PrincipalUtil.dateFormatter);
 
-            System.out.println("DATE :: " + date);
-            System.out.println("Time :: " + addNewPointingModel.getTime());
-            System.out.println("UUID ?=? " + UUID.fromString(employeeId[0]));
+                String date = viewAddPointing.getSelectDate().format(PrincipalUtil.dateFormatter);
 
-            CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
-            checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[0]));
-            checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
-            checkInOutFirstModel.setDayPointing(date);
+                System.out.println("DATE :: " + date);
+                System.out.println("Time :: " + addNewPointingModel.getTime());
+                System.out.println("UUID ?=? " + UUID.fromString(employeeId[0]));
 
-            counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
-            if ((counter % 2) == 0){
-                checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
-                checkInOutFirstModel.setCheckOut("-");
-            }else{
-                checkInOutFirstModel.setCheckIn("-");
-                checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+                checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[0]));
+                checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
+                checkInOutFirstModel.setDayPointing(date);
+
+                counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
+                if ((counter % 2) == 0){
+                    checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                    checkInOutFirstModel.setCheckOut("-");
+                }else{
+                    checkInOutFirstModel.setCheckIn("-");
+                    checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                }
+                checkInOutObservableList.add(checkInOutFirstModel);
+
+                DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+
+                System.out.println("New Pointing : " + addNewPointingModel.toString());
             }
-            checkInOutObservableList.add(checkInOutFirstModel);
-
-            DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
-
-
-            System.out.println("New Pointing : " + addNewPointingModel.toString());
-
+            else {
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Date Error",null,"Choose a valid day !!!");
+            }
 
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
@@ -1035,6 +1048,10 @@ public class ControllerPrincipal {
                 viewAddPointing.addEmployeeToComboBox(empId);
             }
         }
+    }
+
+    private boolean isDayAfterCurrentDate(LocalDate currentDate, LocalDate date){
+        return currentDate.isBefore(date) ;
     }
 
 
