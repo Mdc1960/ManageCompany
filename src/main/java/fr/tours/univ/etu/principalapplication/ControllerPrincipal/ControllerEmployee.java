@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
+
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
@@ -271,8 +272,12 @@ public class ControllerEmployee {
             DataUtil.serialize(listToSerialize,DataUtil.EMPLOYEE_PATH);
             view.sendUpdateToPointingApplication(listToSend);
 
-
         }
+        DataUtil.loadAndSaveData(employee, DataUtil.DELETE_EMPLOYEE);
+
+
+
+
 
     }
 
