@@ -71,6 +71,7 @@ public class DataUtil {
      * Path to the reset checkInOut serialized file.
      * */
     public static final String PATH_TO_RESET = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOut.csv";
+    public static final String DELETE_EMPLOYEE = "CompanyData"+ File.separator + "DeleteEmployee" + File.separator + "deleteEmployee.ser";
 
 
 
@@ -118,6 +119,7 @@ public class DataUtil {
         listToSerialize.add(data);
 
         DataUtil.serialize(listToSerialize,path);
+
     }
 
     public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
