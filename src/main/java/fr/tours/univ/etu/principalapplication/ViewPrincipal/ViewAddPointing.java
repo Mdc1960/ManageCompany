@@ -13,7 +13,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class ViewAddPointing {
@@ -36,6 +38,8 @@ public class ViewAddPointing {
 
 
     private GridPane grid;
+    private DatePicker datePicker;
+    private Label dateLabel;
 
     private Button addPointingButton;
     private Button closeButton;
@@ -110,6 +114,9 @@ public class ViewAddPointing {
         grid = new GridPane();
         addPointingButton = new Button("Add",PrincipalUtil.getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
         closeButton = new Button("Close",PrincipalUtil.getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS));
+        datePicker = new DatePicker(LocalDate.now());
+
+        dateLabel = new Label("Pointing Date :");
 
     }
 
@@ -145,6 +152,13 @@ public class ViewAddPointing {
         grid.setVgap(gridVGap);
 
         grid.setAlignment(Pos.CENTER);
+
+        grid.add(dateLabel, firstColumn,secondRow );
+        grid.add(datePicker, secondColumn, secondRow,2,1);
+
+    }
+    public LocalDate getSelectDate(){
+        return datePicker.getValue();
     }
 
     private void fillHBoxForEmployeeId(){
