@@ -16,11 +16,21 @@ public class Department {
     private int DeptIdentifier;
     private String DeptName;
     private ArrayList<Employee> EmployeeList = new ArrayList<>();
+    private String nameResponsible;
 
 
-    public Department(String ParamName, int ParamID){
+    public Department(String ParamName, int ParamID, String nameRes){
         DeptName = ParamName;
         DeptIdentifier = ParamID;
+        nameResponsible= nameRes;
+    }
+
+    public String getNameRes() {
+        return nameResponsible;
+    }
+
+    public void setNameRes(String nameResponsible) {
+        this.nameResponsible = nameResponsible;
     }
 
     public String getName(){
@@ -59,5 +69,9 @@ public class Department {
 
     public StringProperty deptNameProperty() {
         return new SimpleStringProperty(DeptName);
+    }
+
+    public StringProperty nameResponsibleProperty() {
+        return new SimpleStringProperty(nameResponsible);
     }
 }

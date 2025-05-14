@@ -18,10 +18,12 @@ public class ViewDepartment {
 
     TextField textid;
     TextField textname;
+    TextField textResponsible;
     TextField filterField;
     TableView<Department> display;
     TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
+    TableColumn<Department, String> responsableColumn;
     Button btnadd;
     Button btnmod;
     Button btndel;
@@ -41,21 +43,23 @@ public class ViewDepartment {
         textid.setPromptText("ID");
         textname = new TextField();
         textname.setPromptText("Name");
+        textResponsible = new TextField(); // Champ pour le responsable
+        textResponsible.setPromptText("Responsible Name");
 
         /**
          * filter
          * */
         filterField = new TextField();
-        filterField.setPromptText("search by ID or name...");
+        filterField.setPromptText("search by ID, name or responsible...");
         filterField.textProperty().addListener((obs, oldVal, newVal) -> {
             filteredList.setPredicate(dept -> {
                 if (newVal == null || newVal.isEmpty()) return true;
                 String lower = newVal.toLowerCase();
-                return String.valueOf(dept.getIdentifier()).contains(lower) ||
-                        dept.getName().toLowerCase().contains(lower);
+                return String.valueOf(dept.getIdentifier()).contains(lower)
+                        || dept.getName().toLowerCase().contains(lower)
+                        || dept.getNameRes().toLowerCase().contains(lower);
             });
         });
-
         /**
          * TableView
          * */
@@ -64,14 +68,19 @@ public class ViewDepartment {
 
         idColumn = new TableColumn<>("ID");
         idColumn.setCellValueFactory(cellData -> cellData.getValue().deptIdentifierProperty().asObject());
+        idColumn.setPrefWidth(100);
 
         nameColumn = new TableColumn<>("Name Départment");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
-
-        display.getColumns().addAll(idColumn, nameColumn);
-        display.setItems(filteredList);
-        idColumn.setPrefWidth(100);
         nameColumn.setPrefWidth(250);
+        responsableColumn = new TableColumn<>("Name responsible");
+        responsableColumn.setCellValueFactory(cellData -> cellData.getValue().nameResponsibleProperty());
+        responsableColumn.setPrefWidth(200);
+
+        display.getColumns().addAll(idColumn, nameColumn, responsableColumn);
+        display.setItems(filteredList);
+
+
 
         /**
          * Buttons
@@ -87,8 +96,9 @@ public class ViewDepartment {
         btnadd.setOnAction(e -> {
             String idText = textid.getText();
             String name = textname.getText();
+            String responsible = textResponsible.getText();
 
-            if (!idText.isEmpty() && !name.isEmpty()) {
+            if (!idText.isEmpty() && !name.isEmpty() && !responsible.isEmpty()) {
                 try {
                     int deptId = Integer.parseInt(idText);
                     boolean idExists = departmentList.stream()
@@ -98,9 +108,10 @@ public class ViewDepartment {
                         return;
                     }
 
-                    departmentList.add(new Department(name, deptId));
+                    departmentList.add(new Department(name, deptId, responsible));
                     textid.clear();
                     textname.clear();
+                    textResponsible.clear();
                 } catch (NumberFormatException ex) {
                     showError("Id must to be a valide number");
                 }
@@ -117,6 +128,7 @@ public class ViewDepartment {
             if (selected != null) {
                 String newName = textname.getText();
                 String newIdText = textid.getText();
+                String newResp = textResponsible.getText();
                 try {
                     int newId = Integer.parseInt(newIdText);
                     boolean idExists = departmentList.stream()
@@ -128,9 +140,11 @@ public class ViewDepartment {
 
                     selected.setName(newName);
                     selected.setIdentifier(newId);
+                    selected.setNameRes(newResp);
                     display.refresh();
                     textid.clear();
                     textname.clear();
+                    textResponsible.clear();
                 } catch (NumberFormatException ex) {
                     showError("Id must to be a valide number.");
                 }
@@ -148,6 +162,7 @@ public class ViewDepartment {
                 departmentList.remove(selected);
                 textid.clear();
                 textname.clear();
+                textResponsible.clear();
             } else {
                 showError("please, choose the departement to delete.");
             }
@@ -170,6 +185,7 @@ public class ViewDepartment {
             if (newVal != null) {
                 textid.setText(String.valueOf(newVal.getIdentifier()));
                 textname.setText(newVal.getName());
+                textResponsible.setText(newVal.getNameRes());
             }
         });
 
@@ -180,6 +196,7 @@ public class ViewDepartment {
         vbox.getChildren().addAll(
                 new Label("ID :"), textid,
                 new Label("Name :"), textname,
+                new Label("Responsible :"), textResponsible,
                 btnadd, btnmod, btndel, btndisplay
         );
 
