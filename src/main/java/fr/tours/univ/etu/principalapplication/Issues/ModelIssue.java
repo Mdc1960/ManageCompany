@@ -62,5 +62,16 @@ public class ModelIssue implements Serializable {
         this.typeIssue = typeIssue;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        ModelIssue modelIssue = (ModelIssue) obj;
+
+        return issues.equals(modelIssue.issues) && typeIssue.equals(modelIssue.typeIssue);
+    }
+
 
 }

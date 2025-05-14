@@ -72,13 +72,17 @@ public class SettingsUtil {
         for (String s : strings){
             if (s.contains("{")){
                 s = s.replace("{","");
-                currentList.add(s);
+                if (!s.equals("IN/OUT")){
+                    currentList.add(s);
+                }
+
             }
             if (s.contains("}")){
                 s = s.replace("}","");
                 if (s.contains(",")){
                     dateTime = s.split(",");
-                    currentList.addAll(Arrays.asList(dateTime));
+                    String[] time = {dateTime[0].replace(" ",""),dateTime[1].replace(" ","")};
+                    currentList.addAll(Arrays.asList(time));
                 }
             }
 

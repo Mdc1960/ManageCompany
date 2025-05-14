@@ -72,4 +72,15 @@ public class TypeIssue implements Serializable {
     public String toString() {
         return message;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        TypeIssue typeIssue = (TypeIssue) obj;
+
+        return type == typeIssue.type && message.equals(typeIssue.message);
+    }
 }

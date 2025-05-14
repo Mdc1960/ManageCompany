@@ -1,35 +1,34 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerEmployee;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import javafx.application.Application;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.*;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.*;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ViewPrincipalEmployee {
 
     ControllerPrincipal controllerPrincipal;
+
+    private ControllerEmployee controllerEmployee;
 
     public static final ObservableList<Employee> masterData = FXCollections.observableArrayList();
     FilteredList<Employee> filteredData;
@@ -54,14 +53,13 @@ public class ViewPrincipalEmployee {
 
     GridPane grid;
     ComboBox<Status> statusBox;
-    //TextField arrivalField;
-    //TextField departureField;
+
 
     /** Boutons **/
     Button addButton;
     Button deleteButton;
     Button updateButton;
-    Button afficherButton;
+    Button showPointingButton;
     private static Button employeeDetail;
     HBox arrivalHbox;
     HBox departureHbox;
@@ -74,7 +72,12 @@ public class ViewPrincipalEmployee {
 
     BorderPane mainLayout;
 
-    Stage primaryStage;
+
+
+    private static final Stage stage = new Stage();
+
+    private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
+    private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");
 
     public void initialize(){
 
@@ -88,7 +91,17 @@ public class ViewPrincipalEmployee {
         fillTimeSpinner();
         fillArrivalHBox();
         fillDepartureHBox();
+        setOnActionAllButton();
 
+    }
+
+    private void setOnActionAllButton(){
+        handleAddButtonAction();
+        handleDeleteAction();
+        handleFilter();
+        handleShowPointing();
+        handleUpdateButtonAction();
+        handleEmployeeDetail();
     }
 
     private void fillMainLayout(){
@@ -102,14 +115,13 @@ public class ViewPrincipalEmployee {
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
-        //arrivalField.setPromptText("Ex: 08:00");
-        //departureField.setPromptText("Ex: 17:00");
 
-        masterData.add(new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00"));
-        masterData.add(new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00"));
+        if (!masterData.contains(firstEmp) && !masterData.contains(secondEmp)){
+            masterData.add(firstEmp);
+            masterData.add(secondEmp);
 
-        tableView.getItems().addAll(masterData);
-
+        }
+        tableView.setItems(masterData);
 
     }
 
@@ -124,14 +136,12 @@ public class ViewPrincipalEmployee {
         grid.add(new Label("Department:"), 0, 2); grid.add(deptBox, 1, 2);
         grid.add(new Label("Status:"), 0, 3); grid.add(statusBox, 1, 3);
         grid.add(new Label("Arrival Time:"), 0, 4); grid.add(arrivalHbox, 1, 4);
-        //grid.add(arrivalColMinute, 2, 4);
         grid.add(new Label("Departure Time:"), 0, 5); grid.add(departureHbox, 1, 5);
-        //grid.add(departureColMinute, 2, 5);
 
         grid.add(addButton, 1, 6);
         grid.add(deleteButton, 1, 7);
         grid.add(updateButton, 1, 8);
-        grid.add(afficherButton, 1, 9);
+        grid.add(showPointingButton, 1, 9);
         grid.add(employeeDetail, 1, 10);
 
     }
@@ -172,26 +182,46 @@ public class ViewPrincipalEmployee {
 
         grid = new GridPane();
         statusBox = new ComboBox<>();
-        //arrivalField = new TextField();
-        //departureField = new TextField();
 
-        addButton = new Button("Add Employee");
-        deleteButton = new Button("Delete Employee");
-        updateButton = new Button("Update Employee");
-        afficherButton = new Button("Show Pointing");
-        employeeDetail = new Button("Employee Detail");
 
-        addButton.setPrefWidth(120);
-        deleteButton.setPrefWidth(120);
-        updateButton.setPrefWidth(120);
-        afficherButton.setPrefWidth(120);
-        employeeDetail.setPrefWidth(120);
+        addButton = new Button("Add Employee",PrincipalUtil.getImageView(PrincipalUtil.PLUS_IMAGE_PATHS));
+        deleteButton = new Button("Delete Employee",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
+        updateButton = new Button("Update Employee",PrincipalUtil.getImageView(PrincipalUtil.UPDATE_IMAGE_PATHS));
+        showPointingButton = new Button("Show Pointing",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
+        employeeDetail = new Button("Employee Detail",PrincipalUtil.getImageView(PrincipalUtil.DETAIL_IMAGE_PATHS));
+
+        addButton.setPrefWidth(140);
+        deleteButton.setPrefWidth(140);
+        updateButton.setPrefWidth(140);
+        showPointingButton.setPrefWidth(140);
+        employeeDetail.setPrefWidth(140);
+
+        addButton.setPrefHeight(30);
+        deleteButton.setPrefHeight(30);
+        updateButton.setPrefHeight(30);
+        showPointingButton.setPrefHeight(30);
+        employeeDetail.setPrefHeight(30);
+
+        addButton.setCursor(Cursor.HAND);
+        deleteButton.setCursor(Cursor.HAND);
+        updateButton.setCursor(Cursor.HAND);
+        showPointingButton.setCursor(Cursor.HAND);
+        employeeDetail.setCursor(Cursor.HAND);
+
+        addButton.setContentDisplay(ContentDisplay.LEFT);
+        deleteButton.setContentDisplay(ContentDisplay.LEFT);
+        updateButton.setContentDisplay(ContentDisplay.LEFT);
+        showPointingButton.setContentDisplay(ContentDisplay.LEFT);
+        employeeDetail.setContentDisplay(ContentDisplay.LEFT);
+
+        addButton.setAlignment(Pos.CENTER_LEFT);
+        deleteButton.setAlignment(Pos.CENTER_LEFT);
+        updateButton.setAlignment(Pos.CENTER_LEFT);
+        showPointingButton.setAlignment(Pos.CENTER_LEFT);
+        employeeDetail.setAlignment(Pos.CENTER_LEFT);
 
     }
 
-    private void setButtonWidth(){
-
-    }
 
     private void fillArrivalHBox(){
             arrivalHbox.getChildren().addAll(arrivalColHour, arrivalColMinute);
@@ -200,11 +230,10 @@ public class ViewPrincipalEmployee {
             departureHbox.getChildren().addAll(departureColHour, departureColMinute);
     }
 
+    @SuppressWarnings("unchecked")
     private void initAndFillTableViewColumn(){
         tableView.getColumns().addAll(uuidCol,nameCol, surnameCol, deptCol, statusCol, arrivalCol, departureCol);
         tableView.setPrefWidth(800);
-
-        /** TableView avec 6 colonnes **/
 
         uuidCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, UUID>, ObservableValue<UUID>>() {
             @Override
@@ -301,19 +330,11 @@ public class ViewPrincipalEmployee {
         this.controllerPrincipal = controllerPrincipal;
     }
 
-    public void setSelectionModel(){
-        /** Sélection **/
-        tableView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, selectedRow) -> {
-            if (selectedRow != null) {
-                nameField.setText(selectedRow.getName());
-                surnameField.setText(selectedRow.getSurname());
-                deptBox.setValue(selectedRow.getDept());
-                statusBox.setValue(selectedRow.getStatus());
-                //arrivalField.setText(selectedRow.getArrivalTime());
-                //departureField.setText(selectedRow.getDepartureTime());
-            }
-        });
+    public void setControllerEmployee(ControllerEmployee controllerEmployee){
+        this.controllerEmployee = controllerEmployee;
     }
+
+
 
     public void handleFilter(){
         filteredData = new FilteredList<>(masterData, p -> true);
@@ -329,35 +350,18 @@ public class ViewPrincipalEmployee {
     }
 
     public void handleShowPointing(){
-        afficherButton.setOnAction(e ->{
-            Employee selected = tableView.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                showPointageWindow();
-                tableView.getSelectionModel().clearSelection();
-            }else{
-                AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Pointing Issue",null,"You have to select an employee first !!!");
-            }
+        showPointingButton.setOnAction(e ->{
+
+            controllerEmployee.takeEmployeeRequest("Show Pointing Button");
 
         });
     }
 
     public void handleDeleteAction(){
         deleteButton.setOnAction(e -> {
-            Employee selected = tableView.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to delete this employee ?");
 
-                if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
-                    masterData.remove(selected);
-                    deleteEmployee(selected);
-                    //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
+            controllerEmployee.takeEmployeeRequest("Delete Employee Button");
 
-                }
-                tableView.getSelectionModel().clearSelection();
-
-            }else{
-                AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Error",null,"You have to select an employee first !!!");
-            }
         });
     }
 
@@ -365,103 +369,48 @@ public class ViewPrincipalEmployee {
 
         employeeDetail.setOnAction(e->{
 
-            Employee employee = tableView.getSelectionModel().getSelectedItem();
-            if (employee != null){
-                PrincipalUtil.initEmployeeDetailView();
-                PrincipalUtil.showEmployeeDetailView(new Stage());
-                PrincipalUtil.fillTextsField(employee);
-                System.out.println("Show Employee Details");
-                employeeDetail.setDisable(true);
-                tableView.getSelectionModel().clearSelection();
-            }else{
-                AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Detail Issue",null,"You have to select an employee first !!!");
-            }
+            controllerEmployee.takeEmployeeRequest("Employee Detail Button");
 
         });
 
+    }
 
-
+    public Employee getSelectedItem(){
+        return tableView.getSelectionModel().getSelectedItem();
     }
 
     public static void setDetailAble(){
         employeeDetail.setDisable(false);
     }
 
-    private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 
     public void handleUpdateButtonAction(){
         updateButton.setOnAction(e -> {
 
-            Employee selected = tableView.getSelectionModel().getSelectedItem();
-            if (selected != null) {
+            controllerEmployee.takeEmployeeRequest("Update Employee Button");
 
-                counter.incrementAndGet();
-                if (counter.get() == PrincipalUtil.ONE){
-
-                    AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this employee ?");
-
-                    if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-
-                        nameField.setText(selected.getName());
-                        surnameField.setText(selected.getSurname());
-                        deptBox.setValue(selected.getDept());
-                        statusBox.setValue(selected.getStatus());
-                        //arrivalField.setText(selected.getArrivalTime());
-                        //departureField.setText(selected.getDepartureTime());
-
-                        tableView.refresh();
-                        setDisableTableView(true);
-                        setDisableButtonsExceptUpdateButton(true);
-
-                        System.out.println("Update Employee");
-                    }else{
-                        counter.set(PrincipalUtil.ZERO);
-                        tableView.getSelectionModel().clearSelection();
-                    }
-
-
-                }else{
-                    if (counter.get() == PrincipalUtil.TWO){
-
-                        if (sameValueWithTextFields(selected)){
-                            System.out.println("Same Value");
-                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
-                        }else{
-
-                            String deteleString = "Delete " + "; " + selected.getID() + " : " + selected.getName() + " " + selected.getSurname();
-
-                            fillEmployee(selected);
-                            System.out.println("New ?= " + selected);
-
-                            saveUpdate(selected);
-
-                            controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
-
-                            System.out.println("Different Value");
-                           // clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
-                        }
-                        controllerPrincipal.takePrincipalRequest("Employee");
-                        setDisableTableView(false);
-                        setDisableButtonsExceptUpdateButton(false);
-                        tableView.getSelectionModel().clearSelection();
-                        counter.set(PrincipalUtil.ZERO);
-                    }
-                }
-
-
-            }else{
-                AlertMessage.setAlert(Alert.AlertType.ERROR,"Update Issue", null,"You have to select an employee first !!!");
-            }
         });
     }
 
+    public void sendDeleteUuidToPointingApplication(String deteleString){
+        controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
+    }
+
+    public void takePrincipalEmployeeRequest(String request){
+        controllerPrincipal.takePrincipalRequest(request);
+    }
+
     private void fillEmployee(Employee employee){
+
+        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
+
         employee.setName(nameField.getText());
         employee.setSurname(surnameField.getText());
         employee.setDept(deptBox.getValue());
         employee.setStatus(statusBox.getValue());
-        //employee.setArrivalTime(arrivalField.getText());
-        //employee.setDepartureTime(departureField.getText());
+        employee.setArrivalTime(arrivalTime);
+        employee.setDepartureTime(departureTime);
     }
 
     private void saveUpdate(Employee employee){
@@ -482,44 +431,106 @@ public class ViewPrincipalEmployee {
         }
     }
 
+    public void sendUpdateEmployeeToPointingApplication(Employee employee){
+        controllerPrincipal.sendUpdateEmployeeToPointingApplication(employee);
+    }
+
     private boolean sameValueWithTextFields(Employee employee){
+
+        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
+        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
+
         return  employee.getName().equals(nameField.getText()) &&
                 employee.getSurname().equals(surnameField.getText()) &&
                 employee.getDept().equals(deptBox.getValue()) &&
-                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue()));
-                //employee.getArrivalTime().equals(arrivalField.getText()) &&
-                //employee.getDepartureTime().equals(departureField.getText());
+                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue())) &&
+                employee.getArrivalTime().equals(arrivalTime) &&
+                employee.getDepartureTime().equals(departureTime);
+    }
+
+    public String getNameFromTextField(){
+        return nameField.getText();
+    }
+
+    public void setNameTextField(String name){
+        this.nameField.setText(name);
+    }
+
+    public String getSurnameFromTextField(){
+        return surnameField.getText();
+    }
+
+    public void setSurnameTextField(String surname){
+        this.surnameField.setText(surname);
+    }
+
+    public String getDeptFromComboBox(){
+        return deptBox.getValue();
+    }
+
+    public void setDeptComboBox(String dept){
+        this.deptBox.setValue(dept);
+    }
+
+    public Status getStatusFromComboBox(){
+        return statusBox.getValue();
+    }
+
+    public void setStatusComboBox(Status status){
+        this.statusBox.setValue(status);
+    }
+
+    public int getArrivalHour(){
+        return arrivalColHour.getValue();
+    }
+
+    public void setArrivalHour(int hour){
+        this.arrivalColHour.getValueFactory().setValue(hour);
+    }
+
+    public int getArrivalMinute(){
+        return arrivalColMinute.getValue();
+    }
+
+    public void setArrivalMinute(int minute){
+        this.arrivalColMinute.getValueFactory().setValue(minute);
+    }
+
+    public int getDepartureHour(){
+        return departureColHour.getValue();
+    }
+
+    public void setDepartureHour(int hour){
+        this.departureColHour.getValueFactory().setValue(hour);
+    }
+
+    public int getDepartureMinute(){
+        return departureColMinute.getValue();
+    }
+
+    public void setDepartureMinute(int minute){
+        this.departureColMinute.getValueFactory().setValue(minute);
     }
 
     public void handleAddButtonAction(){
         /** Actions des boutons **/
         addButton.setOnAction(e -> {
-            if (!nameField.getText().isEmpty() && !surnameField.getText().isEmpty()) {
-                String arrivalTime = String.format("%02d",arrivalColHour.getValue())  + ":" + String.format("%02d",arrivalColMinute.getValue());
-                String departureTime = String.format("%02d",departureColHour.getValue()) + ":" + String.format("%02d", departureColMinute.getValue());
-                Employee newEmp = new Employee(
-                        deptBox.getValue() != null ? deptBox.getValue() : "",
-                        nameField.getText(),
-                        surnameField.getText(),
-                        statusBox.getValue(),arrivalTime,departureTime
 
-                );
-                masterData.add(newEmp);
-                tableView.setItems(masterData);
+            controllerEmployee.takeEmployeeRequest("Add Employee Button");
 
-                saveEmployee(newEmp);
-
-                String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
-
-                controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
-                controllerPrincipal.takeIssueRequest(new TypeIssue(1),newEmp);
-
-                //clearFields(nameField, surnameField, deptBox, statusBox, arrivalField, departureField);
-            } else {
-                AlertMessage.showAlert("Error", "Please enter the Name and Surname !");
-            }
-            tableView.getSelectionModel().clearSelection();
         });
+    }
+
+    public void sendNewEmployeeToPointing(String employeeUuid){
+        controllerPrincipal.sendNewEmployeeToPointing(employeeUuid);
+    }
+
+    public void takeIssueRequest(TypeIssue typeIssue,Employee employee){
+        controllerPrincipal.takeIssueRequest(typeIssue,employee);
+    }
+
+    public void setItemsToTableView(){
+        tableView.setItems(masterData);
     }
 
     public void showEmployeeView(){
@@ -540,14 +551,30 @@ public class ViewPrincipalEmployee {
         pointageWindow.show();
     }
 
-    private void clearFields(TextField name, TextField surname, ComboBox<?> dept,
-                             ComboBox<?> status, TextField arrival, TextField departure) {
-        name.clear();
-        surname.clear();
-        dept.getSelectionModel().clearSelection();
-        status.getSelectionModel().clearSelection();
-        arrival.clear();
-        departure.clear();
+    public void clearFields() {
+        nameField.clear();
+        surnameField.clear();
+        deptBox.getSelectionModel().clearSelection();
+        statusBox.getSelectionModel().clearSelection();
+
+        initSpinners();
+
+    }
+
+    private void initSpinners(){
+        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
+
+        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,23,8,1
+        ));
+        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                0,59,15, 5
+        ));
     }
 
     private void loadDataToTableViewData(){
@@ -589,31 +616,25 @@ public class ViewPrincipalEmployee {
 
     }
 
+    public void sendUpdateToPointingApplication(ArrayList<String> list){
+        controllerPrincipal.sendUpdateUuidToPointingApplication(list);
+    }
+
     public void setDisableTableView(boolean bool){
         tableView.setDisable(bool);
     }
 
-    private void setDisableButtonsExceptUpdateButton(boolean bool){
+    public void setDisableButtonsExceptUpdateButton(boolean bool){
         deleteButton.setDisable(bool);
         addButton.setDisable(bool);
-        afficherButton.setDisable(bool);
+        showPointingButton.setDisable(bool);
         employeeDetail.setDisable(bool);
     }
 
     private void fillTimeSpinner(){
-        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
 
-        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,23,8,1
-        ));
-        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                0,59,15, 5
-        ));
+        initSpinners();
+
         arrivalColHour.setPadding(new Insets(5));
         arrivalColMinute.setPadding(new Insets(5));
         departureColHour.setPadding(new Insets(5));
@@ -626,4 +647,63 @@ public class ViewPrincipalEmployee {
 
     }
 
+    public void filterEmployeeByDepartmentName(String name){
+        ObservableList<Employee> observableList = FXCollections.observableArrayList();
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (Employee employee : listEmployee) {
+                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
+                if (name.equals(employee.getDept())){
+                    System.out.println("OK !");
+                    observableList.add(employee);
+                }
+            }
+        }
+        tableView.setItems(observableList);
+
+        showFilterEmployeeTableView();
+    }
+
+    public void initializeFilterEmployeeByDepartmentName(){
+        initContents();
+        initAndFillTableViewColumn();
+        fillTableViewSearch();
+        fillGrid();
+        fillMainLayout();
+        fillTimeSpinner();
+        fillArrivalHBox();
+        fillDepartureHBox();
+        setVisibleAllContentExceptEmployeeTableView(false);
+    }
+
+    private void showFilterEmployeeTableView(){
+        Scene scene = new Scene(mainLayout);
+        stage.setScene(scene);
+        stage.setTitle("Filter Employee Table By Department Name");
+        stage.show();
+    }
+
+    private void setVisibleAllContentExceptEmployeeTableView(boolean boll){
+        grid.setVisible(boll);
+        searchField.setVisible(boll);
+        mainLayout.setLeft(null);
+    }
+
+    public void setItemSelected(Employee employee){
+        tableView.getSelectionModel().select(employee);
+    }
+
+    public void fireHandleUpDate() {
+        updateButton.fire();
+    }
+
+    public void setEmployeeDetailButtonDisable(boolean b) {
+        employeeDetail.setDisable(b);
+
+    }
+
+    public void clearSelectionTableView() {
+        tableView.getSelectionModel().clearSelection();
+    }
 }

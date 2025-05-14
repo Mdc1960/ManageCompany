@@ -16,7 +16,7 @@ public abstract class Decorator implements DataInterface {
     /**
      * Instance of <i>DataInterface</i>
      * */
-    private DataInterface dataInterface;
+    protected DataInterface dataInterface;
 
     /**
      * Comfort constructor used to instantiate subclasses.<br>

@@ -3,26 +3,34 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Export.ExportController;
+import fr.tours.univ.etu.principalapplication.Export.ExportView;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewAddPointing;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
+import java.io.File;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * ControllerPrincipal class representing a <i>Mediator</i> between <i>View</i><br>
@@ -95,9 +103,13 @@ public class ControllerPrincipal {
                 answerSettingsRequest();
                 System.out.println("Principal Settings");
                 break;
-            case PrincipalUtil.CHECK_IN_OUT:
-                answerCheckInOutRequest();
-                System.out.println("Principal CheckInOut");
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT:
+                answerFirstVersionCheckInOut();
+                System.out.println("Principal CheckInOut First Version");
+                break;
+            case PrincipalUtil.SECOND_VERSION_CHECK_IN_OUT:
+                answerSecondVersionCheckInOut();
+                System.out.println("Principal CheckInOut Second Version");
                 break;
             case PrincipalUtil.DEPARTMENT:
                 answerDepartmentRequest();
@@ -125,13 +137,32 @@ public class ControllerPrincipal {
     }
 
     /**
+     * Method called when user click on <i>Check in/out</i> button<br>
+     * and the <i>First Version</i> menu item in order to answer a related action.
+     * */
+    private void answerFirstVersionCheckInOut(){
+        viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
+        viewCheckInOutVersionOne.setControllerPrincipal(this);
+        viewCheckInOutVersionOne.initialize();
+        viewCheckInOutVersionOne.showCheckInOut();
+    }
+
+    /**
+     * Method called when user click on <i>Check in/out</i> button<br>
+     * and the <i>Second Version</i> menu item in order to answer a related action.
+     * */
+    private void answerSecondVersionCheckInOut(){
+
+    }
+
+    /**
      * Method called when user click on <i>Add Pointing</i> button<br>
      * in order to answer a related action.
      * */
     private void answerManualAddPointing(){
         viewAddPointing = new ViewAddPointing();
-        viewAddPointing.initAddPointing();
         viewAddPointing.setControllerPrincipal(this);
+        viewAddPointing.initAddPointing();
         viewAddPointing.showAddPointing();
     }
 
@@ -160,13 +191,6 @@ public class ControllerPrincipal {
         initAndShowSettingsView();
     }
 
-    /**
-     * Method called when user click on <i>Check in/out</i> button<br>
-     * in order to answer a related action.
-     * */
-    private void answerCheckInOutRequest(){
-
-    }
 
     /**
      * Method called when user click on <i>Department</i> button<br>
@@ -185,15 +209,13 @@ public class ControllerPrincipal {
     private void answerEmployeeRequest(){
         viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.setControllerPrincipal(this);
+
+        ControllerEmployee controllerEmployee = ControllerEmployee.getInstance();
+        controllerEmployee.setView(viewPrincipalEmployee);
+        viewPrincipalEmployee.setControllerEmployee(controllerEmployee);
+
         viewPrincipalEmployee.initialize();
         viewPrincipalEmployee.showEmployeeView();
-
-        viewPrincipalEmployee.handleAddButtonAction();
-        viewPrincipalEmployee.handleDeleteAction();
-        viewPrincipalEmployee.handleFilter();
-        viewPrincipalEmployee.handleShowPointing();
-        viewPrincipalEmployee.handleUpdateButtonAction();
-        viewPrincipalEmployee.handleEmployeeDetail();
 
     }
 
@@ -214,6 +236,265 @@ public class ControllerPrincipal {
         PrincipalUtil.initPrincipalView(this);
         PrincipalUtil.showPrincipalView(primaryStage);
     }
+
+    /*-----------------------CHECK IN OUT---------------------------*/
+
+    /**
+     * Attribute representing an instance of the first version of <i>CheckInOut</i> interface.
+     * */
+    private static ViewCheckInOutVersionOne viewCheckInOutVersionOne;
+
+    /**
+     * A String representing task to be performed when user click on <i>Check in/out</i> button<br>
+     * and the <i>First Version</i> option.
+     * */
+    private String checkInOutRequest;
+
+    /**
+     * Temporary <i>ObservableList</i> to stock employee <i>Check In/Out</i>.
+     * */
+    public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
+
+
+    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(1);
+
+    /**
+     * Setter for check in/out request.
+     * @param checkInOutRequest : String
+     * */
+    private void setCheckInOutRequest(String checkInOutRequest) {
+        this.checkInOutRequest = checkInOutRequest;
+    }
+
+    /**
+     * Method used to fill check in/out <i>tableView</i> with items.
+     * @param list : ArrayList<String> containing pointing information
+     * */
+    public static void fillCheckInOutTableView(ArrayList<String> list){
+
+        int counter;
+
+        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(0)));
+
+        if (employee != null) {
+            System.err.println("Employee found using the UUID !!!");
+            CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
+            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(0)));
+            modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
+            modelCheckInOut.setDayPointing(list.get(1));
+            counter = countModelInCheckInOutObservableList(modelCheckInOut);
+            if ((counter % 2) == 0){
+                modelCheckInOut.setCheckIn(list.get(2));
+                modelCheckInOut.setCheckOut("-");
+            }else{
+                modelCheckInOut.setCheckIn("-");
+                modelCheckInOut.setCheckOut(list.get(2));
+            }
+            checkInOutObservableList.add(modelCheckInOut);
+
+            DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+            System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
+        }else{
+            System.err.println("Employee not found using the UUID !!!");
+        }
+    }
+
+    /**
+     * Method use to count pointing related to an employee.
+     * @param modelCheckInOut : CheckInOutFirstModel
+     * @return counter : int
+     * */
+    private static int countModelInCheckInOutObservableList(CheckInOutFirstModel modelCheckInOut){
+        int counter = 0;
+        for (CheckInOutFirstModel model : checkInOutObservableList) {
+            if (model.getEmployeeId().equals(modelCheckInOut.getEmployeeId())) {
+                counter++;
+            }
+        }
+        return counter;
+    }
+
+    /**
+     * Method used to find an employee using the employee UUID.
+     * @param uuid : UUID
+     * @return An employee with the giving UUID if found; otherwise null.
+     * */
+    private static Employee findEmployeeByUUID(UUID uuid){
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        if (listEmployee != null && !listEmployee.isEmpty()){
+            for (Employee employee : listEmployee){
+                if (employee.getID().equals(uuid)){
+                    return employee;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Method used to take a request when user click on <i>Check in/out</i> button.
+     * @param checkInOutRequest : String
+     * */
+    public void takeCheckInOutRequest(String checkInOutRequest) {
+        setCheckInOutRequest(checkInOutRequest);
+        manageCheckInOutRequest();
+    }
+
+    /**
+     * Method used to load employee pointing saved in a file.
+     * */
+    public void loadFirstVersionCheckInOut(){
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (list != null && !list.isEmpty()) {
+            ControllerPrincipal.checkInOutObservableList.clear();
+            //System.out.println("CHECK !=! " + checkInOutFirstModel);
+            ControllerPrincipal.checkInOutObservableList.addAll(list);
+        }
+    }
+
+    /**
+     * Method used to filter employee <i>CheckInOut</i> using his UUID.
+     * @param uuid : UUID
+     * */
+    public ObservableList<CheckInOutFirstModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
+        ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
+        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
+
+                if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
+                    System.out.println("OK !");
+                    observableList.add(checkInOutFirstModel);
+                }
+            }
+        }
+        return observableList;
+    }
+
+
+    /**
+     * Method used to filter <i>CheckInOutVersionOne tableView</i> items.<br>
+     * We can filter using <i>employee Full Name, pointing date, check In or Out</i>.
+     * */
+    public void handleFilterCheckInOutVersionOne() {
+
+        FilteredList<CheckInOutFirstModel> filteredList = new FilteredList<>(viewCheckInOutVersionOne.getTableViewItem());
+
+        viewCheckInOutVersionOne.getFilterTextField().textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredList.setPredicate(check -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String value = newValue.toLowerCase();
+
+                if (check.getEmployeeFullName().toLowerCase().contains(value)) {
+                    return true;
+                }else if (check.getDayPointing().toLowerCase().contains(value)) {
+                    return true;
+                }else if (check.getCheckIn().toLowerCase().contains(value)) {
+                    return true;
+                }else{
+                    return check.getCheckOut().toLowerCase().contains(value);
+                }
+
+            });
+            SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList = new SortedList<>(filteredList);
+            viewCheckInOutVersionOne.bindSortedListWhitTableView(checkInOutFirstModelSortedList);
+
+        });
+
+    }
+
+    /**
+     * Method used to perform tasks related to <i>checkInOutRequest</i>.
+     * */
+    private void manageCheckInOutRequest(){
+        switch(checkInOutRequest){
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
+                answerExportCheckInOut();
+                System.out.println("Export");
+                break;
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
+                answerResetCheckInOut();
+                System.out.println("Reset");
+                break;
+            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
+                answerImportCheckInOut();
+                System.out.println("Import");
+                break;
+            case "Filter Button":
+                answerFilterButtonAction();
+                System.out.println("Filter Button");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void answerResetCheckInOut(){
+
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Reset CheckInOut",null,"Are you sure you want to reset check in/out tableView items ?");
+
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+            TableView<CheckInOutFirstModel> tableView = getCheckInOutVersionOneTableView();
+
+            if (!tableView.getItems().isEmpty()){
+                DataUtil.exportDataInCsvFormat(DataUtil.PATH_TO_RESET,tableView);
+
+                clearCheckInOutVersionOneTableView();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty checkInOutTableView");
+            }
+
+        }
+
+    }
+
+    private void answerImportCheckInOut(){
+
+    }
+
+    private void answerExportCheckInOut(){
+        ExportView exportView = new ExportView();
+        exportView.initialize();
+        ExportController exportController = ExportController.getInstance();
+        exportController.setView(exportView);
+        exportView.setExportController(exportController);
+        exportView.showExportView();
+    }
+
+    private void answerFilterButtonAction(){
+        switch(atomicIntegerForFilter.get()){
+            case 1:
+                viewCheckInOutVersionOne.unHideFilterTextField(true);
+                atomicIntegerForFilter.incrementAndGet();
+                break;
+            case 2:
+                viewCheckInOutVersionOne.unHideFilterTextField(false);
+                atomicIntegerForFilter.decrementAndGet();
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    public TableView<CheckInOutFirstModel> getCheckInOutVersionOneTableView() {
+        return viewCheckInOutVersionOne.getTableView();
+    }
+
+    public void clearCheckInOutVersionOneTableView() {
+        checkInOutObservableList.clear();
+        FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+    }
+
+
+
+    /*-----------------------CHECK IN OUT---------------------------*/
+
 
     /*-----------------------EMPLOYEE---------------------------*/
 
@@ -272,6 +553,7 @@ public class ControllerPrincipal {
             if (list != null && !list.isEmpty()){
                 if (server.isConnected()){
                     for (String s : list){
+                        System.out.println("?+++? " + s);
                         server.sendMessageToClient(s);
                     }
 
@@ -306,6 +588,10 @@ public class ControllerPrincipal {
                 }
             }).start();
         }else{
+            ArrayList<String> list = DataUtil.deserialize(DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
+            if (list != null && !list.isEmpty()){
+                listToSerialize.addAll(list);
+            }
             DataUtil.serialize(listToSerialize,DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
         }
     }
@@ -694,22 +980,45 @@ public class ControllerPrincipal {
         String uuid = viewAddPointing.getUuidEmployee();
         int inHour = viewAddPointing.getInHour();
         int inMinute = viewAddPointing.getInMinute();
-        int outHour = viewAddPointing.getOutHour();
-        int outMinute = viewAddPointing.getOutMinute();
+        int counter;
 
         if (uuid != null){
             addNewPointingModel.setUuidEmployee(uuid);
 
-            if (isWorkingTimeValid(inHour,outHour)){
-                addNewPointingModel.setInHour(inHour);
-                addNewPointingModel.setInMinute(inMinute);
-                addNewPointingModel.setOutHour(outHour);
-                addNewPointingModel.setOutMinute(outMinute);
+            addNewPointingModel.setHour(inHour);
+            addNewPointingModel.setMinute(inMinute);
 
-                System.out.println("New Pointing : " + addNewPointingModel.toString());
+            String[] employeeId = uuid.split(" : ");
+
+            System.out.println("ID :: " + employeeId[0]);
+            System.out.println("FULL NAME :: " + employeeId[1]);
+
+            String date = LocalDate.now().format(PrincipalUtil.dateFormatter);
+
+            System.out.println("DATE :: " + date);
+            System.out.println("Time :: " + addNewPointingModel.getTime());
+            System.out.println("UUID ?=? " + UUID.fromString(employeeId[0]));
+
+            CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+            checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[0]));
+            checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
+            checkInOutFirstModel.setDayPointing(date);
+
+            counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
+            if ((counter % 2) == 0){
+                checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                checkInOutFirstModel.setCheckOut("-");
             }else{
-                AlertMessage.setAlert(Alert.AlertType.ERROR,"Working Time Error",null,"Working time is not correct !!!");
+                checkInOutFirstModel.setCheckIn("-");
+                checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
             }
+            checkInOutObservableList.add(checkInOutFirstModel);
+
+            DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+
+            System.out.println("New Pointing : " + addNewPointingModel.toString());
+
 
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
@@ -717,21 +1026,18 @@ public class ControllerPrincipal {
 
     }
 
-    /**
-     * Method used to check if working times are correct.
-     * @param inHour : int
-     * @param outHour : int
-     * @return true if working times are correct; false otherwise.
-     * */
-    private boolean isWorkingTimeValid(int inHour, int outHour) {
+    public void fillComboBoxWithEmployee(){
+        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
-        if (inHour > 15 && outHour <= 7) return false;
-        if (inHour > 16 && outHour >= 20) return true;
-
-        if (inHour <= 15) return inHour < outHour;
-        else return false;
-
+        if (list != null && !list.isEmpty()){
+            for (Employee employee : list){
+                String empId = employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
+                viewAddPointing.addEmployeeToComboBox(empId);
+            }
+        }
     }
+
+
 
 
     /*-----------------------ADD POINTING---------------------------*/
@@ -744,6 +1050,9 @@ public class ControllerPrincipal {
      * */
     private ViewIssue viewIssue;
 
+    /**
+     * Temporary <i>ObservableList</i> to stock <i>Issues</i> related to an employee or department.
+     * */
     public static final ObservableList<ModelIssue> modelIssueObservableList = FXCollections.observableArrayList();
 
 
@@ -755,29 +1064,43 @@ public class ControllerPrincipal {
         viewIssue.initialize();
         viewIssue.setControllerPrincipal(this);
         loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
-        viewIssue.fillTableView(modelIssueObservableList);
+        viewIssue.fillTableView();
         viewIssue.showIssueView();
     }
 
+    /**
+     * A String representing a task to be performed when click on a button in the <i>ViewIssue</i> interface.
+     * */
     private String actionIssuesRequest;
 
+    /**
+     * Method used to take the request of the user.
+     * @param actionIssuesRequest : String
+     * */
     public void takeActionIssuesRequest(String actionIssuesRequest) {
         this.actionIssuesRequest = actionIssuesRequest;
         manageActionIssuesRequest();
     }
 
+    /**
+     * Method used to manage the request coming from <i>ViewIssue</i> interface.
+     * */
     private void manageActionIssuesRequest(){
         switch (actionIssuesRequest){
             case "Settle":
+                settleAnIssue();
                 System.out.println("Settle");
                 break;
             case "Reset":
+                resetAllIssue();
                 System.out.println("Reset");
                 break;
             case "Delete":
+                deleteAnIssue();
                 System.out.println("Delete");
                 break;
             case "Cancel":
+                ViewIssue.stage.close();
                 System.out.println("Cancel");
                 break;
             default:
@@ -785,9 +1108,79 @@ public class ControllerPrincipal {
         }
     }
 
+    private void settleAnIssue(){
+        ModelIssue modelIssue = viewIssue.getSelectedItem();
+
+        if (modelIssue != null){
+            ViewIssue.stage.close();
+            answerEmployeeRequest();
+
+            if (modelIssue.getIssues() instanceof Employee employee){
+                viewPrincipalEmployee.setItemSelected(employee);
+                viewPrincipalEmployee.fireHandleUpDate();
+            }
+
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue Error",null,"You have to select an issue first !!!");
+        }
+    }
+
+    private void resetAllIssue(){
+
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to all issues ?");
+
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+            if (!modelIssueObservableList.isEmpty()){
+                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
+                modelIssueObservableList.clear();
+            }else{
+                AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty issueTableView");
+            }
+
+        }
+
+
+    }
+
+    private void deleteAnIssue(){
+        ModelIssue modelIssue = viewIssue.getSelectedItem();
+
+        if (modelIssue != null){
+            ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_ISSUES);
+
+            if (list != null && !list.isEmpty()){
+                if (list.contains(modelIssue)){
+                    System.err.println("Issue is found !!!");
+
+                    list.remove(modelIssue);
+
+                }
+                modelIssueObservableList.remove(modelIssue);
+                DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_ISSUES);
+                loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+            }
+
+
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Issue Error",null,"You have to select an issue first !!!");
+        }
+    }
+
+    /**
+     * An attribute representing an <i>ModelIssue</i>.
+     * */
     private static final ModelIssue modelIssue = new ModelIssue();
+
+    /**
+     * Attribute representing the <i>TypeIssue</i>.
+     * */
     private TypeIssue typeIssue;
 
+    /**
+     * Method used to take an issue on an <i>Object</i>.
+     * @param typeIssue : TypeIssue
+     * @param object : Object
+     * */
     public void takeIssueRequest(TypeIssue typeIssue,Object object) {
         new Thread(()->{
             this.typeIssue = typeIssue;
@@ -805,16 +1198,25 @@ public class ControllerPrincipal {
         switch(typeIssue.getType()){
             case 1:
                 if (modelIssue.getIssues() instanceof Employee emp){
-                    if (emp.getDept().isEmpty()){
-                        typeIssue.setMessage("This employee doesn't have department");
-                    }else if(emp.getStatus() == null){
-                        typeIssue.setMessage("This employee doesn't have a status");
-                    }
+
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
+
                         typeIssue.setMessage("This employee doesn't have a status and department");
+                        modelIssue.setTypeIssue(typeIssue);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+
+                    }else{
+                        if (emp.getDept().isEmpty()){
+                            typeIssue.setMessage("This employee doesn't have department");
+                            modelIssue.setTypeIssue(typeIssue);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                        }else if(emp.getStatus() == null){
+                            typeIssue.setMessage("This employee doesn't have a status");
+                            modelIssue.setTypeIssue(typeIssue);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                        }
                     }
-                    modelIssue.setTypeIssue(typeIssue);
-                    DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+
                 }
                 break;
             case 2:
@@ -825,9 +1227,13 @@ public class ControllerPrincipal {
         }
 
         loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
-        //modelIssueObservableList.add(modelIssue);
+
     }
 
+    /**
+     * Method used to load all issues save in a file.
+     * @param path : String
+     * */
     private void loadIssues(String path){
         ArrayList<ModelIssue> list = DataUtil.deserialize(path);
 
@@ -837,6 +1243,8 @@ public class ControllerPrincipal {
         }
 
     }
+
+
 
 
 

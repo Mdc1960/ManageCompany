@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Server;
 
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 
@@ -99,6 +100,7 @@ public class Server {
                             if (message.contains("{") && message.contains("}") && message.contains("=")) {
                                 ArrayList<String> list = SettingsUtil.parseEmployeePointing(message);
                                 System.out.println("Settings My list : " + list);
+                                ControllerPrincipal.fillCheckInOutTableView(list);
                             }
                         }
 

@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.fxml.FXML;
@@ -30,6 +31,9 @@ public class EmployeeDetailController implements Initializable {
 
     @FXML
     private TextField durationTextField;
+
+    @FXML
+    private TextField plusTimeTextField;
 
     @FXML
     private TextField empIDTextField;
@@ -79,8 +83,6 @@ public class EmployeeDetailController implements Initializable {
     @FXML
     private Label outWednesday;
 
-    @FXML
-    private TextField plusTimeTextField;
 
     @FXML
     private TextField statusTextField;
@@ -141,5 +143,20 @@ public class EmployeeDetailController implements Initializable {
         outFriday.setText(departureTime);
         outSaturday.setText(departureTime);
         outSunday.setText(departureTime);
+    }
+
+    public void fillTimeBalance(EmployeeWorkDuration employeeWorkDuration) {
+        if (employeeWorkDuration.getExpectedWorkDuration() > employeeWorkDuration.getActualWorkDuration()) {
+            long min = employeeWorkDuration.getActualWorkDuration() - employeeWorkDuration.getExpectedWorkDuration();
+            dueTimeTextField.setText(min + " min");
+            plusTimeTextField.setText(0 + " min");
+        }else{
+            long max = employeeWorkDuration.getActualWorkDuration() - employeeWorkDuration.getExpectedWorkDuration();
+            plusTimeTextField.setText(max + " min");
+            dueTimeTextField.setText(0 + " min");
+        }
+
+        durationTextField.setText(employeeWorkDuration.getActualWorkDuration() + " min");
+
     }
 }

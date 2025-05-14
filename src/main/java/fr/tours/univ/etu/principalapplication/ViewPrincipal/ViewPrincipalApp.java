@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -19,7 +21,9 @@ public class ViewPrincipalApp implements Initializable {
     private ControllerPrincipal controllerPrincipal;
     private Stage stage;
 
-    @FXML private Button checkInOut;
+    @FXML private MenuButton versionCheckInOut;
+    @FXML private MenuItem firstVersion;
+    @FXML private MenuItem secondVersion;
     @FXML private Button settingsButton;
     @FXML private Button departmentButton;
     @FXML private Button employeeButton;
@@ -34,11 +38,17 @@ public class ViewPrincipalApp implements Initializable {
         this.controllerPrincipal = controllerPrincipal;
     }
 
+
     @FXML
-    void handleCheckInOut() {
-        controllerPrincipal.takePrincipalRequest("CheckInOut");
-        System.out.println("Check In Out");
+    void handleFirstVersion() {
+        controllerPrincipal.takePrincipalRequest("CheckInOut First Version");
     }
+
+    @FXML
+    void handleSecondVersion() {
+        controllerPrincipal.takePrincipalRequest("CheckInOut Second Version");
+    }
+
 
     @FXML
     void handleSettings() {
