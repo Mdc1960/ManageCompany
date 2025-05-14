@@ -81,7 +81,8 @@ public class SettingsUtil {
                 s = s.replace("}","");
                 if (s.contains(",")){
                     dateTime = s.split(",");
-                    currentList.addAll(Arrays.asList(dateTime));
+                    String[] time = {dateTime[0].replace(" ",""),dateTime[1].replace(" ","")};
+                    currentList.addAll(Arrays.asList(time));
                 }
             }
 

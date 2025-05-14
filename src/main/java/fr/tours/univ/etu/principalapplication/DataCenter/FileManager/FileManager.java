@@ -72,9 +72,9 @@ public class FileManager implements DataInterface {
             objectOutputStream.writeObject(data);
             objectOutputStream.flush();
         }catch (IOException e){
-            System.err.println("Data cannot be saved : " + e.getMessage() + " : " + e.getCause());
+            System.err.println("Data cannot be saved : " + path + " : " + e.getMessage() + " : " + e.getCause());
         }
-        finally {
+        /*finally {
             try{
                 if (bufferedOutputStream != null && objectOutputStream != null) {
                     bufferedOutputStream.close();
@@ -82,10 +82,10 @@ public class FileManager implements DataInterface {
                 }
 
             } catch (IOException e) {
-                System.err.println("File cannot be closed : " + e.getMessage() + " : " + e.getCause());
+                System.err.println("File cannot be closed : " + path + " : " + e.getMessage() + " : " + e.getCause());
             }
 
-        }
+        }*/
     }
 
     /**
@@ -94,6 +94,7 @@ public class FileManager implements DataInterface {
      * @param path : String representing the path.
      * @return ArrayList<T>.
      * */
+    @SuppressWarnings("unchecked")
     @Override
     public <T> ArrayList<T> read(String path) {
         ArrayList<T> listData = new ArrayList<>();
@@ -105,10 +106,10 @@ public class FileManager implements DataInterface {
             listData =  (ArrayList<T>) objectInputStream.readObject();
 
         }catch (IOException | ClassNotFoundException e){
-            System.err.println("Data cannot be loaded : " + e.getMessage() + " : " + e.getCause());
+            System.err.println("Data cannot be loaded : " + path + " : " + e.getMessage() + " : " + e.getCause());
         }
 
-        finally {
+        /*finally {
             try{
                 if (bufferedInputStream != null && objectInputStream != null) {
                     bufferedInputStream.close();
@@ -116,10 +117,10 @@ public class FileManager implements DataInterface {
                 }
 
             } catch (IOException e) {
-                System.err.println("File cannot be closed : " + e.getMessage() + " : " + e.getCause());
+                System.err.println("File cannot be closed : " + path + " : " + e.getMessage() + " : " + e.getCause());
             }
 
-        }
+        }*/
 
         return listData;
     }

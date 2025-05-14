@@ -275,6 +275,7 @@ public class ControllerPrincipal {
         Employee employee = findEmployeeByUUID(UUID.fromString(list.get(0)));
 
         if (employee != null) {
+            System.err.println("Employee found using the UUID !!!");
             CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
             modelCheckInOut.setEmployeeId(UUID.fromString(list.get(0)));
             modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
@@ -291,6 +292,8 @@ public class ControllerPrincipal {
 
             DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.FIRST_CHECK_IN_OUT_PATH);
             System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
+        }else{
+            System.err.println("Employee not found using the UUID !!!");
         }
     }
 
@@ -360,7 +363,7 @@ public class ControllerPrincipal {
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
             for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
-                //System.out.println(uuid + "?=? " + checkInOutFirstModel.getEmployeeId());
+
                 if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
                     System.out.println("OK !");
                     observableList.add(checkInOutFirstModel);
@@ -515,6 +518,7 @@ public class ControllerPrincipal {
             if (list != null && !list.isEmpty()){
                 if (server.isConnected()){
                     for (String s : list){
+                        System.out.println("?+++? " + s);
                         server.sendMessageToClient(s);
                     }
 
@@ -549,6 +553,10 @@ public class ControllerPrincipal {
                 }
             }).start();
         }else{
+            ArrayList<String> list = DataUtil.deserialize(DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
+            if (list != null && !list.isEmpty()){
+                listToSerialize.addAll(list);
+            }
             DataUtil.serialize(listToSerialize,DataUtil.DELETE_UUID_EMPLOYEE_NOT_SEND_PATH);
         }
     }
@@ -1102,14 +1110,16 @@ public class ControllerPrincipal {
 
             if (list != null && !list.isEmpty()){
                 if (list.contains(modelIssue)){
-                    System.out.println("Issue is found !!!");
+                    System.err.println("Issue is found !!!");
 
                     list.remove(modelIssue);
 
                 }
+                modelIssueObservableList.remove(modelIssue);
+                DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_ISSUES);
+                loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
             }
-            DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_ISSUES);
-            loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+
 
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Issue Error",null,"You have to select an issue first !!!");

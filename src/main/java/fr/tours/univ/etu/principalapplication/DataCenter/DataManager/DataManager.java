@@ -33,7 +33,7 @@ public class DataManager extends Decorator {
      * */
     public <T> void serialize(T data,String path){
         this.write(data,path);
-        System.out.println("Data Serialized !!!");
+        System.out.println("Data Serialized : " + path);
     }
 
     /**
