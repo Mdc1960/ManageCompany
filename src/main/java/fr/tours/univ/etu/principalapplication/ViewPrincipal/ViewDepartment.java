@@ -171,14 +171,14 @@ public class ViewDepartment {
         /**
          * display action
          * */
-        /*btndisplay.setOnAction(e -> {
+        btndisplay.setOnAction(e -> {
             Department selected = display.getSelectionModel().getSelectedItem();
             if (selected == null) {
                 showError("Please select a department.");
             } else {
                 showEmployeesInNewWindow(selected);
             }
-        });*/
+        });
 
         // Sélectionner et pré-remplir les champs
         display.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
@@ -231,27 +231,10 @@ public class ViewDepartment {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
-    /*private void showEmployeesInNewWindow(Department department) {
-        stage = new Stage();
-        stage.setTitle("Employees in Department: " + department.getName());
-
-        TableView<Employee> employeeTable = new TableView<>();
-        ObservableList<Employee> filteredEmployees = FXCollections.observableArrayList(
-                ViewPrincipalEmployee.masterData.filtered(emp -> emp.getDept().equals(department.getName()))
-        );
-
-        TableColumn<Employee, String> nameCol = new TableColumn<>("Full Name");
-        nameCol.setCellValueFactory(data -> Bindings.createStringBinding(data.getValue()::toString));
-        nameCol.setPrefWidth(200);
-
-        employeeTable.setItems(filteredEmployees);
-        employeeTable.getColumns().add(nameCol);
-
-        VBox layout = new VBox(10, new Label("Employees in " + department.getName() + ":"), employeeTable);
-        layout.setStyle("-fx-padding: 10;");
-
-        Scene scene = new Scene(layout, 300, 400);
-        stage.setScene(scene);
-        stage.show();
-}*/}
+    private void showEmployeesInNewWindow(Department department) {
+        ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
+        viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
+        viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
+    }
+}
 
