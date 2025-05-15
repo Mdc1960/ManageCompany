@@ -120,7 +120,7 @@
          <children>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="170.0">
                <children>
-                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Add Poiting" textFill="#f2ebeb">
+                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Add Pointing" textFill="#f2ebeb">
                      <graphic>
                         <ImageView fitHeight="26.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
                            <image>

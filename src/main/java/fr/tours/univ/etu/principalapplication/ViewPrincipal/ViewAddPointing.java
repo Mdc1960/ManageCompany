@@ -29,6 +29,8 @@ public class ViewAddPointing {
     private HBox hBoxTitle;
     private HBox hBoxGrid;
     private ComboBox<String> comboBoxForEmployeeId;
+    private ComboBox<String> comboBoxInOut;
+    private Label inOutLabel;
     private Label labelForTitle;
 
     private Label timeLabel;
@@ -61,6 +63,7 @@ public class ViewAddPointing {
 
     private static final int firstRow = 0;
     private static final int secondRow = 1;
+    private static final int thirdRow = 2;
 
 
     private static final int insetValue = 5;
@@ -82,7 +85,7 @@ public class ViewAddPointing {
 
     private static final int buttonWidth = 90;
     private static final int stageWidth = 450;
-    private static final int stageHeight = 300;
+    private static final int stageHeight = 325;
 
 
 
@@ -98,6 +101,7 @@ public class ViewAddPointing {
         fillVBox();
         setOnActionAddPointingButton();
         setOnActionCloseButton();
+        initComboBoxInOut();
     }
 
     private void initContent(){
@@ -107,6 +111,8 @@ public class ViewAddPointing {
         hBoxTitle = new HBox();
         hBoxGrid = new HBox();
         comboBoxForEmployeeId =  new ComboBox<>();
+        comboBoxInOut = new ComboBox<>();
+        inOutLabel = new Label("Check In/Out : ");
         labelForTitle = new Label("Add New Pointing");
         timeLabel = new Label("Pointing Time : ");
         hourSpinner = new Spinner<>();
@@ -134,6 +140,16 @@ public class ViewAddPointing {
         fillComboBoxWithEmployee();
     }
 
+    private void initComboBoxInOut(){
+        String in = "IN";
+        String out = "OUT";
+
+        if (!comboBoxInOut.getItems().contains(in) && !comboBoxInOut.getItems().contains(out)){
+            comboBoxInOut.getItems().addAll(in,out);
+        }
+        comboBoxInOut.setValue(comboBoxInOut.getItems().getFirst());
+    }
+
     private void fillGridPane(){
         grid.add(timeLabel, firstColumn, firstRow);
         grid.add(hourSpinner, secondColumn, firstRow);
@@ -143,6 +159,7 @@ public class ViewAddPointing {
         hourSpinner.setPadding(new Insets(insetValue));
         minuteSpinner.setPadding(new Insets(insetValue));
         datePicker.setPadding(new Insets(10));
+        datePicker.setEditable(false);
 
 
         hourSpinner.setPrefWidth(spinnerWidth);
@@ -156,11 +173,18 @@ public class ViewAddPointing {
 
         grid.add(dateLabel, firstColumn,secondRow );
         grid.add(datePicker, secondColumn, secondRow,2,1);
+        grid.add(inOutLabel, firstColumn,thirdRow);
+        grid.add(comboBoxInOut, secondColumn,thirdRow,2,1);
 
     }
     public LocalDate getSelectDate(){
         return datePicker.getValue();
     }
+
+    public String getCheckInOutValue(){
+        return comboBoxInOut.getValue();
+    }
+
 
     private void fillHBoxForEmployeeId(){
         hBoxForEmployeeId.getChildren().add(comboBoxForEmployeeId);

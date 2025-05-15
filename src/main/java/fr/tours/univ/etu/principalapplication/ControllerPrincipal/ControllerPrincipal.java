@@ -1001,7 +1001,7 @@ public class ControllerPrincipal {
         String uuid = viewAddPointing.getUuidEmployee();
         int inHour = viewAddPointing.getInHour();
         int inMinute = viewAddPointing.getInMinute();
-
+        String inOutValue = viewAddPointing.getCheckInOutValue();
 
 
         LocalDate selectLocalDate = viewAddPointing.getSelectDate();
@@ -1015,7 +1015,7 @@ public class ControllerPrincipal {
                 addNewPointingModel.setUuidEmployee(uuid);
 
                 if (checkLocalDate.format(PrincipalUtil.dateFormatter).equals(
-                        checkLocalDate.format(PrincipalUtil.dateFormatter)
+                        selectLocalDate.format(PrincipalUtil.dateFormatter)
                 )){
                     if (LocalDateTime.now().getHour() < inHour){
 
@@ -1052,14 +1052,28 @@ public class ControllerPrincipal {
                 checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
                 checkInOutFirstModel.setDayPointing(date);
 
-                counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
+                /*counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
                 if ((counter % 2) == 0){
                     checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
                     checkInOutFirstModel.setCheckOut("-");
                 }else{
                     checkInOutFirstModel.setCheckIn("-");
                     checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                }*/
+
+                switch(inOutValue){
+                    case "IN":
+                        checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                        checkInOutFirstModel.setCheckOut("-");
+                        break;
+                    case "OUT":
+                        checkInOutFirstModel.setCheckIn("-");
+                        checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                        break;
+                    default:
+                        break;
                 }
+
                 checkInOutObservableList.add(checkInOutFirstModel);
 
                 DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
