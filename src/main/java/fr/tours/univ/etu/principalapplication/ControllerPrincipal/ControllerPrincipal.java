@@ -460,7 +460,12 @@ public class ControllerPrincipal {
     }
 
     private void answerImportCheckInOut(){
-
+        ExportView exportView = new ExportView();
+        exportView.initImportDataView();
+        ExportController exportController = ExportController.getInstance();
+        exportController.setView(exportView);
+        exportView.setExportController(exportController);
+        exportView.showImportView();
     }
 
     private void answerExportCheckInOut(){
@@ -495,6 +500,11 @@ public class ControllerPrincipal {
     public void clearCheckInOutVersionOneTableView() {
         checkInOutObservableList.clear();
         FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+    }
+
+
+    public void fireFirstVersionCheckInOut(){
+        viewPrincipalApp.fireFirstVersionCheckInOut();
     }
 
 

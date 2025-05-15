@@ -15,6 +15,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class ExportController {
 
@@ -62,8 +63,79 @@ public class ExportController {
                 ExportView.stage.close();
                 System.out.println("Cancel request");
                 break;
+            case "Import":
+                answerImportAction();
+                System.out.println("Import request");
+                break;
+            case "Cancel Import":
+                ExportView.importStage.close();
+                System.out.println("Cancel Import request");
+                break;
             default:
                 break;
+        }
+    }
+
+    private void answerImportAction(){
+        String internalOrExternal = view.getComboBoxValue();
+
+        switch (internalOrExternal) {
+            case "Internal Import":
+                answerInternalImport();
+                System.out.println("Internal Import request");
+                break;
+            case "External Import":
+                answerExternalImport();
+                System.out.println("External Import request");
+                break;
+            default:
+                break;
+        }
+        System.out.println("Value ?:? " + internalOrExternal);
+    }
+
+    private void answerInternalImport(){
+
+    }
+
+    private void answerExternalImport(){
+        externalExportView = new ExternalExportView();
+        Stage stage = new Stage();
+
+        File externalFile = externalExportView.getFileChooser().showOpenDialog(stage);
+
+        if (externalFile != null) {
+            System.out.println("External Import File : " + externalFile.getAbsolutePath());
+            System.out.println("External Import File Path : " + externalFile.getPath());
+
+            ArrayList<String> list = DataUtil.readImportData(externalFile.getAbsolutePath());
+
+            System.err.println("List : " + list.getFirst());
+
+            for (String s : list) {
+                if (!s.equals(list.getFirst())){
+                    System.err.println("List Item : " + s);
+
+                    String[] splitList = s.split(",");
+
+                    CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+
+                    checkInOutFirstModel.setEmployeeId(UUID.fromString(splitList[0]));
+                    checkInOutFirstModel.setEmployeeFullName(splitList[1]);
+                    checkInOutFirstModel.setDayPointing(splitList[2]);
+                    checkInOutFirstModel.setCheckIn(splitList[3]);
+                    checkInOutFirstModel.setCheckOut(splitList[4]);
+
+                    System.out.println("New Import CheckInOut : " + checkInOutFirstModel);
+
+                    DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+                }
+
+            }
+
+            ControllerPrincipal.getInstance().fireFirstVersionCheckInOut();
+
         }
     }
 

@@ -1,6 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Export;
 
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
@@ -29,22 +31,27 @@ public class ExportView {
     private Button cancel;
     private Button save;
 
+
     public static final Stage stage = new Stage();
+    public static final Stage importStage = new Stage();
 
     private static final ObservableList<String> choiceObservableList = FXCollections.observableArrayList();
 
 
     public void initialize() {
         initContents();
+        initSaveButton();
+        initCancelButton();
+        setCancelOnAction();
+        initLabelTitle("Export Data");
         fillHBoxButton();
         fillChoiceBox();
         fillHBoxForInternalOrExternal();
         fillHBoxTitle();
         fillHBoxChoiceBox();
         fillHBoxTextField();
-        setButtonsOnAction();
         fillVBox();
-        fillComboBox();
+        fillComboBox("Internal Export","External Export");
     }
 
     private void initContents(){
@@ -54,19 +61,38 @@ public class ExportView {
         hBoxTextField = new HBox();
         hBoxChoiceBox = new HBox();
         hBoxForInternalOrExternal = new HBox();
-        labelTitle = new Label("Export Data");
         fileName = new TextField();
         fileName.setPromptText("i.e : FileName ; name");
         choiceBoxFileType = new ChoiceBox<>();
         comboBoxForInternalOrExternal = new ComboBox<>();
-        cancel = new Button("Cancel", PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
-        save = new Button("Save",PrincipalUtil.getImageView(PrincipalUtil.SAVE_IMAGE_PATHS));
 
-        save.setFocusTraversable(false);
-        cancel.setFocusTraversable(false);
         fileName.setFocusTraversable(false);
         choiceBoxFileType.setFocusTraversable(false);
 
+    }
+
+    private void initLabelTitle(String title){
+        labelTitle = new Label(title);
+    }
+
+    private void initSaveButton(){
+        save = new Button("Save",PrincipalUtil.getImageView(PrincipalUtil.SAVE_IMAGE_PATHS));
+        save.setFocusTraversable(false);
+        save.setOnAction(e -> {
+            exportController.takeExportRequest("Save");
+        });
+    }
+
+    private void initCancelButton(){
+        cancel = new Button("Cancel", PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
+        cancel.setFocusTraversable(false);
+
+    }
+
+    private void setCancelOnAction(){
+        cancel.setOnAction(e -> {
+            exportController.takeExportRequest("Cancel");
+        });
     }
 
     private void fillHBoxForInternalOrExternal(){
@@ -131,9 +157,7 @@ public class ExportView {
         choiceBoxFileType.setItems(choiceObservableList);
     }
 
-    private void fillComboBox(){
-        String internal = "Internal Export";
-        String external = "External Export";
+    private void fillComboBox(String internal,String external){
 
         if (!comboBoxForInternalOrExternal.getItems().contains(internal) && !comboBoxForInternalOrExternal.getItems().contains(external)) {
             comboBoxForInternalOrExternal.getItems().addAll(internal, external);
@@ -160,14 +184,6 @@ public class ExportView {
         this.exportController = exportController;
     }
 
-    private void setButtonsOnAction(){
-        cancel.setOnAction(e -> {
-            exportController.takeExportRequest("Cancel");
-        });
-        save.setOnAction(e -> {
-            exportController.takeExportRequest("Save");
-        });
-    }
 
     public String getFileName(){
         return fileName.getText();
@@ -195,4 +211,65 @@ public class ExportView {
     public String getComboBoxValue() {
         return comboBoxForInternalOrExternal.getSelectionModel().getSelectedItem();
     }
+
+
+    /*--------------------------------------------IMPORT_DATA_SECTION--------------------------------------------*/
+
+    public void initImportDataView(){
+        initContents();
+        changeButtonToImportButton();
+        initCancelButton();
+        setImportCancelOnAction();
+        initLabelTitle("Import Data");
+        fillHBoxButton();
+        fillChoiceBox();
+        fillHBoxForInternalOrExternal();
+        fillHBoxTitle();
+        fillHBoxChoiceBox();
+        fillHBoxTextField();
+        fillVBox();
+        fillComboBox("Internal Import","External Import");
+        bindComboBoxWithTextFieldAndChoiceBox();
+
+
+    }
+
+    private void changeButtonToImportButton(){
+        save = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
+        save.setOnAction(e -> {
+            exportController.takeExportRequest("Import");
+        });
+    }
+
+    private void setImportCancelOnAction(){
+        cancel.setOnAction(e -> {
+            exportController.takeExportRequest("Cancel Import");
+        });
+    }
+
+    public void showImportView() {
+        Scene scene = new Scene(vBox);
+        importStage.setScene(scene);
+        importStage.setTitle("Import");
+        importStage.setResizable(false);
+        importStage.setWidth(300);
+        importStage.setHeight(250);
+        importStage.show();
+    }
+
+    public void bindComboBoxWithTextFieldAndChoiceBox(){
+        comboBoxForInternalOrExternal.valueProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                if (newValue.equals(comboBoxForInternalOrExternal.getItems().getLast())){
+                    fileName.clear();
+                    fileName.setDisable(true);
+                    choiceBoxFileType.setDisable(true);
+                }
+            }
+        });
+    }
+
+
+    /*--------------------------------------------IMPORT_DATA_SECTION--------------------------------------------*/
 }

@@ -125,4 +125,8 @@ public class DataUtil {
     public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         dataManager.exportInCsvFormat(path,tableView);
     }
+
+    public static <T> ArrayList<T> readImportData(String path){
+        return dataManager.readImportData(path);
+    }
 }

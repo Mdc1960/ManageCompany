@@ -52,4 +52,12 @@ public class DataManager extends Decorator {
             fileManager.exportDataInCsvFormat(path,tableView);
         }
     }
+
+    public <T> ArrayList<T> readImportData(String path){
+        if (this.dataInterface instanceof FileManager fileManager){
+            return fileManager.readImportData(path);
+        }
+        return new ArrayList<>();
+    }
+
 }

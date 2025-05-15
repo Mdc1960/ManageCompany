@@ -14,6 +14,12 @@ public class ExternalExportView {
         fileChooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("files", "*.csv"));
     }
 
+    public ExternalExportView() {
+        fileChooser = new FileChooser();
+        fileChooser.setTitle("External Import");
+        fileChooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("files", "*.csv"));
+    }
+
     public FileChooser getFileChooser() {
         return fileChooser;
     }
