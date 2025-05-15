@@ -4,9 +4,11 @@ import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.Stage;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -18,10 +20,26 @@ public class ExportController {
 
     private ExportModel model;
     private ExportView view;
+    private ExternalExportView externalExportView;
 
     private static ExportController controller;
 
     private String exportRequest;
+
+    private ExportController() {}
+    public static ExportController getInstance() {
+        if (controller == null) {
+            controller = new ExportController();
+        }
+        return controller;
+    }
+
+    public void setModel(ExportModel model) {
+        this.model = model;
+    }
+    public void setView(ExportView view) {
+        this.view = view;
+    }
 
 
 
@@ -52,32 +70,65 @@ public class ExportController {
     private void answerSaveAction() {
         model = new ExportModel();
         model.setFileType(view.getFileType());
+        String internalOrExternal = view.getComboBoxValue();
         try{
             model.setFileName(view.getFileName());
         }catch (IllegalArgumentException e){
             System.out.println("Error, " + e.getMessage());
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Export Error",null,e.getMessage());
         }
-        switch (model.getFileType()){
-            case ".ser":
-                saveInSerFormat();
-                System.out.println("Save file in .SER");
-                break;
-            case ".csv":
-                saveInCsvFormat();
-                System.out.println("Save file in .CSV");
-                break;
-            default:
-                break;
+        if (!model.getFileName().isEmpty() && model.getFileName().matches(PrincipalUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
+            switch (internalOrExternal) {
+                case "Internal Export":
+                    switch (model.getFileType()){
+                        case ".ser":
+                            saveInSerFormat();
+                            System.out.println("Save file in .SER");
+                            break;
+                        case ".csv":
+                            String path = "CompanyData" + File.separator + "ExportImportData" + File.separator +
+                                    model.getFileName() + model.getFileType();
+                            saveInCsvFormat(path);
+                            System.out.println("Save file in .CSV");
+                            break;
+                        default:
+                            break;
+                    }
+                    System.out.println("Internal Export");
+                    break;
+                case "External Export":
+                    manageExternalExport(model.getFileName() + ".csv");
+                    System.out.println("External Export");
+                    break;
+                default:
+                    break;
+            }
+
         }
+
         view.clearTextField();
         System.err.println(model.toString());
 
     }
 
-    private void saveInCsvFormat() {
-        String path = "CompanyData" + File.separator + "ExportImportData" + File.separator +
-                                    model.getFileName() + model.getFileType();
+    private void manageExternalExport(String name) {
+        externalExportView = new ExternalExportView(name);
+        Stage stage = new Stage();
+
+        File externalFile = externalExportView.getFileChooser().showSaveDialog(stage);
+
+        if (externalFile != null) {
+            System.out.println("External Export File : " + externalFile.getAbsolutePath());
+            System.out.println("External Export File Path : " + externalFile.getPath());
+
+            saveInCsvFormat(externalFile.getAbsolutePath());
+
+        }
+
+    }
+
+    private void saveInCsvFormat(String path) {
+
         System.out.println("Saved : " + path);
 
 
@@ -110,20 +161,7 @@ public class ExportController {
 
     }
 
-    private ExportController() {}
-    public static ExportController getInstance() {
-        if (controller == null) {
-            controller = new ExportController();
-        }
-        return controller;
-    }
 
-    public void setModel(ExportModel model) {
-        this.model = model;
-    }
-    public void setView(ExportView view) {
-        this.view = view;
-    }
 
 
 }

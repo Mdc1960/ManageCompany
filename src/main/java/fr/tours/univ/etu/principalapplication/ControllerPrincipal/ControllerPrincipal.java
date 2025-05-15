@@ -173,7 +173,8 @@ public class ControllerPrincipal {
      * company with some employee.
      * */
     private void answerCompany(){
-        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Create New Company",null,"Are you sure you want to create a new Company ?");
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Create New Company",null,"Are you sure you want to create a new Company ?\n" +
+                "All data will be deleted.");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.YES) {
 
@@ -1007,11 +1008,15 @@ public class ControllerPrincipal {
                         checkLocalDate.format(PrincipalUtil.dateFormatter)
                 )){
                     if (LocalDateTime.now().getHour() < inHour){
+
                         throw new IllegalArgumentException("For the same date, hour should be behind current day hour.");
                     }
-                    if(LocalDateTime.now().getMinute() < inMinute){
-                        throw new IllegalArgumentException("For the same date, minute should be behind current minute.");
+                    if (LocalDateTime.now().getHour() == inHour){
+                        if(LocalDateTime.now().getMinute() < inMinute){
+                            throw new IllegalArgumentException("For the same date, minute should be behind current minute.");
+                        }
                     }
+
                 }
 
 

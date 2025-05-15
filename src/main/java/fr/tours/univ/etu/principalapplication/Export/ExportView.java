@@ -19,7 +19,9 @@ public class ExportView {
     private HBox hBoxTitle;
     private HBox hBoxButton;
     private HBox hBoxTextField;
+    private HBox hBoxForInternalOrExternal;
     private HBox hBoxChoiceBox;
+    private ComboBox<String> comboBoxForInternalOrExternal;
     private TextField fileName;
     private ChoiceBox<String> choiceBoxFileType;
     private Label labelTitle;
@@ -31,15 +33,18 @@ public class ExportView {
 
     private static final ObservableList<String> choiceObservableList = FXCollections.observableArrayList();
 
+
     public void initialize() {
         initContents();
         fillHBoxButton();
         fillChoiceBox();
+        fillHBoxForInternalOrExternal();
         fillHBoxTitle();
         fillHBoxChoiceBox();
         fillHBoxTextField();
         setButtonsOnAction();
         fillVBox();
+        fillComboBox();
     }
 
     private void initContents(){
@@ -48,10 +53,12 @@ public class ExportView {
         hBoxTitle = new HBox();
         hBoxTextField = new HBox();
         hBoxChoiceBox = new HBox();
+        hBoxForInternalOrExternal = new HBox();
         labelTitle = new Label("Export Data");
         fileName = new TextField();
-        fileName.setPromptText("File name");
+        fileName.setPromptText("i.e : FileName ; name");
         choiceBoxFileType = new ChoiceBox<>();
+        comboBoxForInternalOrExternal = new ComboBox<>();
         cancel = new Button("Cancel", PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
         save = new Button("Save",PrincipalUtil.getImageView(PrincipalUtil.SAVE_IMAGE_PATHS));
 
@@ -60,6 +67,12 @@ public class ExportView {
         fileName.setFocusTraversable(false);
         choiceBoxFileType.setFocusTraversable(false);
 
+    }
+
+    private void fillHBoxForInternalOrExternal(){
+        hBoxForInternalOrExternal.getChildren().add(comboBoxForInternalOrExternal);
+        hBoxForInternalOrExternal.setAlignment(Pos.CENTER);
+        hBoxForInternalOrExternal.setSpacing(10);
     }
 
     private void fillHBoxTextField(){
@@ -118,11 +131,25 @@ public class ExportView {
         choiceBoxFileType.setItems(choiceObservableList);
     }
 
+    private void fillComboBox(){
+        String internal = "Internal Export";
+        String external = "External Export";
+
+        if (!comboBoxForInternalOrExternal.getItems().contains(internal) && !comboBoxForInternalOrExternal.getItems().contains(external)) {
+            comboBoxForInternalOrExternal.getItems().addAll(internal, external);
+        }
+
+        comboBoxForInternalOrExternal.setCursor(Cursor.HAND);
+        comboBoxForInternalOrExternal.setValue(comboBoxForInternalOrExternal.getItems().getFirst());
+
+    }
+
     private void fillVBox(){
         vBox.getChildren().addAll(
                 hBoxTitle,
                 hBoxTextField,
                 hBoxChoiceBox,
+                hBoxForInternalOrExternal,
                 hBoxButton
         );
         vBox.setAlignment(Pos.CENTER);
@@ -156,12 +183,16 @@ public class ExportView {
         stage.setTitle("Export");
         stage.setResizable(false);
         stage.setWidth(300);
-        stage.setHeight(200);
+        stage.setHeight(250);
         stage.show();
     }
 
     public void clearTextField() {
         fileName.clear();
         choiceBoxFileType.setValue(choiceObservableList.getFirst());
+    }
+
+    public String getComboBoxValue() {
+        return comboBoxForInternalOrExternal.getSelectionModel().getSelectedItem();
     }
 }
