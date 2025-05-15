@@ -52,6 +52,7 @@ public class ExportView {
         fillHBoxTextField();
         fillVBox();
         fillComboBox("Internal Export","External Export");
+        setComboBoxForInternalOrExternalSelectItem();
     }
 
     private void initContents(){
@@ -164,8 +165,12 @@ public class ExportView {
         }
 
         comboBoxForInternalOrExternal.setCursor(Cursor.HAND);
-        comboBoxForInternalOrExternal.setValue(comboBoxForInternalOrExternal.getItems().getFirst());
 
+
+    }
+
+    private void setComboBoxForInternalOrExternalSelectItem(){
+        comboBoxForInternalOrExternal.setValue(comboBoxForInternalOrExternal.getItems().getFirst());
     }
 
     private void fillVBox(){
@@ -215,6 +220,8 @@ public class ExportView {
 
     /*--------------------------------------------IMPORT_DATA_SECTION--------------------------------------------*/
 
+
+
     public void initImportDataView(){
         initContents();
         changeButtonToImportButton();
@@ -230,7 +237,8 @@ public class ExportView {
         fillVBox();
         fillComboBox("Internal Import","External Import");
         bindComboBoxWithTextFieldAndChoiceBox();
-
+        setDisableTextField();
+        clearFirstComboBoxValue();
 
     }
 
@@ -261,13 +269,37 @@ public class ExportView {
         comboBoxForInternalOrExternal.valueProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                if (newValue.equals(comboBoxForInternalOrExternal.getItems().getLast())){
+                if (newValue.equals(comboBoxForInternalOrExternal.getItems().getFirst())){
                     fileName.clear();
                     fileName.setDisable(true);
                     choiceBoxFileType.setDisable(true);
+                    clearHBoxFileName();
+                    clearHBoxChoiceBox();
                 }
             }
         });
+
+
+    }
+
+
+
+    private void clearHBoxFileName(){
+        hBoxTextField.getChildren().clear();
+    }
+    private void clearHBoxChoiceBox(){
+        hBoxChoiceBox.getChildren().clear();
+    }
+
+    private void clearFirstComboBoxValue(){
+        comboBoxForInternalOrExternal.getItems().removeFirst();
+    }
+
+
+    private void setDisableTextField(){
+        fileName.clear();
+        fileName.setDisable(true);
+        choiceBoxFileType.setDisable(true);
     }
 
 

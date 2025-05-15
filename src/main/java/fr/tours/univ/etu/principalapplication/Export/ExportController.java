@@ -78,25 +78,17 @@ public class ExportController {
 
     private void answerImportAction(){
         String internalOrExternal = view.getComboBoxValue();
+        if (internalOrExternal != null && !internalOrExternal.isEmpty()) {
 
-        switch (internalOrExternal) {
-            case "Internal Import":
-                answerInternalImport();
-                System.out.println("Internal Import request");
-                break;
-            case "External Import":
-                answerExternalImport();
-                System.out.println("External Import request");
-                break;
-            default:
-                break;
+            answerExternalImport();
+
+            System.out.println("Value ?:? " + internalOrExternal);
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Import Error",null,"You have to select an import option !!!");
         }
-        System.out.println("Value ?:? " + internalOrExternal);
-    }
-
-    private void answerInternalImport(){
 
     }
+
 
     private void answerExternalImport(){
         externalExportView = new ExternalExportView();
@@ -110,11 +102,9 @@ public class ExportController {
 
             ArrayList<String> list = DataUtil.readImportData(externalFile.getAbsolutePath());
 
-            System.err.println("List : " + list.getFirst());
 
             for (String s : list) {
                 if (!s.equals(list.getFirst())){
-                    System.err.println("List Item : " + s);
 
                     String[] splitList = s.split(",");
 
@@ -125,8 +115,6 @@ public class ExportController {
                     checkInOutFirstModel.setDayPointing(splitList[2]);
                     checkInOutFirstModel.setCheckIn(splitList[3]);
                     checkInOutFirstModel.setCheckOut(splitList[4]);
-
-                    System.out.println("New Import CheckInOut : " + checkInOutFirstModel);
 
                     DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
