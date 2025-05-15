@@ -314,12 +314,14 @@ public class ControllerEmployee {
         if (list != null && !list.isEmpty()) {
             for (Employee emp : list) {
                 if (employee.getID().equals(emp.getID())) {
-                    emp.setEmployee(employee);
-                    view.sendUpdateEmployeeToPointingApplication(emp);
+                    //emp.setEmployee(employee);
+                    listToSerialize.add(employee);
+                    view.sendUpdateEmployeeToPointingApplication(employee);
 
+                }else{
+                    listToSerialize.add(emp);
                 }
 
-                listToSerialize.add(emp);
             }
 
             DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
