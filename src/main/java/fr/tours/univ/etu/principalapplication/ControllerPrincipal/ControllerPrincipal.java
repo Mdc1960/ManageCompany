@@ -1178,7 +1178,30 @@ public class ControllerPrincipal {
 
             if (modelIssue.getIssues() instanceof Employee employee){
                 viewPrincipalEmployee.setItemSelected(employee);
-                viewPrincipalEmployee.fireHandleUpDate();
+
+                ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+                if (list != null && !list.isEmpty()){
+                    if (list.contains(employee)){
+                        Employee emp = findEmployeeByUUID(employee.getID());
+                        if (emp != null){
+                            if (emp.getStatus() == null || emp.getDept().isEmpty()){
+                                viewPrincipalEmployee.fireHandleUpDate();
+                            }else{
+                                viewPrincipalEmployee.clearSelectionTableView();
+                                AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue",null,"Issues are corrected.\n" +
+                                        "You have to delete a related issue.");
+                            }
+                        }
+
+                    }else{
+                        AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Settle Issue",null,"This employee doesn't exist.\n" +
+                                "You have to delete a related issue.");
+                    }
+                }else{
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Settle Issue",null,"This employee doesn't exist.\n" +
+                            "You have to delete a related issue.");
+                }
             }
 
         }else{

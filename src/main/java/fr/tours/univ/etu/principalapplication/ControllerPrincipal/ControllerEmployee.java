@@ -47,6 +47,7 @@ public class ControllerEmployee {
      * */
     private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 
+
     /**
      * Default constructor.
      * */
@@ -381,10 +382,11 @@ public class ControllerEmployee {
         String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
         String departureTime = PrincipalUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
 
+
         return  employee.getName().equals(view.getNameFromTextField()) &&
                 employee.getSurname().equals(view.getSurnameFromTextField()) &&
                 employee.getDept().equals(view.getDeptFromComboBox()) &&
-                (view.getStatusFromComboBox() != null && employee.getStatus().equals(view.getStatusFromComboBox())) &&
+                (view.getStatusFromComboBox() != null && employee.getStatus() != null && employee.getStatus().equals(view.getStatusFromComboBox())) &&
                 employee.getArrivalTime().equals(arrivalTime) &&
                 employee.getDepartureTime().equals(departureTime);
     }
