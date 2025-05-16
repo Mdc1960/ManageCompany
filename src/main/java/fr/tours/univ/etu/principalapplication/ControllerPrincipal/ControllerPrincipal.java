@@ -204,6 +204,11 @@ public class ControllerPrincipal {
      * */
     private void answerDepartmentRequest(){
         viewDepartment = new ViewDepartment();
+
+        ControllerDepartment controllerDepartment = ControllerDepartment.getInstance();
+        controllerDepartment.setViewDepartment(viewDepartment);
+        viewDepartment.setControllerDepartment(controllerDepartment);
+
         viewDepartment.initialize();
         viewDepartment.showDepartmentView();
     }

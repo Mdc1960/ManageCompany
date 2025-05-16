@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerDepartment;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
@@ -14,7 +15,10 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 
 public class ViewDepartment {
-    private final ObservableList<Department> departmentList = FXCollections.observableArrayList();
+
+    private ControllerDepartment controllerDepartment;
+
+    public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
     TextField textid;
@@ -218,6 +222,8 @@ public class ViewDepartment {
         VBox tableZone = new VBox(10, filterField, display);
 
         hbox.getChildren().addAll(vbox,tableZone);
+
+        setButtonsOnAction();
     }
 
     private void showError(String message) {
@@ -237,5 +243,45 @@ public class ViewDepartment {
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }
+
+    public void setControllerDepartment(ControllerDepartment controllerDepartment){
+        this.controllerDepartment = controllerDepartment;
+    }
+
+    private void setButtonsOnAction(){
+        btnadd.setOnAction(e->{
+            controllerDepartment.takeDepartmentRequest("Add Department");
+        });
+        btnmod.setOnAction(e->{
+            controllerDepartment.takeDepartmentRequest("Update Department");
+        });
+        btndel.setOnAction(e->{
+            controllerDepartment.takeDepartmentRequest("Delete Department");
+        });
+        btndisplay.setOnAction(e->{
+            controllerDepartment.takeDepartmentRequest("Show Employee List");
+        });
+    }
+
+    public String getDepartmentId(){
+        return textid.getText();
+    }
+    public String getDepartmentName(){
+        return textname.getText();
+    }
+    public String getDepartmentResponsible(){
+        return textResponsible.getText();
+    }
+
+    public void clearTextFields() {
+        textid.clear();
+        textname.clear();
+        textResponsible.clear();
+    }
+
+    public Department getSelectedDepartment(){
+        return display.getSelectionModel().getSelectedItem();
+    }
+
 }
 

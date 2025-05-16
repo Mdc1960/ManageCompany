@@ -53,4 +53,17 @@ public class AlertMessage {
         alert.showAndWait();
     }
 
+    /**
+     * Method used to display a <i>ERROR</i> alert message.
+     *
+     * @param message : String representing a display message
+     * */
+    public static void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
 }
