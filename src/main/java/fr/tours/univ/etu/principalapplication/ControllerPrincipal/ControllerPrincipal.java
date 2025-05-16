@@ -34,7 +34,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * ControllerPrincipal class representing a <i>Mediator</i> between <i>View</i><br>
+ * ControllerPrincipal class representing a <i>Controller</i> between <i>View</i><br>
  * and <i>Model</i> in order to manage <i>Principal Application</i> actions.<br>
  * This is a <i>Singleton</i> class.
  *
@@ -1007,9 +1007,6 @@ public class ControllerPrincipal {
         LocalDate selectLocalDate = viewAddPointing.getSelectDate();
         LocalDate checkLocalDate = LocalDate.now();
 
-
-        int counter;
-
         if (uuid != null ){
             if(!isDayAfterCurrentDate(checkLocalDate,selectLocalDate)){
                 addNewPointingModel.setUuidEmployee(uuid);
@@ -1039,8 +1036,6 @@ public class ControllerPrincipal {
                 System.out.println("ID :: " + employeeId[0]);
                 System.out.println("FULL NAME :: " + employeeId[1]);
 
-                //String date = LocalDate.now().format(PrincipalUtil.dateFormatter);
-
                 String date = viewAddPointing.getSelectDate().format(PrincipalUtil.dateFormatter);
 
                 System.out.println("DATE :: " + date);
@@ -1052,14 +1047,6 @@ public class ControllerPrincipal {
                 checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
                 checkInOutFirstModel.setDayPointing(date);
 
-                /*counter = countModelInCheckInOutObservableList(checkInOutFirstModel);
-                if ((counter % 2) == 0){
-                    checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
-                    checkInOutFirstModel.setCheckOut("-");
-                }else{
-                    checkInOutFirstModel.setCheckIn("-");
-                    checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
-                }*/
 
                 switch(inOutValue){
                     case "IN":

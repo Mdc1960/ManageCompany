@@ -515,46 +515,7 @@ public class ViewPrincipalEmployee {
         controllerPrincipal.takePrincipalRequest(request);
     }
 
-    /**
-     * Fills the provided employee object with data from the input fields.
-     *
-     * @param employee The employee to be populated with values from the input fields.
-     */
-    private void fillEmployee(Employee employee){
 
-        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
-        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
-
-        employee.setName(nameField.getText());
-        employee.setSurname(surnameField.getText());
-        employee.setDept(deptBox.getValue());
-        employee.setStatus(statusBox.getValue());
-        employee.setArrivalTime(arrivalTime);
-        employee.setDepartureTime(departureTime);
-    }
-
-    /**
-     * Updates the provided employee in the serialized employee list and sends the updated employee to the pointing application.
-     *
-     * @param employee The employee to be updated in the list and synchronized with the pointing application.
-     */
-    private void saveUpdate(Employee employee){
-        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-        ArrayList<Employee> listToSerialize = new ArrayList<>();
-        if (list != null && !list.isEmpty()) {
-            for (Employee emp : list) {
-                if (employee.getID().equals(emp.getID())) {
-                    emp.setEmployee(employee);
-                    controllerPrincipal.sendUpdateEmployeeToPointingApplication(emp);
-                }
-
-                listToSerialize.add(emp);
-            }
-
-            DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
-
-        }
-    }
 
     /**
      * Forwards the updated employee data to the principal controller for synchronization with the pointing application.
@@ -565,24 +526,6 @@ public class ViewPrincipalEmployee {
         controllerPrincipal.sendUpdateEmployeeToPointingApplication(employee);
     }
 
-    /**
-     * Compares the values of the given employee with the data currently entered the input fields.
-     *
-     * @param employee The employee whose data is to be compared with the input fields.
-     * @return {@code true} if the employee's data matches the input fields, {@code false} otherwise.
-     */
-    private boolean sameValueWithTextFields(Employee employee){
-
-        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(arrivalColHour.getValue(),arrivalColMinute.getValue());
-        String departureTime = PrincipalUtil.changeIntegersToHourMinute(departureColHour.getValue(),departureColMinute.getValue());
-
-        return  employee.getName().equals(nameField.getText()) &&
-                employee.getSurname().equals(surnameField.getText()) &&
-                employee.getDept().equals(deptBox.getValue()) &&
-                (statusBox.getValue() != null && employee.getStatus().equals(statusBox.getValue())) &&
-                employee.getArrivalTime().equals(arrivalTime) &&
-                employee.getDepartureTime().equals(departureTime);
-    }
 
     /**
      * Retrieves the name entered the name input field.
@@ -811,32 +754,6 @@ public class ViewPrincipalEmployee {
         }
     }
 
-    /**
-     * Saves the given employee data to the serialized file.
-     *
-     * @param employee the employee to save
-     */
-    private void saveEmployee(Employee employee) {
-        DataUtil.loadAndSaveData(employee, DataUtil.EMPLOYEE_PATH);
-    }
-
-    /**
-     * Deletes the specified employee from the list and updates the serialized data.
-     *
-     * @param employee the employee to delete
-     */
-    private void deleteEmployee(Employee employee) {
-        ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-        if (list != null && !list.isEmpty()) {
-            list.remove(employee);
-            ArrayList<Employee> listToSerialize = new ArrayList<>(list);
-            ArrayList<String> listToSend = new ArrayList<>();
-            String employeeUuid = "Delete " + "; " + employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
-            listToSend.add(employeeUuid);
-            DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);
-            controllerPrincipal.sendUpdateUuidToPointingApplication(listToSend);
-        }
-    }
 
     /**
      * Sends the list of updated UUIDs to the pointing application.
