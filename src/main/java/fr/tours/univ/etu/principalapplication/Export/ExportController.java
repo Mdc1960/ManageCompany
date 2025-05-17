@@ -17,17 +17,52 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.UUID;
 
+/**
+ * ExportController class representing a controller for <i>ExportView</i>.<br>
+ * This class will manage all import and export data.
+ * <i>ExportController</i> is a {@code Singleton} class.
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ExportController {
 
+    /**
+     * An instance of <i>ExportModel</i>.
+     * <see>{@link ExportModel}</see>
+     * */
     private ExportModel model;
+
+    /**
+     * An instance of <i>ExportView</i>.
+     * <see>{@link ExportView}</see>
+     * */
     private ExportView view;
+
+    /**
+     * An instance of <i>ExternalExportView</i>.
+     * <see>{@link ExternalExportView}</see>
+     * */
     private ExternalExportView externalExportView;
 
+    /**
+     * An instance of <i>ExportController</i>.
+     * */
     private static ExportController controller;
 
+    /**
+     * Export request.
+     * */
     private String exportRequest;
 
+    /**
+     * Default constructor.
+     * */
     private ExportController() {}
+
+    /**
+     * Getter for controller.
+     * @return {@code controller} : ExportController
+     * */
     public static ExportController getInstance() {
         if (controller == null) {
             controller = new ExportController();
@@ -35,24 +70,43 @@ public class ExportController {
         return controller;
     }
 
+    /**
+     * Setter for model.
+     * @param model : ExportModel
+     * */
     public void setModel(ExportModel model) {
         this.model = model;
     }
+
+    /**
+     * Setter for view.
+     * @param view : ExportView
+     * */
     public void setView(ExportView view) {
         this.view = view;
     }
 
 
-
+    /**
+     * Setter for export request.
+     * @param exportRequest : String
+     * */
     private void setExportRequest(String exportRequest) {
         this.exportRequest = exportRequest;
     }
 
+    /**
+     * Method used to take export request and manage a related task.
+     * @param exportRequest : String
+     * */
     public void takeExportRequest(String exportRequest) {
         setExportRequest(exportRequest);
         manageExportRequest();
     }
 
+    /**
+     * Method used to manage export request.
+     * */
     private void manageExportRequest() {
         switch (exportRequest) {
             case "Save":
@@ -76,6 +130,9 @@ public class ExportController {
         }
     }
 
+    /**
+     *
+     * */
     private void answerImportAction(){
         String internalOrExternal = view.getComboBoxValue();
         if (internalOrExternal != null && !internalOrExternal.isEmpty()) {
@@ -89,7 +146,10 @@ public class ExportController {
 
     }
 
-
+    /**
+     * Method called when user click on import button in <i>ExportView</i> in order<br>
+     * to import data.
+     * */
     private void answerExternalImport(){
         externalExportView = new ExternalExportView();
         Stage stage = new Stage();
@@ -127,6 +187,10 @@ public class ExportController {
         }
     }
 
+    /**
+     * Method called when user click on save button in <i>ExportView</i> in order<br>
+     * to export data.
+     * */
     private void answerSaveAction() {
         model = new ExportModel();
         model.setFileType(view.getFileType());
@@ -171,6 +235,10 @@ public class ExportController {
 
     }
 
+    /**
+     * Method used to export data into external file.
+     * @param name : String
+     * */
     private void manageExternalExport(String name) {
         externalExportView = new ExternalExportView(name);
         Stage stage = new Stage();
@@ -187,6 +255,10 @@ public class ExportController {
 
     }
 
+    /**
+     * Save data into {@code .csv} file.
+     * @param path : String
+     * */
     private void saveInCsvFormat(String path) {
 
         System.out.println("Saved : " + path);
@@ -204,6 +276,9 @@ public class ExportController {
 
     }
 
+    /**
+     * Save data into {@code .ser} file.
+     * */
     private void saveInSerFormat() {
         String path = "CompanyData" + File.separator + "ExportImportData" + File.separator +
                                     model.getFileName() + model.getFileType();

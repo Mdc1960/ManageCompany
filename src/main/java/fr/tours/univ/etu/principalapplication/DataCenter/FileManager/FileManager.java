@@ -151,7 +151,14 @@ public class FileManager implements DataInterface {
             System.err.println("File not found !!!");
         }
     }
-    
+
+    /**
+     * Generic method to export data inside a file.<br>
+     * Check if file exists before reading from it.
+     * @param <T> : Generic type
+     * @param path : String
+     * @param tableView : TableView<T>
+     * */
     public <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         boolean isFileCreated;
 
@@ -209,7 +216,8 @@ public class FileManager implements DataInterface {
     /**
      * Generic method to read data from a file.<br>
      * Check if file exists before reading from it.
-     *
+     * @param <T> : Generic type
+     * @param path : String
      * @return loadData : ArrayList<T>
      * */
     @SuppressWarnings("unchecked")

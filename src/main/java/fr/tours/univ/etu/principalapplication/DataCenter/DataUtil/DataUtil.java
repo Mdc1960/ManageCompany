@@ -71,6 +71,10 @@ public class DataUtil {
      * Path to the reset checkInOut serialized file.
      * */
     public static final String PATH_TO_RESET = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOut.csv";
+
+    /**
+     * Path to the delete employee serialized file.
+     * */
     public static final String DELETE_EMPLOYEE = "CompanyData"+ File.separator + "DeleteEmployee" + File.separator + "deleteEmployee.ser";
 
 
@@ -122,10 +126,22 @@ public class DataUtil {
 
     }
 
+    /**
+     * Method used to <i>export</i> data in a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @param tableView : TableView<T>
+     * */
     public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         dataManager.exportInCsvFormat(path,tableView);
     }
 
+    /**
+     * Method used to <i>import</i> data from a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
     public static <T> ArrayList<T> readImportData(String path){
         return dataManager.readImportData(path);
     }

@@ -30,7 +30,7 @@ public class ViewAddPointing {
 
     /**
      * Attribute representing an instance of <i>ControllerPrincipal</i>.
-     * @see {@link ControllerPrincipal}
+     * {@link ControllerPrincipal}
      * */
     private ControllerPrincipal controllerPrincipal;
 

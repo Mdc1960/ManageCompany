@@ -13,31 +13,163 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * ExportView class used to show <i>export and import</i> data interface.
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ExportView {
 
+    /**
+     * Attribute representing an instance of <i>ExportController</i>.
+     * @see {@link ExportController}
+     * */
     private ExportController exportController;
 
+    /**
+     * VBox representing a root layout.
+     * */
     private VBox vBox;
+
+    /**
+     * HBox for the title label.
+     * */
     private HBox hBoxTitle;
+
+    /**
+     * HBox for buttons i.e : <i>cancel</i>, <i>save</i>.
+     * */
     private HBox hBoxButton;
+
+    /**
+     * HBox for file name textField.
+     * */
     private HBox hBoxTextField;
+
+    /**
+     * HBox for internal or external comboBox.
+     * */
     private HBox hBoxForInternalOrExternal;
+
+    /**
+     * HBox for choiceBox.
+     * */
     private HBox hBoxChoiceBox;
+
+    /**
+     * ComboBox for internal or external import or export.
+     * */
     private ComboBox<String> comboBoxForInternalOrExternal;
+
+    /**
+     * TextField for file name.
+     * */
     private TextField fileName;
+
+    /**
+     * ChoiceBox for file type.
+     * */
     private ChoiceBox<String> choiceBoxFileType;
+
+    /**
+     * Label for title.
+     * */
     private Label labelTitle;
 
+    /**
+     * Button to close <i>ExportView</i> interface.
+     * */
     private Button cancel;
+
+    /**
+     * Button to export or import data.
+     * */
     private Button save;
 
-
+    /**
+     * Stage used to show <i>ExportView</i>.
+     * */
     public static final Stage stage = new Stage();
+
+    /**
+     * Stage used to show <i>ImportView</i>.
+     * */
     public static final Stage importStage = new Stage();
 
+    /**
+     * ObservableList for choiceBox.
+     * */
     private static final ObservableList<String> choiceObservableList = FXCollections.observableArrayList();
 
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * HBoxForInternalExternal. (<code>hBoxForInternalExternal</code>)
+     * */
+    private static final int hBoxForInternalExternalSpacing = 10;
 
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * HBoxTextField. (<code>hBoxTextFieldSpacing</code>)
+     * */
+    private static final int hBoxTextFieldSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * HBoxTitle. (<code>hBoxTitledSpacing</code>)
+     * */
+    private static final int hBoxTitledSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * HBoxChoice. (<code>hBoxChoiceSpacing</code>)
+     * */
+    private static final int hBoxChoiceSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * VBox contents. (<code>vBoxSpacing</code>)
+     * */
+    private static final int vBoxSpacing = 15;
+
+    /**
+     * A static final <i>integer</i> representing spacing between <br>
+     * HBoxButton contents. (<code>hBoxButtonSpacing</code>)
+     * */
+    private static final int hBoxButtonSpacing = 65;
+
+    /**
+     * A static final <i>integer</i> representing Button Width (<code>buttonWidth</code>).
+     * */
+    private static final int buttonWidth = 85;
+
+    /**
+     * A static final <i>integer</i> representing Button Height (<code>buttonHeight</code>).
+     * */
+    private static final int buttonHeight = 20;
+
+    /**
+     * A static final <i>integer</i> representing export stage Height (<code>exportStageHeight</code>).
+     * */
+    private static final int exportStageHeight = 250;
+
+    /**
+     * A static final <i>integer</i> representing export stage Width (<code>exportStageHeight</code>).
+     * */
+    private static final int exportStageWidth = 300;
+
+    /**
+     * A static final <i>integer</i> representing import stage Height (<code>importStageHeight</code>).
+     * */
+    private static final int importStageHeight = 250;
+
+    /**
+     * A static final <i>integer</i> representing import stage Width (<code>importStageWidth</code>).
+     * */
+    private static final int importStageWidth = 300;
+
+    /**
+     * Method used to initialize <i>ExportView</i> interface.
+     * */
     public void initialize() {
         initContents();
         initSaveButton();
@@ -55,6 +187,9 @@ public class ExportView {
         setComboBoxForInternalOrExternalSelectItem();
     }
 
+    /**
+     * Method used to initialize all contents in <i>ExportView</i> interface.
+     * */
     private void initContents(){
         vBox = new VBox();
         hBoxButton = new HBox();
@@ -72,10 +207,17 @@ public class ExportView {
 
     }
 
+    /**
+     * Method used to init title label.
+     * @param title : String
+     * */
     private void initLabelTitle(String title){
         labelTitle = new Label(title);
     }
 
+    /**
+     * Method used to init <i>save</i> button.
+     * */
     private void initSaveButton(){
         save = new Button("Save",PrincipalUtil.getImageView(PrincipalUtil.SAVE_IMAGE_PATHS));
         save.setFocusTraversable(false);
@@ -84,47 +226,68 @@ public class ExportView {
         });
     }
 
+    /**
+     * Method used to init <i>cancel</i> button.
+     * */
     private void initCancelButton(){
         cancel = new Button("Cancel", PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
         cancel.setFocusTraversable(false);
 
     }
 
+    /**
+     * Method used to set on action <i>cancel</i> button.
+     * */
     private void setCancelOnAction(){
         cancel.setOnAction(e -> {
             exportController.takeExportRequest("Cancel");
         });
     }
 
+    /**
+     * Method used to fill <code>hBoxForInternalOrExternal</code> (HBox) with <code>comboBoxForInternalOrExternal</code> (ComboBox).
+     * */
     private void fillHBoxForInternalOrExternal(){
         hBoxForInternalOrExternal.getChildren().add(comboBoxForInternalOrExternal);
         hBoxForInternalOrExternal.setAlignment(Pos.CENTER);
-        hBoxForInternalOrExternal.setSpacing(10);
+        hBoxForInternalOrExternal.setSpacing(hBoxForInternalExternalSpacing);
     }
 
+    /**
+     * Method used to fill <code>hBoxTextField</code> (HBox) with <code>fileName</code> (TextField).
+     * */
     private void fillHBoxTextField(){
         hBoxTextField.getChildren().add(fileName);
         hBoxTextField.setAlignment(Pos.CENTER);
-        hBoxTextField.setSpacing(10);
+        hBoxTextField.setSpacing(hBoxTextFieldSpacing);
 
     }
 
+    /**
+     * Method used to fill <code>hBoxChoiceBox</code> (HBox) with <code>choiceBoxFileType</code> (ChoiceBox).
+     * */
     private void fillHBoxChoiceBox(){
 
         hBoxChoiceBox.getChildren().add(choiceBoxFileType);
         hBoxChoiceBox.setAlignment(Pos.CENTER);
-        hBoxChoiceBox.setSpacing(10);
+        hBoxChoiceBox.setSpacing(hBoxChoiceSpacing);
     }
 
+    /**
+     * Method used to fill <code>hBoxTitle</code> (HBox) with <code>labelTitle</code> (Label).
+     * */
     private void fillHBoxTitle(){
         hBoxTitle.getChildren().add(labelTitle);
         hBoxTitle.setAlignment(Pos.CENTER);
-        hBoxTitle.setSpacing(10);
+        hBoxTitle.setSpacing(hBoxTitledSpacing);
     }
 
+    /**
+     * Method used to fill <code>hBoxButton</code> (HBox) with <code>cancel</code>, <code>save</code> buttons.
+     * */
     private void fillHBoxButton() {
         hBoxButton.getChildren().addAll(cancel, save);
-        hBoxButton.setSpacing(65);
+        hBoxButton.setSpacing(hBoxButtonSpacing);
         hBoxButton.setAlignment(Pos.CENTER);
 
         cancel.setCursor(Cursor.HAND);
@@ -133,16 +296,19 @@ public class ExportView {
         cancel.setContentDisplay(ContentDisplay.LEFT);
         save.setContentDisplay(ContentDisplay.LEFT);
 
-        cancel.setPrefWidth(85);
-        save.setPrefWidth(85);
+        cancel.setPrefWidth(buttonWidth);
+        save.setPrefWidth(buttonWidth);
 
-        cancel.setPrefHeight(20);
-        save.setPrefHeight(20);
+        cancel.setPrefHeight(buttonHeight);
+        save.setPrefHeight(buttonHeight);
 
         cancel.setAlignment(Pos.TOP_LEFT);
         save.setAlignment(Pos.TOP_LEFT);
     }
 
+    /**
+     * Method used to add items into choiceBox.
+     * */
     private void fillChoiceBox() {
         String csv = ".csv";
         String ser = ".ser";
@@ -158,6 +324,11 @@ public class ExportView {
         choiceBoxFileType.setItems(choiceObservableList);
     }
 
+    /**
+     * Method used to add items into comboBox.
+     * @param internal : String
+     * @param external : String
+     * */
     private void fillComboBox(String internal,String external){
 
         if (!comboBoxForInternalOrExternal.getItems().contains(internal) && !comboBoxForInternalOrExternal.getItems().contains(external)) {
@@ -169,10 +340,16 @@ public class ExportView {
 
     }
 
+    /**
+     * Set a default value for comboBox.
+     * */
     private void setComboBoxForInternalOrExternalSelectItem(){
         comboBoxForInternalOrExternal.setValue(comboBoxForInternalOrExternal.getItems().getFirst());
     }
 
+    /**
+     * Method used to fill vBox the root layout.
+     * */
     private void fillVBox(){
         vBox.getChildren().addAll(
                 hBoxTitle,
@@ -182,37 +359,55 @@ public class ExportView {
                 hBoxButton
         );
         vBox.setAlignment(Pos.CENTER);
-        vBox.setSpacing(15);
+        vBox.setSpacing(vBoxSpacing);
     }
 
+    /**
+     * Setter for exportController.
+     * @param exportController : ExportController
+     * */
     public void setExportController(ExportController exportController){
         this.exportController = exportController;
     }
 
-
+    /**
+     * Get value in name textField.
+     * */
     public String getFileName(){
         return fileName.getText();
     }
 
+    /**
+     * Get value in choiceBox.
+     * */
     public String getFileType(){
         return choiceBoxFileType.getSelectionModel().getSelectedItem();
     }
 
+    /**
+     * Method used to show ExportView.
+     * */
     public void showExportView(){
         Scene scene = new Scene(vBox);
         stage.setScene(scene);
         stage.setTitle("Export");
         stage.setResizable(false);
-        stage.setWidth(300);
-        stage.setHeight(250);
+        stage.setWidth(exportStageWidth);
+        stage.setHeight(exportStageHeight);
         stage.show();
     }
 
+    /**
+     * Method used to clear name textField.
+     * */
     public void clearTextField() {
         fileName.clear();
         choiceBoxFileType.setValue(choiceObservableList.getFirst());
     }
 
+    /**
+     * Get comboBox value.
+     * */
     public String getComboBoxValue() {
         return comboBoxForInternalOrExternal.getSelectionModel().getSelectedItem();
     }
@@ -221,7 +416,9 @@ public class ExportView {
     /*--------------------------------------------IMPORT_DATA_SECTION--------------------------------------------*/
 
 
-
+    /**
+     * Method used to initialize <i>Import view</i> interface.
+     * */
     public void initImportDataView(){
         initContents();
         changeButtonToImportButton();
@@ -242,6 +439,9 @@ public class ExportView {
 
     }
 
+    /**
+     * Method used change <code>save</code> button into <code>Import</code> one.
+     * */
     private void changeButtonToImportButton(){
         save = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
         save.setOnAction(e -> {
@@ -249,22 +449,31 @@ public class ExportView {
         });
     }
 
+    /**
+     * Method used to close <i>Import view</i>.
+     * */
     private void setImportCancelOnAction(){
         cancel.setOnAction(e -> {
             exportController.takeExportRequest("Cancel Import");
         });
     }
 
+    /**
+     * Method used to show <i>Import view</i>.
+     * */
     public void showImportView() {
         Scene scene = new Scene(vBox);
         importStage.setScene(scene);
         importStage.setTitle("Import");
         importStage.setResizable(false);
-        importStage.setWidth(300);
-        importStage.setHeight(250);
+        importStage.setWidth(importStageWidth);
+        importStage.setHeight(importStageHeight);
         importStage.show();
     }
 
+    /**
+     * Method used to hide some items in <i>Import view</i> interface.(HBox for name textField and choiceBox).
+     * */
     public void bindComboBoxWithTextFieldAndChoiceBox(){
         comboBoxForInternalOrExternal.valueProperty().addListener(new ChangeListener<String>() {
             @Override
@@ -283,19 +492,30 @@ public class ExportView {
     }
 
 
-
+    /**
+     * Method used to clear <code>hBoxTextField</code> : HBox.
+     * */
     private void clearHBoxFileName(){
         hBoxTextField.getChildren().clear();
     }
+
+    /**
+     * Method used to clear <code>hBoxChoiceBox</code> : HBox.
+     * */
     private void clearHBoxChoiceBox(){
         hBoxChoiceBox.getChildren().clear();
     }
 
+    /**
+     * Delete the comboBox first item.
+     * */
     private void clearFirstComboBoxValue(){
         comboBoxForInternalOrExternal.getItems().removeFirst();
     }
 
-
+    /**
+     * Set disable <code>fileName</code> : TextField and <code>choiceBoxFileType</code> : ChoiceBox.
+     * */
     private void setDisableTextField(){
         fileName.clear();
         fileName.setDisable(true);
