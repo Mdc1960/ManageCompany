@@ -445,6 +445,9 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to reset <i>Check In/Out</i> tableView and export its items into a <code>cvs</code> file.
+     * */
     private void answerResetCheckInOut(){
 
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Reset CheckInOut",null,"Are you sure you want to reset check in/out tableView items ?");
@@ -464,6 +467,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to show import employee <i>Check In/Out</i> interface.
+     * */
     private void answerImportCheckInOut(){
         ExportView exportView = new ExportView();
         exportView.initImportDataView();
@@ -473,6 +479,9 @@ public class ControllerPrincipal {
         exportView.showImportView();
     }
 
+    /**
+     * Method used to show export employee <i>Check In/Out</i> interface.
+     * */
     private void answerExportCheckInOut(){
         ExportView exportView = new ExportView();
         exportView.initialize();
@@ -482,6 +491,10 @@ public class ControllerPrincipal {
         exportView.showExportView();
     }
 
+    /**
+     * Method called when user click on filter button in <i>ViewCheckInOutVersionOne</i> interface.<br>
+     * The click will set visible filterTextField and the second one will hide it.
+     * */
     private void answerFilterButtonAction(){
         switch(atomicIntegerForFilter.get()){
             case 1:
@@ -497,17 +510,25 @@ public class ControllerPrincipal {
         }
     }
 
-
+    /**
+     * Method used to get <i>ViewCheckInOutVersionOne</i> tableView.
+     * @return <code>viewCheckInOutVersionOne.getTableView()</code> : <i>TableView<CheckInOutFirstModel></i>
+     * */
     public TableView<CheckInOutFirstModel> getCheckInOutVersionOneTableView() {
         return viewCheckInOutVersionOne.getTableView();
     }
 
+    /**
+     * Method used to clear all items inside <i>ViewCheckInOutVersionOne</i> tableView.
+     * */
     public void clearCheckInOutVersionOneTableView() {
         checkInOutObservableList.clear();
         FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
     }
 
-
+    /**
+     * Method used to simulate the button click of <i> CheckInOut First Version</i>.
+     * */
     public void fireFirstVersionCheckInOut(){
         viewPrincipalApp.fireFirstVersionCheckInOut();
     }
@@ -1083,6 +1104,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to fill comboBoxForEmployeeId in <i>ViewAddPointing</i> interface.
+     * */
     public void fillComboBoxWithEmployee(){
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
@@ -1094,6 +1118,12 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to check to compare two LocalDates.
+     * @param currentDate : LocalDate
+     * @param date : LocalDate
+     * @return <code>true</code> if currentDate is before date; otherwise <code>false</code>
+     * */
     private boolean isDayAfterCurrentDate(LocalDate currentDate, LocalDate date){
         return currentDate.isBefore(date) ;
     }
@@ -1169,6 +1199,9 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to correct a specific issue in <i>ViewIssue</i> interface.
+     * */
     private void settleAnIssue(){
         ModelIssue modelIssue = viewIssue.getSelectedItem();
 
@@ -1209,6 +1242,9 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to reset all issues in <i>ViewIssue</i> interface.
+     * */
     private void resetAllIssue(){
 
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to all issues ?");
@@ -1226,6 +1262,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to delete a specific issue in <i>ViewIssue</i> interface.
+     * */
     private void deleteAnIssue(){
         ModelIssue modelIssue = viewIssue.getSelectedItem();
 
@@ -1328,6 +1367,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used set disable all buttons in <i>ViewPrincipalApp</i>.
+     * */
     public void disableAllButtons(boolean disable){
         viewPrincipalApp.disableALLButtons(disable);
 

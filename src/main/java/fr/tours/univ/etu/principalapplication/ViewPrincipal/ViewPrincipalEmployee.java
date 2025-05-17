@@ -500,10 +500,10 @@ public class ViewPrincipalEmployee {
     /**
      * Sends a delete request with the specified UUID string to the pointing application through the controller.
      *
-     * @param deteleString The UUID string representing the employee to be deleted.
+     * @param deleteString The UUID string representing the employee to be deleted.
      */
-    public void sendDeleteUuidToPointingApplication(String deteleString){
-        controllerPrincipal.sendDeleteUuidToPointingApplication(deteleString);
+    public void sendDeleteUuidToPointingApplication(String deleteString){
+        controllerPrincipal.sendDeleteUuidToPointingApplication(deleteString);
     }
 
     /**

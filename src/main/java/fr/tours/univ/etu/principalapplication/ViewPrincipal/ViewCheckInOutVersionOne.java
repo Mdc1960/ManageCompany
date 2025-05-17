@@ -20,35 +20,172 @@ import javafx.util.Callback;
 
 import java.util.UUID;
 
+/**
+ * ViewCheckInOutVersionOne class representing a view for employee <b><i>Check In/Out</i></b> sent by<br>
+ * by <i>Pointing Application</i>. This class display employee pointing into a tableView.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewCheckInOutVersionOne {
 
+    /**
+     * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
+     * @see {@link ControllerPrincipal}
+     * */
     private ControllerPrincipal controllerPrincipal;
 
+    /**
+     * VBox representing a root for <i>ViewCheckInOutVersionOne</i> interface.
+     * */
     private VBox vbox;
+
+    /**
+     * HBox for holding the label title.
+     * */
     private HBox hBoxTitle;
+
+    /**
+     * HBox for holding tableView to display employee pointing.
+     * */
     private HBox hBoxTableView;
+
+    /**
+     * HBox for holding all buttons (<code>Export</code>,<code>Reset</code> and <code>Import</code>).
+     * */
     private HBox hBoxButtons;
+
+    /**
+     * HBox for holding filterTextField and button.
+     * */
     private HBox hBoxFilter;
 
+    /**
+     * Filter textField to filter employee pointing.
+     * */
     private TextField filterTextField;
+
+    /**
+     * Filter button used to hide or make <i>filter TextField</i> visible.
+     * */
     private Button filterButton;
 
+    /**
+     * Label for pointing title.
+     * */
     private Label titleLabel;
+
+    /**
+     * TableView to display employee pointing.
+     * */
     private TableView<CheckInOutFirstModel> tableView;
 
+    /**
+     * TableColumn for employee UUID.
+     * */
     private TableColumn<CheckInOutFirstModel, UUID> employeeId;
+
+    /**
+     * TableColumn for employee full name.
+     * */
     private TableColumn<CheckInOutFirstModel, String> employeeFullName;
+
+    /**
+     * TableColumn for check in/out date.
+     * */
     private TableColumn<CheckInOutFirstModel, String> checkInOutDay;
+
+    /**
+     * TableColumn for check in.
+     * */
     private TableColumn<CheckInOutFirstModel, String> checkIn;
+
+    /**
+     * TableColumn for check out.
+     * */
     private TableColumn<CheckInOutFirstModel, String> checkOut;
 
+    /**
+     * Button used to export employees pointing.
+     * */
     private Button exportButton;
+
+    /**
+     * Button used to reset employees pointing.
+     * */
     private Button resetButton;
+
+    /**
+     * Button used to import employees pointing.
+     * */
     private Button importButton;
 
+    /**
+     * Static final stage to show <i>ViewCheckInOutVersionOne</i> the interface.
+     * */
     private static final Stage stage = new Stage();
 
+    /**
+     * A static final <i>integer</i> representing HBoxButtons <br>
+     * spacing. (<code>hBoxButtonSpacing</code>)
+     * */
+    private static final int hBoxButtonSpacing = 200;
 
+    /**
+     * A static final <i>integer</i> representing HBoxTableView <br>
+     * spacing. (<code>hBoxTableViewSpacing</code>)
+     * */
+    private static final int hBoxTableViewSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing HBoxFilter <br>
+     * spacing. (<code>hBoxFilterSpacing</code>)
+     * */
+    private static final int hBoxFilterSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing VBox <br>
+     * spacing. (<code>vBoxSpacing</code>)
+     * */
+    private static final int vBoxSpacing = 10;
+
+    /**
+     * A static final <i>integer</i> representing HBoxFilter <br>
+     * top padding. (<code>hBoxFilterPaddingTop</code>)
+     * */
+    private static final int hBoxFilterPaddingTop = 5;
+
+    /**
+     * A static final <i>integer</i> representing HBoxFilter <br>
+     * right padding. (<code>hBoxFilterPaddingRight</code>)
+     * */
+    private static final int hBoxFilterPaddingRight = 5;
+
+    /**
+     * A static final <i>integer</i> representing HBoxFilter <br>
+     * bottom padding. (<code>hBoxFilterPaddingBottom</code>)
+     * */
+    private static final int hBoxFilterPaddingBottom = 5;
+
+    /**
+     * A static final <i>integer</i> representing HBoxFilter <br>
+     * left padding. (<code>hBoxFilterPaddingLeft</code>)
+     * */
+    private static final int hBoxFilterPaddingLeft = 150;
+
+    /**
+     * A static final <i>integer</i> representing Button Width (<code>buttonsWidth</code>).
+     * */
+    private static final int buttonsWidth = 90;
+
+    /**
+     * A static final <i>integer</i> representing TableView Width (<code>tableViewWidth</code>).
+     * */
+    private static final int tableViewWidth = 900;
+
+    /**
+     * Method called to initialize <b><i>ViewCheckInOutVersionOne</i></b> interface.
+     * */
     public void initialize(){
         initContents();
         fillHBoxTitle();
@@ -63,6 +200,9 @@ public class ViewCheckInOutVersionOne {
         loadCheckInOut();
     }
 
+    /**
+     * Method used to initialize all contents of <i>ViewCheckInOutVersionOne</i>.
+     * */
     private void initContents(){
         vbox = new VBox();
         hBoxTitle = new HBox();
@@ -81,27 +221,41 @@ public class ViewCheckInOutVersionOne {
         setOnActionButtons();
     }
 
+    /**
+     * Fill the pointing tableView with items.
+     * */
     private void initialValueInTableView(){
         tableView.setItems(ControllerPrincipal.checkInOutObservableList);
     }
 
-
-
+    /**
+     * Setter for controllerPrincipal : <b><i>ControllerPrincipal</i></b>
+     * @param controllerPrincipal : ControllerPrincipal
+     * */
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
         this.controllerPrincipal = controllerPrincipal;
     }
 
+    /**
+     * Method used to fill HBoxTitle with titleLabel.
+     * */
     private void fillHBoxTitle(){
         hBoxTitle.getChildren().add(titleLabel);
         hBoxTitle.setAlignment(Pos.CENTER);
     }
 
+    /**
+     * Method used to fill HBoxTableView with tableView.
+     * */
     private void fillHBoxTableView(){
         hBoxTableView.getChildren().add(tableView);
         hBoxTableView.setAlignment(Pos.CENTER);
-        hBoxTableView.setSpacing(10);
+        hBoxTableView.setSpacing(hBoxTableViewSpacing);
     }
 
+    /**
+     * Method used to fill HBoxButton with buttons.
+     * */
     private void fillHBoxButtons(){
         hBoxButtons.getChildren().addAll(
                 exportButton,
@@ -109,9 +263,12 @@ public class ViewCheckInOutVersionOne {
                 importButton
         );
         hBoxButtons.setAlignment(Pos.CENTER);
-        hBoxButtons.setSpacing(200);
+        hBoxButtons.setSpacing(hBoxButtonSpacing);
     }
 
+    /**
+     * Method used to fill HBoxFilter with filterTextField and button.
+     * */
     private void fillHBoxFilter(){
         hBoxFilter.getChildren().addAll(
                 filterTextField,
@@ -120,10 +277,13 @@ public class ViewCheckInOutVersionOne {
         filterButton.setCursor(Cursor.HAND);
         filterTextField.setPromptText("Filter");
         hBoxFilter.setAlignment(Pos.TOP_LEFT);
-        hBoxFilter.setSpacing(10);
-        hBoxFilter.setPadding(new Insets(5,5,5,150));
+        hBoxFilter.setSpacing(hBoxFilterSpacing);
+        hBoxFilter.setPadding(new Insets(hBoxFilterPaddingTop,hBoxFilterPaddingRight,hBoxFilterPaddingBottom,hBoxFilterPaddingLeft));
     }
 
+    /**
+     * Method used to initialize all buttons.
+     * */
     private void initButtons(){
 
         exportButton = new Button("Export",PrincipalUtil.getImageView(PrincipalUtil.EXPORT_IMAGE_PATHS));
@@ -143,11 +303,15 @@ public class ViewCheckInOutVersionOne {
         resetButton.setContentDisplay(ContentDisplay.LEFT);
         importButton.setContentDisplay(ContentDisplay.LEFT);
 
-        exportButton.setPrefWidth(90);
-        resetButton.setPrefWidth(90);
-        importButton.setPrefWidth(90);
+        exportButton.setPrefWidth(buttonsWidth);
+        resetButton.setPrefWidth(buttonsWidth);
+        importButton.setPrefWidth(buttonsWidth);
     }
 
+    /**
+     * Method used to set on action all buttons. This method will send request to<br>
+     * <b><i>ControllerPrincipal</i></b> in order to perform a related tasks.
+     * */
     private void setOnActionButtons(){
         exportButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Export");
@@ -164,25 +328,43 @@ public class ViewCheckInOutVersionOne {
 
     }
 
+    /**
+     * Method used to hide or set visible filterTextField.
+     * @param bool : <i>boolean</i>
+     * */
     public void unHideFilterTextField(boolean bool){
         filterTextField.setVisible(bool);
         filterTextField.clear();
     }
 
+    /**
+     * Method used to filter employee pointing tableView.
+     * */
     private void handleFilteredCheckInOutVersionOneTableView(){
 
         controllerPrincipal.handleFilterCheckInOutVersionOne();
 
     }
 
+    /**
+     * Getter for filterTextField : <code>TextField</code>
+     * @return <code>filterTextField</code> : <i>TextField</i>
+     * */
     public TextField getFilterTextField(){
         return filterTextField;
     }
 
+    /**
+     * Method used get all pointing tableView items.
+     * @return <code>tableView.getItems()</code> : <i>ObservableList<CheckInOutFirstModel></i>
+     * */
     public ObservableList<CheckInOutFirstModel> getTableViewItem(){
         return tableView.getItems();
     }
 
+    /**
+     * Method used to fill tableView with tableColumns.
+     * */
     @SuppressWarnings("unchecked")
     private void initTableViewAndTableColumns(){
         tableView.getColumns().addAll(
@@ -192,7 +374,7 @@ public class ViewCheckInOutVersionOne {
                 checkIn,
                 checkOut
         );
-        tableView.setPrefWidth(900);
+        tableView.setPrefWidth(tableViewWidth);
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 
         employeeId.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, UUID>, ObservableValue<UUID>>() {
@@ -257,6 +439,9 @@ public class ViewCheckInOutVersionOne {
 
     }
 
+    /**
+     * Method used to fill VBox with others contents.
+     * */
     private void fillVBox(){
         vbox.getChildren().addAll(
                 hBoxTitle,
@@ -265,19 +450,29 @@ public class ViewCheckInOutVersionOne {
                 hBoxButtons
         );
         vbox.setAlignment(Pos.CENTER);
-        vbox.setSpacing(10);
+        vbox.setSpacing(vBoxSpacing);
     }
 
+    /**
+     * Method used to show <i>ViewCheckInOutVersionOne</i> interface.
+     * */
     public void showCheckInOut(){
         PrincipalUtil.setCenterVBox(vbox);
     }
 
+    /**
+     * Load all pointing into pointing tableView.
+     * */
     private void loadCheckInOut(){
         controllerPrincipal.loadFirstVersionCheckInOut();
         tableView.setItems(ControllerPrincipal.checkInOutObservableList);
 
     }
 
+    /**
+     * Method used to show a specific employee pointing using employee UUID.
+     * @param uuid : <i>UUID</i>
+     * */
     public void filteredByEmployeeUUID(UUID uuid){
 
         tableView.setItems(controllerPrincipal.filterFirstVersionCheckInOutTableViewByUUID(uuid));
@@ -285,6 +480,9 @@ public class ViewCheckInOutVersionOne {
         showFilterByEmployeeUUIDView();
     }
 
+    /**
+     * Method used to initialize filter employee pointing by UUID interface.
+     * */
     public void initializeFilterByEmployeeUUID(){
         initContents();
         fillHBoxTitle();
@@ -296,6 +494,9 @@ public class ViewCheckInOutVersionOne {
         setVisibleAllContentExceptTableView(false);
     }
 
+    /**
+     * Method used to show a specific employee pointing interface using employee UUID.
+     * */
     private void showFilterByEmployeeUUIDView() {
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
@@ -303,6 +504,10 @@ public class ViewCheckInOutVersionOne {
         stage.show();
     }
 
+    /**
+     * Method used to hide or set visible all contents except tableView.
+     * @param boll : <i>boolean</i>
+     * */
     private void setVisibleAllContentExceptTableView(boolean boll) {
         titleLabel.setVisible(boll);
         exportButton.setVisible(boll);
@@ -310,16 +515,26 @@ public class ViewCheckInOutVersionOne {
         importButton.setVisible(boll);
     }
 
-
+    /**
+     * Method used to fill tableView with a filtered employee pointing.
+     * @param checkInOutFirstModelSortedList : <i>SortedList<CheckInOutFirstModel></i>
+     * */
     public void bindSortedListWhitTableView(SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList) {
         checkInOutFirstModelSortedList.comparatorProperty().bind(tableView.comparatorProperty());
         tableView.setItems(checkInOutFirstModelSortedList);
     }
 
+    /**
+     * Method used to clear tableView selectionModel.
+     * */
     public void clearSelectionTableView() {
         tableView.getSelectionModel().clearSelection();
     }
 
+    /**
+     * Getter for tableView.
+     * @return <code>tableView</code> : <b><i>TableView<CheckInOutFirstModel></i></b>
+     * */
     public TableView<CheckInOutFirstModel> getTableView() {
         return tableView;
     }

@@ -299,6 +299,9 @@ public class ViewIssue {
         tableView.setItems(ControllerPrincipal.modelIssueObservableList);
     }
 
+    /**
+     * Method used to get a selected issue in the issueTableView.
+     * */
     public ModelIssue getSelectedItem(){
         return tableView.getSelectionModel().getSelectedItem();
     }
