@@ -1,8 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Export;
 
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
@@ -22,7 +20,7 @@ public class ExportView {
 
     /**
      * Attribute representing an instance of <i>ExportController</i>.
-     * @see {@link ExportController}
+     * <see>{@link ExportController}</see>
      * */
     private ExportController exportController;
 
@@ -184,7 +182,8 @@ public class ExportView {
         fillHBoxTextField();
         fillVBox();
         fillComboBox("Internal Export","External Export");
-        setComboBoxForInternalOrExternalSelectItem();
+        setDisableTextField(true);
+        exportBinComboBoxWithTextFieldAndChoiceBox();
     }
 
     /**
@@ -412,6 +411,23 @@ public class ExportView {
         return comboBoxForInternalOrExternal.getSelectionModel().getSelectedItem();
     }
 
+    /**
+     * Method used to hide some items in <i>Export view</i> interface.(HBox for name textField and choiceBox).
+     * */
+    private void exportBinComboBoxWithTextFieldAndChoiceBox(){
+
+        exportController.exportBindComboBoxWithTextFieldAndChoiceBox();
+
+    }
+
+    /**
+     * Getter for comboBoxForInternalOrExternal.
+     * @return {@code comboBoxForInternalOrExternal} : ComboBox<String>
+     * */
+    public ComboBox<String> getComboBoxForInternalOrExternal(){
+        return comboBoxForInternalOrExternal;
+    }
+
 
     /*--------------------------------------------IMPORT_DATA_SECTION--------------------------------------------*/
 
@@ -434,7 +450,7 @@ public class ExportView {
         fillVBox();
         fillComboBox("Internal Import","External Import");
         bindComboBoxWithTextFieldAndChoiceBox();
-        setDisableTextField();
+        setDisableTextField(true);
         clearFirstComboBoxValue();
 
     }
@@ -475,19 +491,8 @@ public class ExportView {
      * Method used to hide some items in <i>Import view</i> interface.(HBox for name textField and choiceBox).
      * */
     public void bindComboBoxWithTextFieldAndChoiceBox(){
-        comboBoxForInternalOrExternal.valueProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                if (newValue.equals(comboBoxForInternalOrExternal.getItems().getFirst())){
-                    fileName.clear();
-                    fileName.setDisable(true);
-                    choiceBoxFileType.setDisable(true);
-                    clearHBoxFileName();
-                    clearHBoxChoiceBox();
-                }
-            }
-        });
 
+        exportController.importBindComboBoxWithTextFieldAndChoiceBox();
 
     }
 
@@ -495,14 +500,14 @@ public class ExportView {
     /**
      * Method used to clear <code>hBoxTextField</code> : HBox.
      * */
-    private void clearHBoxFileName(){
+    void clearHBoxFileName(){
         hBoxTextField.getChildren().clear();
     }
 
     /**
      * Method used to clear <code>hBoxChoiceBox</code> : HBox.
      * */
-    private void clearHBoxChoiceBox(){
+    void clearHBoxChoiceBox(){
         hBoxChoiceBox.getChildren().clear();
     }
 
@@ -516,10 +521,10 @@ public class ExportView {
     /**
      * Set disable <code>fileName</code> : TextField and <code>choiceBoxFileType</code> : ChoiceBox.
      * */
-    private void setDisableTextField(){
+    void setDisableTextField(boolean boll){
         fileName.clear();
-        fileName.setDisable(true);
-        choiceBoxFileType.setDisable(true);
+        fileName.setDisable(boll);
+        choiceBoxFileType.setDisable(boll);
     }
 
 

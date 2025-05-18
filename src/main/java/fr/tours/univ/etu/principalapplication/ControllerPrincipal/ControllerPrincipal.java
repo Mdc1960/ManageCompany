@@ -472,10 +472,10 @@ public class ControllerPrincipal {
      * */
     private void answerImportCheckInOut(){
         ExportView exportView = new ExportView();
-        exportView.initImportDataView();
         ExportController exportController = ExportController.getInstance();
         exportController.setView(exportView);
         exportView.setExportController(exportController);
+        exportView.initImportDataView();
         exportView.showImportView();
     }
 
@@ -484,10 +484,10 @@ public class ControllerPrincipal {
      * */
     private void answerExportCheckInOut(){
         ExportView exportView = new ExportView();
-        exportView.initialize();
         ExportController exportController = ExportController.getInstance();
         exportController.setView(exportView);
         exportView.setExportController(exportController);
+        exportView.initialize();
         exportView.showExportView();
     }
 

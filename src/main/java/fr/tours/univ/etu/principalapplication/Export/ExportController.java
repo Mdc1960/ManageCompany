@@ -5,6 +5,8 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -297,6 +299,37 @@ public class ExportController {
     }
 
 
+    /**
+     * Method used to hide some items in <i>Export view</i> interface.(HBox for name textField and choiceBox).
+     * */
+    public void exportBindComboBoxWithTextFieldAndChoiceBox() {
 
+        view.getComboBoxForInternalOrExternal().valueProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                if (newValue.equals(view.getComboBoxForInternalOrExternal().getItems().getFirst()) ||
+                        newValue.equals(view.getComboBoxForInternalOrExternal().getItems().getLast())){
+                    view.setDisableTextField(false);
+                }
 
+            }
+        });
+
+    }
+
+    /**
+     * Method used to hide some items in <i>Import view</i> interface.(HBox for name textField and choiceBox).
+     * */
+    public void importBindComboBoxWithTextFieldAndChoiceBox() {
+        view.getComboBoxForInternalOrExternal().valueProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                if (newValue.equals(view.getComboBoxForInternalOrExternal().getItems().getFirst())){
+                    view.setDisableTextField(true);
+                    view.clearHBoxFileName();
+                    view.clearHBoxChoiceBox();
+                }
+            }
+        });
+    }
 }
