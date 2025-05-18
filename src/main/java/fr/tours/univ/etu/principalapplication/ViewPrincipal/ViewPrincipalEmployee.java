@@ -32,8 +32,16 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class ViewPrincipalEmployee {
 
+    /**
+     * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
+     * <see>{@link ControllerPrincipal}</see>
+     * */
     ControllerPrincipal controllerPrincipal;
 
+    /**
+     * Attribute representing an instance of <b><i>ControllerEmployee</i></b>.
+     * <see>{@link ControllerEmployee}</see>
+     * */
     private ControllerEmployee controllerEmployee;
 
     public static final ObservableList<Employee> masterData = FXCollections.observableArrayList();
@@ -61,7 +69,7 @@ public class ViewPrincipalEmployee {
     ComboBox<Status> statusBox;
 
 
-    /** Boutons **/
+    /** Buttons **/
     Button addButton;
     Button deleteButton;
     Button updateButton;
@@ -70,7 +78,7 @@ public class ViewPrincipalEmployee {
     HBox arrivalHbox;
     HBox departureHbox;
 
-    /** Filtre par nom **/
+    /** Filter by name **/
     TextField searchField;
 
     /** Layout principal **/
@@ -677,7 +685,6 @@ public class ViewPrincipalEmployee {
      * When clicked, it triggers a request to the controller to add an employee.
      */
     public void handleAddButtonAction(){
-        /** Actions des boutons **/
         addButton.setOnAction(e -> {
 
             controllerEmployee.takeEmployeeRequest("Add Employee Button");

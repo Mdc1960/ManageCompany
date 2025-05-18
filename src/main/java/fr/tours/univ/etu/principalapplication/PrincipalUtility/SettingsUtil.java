@@ -11,30 +11,100 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ * SettingsUtil utility class for Settings.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class SettingsUtil {
 
+    /**
+     * A static final <i>String</i> representing Cancel <br>
+     * request. (<code>CANCEL</code>)
+     * */
     public static final String CANCEL = "Cancel";
+
+    /**
+     * A static final <i>String</i> representing Open Connexion <br>
+     * request. (<code>OPEN_CONNEXION</code>)
+     * */
     public static final String OPEN_CONNEXION = "Open Connexion";
+
+    /**
+     * A static final <i>String</i> representing Last IP Address : <br>
+     * text. (<code>IP_ADDRESS</code>)
+     * */
     public static final String IP_ADDRESS = "Last IP Address : ";
+
+    /**
+     * A static final <i>String</i> representing Last Port : <br>
+     * text. (<code>PORT</code>)
+     * */
     public static final String PORT = "Last Port : ";
 
-    public static final int MIN_PORT_LENGTH = 1;
+    /**
+     * A static final <i>integer</i> representing zero <br>
+     * digit. (<code>ZERO</code>)
+     * */
     public static final int ZERO = 0;
+
+    /**
+     * A static final <i>integer</i> representing one <br>
+     * digit. (<code>ONE</code>)
+     * */
     public static final int ONE = 1;
+
+    /**
+     * A static final <i>String</i> representing IP address <br>
+     * pattern [a-z]+. (<code>IP_STRING_PATTERN</code>)
+     * */
     public static final String IP_STRING_PATTERN = "[a-z]+";
+
+    /**
+     * A static final <i>String</i> representing IP address <br>
+     * pattern [A-Z]+. (<code>IP_STRING_PATTERN</code>)
+     * */
     public static final String IP_STRING_UP_PATTERN = "[A-Z]+";
+
+    /**
+     * A static final <i>String</i> representing IP address <br>
+     * pattern [0-9.]+. (<code>IP_STRING_PATTERN</code>)
+     * */
     public static final String IP_NUMBER_PATTERN = "[0-9.]+";
+
+    /**
+     * A static final <i>String</i> representing zero <br>
+     * digit. (<code>IP_CANNOT_START_WITH_ZERO</code>)
+     * */
     public static final String IP_CANNOT_START_WITH_ZERO = "0";
+
+    /**
+     * A static final <i>String</i> representing a <br>
+     * dot. (<code>IP_CANNOT_START_OR_END_WITH_DOT</code>)
+     * */
     public static final String IP_CANNOT_START_OR_END_WITH_DOT = ".";
 
+    /**
+     * Stage to show Settings view.
+     * */
     public static final Stage settingStage = new Stage() ;
 
-    //public static final String pattern = "{e21e7683-917b-432e-850f-0d28a3e1a67b={OUT=10-04-2025, 07:30}}";
-
-
+    /**
+     * Root anchorPane for settings view.
+     * */
     private static AnchorPane anchorPane;
+
+    /**
+     * An instance of SettingsView.
+     * <see>{@link SettingsView}</see>
+     * */
     private static SettingsView settingsView;
 
+    /**
+     * Method used to initialize settings view.
+     * @param controllerPrincipal : ControllerPrincipal
+     * */
     public static void initSettingsView(ControllerPrincipal controllerPrincipal) {
         try{
 
@@ -52,6 +122,10 @@ public class SettingsUtil {
         }
     }
 
+    /**
+     * Method used to show settings view.
+     * @param stage : Stage
+     * */
     public static void showSettingsView(Stage stage) {
 
         Scene scene = new Scene(anchorPane);
@@ -63,6 +137,11 @@ public class SettingsUtil {
 
     }
 
+    /**
+     * Method used to parse employee pointing from Pointing Application.
+     * @param stringPointing : String
+     * @return {@code ArrayList<String>} : ArrayList<String>
+     * */
     public static ArrayList<String> parseEmployeePointing(String stringPointing){
         ArrayList<String> currentList = new ArrayList<>();
 
@@ -81,7 +160,7 @@ public class SettingsUtil {
                 s = s.replace("}","");
                 if (s.contains(",")){
                     dateTime = s.split(",");
-                    String[] time = {dateTime[0].replace(" ",""),dateTime[1].replace(" ","")};
+                    String[] time = {dateTime[ZERO].replace(" ",""),dateTime[ONE].replace(" ","")};
                     currentList.addAll(Arrays.asList(time));
                 }
             }
@@ -90,9 +169,18 @@ public class SettingsUtil {
         return currentList;
     }
 
+    /**
+     * Getter for settings view anchorPane.
+     * @return {@code anchorPane} : AnchorPane
+     * */
     public static AnchorPane getAnchorPane() {
         return anchorPane;
     }
+
+    /**
+     * Getter for settingsView.
+     * @return {@code settingsView} : SettingsView
+     * */
     public static SettingsView getSettingsView() {
         return settingsView;
     }

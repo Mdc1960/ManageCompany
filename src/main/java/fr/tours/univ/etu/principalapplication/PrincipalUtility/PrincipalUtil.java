@@ -36,6 +36,12 @@ import java.util.Iterator;
 import java.util.Locale;
 import java.util.Objects;
 
+/**
+ * PrincipalUtil utility class for Principal Application.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class PrincipalUtil {
 
     /**
@@ -130,51 +136,176 @@ public class PrincipalUtil {
 
     /**
      * Formating the date with the pattern <code>dd-MM-yyyy</code> in <code>Locale.ENGLISH</code>.<br>
-     * This format is used when we send Employee pointing to Principal Application.
+     * This format is used when we receive Employee pointing to Pointing Application.
      * */
     public static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH);
 
+    /**
+     * Formating time with the pattern <code>HH:mm</code> in <code>Locale.ENGLISH</code>.<br>
+     * This format is used when we receive Employee pointing to Pointing Application.
+     * */
     public static final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH);
 
-
+    /**
+     * A static final <i>String</i> representing Settings <br>
+     * request. (<code>SETTING</code>)
+     * */
     public static final String SETTING = "Settings";
+
+    /**
+     * A static final <i>String</i> representing Employee <br>
+     * request. (<code>EMPLOYEE</code>)
+     * */
     public static final String EMPLOYEE = "Employee";
+
+    /**
+     * A static final <i>String</i> representing Department <br>
+     * request. (<code>DEPARTMENT</code>)
+     * */
     public static final String DEPARTMENT = "Department";
+
+    /**
+     * A static final <i>String</i> representing CheckInOut First Version <br>
+     * request. (<code>FIRST_VERSION_CHECK_IN_OUT</code>)
+     * */
     public static final String FIRST_VERSION_CHECK_IN_OUT = "CheckInOut First Version";
+
+    /**
+     * A static final <i>String</i> representing CheckInOut Second Version <br>
+     * request. (<code>SECOND_VERSION_CHECK_IN_OUT</code>)
+     * */
     public static final String SECOND_VERSION_CHECK_IN_OUT = "CheckInOut Second Version";
+
+    /**
+     * A static final <i>String</i> representing Company <br>
+     * request. (<code>COMPANY</code>)
+     * */
     public static final String COMPANY = "Company";
+
+    /**
+     * A static final <i>String</i> representing Issues <br>
+     * request. (<code>ISSUES</code>)
+     * */
     public static final String ISSUES = "Issues";
+
+    /**
+     * A static final <i>String</i> representing AddPointing <br>
+     * request. (<code>MANUAL_ADD_POINTING</code>)
+     * */
     public static final String MANUAL_ADD_POINTING = "AddPointing";
 
+    /**
+     * A static final <i>String</i> representing Export <br>
+     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_EXPORT</code>)
+     * */
     public static final String FIRST_VERSION_CHECK_IN_OUT_EXPORT = "Export";
+
+    /**
+     * A static final <i>String</i> representing Reset <br>
+     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_RESET</code>)
+     * */
     public static final String FIRST_VERSION_CHECK_IN_OUT_RESET = "Reset";
+
+    /**
+     * A static final <i>String</i> representing Import <br>
+     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_IMPORT</code>)
+     * */
     public static final String FIRST_VERSION_CHECK_IN_OUT_IMPORT = "Import";
 
+    /**
+     * A static final <i>integer</i> representing zero <br>
+     * digit. (<code>ZERO</code>)
+     * */
     public static final int ZERO = 0;
+
+    /**
+     * A static final <i>integer</i> representing one <br>
+     * digit. (<code>ONE</code>)
+     * */
     public static final int ONE = 1;
+
+    /**
+     * A static final <i>integer</i> representing two <br>
+     * digit. (<code>TWO</code>)
+     * */
     public static final int TWO = 2;
 
+    /**
+     * A static final <i>String</i> representing DI <br>
+     * department name. (<code>DI_DEPARTMENT</code>)
+     * */
     public static final String DI_DEPARTMENT = "DI";
+
+    /**
+     * A static final <i>String</i> representing DMS <br>
+     * department name. (<code>DMS_DEPARTMENT</code>)
+     * */
     public static final String DMS_DEPARTMENT = "DMS";
+
+    /**
+     * A static final <i>String</i> representing DAE <br>
+     * department name. (<code>DAE_DEPARTMENT</code>)
+     * */
     public static final String DAE_DEPARTMENT = "DAE";
 
+    /**
+     * A static final <i>String</i> representing Close Button <br>
+     * request. (<code>CLOSE_POINTING</code>)
+     * */
     public static final String CLOSE_POINTING = "Close Button";
+
+    /**
+     * A static final <i>String</i> representing Add Button <br>
+     * request. (<code>ADD_POINTING</code>)
+     * */
     public static final String ADD_POINTING = "Add Button";
 
+    /**
+     * A static final <i>integer</i> representing ImageView for buttons width (<code>buttonImageWidth</code>)
+     * */
     private static final int buttonImageWidth = 25;
+
+    /**
+     * A static final <i>integer</i> representing ImageView for buttons height (<code>buttonImageHeight</code>)
+     * */
     private static final int buttonImageHeight = 20;
 
+    /**
+     * Stage to show employee detail.
+     * */
     public static Stage detailStage;
 
-
+    /**
+     * Principal Application root layout.
+     * */
     private static BorderPane borderPane;
+
+    /**
+     * An instance of ViewPrincipalApp.
+     * <see>{@link ViewPrincipalApp}</see>
+     * */
     private static ViewPrincipalApp viewPrincipalApp;
 
+    /**
+     * AnchorPane for Principal authentication.
+     * */
     private static AnchorPane anchorPane;
 
+    /**
+     * AnchorPane for employee detail.
+     * */
     private static AnchorPane detailAnchorPane;
+
+    /**
+     * An instance of EmployeeDetailController.
+     * <see>{@link EmployeeDetailController}</see>
+     * */
     private static EmployeeDetailController employeeDetailController;
 
+    /**
+     * Method used to initialize Principal Application view.
+     * @param controllerPrincipal : ControllerPrincipal
+     * */
     public static void initPrincipalView(ControllerPrincipal controllerPrincipal) {
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -193,6 +324,10 @@ public class PrincipalUtil {
         }
     }
 
+    /**
+     * Method used to show Principal Application.
+     * @param stage : Stage
+     * */
     public static void showPrincipalView(Stage stage) {
 
         Scene scene = new Scene(borderPane);
@@ -203,6 +338,9 @@ public class PrincipalUtil {
 
     }
 
+    /**
+     * Method used to initialize authentication view.
+     * */
     public static void initConnexionPrincipalView() {
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -217,6 +355,9 @@ public class PrincipalUtil {
         }
     }
 
+    /**
+     * Method used to initialize EmployeeDetail view.
+     * */
     public static void initEmployeeDetailView() {
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -230,6 +371,10 @@ public class PrincipalUtil {
         }
     }
 
+    /**
+     * Method used to display EmployeeDetail.
+     * @param stage : Stage
+     * */
     public static void showEmployeeDetailView(Stage stage){
         detailStage = stage;
         Scene scene = new Scene(detailAnchorPane);
@@ -239,6 +384,10 @@ public class PrincipalUtil {
         detailStage.show();
     }
 
+    /**
+     * Method used to fill EmployeeDetail with a specific employee information.
+     * @param employee : Employee
+     * */
     public static void fillTextsField(Employee employee) {
 
         employeeDetailController.fillTextsFieldAndLabels(employee);
@@ -278,21 +427,25 @@ public class PrincipalUtil {
 
     }
 
+    /**
+     * Method used to calculate employee work duration using its check in/out data.
+     * @param listCheckInOut : ArrayList<CheckInOutFirstModel>
+     * */
     private static long getPointingTime(ArrayList<CheckInOutFirstModel> listCheckInOut) {
 
-        long sum = 0;
-        if (listCheckInOut.size() >= 2){
+        long sum = ZERO;
+        if (listCheckInOut.size() >= TWO){
             int index;
-            for (index = 0; index < listCheckInOut.size(); index += 2){
+            for (index = ZERO; index < listCheckInOut.size(); index += TWO){
 
-                if (index + 1 < listCheckInOut.size()){
+                if (index + ONE < listCheckInOut.size()){
 
                     if (!listCheckInOut.get(index).getCheckIn().contains("-") &&
-                            !listCheckInOut.get(index+1).getCheckOut().contains("-")){
+                            !listCheckInOut.get(index+ONE).getCheckOut().contains("-")){
                         LocalTime inTime = LocalTime.parse(listCheckInOut.get(index).getCheckIn().replace(" ",""), timeFormatter);
-                        LocalTime outTime = LocalTime.parse(listCheckInOut.get(index+1).getCheckOut().replace(" ",""), timeFormatter);
+                        LocalTime outTime = LocalTime.parse(listCheckInOut.get(index+ONE).getCheckOut().replace(" ",""), timeFormatter);
 
-                        sum += (Duration.between(outTime,inTime).toMinutes() > 0) ?
+                        sum += (Duration.between(outTime,inTime).toMinutes() > ZERO) ?
                                 Duration.between(outTime,inTime).toMinutes() : Duration.between(inTime,outTime).toMinutes();
 
                     }
@@ -304,22 +457,41 @@ public class PrincipalUtil {
         return sum;
     }
 
+    /**
+     * Method used to close EmployeeDetail view.
+     * */
     public static void closeDetail() {
         detailStage.close();
     }
 
+    /**
+     * Set a BorderPane in Principal Application borderPane center.
+     * @param centerBorderPane : BorderPane
+     * */
     public static void setCenterBorderPane(BorderPane centerBorderPane){
         borderPane.setCenter(centerBorderPane);
     }
 
+    /**
+     * Set a HBox in Principal Application borderPane center.
+     * @param hBox : HBox
+     * */
     public static void setCenterHBox(HBox hBox){
         borderPane.setCenter(hBox);
     }
 
+    /**
+     * Set a VBox in Principal Application borderPane center.
+     * @param vbox : VBox
+     * */
     public static void setCenterVBox(VBox vbox) {
         borderPane.setCenter(vbox);
     }
 
+    /**
+     * Method used to wrap tableColumn text.
+     * @param tableColumn : TableColumn<ModelIssue,String>
+     * */
     public static void wrappingTableViewColumn(TableColumn<ModelIssue,String> tableColumn){
         tableColumn.setCellFactory(new Callback<TableColumn<ModelIssue, String>, TableCell<ModelIssue, String>>() {
             @Override
@@ -344,11 +516,20 @@ public class PrincipalUtil {
         });
     }
 
+    /**
+     * Change integers to time.
+     * @param hour : int
+     * @param minute : int
+     * @return {@code hour:minute} : String
+     * */
     public static String changeIntegersToHourMinute(int hour, int minute){
         return String.format("%02d",hour)  + ":" + String.format("%02d",minute);
     }
 
-
+    /**
+     * Method used to get an imageView.
+     * @param path : String
+     * */
     public static ImageView getImageView(String path){
         ImageView imageView = null;
         try{
@@ -379,6 +560,9 @@ public class PrincipalUtil {
 
     }
 
+    /**
+     * Delete item in center boarderPane.
+     * */
     public static void clearCenterItem(){
         borderPane.setCenter(null);
 

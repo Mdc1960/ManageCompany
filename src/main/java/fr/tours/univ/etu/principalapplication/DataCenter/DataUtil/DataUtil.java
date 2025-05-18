@@ -50,9 +50,9 @@ public class DataUtil {
     public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "department.ser";
 
     /**
-     * Path to the check In/Out serialized file.
+     * Path to the second check In/Out serialized file.
      * */
-    public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "checkInOut.ser";
+    public static final String SECOND_CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "secondCheckInOut.ser";
 
 
     /**

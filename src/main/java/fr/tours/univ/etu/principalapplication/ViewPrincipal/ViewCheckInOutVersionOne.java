@@ -31,7 +31,7 @@ public class ViewCheckInOutVersionOne {
 
     /**
      * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
-     * @see {@link ControllerPrincipal}
+     * <see>{@link ControllerPrincipal}</see>
      * */
     private ControllerPrincipal controllerPrincipal;
 

@@ -67,9 +67,9 @@ public class EmployeeWorkDuration {
         endTime = LocalTime.parse(employee.getDepartureTime(), PrincipalUtil.timeFormatter);
         startDate = null;
         endDate = null;
-        totalDays = 0;
-        expectedWorkDuration = 0;
-        actualWorkDuration = 0;
+        totalDays = PrincipalUtil.ZERO;
+        expectedWorkDuration = PrincipalUtil.ZERO;
+        actualWorkDuration = PrincipalUtil.ZERO;
     }
 
     /**
@@ -117,7 +117,7 @@ public class EmployeeWorkDuration {
      * */
     public void determineTotalDays() {
         if (startDate != null && endDate != null) {
-            totalDays = (endDate.getDayOfYear() - startDate.getDayOfYear() != 0) ? endDate.getDayOfYear() - startDate.getDayOfYear() : 1;
+            totalDays = (endDate.getDayOfYear() - startDate.getDayOfYear() != PrincipalUtil.ZERO) ? endDate.getDayOfYear() - startDate.getDayOfYear() : PrincipalUtil.ONE;
         }
     }
 
