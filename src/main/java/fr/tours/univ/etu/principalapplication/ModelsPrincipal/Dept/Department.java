@@ -1,7 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept;
 
 
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company.Company;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 
 import java.util.ArrayList;
@@ -9,21 +8,26 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
-import java.util.UUID;
 
 
 public class Department {
-    private int DeptIdentifier;
-    private String DeptName;
-    private ArrayList<Employee> EmployeeList = new ArrayList<>();
+    private int deptIdentifier;
+    private String deptName;
+    private ArrayList<Employee> employeeList = new ArrayList<>();
     private String nameResponsible;
 
 
-    public Department(String ParamName, int ParamID, String nameRes){
-        DeptName = ParamName;
-        DeptIdentifier = ParamID;
+    public Department(String paramName, int paramID, String nameRes){
+        deptName = paramName;
+        deptIdentifier = paramID;
         nameResponsible= nameRes;
     }
+
+    public ArrayList<Employee> getEmployeeList(){
+        return employeeList;
+    }
+
+
 
     public String getNameRes() {
         return nameResponsible;
@@ -34,29 +38,29 @@ public class Department {
     }
 
     public String getName(){
-        return DeptName;
+        return deptName;
     }
 
     public int getIdentifier(){
-        return DeptIdentifier;
+        return deptIdentifier;
     }
 
-    public void setIdentifier(int ParamID) {
-        DeptIdentifier = ParamID;
+    public void setIdentifier(int paramID) {
+        deptIdentifier = paramID;
     }
 
-    public void setName(String ParamName){
-        DeptName = ParamName;
+    public void setName(String paramName){
+        deptName = paramName;
     }
 
-    public void addEmp(Employee ParamEmp){
-        EmployeeList.add(ParamEmp);
+    public void addEmp(Employee paramEmp){
+        employeeList.add(paramEmp);
     }
 
-    public void removeEmp(Employee ParamEmp){
-        int IndexToRemove = EmployeeList.indexOf(ParamEmp);
-        if(IndexToRemove != (-1)){
-            EmployeeList.remove(IndexToRemove);
+    public void removeEmp(Employee paramEmp){
+        int indexToRemove = employeeList.indexOf(paramEmp);
+        if(indexToRemove != (-1)){
+            employeeList.remove(indexToRemove);
         }
     }
 
@@ -64,11 +68,11 @@ public class Department {
      * methods for converting attributes
      * */
     public IntegerProperty deptIdentifierProperty() {
-        return new SimpleIntegerProperty(DeptIdentifier);
+        return new SimpleIntegerProperty(deptIdentifier);
     }
 
     public StringProperty deptNameProperty() {
-        return new SimpleStringProperty(DeptName);
+        return new SimpleStringProperty(deptName);
     }
 
     public StringProperty nameResponsibleProperty() {

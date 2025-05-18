@@ -176,8 +176,9 @@ public class ControllerPrincipal {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Create New Company",null,"Are you sure you want to create a new Company ?\n" +
                 "All data will be deleted.");
 
-        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.YES) {
-
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
+            PrincipalUtil.virtualCompany();
+            System.out.println("My company : \n" + PrincipalUtil.company);
         }
     }
 

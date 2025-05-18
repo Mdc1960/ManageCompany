@@ -4,8 +4,11 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company.Company;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
@@ -302,6 +305,8 @@ public class PrincipalUtil {
      * */
     private static EmployeeDetailController employeeDetailController;
 
+    public static final Company company = new Company("PolyCompany");
+
     /**
      * Method used to initialize Principal Application view.
      * @param controllerPrincipal : ControllerPrincipal
@@ -582,6 +587,25 @@ public class PrincipalUtil {
                 System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
             }
         });
+    }
+
+
+    public static void virtualCompany(){
+        Department di = new Department("DI",1,"Mark Kore");
+        Department dms = new Department("DMS",2,"Albert Jen");
+        Department dae = new Department("DAE",3,"John Doe");
+
+        Employee mark = new Employee("DI","Mark","Kore", Status.DG,"08:15","15:30");
+        Employee albert = new Employee("DMS","Albert","Jen", Status.DRH,"08:15","17:30");
+        Employee john = new Employee("DAE","John","Doe", Status.DRH,"08:15","17:30");
+
+        di.addEmp(mark);
+        dms.addEmp(albert);
+        dae.addEmp(john);
+
+        company.addDept(di);
+        company.addDept(dms);
+        company.addDept(dae);
     }
 
 
