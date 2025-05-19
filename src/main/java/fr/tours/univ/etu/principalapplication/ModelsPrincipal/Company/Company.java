@@ -65,7 +65,12 @@ public class Company {
     }
 
     private void addEmployeeInDepartment(Department department){
-        listEmployeeByDept.put(department, department.getEmployeeList());
+        if (!isDepartmentExist(department.getName())){
+            listEmployeeByDept.put(department, department.getEmployeeList());
+        }else{
+            throw new PrincipalException("This department already exist");
+        }
+
     }
 
     private void deleteEmployeeInDepartment(Department department){
@@ -78,17 +83,17 @@ public class Company {
     }
 
     private String getAllDepartmentString(){
-        String result = "[ ";
+        StringBuilder result = new StringBuilder("[ ");
         for (Department department : listEmployeeByDept.keySet()){
-            String dept = department.getName() + "[ ";
+            StringBuilder dept = new StringBuilder(department.getName() + "[ ");
             for (Employee employee : listEmployeeByDept.get(department)){
-                dept += employee.toString()+ "\n";
+                dept.append(employee.toString()).append("\n");
             }
-            dept += " ]";
-            result += dept + " ],\n";
+            dept.append(" ]");
+            result.append(dept).append(" ],\n");
 
         }
-        return result;
+        return result.toString();
     }
 
     public void addEmployeeInDepartment(Employee employee){

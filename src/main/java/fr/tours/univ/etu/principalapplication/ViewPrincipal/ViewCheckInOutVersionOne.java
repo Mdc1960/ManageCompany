@@ -159,7 +159,7 @@ public class ViewCheckInOutVersionOne {
      * A static final <i>integer</i> representing HBoxFilter <br>
      * right padding. (<code>hBoxFilterPaddingRight</code>)
      * */
-    private static final int hBoxFilterPaddingRight = 5;
+    private static final int hBoxFilterPaddingRight = 150;
 
     /**
      * A static final <i>integer</i> representing HBoxFilter <br>
@@ -171,7 +171,7 @@ public class ViewCheckInOutVersionOne {
      * A static final <i>integer</i> representing HBoxFilter <br>
      * left padding. (<code>hBoxFilterPaddingLeft</code>)
      * */
-    private static final int hBoxFilterPaddingLeft = 150;
+    private static final int hBoxFilterPaddingLeft = 5;
 
     /**
      * A static final <i>integer</i> representing Button Width (<code>buttonsWidth</code>).
@@ -276,7 +276,7 @@ public class ViewCheckInOutVersionOne {
         );
         filterButton.setCursor(Cursor.HAND);
         filterTextField.setPromptText("Filter");
-        hBoxFilter.setAlignment(Pos.TOP_LEFT);
+        hBoxFilter.setAlignment(Pos.TOP_CENTER);
         hBoxFilter.setSpacing(hBoxFilterSpacing);
         hBoxFilter.setPadding(new Insets(hBoxFilterPaddingTop,hBoxFilterPaddingRight,hBoxFilterPaddingBottom,hBoxFilterPaddingLeft));
     }

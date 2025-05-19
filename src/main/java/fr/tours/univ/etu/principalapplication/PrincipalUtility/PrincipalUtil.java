@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company.Company;
@@ -56,6 +57,11 @@ public class PrincipalUtil {
      * Path to find Icon for our Principal Application.
      * */
     public static final String ICON_IMAGE_PATHS = "/Images/Polytech.png";
+
+    /**
+     * Path to find Icon for our Principal Application.
+     * */
+    public static final String POLY_COMPANY_IMAGE_PATHS = "/Images/POLYCOMPANY.png";
 
     /**
      * Path to find Icon for our add button.
@@ -603,9 +609,14 @@ public class PrincipalUtil {
         dms.addEmp(albert);
         dae.addEmp(john);
 
-        company.addDept(di);
-        company.addDept(dms);
-        company.addDept(dae);
+        try{
+            company.addDept(di);
+            company.addDept(dms);
+            company.addDept(dae);
+        }catch (PrincipalException e){
+            System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
+        }
+
     }
 
 

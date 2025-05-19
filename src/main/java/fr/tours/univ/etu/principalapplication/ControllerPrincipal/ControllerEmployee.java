@@ -164,7 +164,7 @@ public class ControllerEmployee {
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
                 view.sendNewEmployeeToPointing(employeeUuid);
-                view.takeIssueRequest(new TypeIssue(1),newEmp);
+                view.takeIssueRequest(new TypeIssue(PrincipalUtil.ONE),newEmp);
 
                 view.clearFields();
 
@@ -200,6 +200,7 @@ public class ControllerEmployee {
             if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
                 ViewPrincipalEmployee.masterData.remove(selected);
                 deleteEmployee(selected);
+                saveDeleteEmployee(selected);
 
             }
             view.clearSelectionTableView();
@@ -364,10 +365,15 @@ public class ControllerEmployee {
         }
         DataUtil.loadAndSaveData(employee, DataUtil.DELETE_EMPLOYEE);
 
+    }
 
-
-
-
+    /**
+     * Save the specified employee delete from the employee list and updates the serialized data.
+     *
+     * @param employee the employee deleted
+     */
+    private void saveDeleteEmployee(Employee employee){
+        DataUtil.loadAndSaveData(employee, DataUtil.COMPANY_DELETE_EMPLOYEE);
     }
 
 
