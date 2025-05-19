@@ -77,6 +77,26 @@ public class DataUtil {
      * */
     public static final String DELETE_EMPLOYEE = "CompanyData"+ File.separator + "DeleteEmployee" + File.separator + "deleteEmployee.ser";
 
+    /**
+     * Path to the initial employee serialized file.
+     * */
+    public static final String INITIAL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "initialEmployee.ser";
+
+    /**
+     * Path to the initial department serialized file.
+     * */
+    public static final String INITIAL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "initialDepartment.ser";
+
+    /**
+     * Path to all company department serialized file.
+     * */
+    public static final String ALL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyDepartment.ser";
+
+    /**
+     * Path to all company employee serialized file.
+     * */
+    public static final String ALL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyEmployee.ser";
+
 
 
 

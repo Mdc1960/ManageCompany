@@ -3,6 +3,8 @@ package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -10,7 +12,11 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.StringProperty;
 
 
-public class Department {
+public class Department implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private int deptIdentifier;
     private String deptName;
     private ArrayList<Employee> employeeList = new ArrayList<>();
@@ -62,6 +68,11 @@ public class Department {
         if(indexToRemove != (-1)){
             employeeList.remove(indexToRemove);
         }
+    }
+
+    @Override
+    public String toString(){
+        return deptIdentifier + ", " + deptName + ", " + nameResponsible;
     }
 
     /**

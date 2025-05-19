@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Export.ExportController;
 import fr.tours.univ.etu.principalapplication.Export.ExportView;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
@@ -11,6 +12,7 @@ import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
@@ -178,7 +180,24 @@ public class ControllerPrincipal {
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
             PrincipalUtil.virtualCompany();
+            Employee employee = new Employee("DI","Alberto","Bastialla", Status.SimpleEMP,"08:15","18:15");
+
+            try{
+                PrincipalUtil.company.addEmployeeInDepartment(employee);
+            }catch (PrincipalException e){
+                System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
+            }
+
+            System.err.println("Company D : " + PrincipalUtil.company.getListDept());
+            System.err.println("Company E : " + PrincipalUtil.company.getAllEmployee());
+
+            DataUtil.serialize(PrincipalUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
+            DataUtil.serialize(PrincipalUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
+
+            //TODO : Clear all company data.
+
             System.out.println("My company : \n" + PrincipalUtil.company);
+            System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());
         }
     }
 
