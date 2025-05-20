@@ -152,6 +152,26 @@ public class DataUtil {
     }
 
     /**
+     * Method used to <i>deserialize and serialize</i> collection data in a specific file.
+     * @param <T> : Generic type.
+     * @param data : ArrayList<T>.
+     * @param path : String representing the path.
+     * */
+    public static <T> void loadAndSaveDataCollection(ArrayList<T> data,String path){
+        ArrayList<T> listToSerialize = new ArrayList<>();
+        ArrayList<T> list = DataUtil.deserialize(path);
+
+        if (list != null && !list.isEmpty()){
+            listToSerialize.addAll(list);
+        }
+
+        listToSerialize.addAll(data);
+
+        DataUtil.serialize(listToSerialize,path);
+
+    }
+
+    /**
      * Method used to <i>export</i> data in a specific <code>csv</code> file.
      * @param <T> : Generic type.
      * @param path : String representing the path.

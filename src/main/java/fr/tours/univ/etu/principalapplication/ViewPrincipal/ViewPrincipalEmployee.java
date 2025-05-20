@@ -90,8 +90,8 @@ public class ViewPrincipalEmployee {
 
     private static final Stage stage = new Stage();
 
-    private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
-    private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");
+    /*private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
+    private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");*/
 
     /**
      * Initializes the employee view by setting up components,
@@ -148,12 +148,12 @@ public class ViewPrincipalEmployee {
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
 
-        if (!masterData.contains(firstEmp) && !masterData.contains(secondEmp)){
+        /*if (!masterData.contains(firstEmp) && !masterData.contains(secondEmp)){
             masterData.add(firstEmp);
             masterData.add(secondEmp);
 
         }
-        tableView.setItems(masterData);
+        tableView.setItems(masterData);*/
 
     }
 

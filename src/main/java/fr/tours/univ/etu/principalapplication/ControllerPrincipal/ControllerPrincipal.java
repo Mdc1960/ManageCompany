@@ -11,6 +11,7 @@ import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -180,13 +181,6 @@ public class ControllerPrincipal {
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
             PrincipalUtil.virtualCompany();
-            Employee employee = new Employee("DI","Alberto","Bastialla", Status.SimpleEMP,"08:15","18:15");
-
-            try{
-                PrincipalUtil.company.addEmployeeInDepartment(employee);
-            }catch (PrincipalException e){
-                System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
-            }
 
             System.err.println("Company D : " + PrincipalUtil.company.getListDept());
             System.err.println("Company E : " + PrincipalUtil.company.getAllEmployee());
@@ -196,9 +190,36 @@ public class ControllerPrincipal {
 
             //TODO : Clear all company data.
 
+            clearAllEmployeesAndSaveDefaultEmployees(PrincipalUtil.company.getAllEmployee());
+
+            clearAllDepartmentAndSaveDefaultDepartments(PrincipalUtil.company.getListDept());
+
+            clearAllOthersCompanyData();
+
             System.out.println("My company : \n" + PrincipalUtil.company);
             System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());
         }
+    }
+
+    private void clearAllOthersCompanyData() {
+
+    }
+
+    private void clearAllDepartmentAndSaveDefaultDepartments(ArrayList<Department> listDept) {
+    }
+
+    private void clearAllEmployeesAndSaveDefaultEmployees(ArrayList<Employee> allEmployee) {
+
+        ArrayList<Employee> clearList = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        FileManager.clearFile(DataUtil.EMPLOYEE_PATH);
+        DataUtil.loadAndSaveDataCollection(allEmployee,DataUtil.EMPLOYEE_PATH);
+
+        ViewPrincipalEmployee.masterData.clear();
+        ViewPrincipalEmployee.masterData.addAll(allEmployee);
+
+        DataUtil.loadAndSaveDataCollection(clearList,DataUtil.COMPANY_DELETE_EMPLOYEE);
+
     }
 
     /**

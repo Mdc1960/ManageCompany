@@ -101,7 +101,9 @@ public class Company {
             if (isDepartmentExist(employee.getDept())){
                 listEmployeeByDept.forEach((department, employees) -> {
                     if (department.getName().equals(employee.getDept())){
-                        employees.add(employee);
+                        if (!employees.contains(employee)){
+                            employees.add(employee);
+                        }
                     }
                 });
             }else{

@@ -604,8 +604,10 @@ public class PrincipalUtil {
         Employee mark = new Employee("DI","Mark","Kore", Status.DG,"08:15","15:30");
         Employee albert = new Employee("DMS","Albert","Jen", Status.DRH,"08:15","17:30");
         Employee john = new Employee("DAE","John","Doe", Status.DRH,"08:15","17:30");
+        Employee alberto = new Employee("DI","Alberto","Bastialla", Status.SimpleEMP,"08:15","18:15");
 
         di.addEmp(mark);
+        di.addEmp(alberto);
         dms.addEmp(albert);
         dae.addEmp(john);
 
@@ -616,6 +618,9 @@ public class PrincipalUtil {
         }catch (PrincipalException e){
             System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
         }
+
+
+
 
     }
 
