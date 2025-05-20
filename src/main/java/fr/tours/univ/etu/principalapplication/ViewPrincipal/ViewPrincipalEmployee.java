@@ -86,12 +86,56 @@ public class ViewPrincipalEmployee {
 
     BorderPane mainLayout;
 
-
-
     private static final Stage stage = new Stage();
 
-    /*private static final Employee firstEmp = new Employee("DI","Ayoub", "El Hatri", Status.DRH, "08:00", "17:00");
-    private static final Employee secondEmp = new Employee("DAE", "Mohamed", "Ali", Status.SimpleEMP, "09:00", "18:00");*/
+    private static final int mainLayoutPaddingInsets = 10;
+    private static final int gridPaddingInsets = 10;
+    private static final int gridHGap = 20;
+    private static final int gridVGap = 10;
+
+
+    private static final int firstColumn = 0;
+    private static final int secondColumn = 1;
+
+
+    private static final int firstRow = 0;
+    private static final int secondRow = 1;
+    private static final int thirdRow = 2;
+    private static final int fourthRow = 3;
+    private static final int fifthRow = 4;
+    private static final int sixthRow = 5;
+    private static final int seventhRow = 6;
+    private static final int eighthRow = 7;
+    private static final int ninthRow = 8;
+    private static final int tenthRow = 9;
+    private static final int eleventhRow = 10;
+
+
+    private static final int tableWithSearchSpacing = 10;
+    private static final int tableWithSearchInsets = 10;
+
+
+    private static final int buttonsWith = 140;
+    private static final int buttonsEight = 30;
+
+
+    private static final int tableViewWidth = 800;
+
+
+    private static final int minHour = 0;
+    private static final int maxHour = 23;
+    private static final int startHour = 8;
+    private static final int stepHour = 1;
+
+    private static final int minMinute = 0;
+    private static final int maxMinute = 55;
+    private static final int startMinute = 15;
+    private static final int stepMinute = 5;
+
+
+    private static final int spinnersPaddingInsets = 5;
+    private static final int spinnersWidth = 75;
+
 
     /**
      * Initializes the employee view by setting up components,
@@ -132,7 +176,7 @@ public class ViewPrincipalEmployee {
      * Sets the padding and arranges the main components
      */
     private void fillMainLayout(){
-        mainLayout.setPadding(new Insets(10));
+        mainLayout.setPadding(new Insets(mainLayoutPaddingInsets));
         mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
     }
@@ -147,43 +191,35 @@ public class ViewPrincipalEmployee {
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
-
-        /*if (!masterData.contains(firstEmp) && !masterData.contains(secondEmp)){
-            masterData.add(firstEmp);
-            masterData.add(secondEmp);
-
-        }
-        tableView.setItems(masterData);*/
-
     }
 
     /**
      * Configures and populates the grid layout with form fields and action buttons.
      */
     private void fillGrid() {
-        grid.setPadding(new Insets(10));
-        grid.setHgap(20);
-        grid.setVgap(10);
+        grid.setPadding(new Insets(gridPaddingInsets));
+        grid.setHgap(gridHGap);
+        grid.setVgap(gridVGap);
         grid.setAlignment(Pos.TOP_LEFT);
 
-        grid.add(new Label("Name:"), 0, 0);
-        grid.add(nameField, 1, 0);
-        grid.add(new Label("Surname:"), 0, 1);
-        grid.add(surnameField, 1, 1);
-        grid.add(new Label("Department:"), 0, 2);
-        grid.add(deptBox, 1, 2);
-        grid.add(new Label("Status:"), 0, 3);
-        grid.add(statusBox, 1, 3);
-        grid.add(new Label("Arrival Time:"), 0, 4);
-        grid.add(arrivalHbox, 1, 4);
-        grid.add(new Label("Departure Time:"), 0, 5);
-        grid.add(departureHbox, 1, 5);
+        grid.add(new Label("Name:"), firstColumn, firstRow);
+        grid.add(nameField, secondColumn, firstRow);
+        grid.add(new Label("Surname:"), firstColumn, secondRow);
+        grid.add(surnameField, secondColumn, secondRow);
+        grid.add(new Label("Department:"), firstColumn, thirdRow);
+        grid.add(deptBox, secondColumn, thirdRow);
+        grid.add(new Label("Status:"), firstColumn, fourthRow);
+        grid.add(statusBox, secondColumn, fourthRow);
+        grid.add(new Label("Arrival Time:"), firstColumn, fifthRow);
+        grid.add(arrivalHbox, secondColumn, fifthRow);
+        grid.add(new Label("Departure Time:"), firstColumn, sixthRow);
+        grid.add(departureHbox, secondColumn, sixthRow);
 
-        grid.add(addButton, 1, 6);
-        grid.add(deleteButton, 1, 7);
-        grid.add(updateButton, 1, 8);
-        grid.add(showPointingButton, 1, 9);
-        grid.add(employeeDetail, 1, 10);
+        grid.add(addButton, secondColumn, seventhRow);
+        grid.add(deleteButton, secondColumn, eighthRow);
+        grid.add(updateButton, secondColumn, ninthRow);
+        grid.add(showPointingButton, secondColumn, tenthRow);
+        grid.add(employeeDetail, secondColumn, eleventhRow);
 
     }
 
@@ -191,11 +227,11 @@ public class ViewPrincipalEmployee {
      * Sets up the layout that contains the search field and the employee table.
      */
     private void fillTableViewSearch(){
-        tableWithSearch = new VBox(10, searchField, tableView);
+        tableWithSearch = new VBox(tableWithSearchSpacing, searchField, tableView);
 
         searchField.setPromptText("Search by Name...");
 
-        tableWithSearch.setPadding(new Insets(10));
+        tableWithSearch.setPadding(new Insets(tableWithSearchInsets));
     }
 
     /**
@@ -238,17 +274,17 @@ public class ViewPrincipalEmployee {
         showPointingButton = new Button("Show Pointing",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
         employeeDetail = new Button("Employee Detail",PrincipalUtil.getImageView(PrincipalUtil.DETAIL_IMAGE_PATHS));
 
-        addButton.setPrefWidth(140);
-        deleteButton.setPrefWidth(140);
-        updateButton.setPrefWidth(140);
-        showPointingButton.setPrefWidth(140);
-        employeeDetail.setPrefWidth(140);
+        addButton.setPrefWidth(buttonsWith);
+        deleteButton.setPrefWidth(buttonsWith);
+        updateButton.setPrefWidth(buttonsWith);
+        showPointingButton.setPrefWidth(buttonsWith);
+        employeeDetail.setPrefWidth(buttonsWith);
 
-        addButton.setPrefHeight(30);
-        deleteButton.setPrefHeight(30);
-        updateButton.setPrefHeight(30);
-        showPointingButton.setPrefHeight(30);
-        employeeDetail.setPrefHeight(30);
+        addButton.setPrefHeight(buttonsEight);
+        deleteButton.setPrefHeight(buttonsEight);
+        updateButton.setPrefHeight(buttonsEight);
+        showPointingButton.setPrefHeight(buttonsEight);
+        employeeDetail.setPrefHeight(buttonsEight);
 
         addButton.setCursor(Cursor.HAND);
         deleteButton.setCursor(Cursor.HAND);
@@ -293,7 +329,7 @@ public class ViewPrincipalEmployee {
     @SuppressWarnings("unchecked")
     private void initAndFillTableViewColumn(){
         tableView.getColumns().addAll(uuidCol,nameCol, surnameCol, deptCol, statusCol, arrivalCol, departureCol);
-        tableView.setPrefWidth(800);
+        tableView.setPrefWidth(tableViewWidth);
 
         uuidCol.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Employee, UUID>, ObservableValue<UUID>>() {
             @Override
@@ -740,10 +776,10 @@ public class ViewPrincipalEmployee {
      * Initializes the spinner controls for arrival and departure time.
      */
     private void initSpinners() {
-        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 8, 1));
-        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 15, 5));
-        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 8, 1));
-        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 59, 15, 5));
+        arrivalColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(minHour, maxHour, startHour, stepHour));
+        arrivalColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(minMinute, maxMinute, startMinute, stepMinute));
+        departureColHour.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(minHour, maxHour, startHour, stepHour));
+        departureColMinute.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(minMinute, maxMinute, startMinute, stepMinute));
     }
 
     /**
@@ -797,14 +833,14 @@ public class ViewPrincipalEmployee {
      */
     private void fillTimeSpinner() {
         initSpinners();
-        arrivalColHour.setPadding(new Insets(5));
-        arrivalColMinute.setPadding(new Insets(5));
-        departureColHour.setPadding(new Insets(5));
-        departureColMinute.setPadding(new Insets(5));
-        arrivalColHour.setPrefWidth(75);
-        arrivalColMinute.setPrefWidth(75);
-        departureColHour.setPrefWidth(75);
-        departureColMinute.setPrefWidth(75);
+        arrivalColHour.setPadding(new Insets(spinnersPaddingInsets));
+        arrivalColMinute.setPadding(new Insets(spinnersPaddingInsets));
+        departureColHour.setPadding(new Insets(spinnersPaddingInsets));
+        departureColMinute.setPadding(new Insets(spinnersPaddingInsets));
+        arrivalColHour.setPrefWidth(spinnersWidth);
+        arrivalColMinute.setPrefWidth(spinnersWidth);
+        departureColHour.setPrefWidth(spinnersWidth);
+        departureColMinute.setPrefWidth(spinnersWidth);
     }
 
     /**
