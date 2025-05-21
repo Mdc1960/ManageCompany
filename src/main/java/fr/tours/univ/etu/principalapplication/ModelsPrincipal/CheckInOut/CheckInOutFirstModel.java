@@ -2,7 +2,6 @@ package fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalTime;
 import java.util.UUID;
 
 /**
@@ -43,9 +42,6 @@ public class CheckInOutFirstModel implements Serializable {
      * Check Out.
      * */
     private String checkOut;
-
-
-
 
     /**
      * Default constructor.
