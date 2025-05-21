@@ -102,6 +102,11 @@ public class DataUtil {
      * */
     public static final String COMPANY_DELETE_EMPLOYEE = "CompanyData"+ File.separator + "BackUpData" + File.separator + "companyDeleteEmployee.ser";
 
+    /**
+     * Path to all company employee checkInOut serialized file.
+     * */
+    public static final String COMPANY_EMPLOYEE_CHECK_IN_OUT_BACK_UP = "CompanyData"+ File.separator + "BackUpData" + File.separator + "companyEmployeeCheckInOutBackUp.ser";
+
 
 
 
