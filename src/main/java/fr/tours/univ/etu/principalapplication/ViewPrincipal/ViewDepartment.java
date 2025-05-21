@@ -1,15 +1,17 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
-
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerDepartment;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.stage.Stage;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
+
+import java.util.ArrayList;
 
 
 public class ViewDepartment {
@@ -19,24 +21,23 @@ public class ViewDepartment {
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
-    TextField textId;
-    TextField textName;
-    TextField textResponsible;
+    private TextField textId;
+    private TextField textName;
+    private ComboBox<String> comboResponsible;
     TextField filterField;
-    TableView<Department> tableDisplay;
+    ObservableList<String> employeeNames = FXCollections.observableArrayList();
+    private TableView<Department> tableDisplay;
     TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
     TableColumn<Department, String> responsibleColumn;
-    Button btnAdd;
-    Button btnMod;
-    Button btnDel;
-    Button btnDisplay;
+    private Button btnAdd;
+    private Button btnMod;
+    private Button btnDel;
+    private Button btnDisplay;
 
     VBox vbox;
-    VBox mainVBox;
     HBox hbox;
-    Region spacer;
-    Stage stage;
+
 
     /* *
      * Initializes all UI components and layouts for the department view
@@ -60,8 +61,9 @@ public class ViewDepartment {
         textName = new TextField();
         textName.setPromptText("Name");
 
-        textResponsible = new TextField();
-        textResponsible.setPromptText("Responsible Name");
+        comboResponsible = new ComboBox<>();
+        comboResponsible.setPromptText("Select Responsible");
+        loadEmployeesFromFile();
     }
 
     /* *
@@ -126,7 +128,7 @@ public class ViewDepartment {
             if (newVal != null) {
                 textId.setText(String.valueOf(newVal.getIdentifier()));
                 textName.setText(newVal.getName());
-                textResponsible.setText(newVal.getNameRes());
+                comboResponsible.setValue(newVal.getNameRes());
             }
         });
     }
@@ -139,7 +141,7 @@ public class ViewDepartment {
         vbox.getChildren().addAll(
                 new Label("ID :"), textId,
                 new Label("Name :"), textName,
-                new Label("Responsible :"), textResponsible,
+                new Label("Responsible :"), comboResponsible,
                 btnAdd, btnMod, btnDel, btnDisplay
         );
 
@@ -201,7 +203,7 @@ public class ViewDepartment {
      * Returns the text entered in the responsible field
      * */
     public String getDepartmentResponsible() {
-        return textResponsible.getText();
+        return comboResponsible.getValue();
     }
 
     /* *
@@ -210,7 +212,7 @@ public class ViewDepartment {
     public void clearTextFields() {
         textId.clear();
         textName.clear();
-        textResponsible.clear();
+        comboResponsible.getSelectionModel().clearSelection();
     }
 
     /* *
@@ -241,5 +243,14 @@ public class ViewDepartment {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
+    }
+
+    private void loadEmployeesFromFile() {
+        ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        employeeNames.clear();
+        for (Employee emp : employees) {
+            employeeNames.add(emp.getName() + " " + emp.getSurname());
+        }
+        comboResponsible.setItems(employeeNames);
     }
 }

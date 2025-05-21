@@ -1,7 +1,6 @@
 package fr.tours.univ.etu.principalapplication.MainPrincipalApp;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.application.Application;
 import javafx.application.Platform;
