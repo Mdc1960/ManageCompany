@@ -199,6 +199,13 @@ public class ViewDepartment {
     }
 
     /* *
+     * return the filelterField objet;
+     * */
+    public TextField getField(){
+        return filterField;
+    }
+
+    /* *
      * Clears all text input fields
      * */
     public void clearTextFields() {
@@ -246,12 +253,5 @@ public class ViewDepartment {
             employeeNames.add(emp.getName() + " " + emp.getSurname());
         }
         comboResponsible.setItems(employeeNames);
-    }
-
-    /* *
-     * return the filelterField objet;
-     * */
-    public TextField fieldReturn(){
-        return filterField;
     }
 }

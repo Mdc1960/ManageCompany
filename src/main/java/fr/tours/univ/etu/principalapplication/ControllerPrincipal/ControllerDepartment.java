@@ -144,7 +144,7 @@ public class ControllerDepartment {
     }
 
     public void filter(){
-        viewDepartment.fieldReturn().textProperty().addListener((obs, oldVal, newVal) -> {
+        viewDepartment.getField().textProperty().addListener((obs, oldVal, newVal) -> {
             ViewDepartment.filteredList.setPredicate(dept -> {
                 if (newVal == null || newVal.isEmpty()) return true;
                 String lower = newVal.toLowerCase();
