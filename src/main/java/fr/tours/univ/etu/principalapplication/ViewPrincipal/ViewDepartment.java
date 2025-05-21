@@ -2,17 +2,15 @@ package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerDepartment;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+
 
 public class ViewDepartment {
 
@@ -21,18 +19,18 @@ public class ViewDepartment {
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
-    TextField textid;
-    TextField textname;
+    TextField textId;
+    TextField textName;
     TextField textResponsible;
     TextField filterField;
-    TableView<Department> display;
+    TableView<Department> tableDisplay;
     TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
-    TableColumn<Department, String> responsableColumn;
-    Button btnadd;
-    Button btnmod;
-    Button btndel;
-    Button btndisplay;
+    TableColumn<Department, String> responsibleColumn;
+    Button btnAdd;
+    Button btnMod;
+    Button btnDel;
+    Button btnDisplay;
 
     VBox vbox;
     VBox mainVBox;
@@ -40,20 +38,36 @@ public class ViewDepartment {
     Region spacer;
     Stage stage;
 
+    /* *
+     * Initializes all UI components and layouts for the department view
+     * */
     public void initialize() {
-        /**
-         * text area
-         * */
-        textid = new TextField();
-        textid.setPromptText("ID");
-        textname = new TextField();
-        textname.setPromptText("Name");
-        textResponsible = new TextField(); // Champ pour le responsable
-        textResponsible.setPromptText("Responsible Name");
+        initializeTextFields();
+        initializeFilterField();
+        initializeTableView();
+        initializeButtons();
+        initializeSelectionListener();
+        initializeLayouts();
+    }
 
-        /**
-         * filter
-         * */
+    /* *
+     * Initializes the text input fields (ID, Name, Responsible)
+     * */
+    private void initializeTextFields() {
+        textId = new TextField();
+        textId.setPromptText("ID");
+
+        textName = new TextField();
+        textName.setPromptText("Name");
+
+        textResponsible = new TextField();
+        textResponsible.setPromptText("Responsible Name");
+    }
+
+    /* *
+     * Initializes the search filter for department list
+     * */
+    private void initializeFilterField() {
         filterField = new TextField();
         filterField.setPromptText("search by ID, name or responsible...");
         filterField.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -65,11 +79,14 @@ public class ViewDepartment {
                         || dept.getNameRes().toLowerCase().contains(lower);
             });
         });
-        /**
-         * TableView
-         * */
-        display = new TableView<>();
-        display.setEditable(true);
+    }
+
+    /* *
+     * Initializes the TableView and its columns
+     * */
+    private void initializeTableView() {
+        tableDisplay = new TableView<>();
+        tableDisplay.setEditable(true);
 
         idColumn = new TableColumn<>("ID");
         idColumn.setCellValueFactory(cellData -> cellData.getValue().deptIdentifierProperty().asObject());
@@ -78,210 +95,151 @@ public class ViewDepartment {
         nameColumn = new TableColumn<>("Name Départment");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
         nameColumn.setPrefWidth(250);
-        responsableColumn = new TableColumn<>("Name responsible");
-        responsableColumn.setCellValueFactory(cellData -> cellData.getValue().nameResponsibleProperty());
-        responsableColumn.setPrefWidth(200);
 
-        display.getColumns().addAll(idColumn, nameColumn, responsableColumn);
-        display.setItems(filteredList);
+        responsibleColumn = new TableColumn<>("Name responsible");
+        responsibleColumn.setCellValueFactory(cellData -> cellData.getValue().nameResponsibleProperty());
+        responsibleColumn.setPrefWidth(200);
 
+        tableDisplay.getColumns().add(idColumn);
+        tableDisplay.getColumns().add(nameColumn);
+        tableDisplay.getColumns().add(responsibleColumn);
+        tableDisplay.setItems(filteredList);
+    }
 
-
-        /**
-         * Buttons
-         * */
-        btnadd = new Button("Add Départment");
-        btnmod = new Button("Update Départment");
-        btndel = new Button("Delete Départment");
-        btndisplay = new Button("Show Liste");
-
-        /**
-         * add action
-         * */
-        btnadd.setOnAction(e -> {
-            String idText = textid.getText();
-            String name = textname.getText();
-            String responsible = textResponsible.getText();
-
-            if (!idText.isEmpty() && !name.isEmpty() && !responsible.isEmpty()) {
-                try {
-                    int deptId = Integer.parseInt(idText);
-                    boolean idExists = departmentList.stream()
-                            .anyMatch(dept -> dept.getIdentifier() == deptId);
-                    if (idExists) {
-                        showError("this id is already used.");
-                        return;
-                    }
-
-                    departmentList.add(new Department(name, deptId, responsible));
-                    textid.clear();
-                    textname.clear();
-                    textResponsible.clear();
-                } catch (NumberFormatException ex) {
-                    showError("Id must to be a valide number");
-                }
-            } else {
-                showError("please, all fields must to be full.");
-            }
-        });
-
-        /**
-         * modify action
-         * */
-        btnmod.setOnAction(e -> {
-            Department selected = display.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                String newName = textname.getText();
-                String newIdText = textid.getText();
-                String newResp = textResponsible.getText();
-                try {
-                    int newId = Integer.parseInt(newIdText);
-                    boolean idExists = departmentList.stream()
-                            .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
-                    if (idExists) {
-                        showError("this id is already used..");
-                        return;
-                    }
-
-                    selected.setName(newName);
-                    selected.setIdentifier(newId);
-                    selected.setNameRes(newResp);
-                    display.refresh();
-                    textid.clear();
-                    textname.clear();
-                    textResponsible.clear();
-                } catch (NumberFormatException ex) {
-                    showError("Id must to be a valide number.");
-                }
-            } else {
-                showError("please, choose the departement to modify.");
-            }
-        });
-
-        /**
-         * Delete action
-         * */
-        btndel.setOnAction(e -> {
-            Department selected = display.getSelectionModel().getSelectedItem();
-            if (selected != null) {
-                departmentList.remove(selected);
-                textid.clear();
-                textname.clear();
-                textResponsible.clear();
-            } else {
-                showError("please, choose the departement to delete.");
-            }
-        });
-
-        /**
-         * display action
-         * */
-        btndisplay.setOnAction(e -> {
-            Department selected = display.getSelectionModel().getSelectedItem();
-            if (selected == null) {
-                showError("Please select a department.");
-            } else {
-                showEmployeesInNewWindow(selected);
-            }
-        });
-
-        // Sélectionner et pré-remplir les champs
-        display.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                textid.setText(String.valueOf(newVal.getIdentifier()));
-                textname.setText(newVal.getName());
-                textResponsible.setText(newVal.getNameRes());
-            }
-        });
-
-        /**
-         * left layout
-         * */
-        vbox = new VBox(10);
-        vbox.getChildren().addAll(
-                new Label("ID :"), textid,
-                new Label("Name :"), textname,
-                new Label("Responsible :"), textResponsible,
-                btnadd, btnmod, btndel, btndisplay
-        );
-
-        /**
-         * main layout
-         * */
-        hbox = new HBox(50);
-        hbox.setStyle("-fx-padding: 10;");
-        //spacer = new Region();
-        //HBox.setHgrow(spacer, Priority.ALWAYS);
-
-
-
-
-        /**
-         * main area + filter
-         * */
-        VBox tableZone = new VBox(10, filterField, display);
-
-        hbox.getChildren().addAll(vbox,tableZone);
+    /* *
+     * Initializes the buttons and their actions
+     * */
+    private void initializeButtons() {
+        btnAdd = new Button("Add Départment");
+        btnMod = new Button("Update Départment");
+        btnDel = new Button("Delete Départment");
+        btnDisplay = new Button("Show Liste");
 
         setButtonsOnAction();
     }
 
-    private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+    /* *
+     * Sets listener for table row selection to update input fields
+     * */
+    private void initializeSelectionListener() {
+        tableDisplay.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                textId.setText(String.valueOf(newVal.getIdentifier()));
+                textName.setText(newVal.getName());
+                textResponsible.setText(newVal.getNameRes());
+            }
+        });
     }
 
+    /* *
+     * Sets up the layout with VBox and HBox containers
+     * */
+    private void initializeLayouts() {
+        vbox = new VBox(10);
+        vbox.getChildren().addAll(
+                new Label("ID :"), textId,
+                new Label("Name :"), textName,
+                new Label("Responsible :"), textResponsible,
+                btnAdd, btnMod, btnDel, btnDisplay
+        );
+
+        VBox tableZone = new VBox(10, filterField, tableDisplay);
+
+        hbox = new HBox(50);
+        hbox.setStyle("-fx-padding: 10;");
+        hbox.getChildren().addAll(vbox, tableZone);
+    }
+
+    /* *
+     * Displays the department view in the main window
+     * */
     public void showDepartmentView() {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
+
+    /* *
+     * Sets the department controller used for managing department operations
+     * */
+    public void setControllerDepartment(ControllerDepartment controllerDepartment) {
+        this.controllerDepartment = controllerDepartment;
+    }
+
+    /* *
+     * Attaches action listeners to the buttons (Add, Update, Delete, Display)
+     * */
+    private void setButtonsOnAction() {
+        btnAdd.setOnAction(e -> {
+            controllerDepartment.takeDepartmentRequest("Add Department");
+        });
+        btnMod.setOnAction(e -> {
+            controllerDepartment.takeDepartmentRequest("Update Department");
+        });
+        btnDel.setOnAction(e -> {
+            controllerDepartment.takeDepartmentRequest("Delete Department");
+        });
+        btnDisplay.setOnAction(e -> {
+            controllerDepartment.takeDepartmentRequest("Show Employee List");
+        });
+    }
+
+    /* *
+     * Returns the text entered in the ID field
+     * */
+    public String getDepartmentId() {
+        return textId.getText();
+    }
+
+    /* *
+     * Returns the text entered in the name field
+     * */
+    public String getDepartmentName() {
+        return textName.getText();
+    }
+
+    /* *
+     * Returns the text entered in the responsible field
+     * */
+    public String getDepartmentResponsible() {
+        return textResponsible.getText();
+    }
+
+    /* *
+     * Clears all text input fields
+     * */
+    public void clearTextFields() {
+        textId.clear();
+        textName.clear();
+        textResponsible.clear();
+    }
+
+    /* *
+     * Returns the currently selected department from the TableView
+     * */
+    public Department getSelectedDepartment() {
+        return tableDisplay.getSelectionModel().getSelectedItem();
+    }
+
+    /* *
+     * Refreshes the content of the TableView
+     * */
+    public void displayRefresh() {
+        tableDisplay.refresh();
+    }
+
+    /* *
+     * Public method to show employees of a given department
+     * */
+    public void showEmployees(Department department) {
+        showEmployeesInNewWindow(department);
+    }
+
+    /* *
+     * Opens a new window showing the list of employees filtered by department name
+     * */
     private void showEmployeesInNewWindow(Department department) {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }
-
-    public void setControllerDepartment(ControllerDepartment controllerDepartment){
-        this.controllerDepartment = controllerDepartment;
-    }
-
-    private void setButtonsOnAction(){
-        btnadd.setOnAction(e->{
-            controllerDepartment.takeDepartmentRequest("Add Department");
-        });
-        btnmod.setOnAction(e->{
-            controllerDepartment.takeDepartmentRequest("Update Department");
-        });
-        btndel.setOnAction(e->{
-            controllerDepartment.takeDepartmentRequest("Delete Department");
-        });
-        btndisplay.setOnAction(e->{
-            controllerDepartment.takeDepartmentRequest("Show Employee List");
-        });
-    }
-
-    public String getDepartmentId(){
-        return textid.getText();
-    }
-    public String getDepartmentName(){
-        return textname.getText();
-    }
-    public String getDepartmentResponsible(){
-        return textResponsible.getText();
-    }
-
-    public void clearTextFields() {
-        textid.clear();
-        textname.clear();
-        textResponsible.clear();
-    }
-
-    public Department getSelectedDepartment(){
-        return display.getSelectionModel().getSelectedItem();
-    }
-
 }
-
