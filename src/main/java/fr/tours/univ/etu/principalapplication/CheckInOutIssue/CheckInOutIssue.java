@@ -16,6 +16,8 @@ public class CheckInOutIssue implements Serializable {
     public void setUUIDFullName(String newUUIDFullName){UUIDFullName = newUUIDFullName;}
     public void setDate(String newDate){ date = newDate;}
     public void setDescription(String message){description = message;}
+    @Override
+    public String toString(){return UUIDFullName;}
 
 
 
