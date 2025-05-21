@@ -4,6 +4,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalTime;
 
+/**
+* CheckInOutIssue.
+**/
 public class CheckInOutIssue implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
