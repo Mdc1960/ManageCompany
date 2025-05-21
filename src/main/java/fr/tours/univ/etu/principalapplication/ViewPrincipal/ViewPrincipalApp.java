@@ -116,7 +116,10 @@ public class ViewPrincipalApp implements Initializable {
         issues.setDisable(disable);
         addPointingButton.setDisable(disable);
 
-        //controllerPrincipal.disableAllButtons(disable);
+    }
+
+    public void fireFirstVersionCheckInOut() {
+        firstVersion.fire();
     }
 
 }

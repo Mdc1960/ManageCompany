@@ -7,15 +7,25 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 
-
+/**
+ * MainPrincipalApp is the main class for our Principal Application.<br>
+ * This class will launch the principal <code>GUI</code>.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class MainPrincipalApp extends Application {
 
+    /**
+     * Method used to display our Principal Application view.
+     * @param primaryStage : Root Stage
+     * */
     @Override
     public void start(Stage primaryStage) {
 
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
-        PrincipalUtil.addIcon(primaryStage,PrincipalUtil.ICON_IMAGE_PATHS);
+        PrincipalUtil.addIcon(primaryStage,PrincipalUtil.POLY_COMPANY_IMAGE_PATHS);
 
         primaryStage.setOnCloseRequest(e -> {
 
@@ -31,6 +41,10 @@ public class MainPrincipalApp extends Application {
 
     }
 
+    /**
+     * Main entry for all <code>java</code> application.
+     * @param args : String[]
+     * */
     public static void main(String[] args) {
         launch(args);
     }

@@ -47,9 +47,29 @@ public class DataManager extends Decorator {
         return this.read(path);
     }
 
+    /**
+     * Method used to <i>export</i> data in a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @param tableView : TableView<T>
+     * */
     public <T> void exportInCsvFormat(String path, TableView<T> tableView){
         if (this.dataInterface instanceof FileManager fileManager){
             fileManager.exportDataInCsvFormat(path,tableView);
         }
     }
+
+    /**
+     * Method used to <i>import</i> data from a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
+    public <T> ArrayList<T> readImportData(String path){
+        if (this.dataInterface instanceof FileManager fileManager){
+            return fileManager.readImportData(path);
+        }
+        return new ArrayList<>();
+    }
+
 }

@@ -15,19 +15,53 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
+/**
+ * ControllerEmployee class representing a <i>Controller</i> for <br>
+ * <i>ViewPrincipalEmployee</i> in order to manage all interaction with<br>
+ * users. This class is a <i>Singleton</i> one.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ControllerEmployee {
 
+    /**
+     * Attribute representing an instance of <i>Employee</i>.
+     * */
     private Employee employee;
+
+    /**
+     * An instance of <i>ViewPrincipalEmployee</i>.
+     * */
     private ViewPrincipalEmployee view;
 
+    /**
+     * String representing a request from <i>ViewPrincipalEmployee</i>.<br>
+     * This value is updated whenever user click on a button in <i>ViewPrincipalEmployee</i>.
+     * */
     private String employeeRequest;
 
+    /**
+     * Attribute used to determine if an employee pointing is a <i>Check In</i> or a <i>Check Out</i>.
+     * */
     private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 
+
+    /**
+     * Default constructor.
+     * */
     private ControllerEmployee() {}
 
+    /**
+     * An instance of <i>ControllerEmployee</i>.
+     * */
     private static ControllerEmployee instance;
 
+    /**
+     * Getter for the <i>ControllerEmployee</i> class instance.
+     * @return instance : <i>ControllerEmployee</i>
+     * */
     public static ControllerEmployee getInstance() {
         if (instance == null) {
             instance = new ControllerEmployee();
@@ -35,22 +69,44 @@ public class ControllerEmployee {
         return instance;
     }
 
+    /**
+     * Setter for employee (<i>Employee</i>).
+     * @param employee : Employee
+     * */
     public void setEmployee(Employee employee) {
         this.employee = employee;
     }
+
+    /**
+     * Setter for view (<i>ViewPrincipalEmployee</i>).
+     * @param view : ViewPrincipalEmployee
+     * */
     public void setView(ViewPrincipalEmployee view) {
         this.view = view;
     }
 
+    /**
+     * Setter for the request.
+     * @param employeeRequest : String
+     * */
     private void setEmployeeRequest(String employeeRequest) {
         this.employeeRequest = employeeRequest;
     }
 
+    /**
+     * Method used to take request when user click on button in <i>ViewPrincipalEmployee</i><br>
+     * interface.
+     * @param employeeRequest : String
+     * */
     public void takeEmployeeRequest(String employeeRequest) {
         setEmployeeRequest(employeeRequest);
         manageEmployeeRequest();
     }
 
+    /**
+     *Method used to manage all interaction with <i>ViewPrincipalEmployee</i><br>
+     * interface.
+     * */
     private void manageEmployeeRequest() {
         switch(employeeRequest){
             case "Add Employee Button":
@@ -78,6 +134,11 @@ public class ControllerEmployee {
         }
     }
 
+    /**
+     * Method called when user click on add button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will add a new <i>Employee</i> in employee tableView.<br>
+     * When some issues occurred an <i>alert</i> box is shown to inform user.
+     * */
     private void answerAddEmployee() {
 
         if (!view.getNameFromTextField().isEmpty() && !view.getSurnameFromTextField().isEmpty()) {
@@ -103,7 +164,7 @@ public class ControllerEmployee {
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
                 view.sendNewEmployeeToPointing(employeeUuid);
-                view.takeIssueRequest(new TypeIssue(1),newEmp);
+                view.takeIssueRequest(new TypeIssue(PrincipalUtil.ONE),newEmp);
 
                 view.clearFields();
 
@@ -124,6 +185,11 @@ public class ControllerEmployee {
 
     }
 
+    /**
+     * Method called when user click on delete button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will delete an employee in the tableView.<br>
+     * When some issues occurred an <i>alert</i> box is shown to inform user.
+     * */
     private void answerDeleteEmployee() {
 
         Employee selected = view.getSelectedItem();
@@ -134,6 +200,7 @@ public class ControllerEmployee {
             if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
                 ViewPrincipalEmployee.masterData.remove(selected);
                 deleteEmployee(selected);
+                saveDeleteEmployee(selected);
 
             }
             view.clearSelectionTableView();
@@ -146,6 +213,11 @@ public class ControllerEmployee {
 
     }
 
+    /**
+     * Method called when user click on update button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will <i>update</i> an existent employee and add a changes to the tableView.<br>
+     * When some issues occurred an <i>alert</i> box is shown to inform user.
+     * */
     private void answerUpdateEmployee() {
 
         Employee selected = view.getSelectedItem();
@@ -218,6 +290,11 @@ public class ControllerEmployee {
 
     }
 
+    /**
+     * Method called when user click on show detail button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will display all information about an employee.<br>
+     * When some issues occurred an <i>alert</i> box is shown to inform user.
+     * */
     private void answerShowEmployeeDetail() {
         Employee employee = view.getSelectedItem();
 
@@ -235,6 +312,11 @@ public class ControllerEmployee {
 
     }
 
+    /**
+     * Method called when user click on show employee pointing button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will display all pointing (<i>Check In/Out</i>) related to an employee.<br>
+     * When some issues occurred an <i>alert</i> box is shown to inform user.
+     * */
     private void answerShowEmployeePointing() {
 
         Employee selected = view.getSelectedItem();
@@ -250,11 +332,19 @@ public class ControllerEmployee {
 
     }
 
-
+    /**
+     * Method used to <i>serialize</i> a new employee in a file.
+     * @param employee : Employee
+     **/
     private void saveEmployee(Employee employee){
         DataUtil.loadAndSaveData(employee,DataUtil.EMPLOYEE_PATH);
     }
 
+    /**
+     * Deletes the specified employee from the list and updates the serialized data.
+     *
+     * @param employee the employee to delete
+     */
     private void deleteEmployee(Employee employee){
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
@@ -275,26 +365,43 @@ public class ControllerEmployee {
         }
         DataUtil.loadAndSaveData(employee, DataUtil.DELETE_EMPLOYEE);
 
+    }
 
-
-
-
+    /**
+     * Save the specified employee delete from the employee list and updates the serialized data.
+     *
+     * @param employee the employee deleted
+     */
+    private void saveDeleteEmployee(Employee employee){
+        DataUtil.loadAndSaveData(employee, DataUtil.COMPANY_DELETE_EMPLOYEE);
     }
 
 
+    /**
+     * Compares the values of the given employee with the data currently entered the input fields.
+     *
+     * @param employee The employee whose data is to be compared with the input fields.
+     * @return {@code true} if the employee's data matches the input fields, {@code false} otherwise.
+     */
     private boolean sameValueWithTextFields(Employee employee){
 
         String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
         String departureTime = PrincipalUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
 
+
         return  employee.getName().equals(view.getNameFromTextField()) &&
                 employee.getSurname().equals(view.getSurnameFromTextField()) &&
                 employee.getDept().equals(view.getDeptFromComboBox()) &&
-                (view.getStatusFromComboBox() != null && employee.getStatus().equals(view.getStatusFromComboBox())) &&
+                (view.getStatusFromComboBox() != null && employee.getStatus() != null && employee.getStatus().equals(view.getStatusFromComboBox())) &&
                 employee.getArrivalTime().equals(arrivalTime) &&
                 employee.getDepartureTime().equals(departureTime);
     }
 
+    /**
+     * Fills the provided employee object with data from the input fields.
+     *
+     * @param employee The employee to be populated with values from the input fields.
+     */
     private void fillEmployee(Employee employee){
 
         String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
@@ -308,18 +415,24 @@ public class ControllerEmployee {
         employee.setDepartureTime(departureTime);
     }
 
+    /**
+     * Updates the provided employee in the serialized employee list and sends the updated employee to the pointing application.
+     *
+     * @param employee The employee to be updated in the list and synchronized with the pointing application.
+     */
     private void saveUpdate(Employee employee){
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         ArrayList<Employee> listToSerialize = new ArrayList<>();
         if (list != null && !list.isEmpty()) {
             for (Employee emp : list) {
                 if (employee.getID().equals(emp.getID())) {
-                    emp.setEmployee(employee);
-                    view.sendUpdateEmployeeToPointingApplication(emp);
+                    listToSerialize.add(employee);
+                    view.sendUpdateEmployeeToPointingApplication(employee);
 
+                }else{
+                    listToSerialize.add(emp);
                 }
 
-                listToSerialize.add(emp);
             }
 
             DataUtil.serialize(listToSerialize, DataUtil.EMPLOYEE_PATH);

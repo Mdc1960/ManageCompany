@@ -66,13 +66,19 @@ public class TypeIssue implements Serializable {
     }
 
     /**
-     * Change <i>TypeIssue</i> instance to a string.
+     * Transform an instance of <i><b>TypeIssue</b></i> into a string.
+     * @return {@code TypeIssue.toString()} : String
      * */
     @Override
     public String toString() {
         return message;
     }
 
+    /**
+     * Compare two instances of <i><b>TypeIssue</b></i>.
+     * @param obj : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

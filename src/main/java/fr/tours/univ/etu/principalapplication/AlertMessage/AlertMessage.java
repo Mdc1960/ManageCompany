@@ -14,6 +14,9 @@ import java.util.Optional;
  * */
 public class AlertMessage {
 
+    /**
+     * Option used to take a return value of an <i>alert</i>.
+     * */
     public static Optional<ButtonType> option;
 
     /**
@@ -36,9 +39,28 @@ public class AlertMessage {
         option = alert.showAndWait();
     }
 
+    /**
+     * Method used to display a <i>WARNING</i> alert message.
+     *
+     * @param title : String
+     * @param message : String representing a display message
+     * */
     public static void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    /**
+     * Method used to display a <i>ERROR</i> alert message.
+     *
+     * @param message : String representing a display message
+     * */
+    public static void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();

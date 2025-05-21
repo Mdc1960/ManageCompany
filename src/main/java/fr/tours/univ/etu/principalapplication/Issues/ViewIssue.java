@@ -91,6 +91,19 @@ public class ViewIssue {
      * */
     private Button cancelIssueButton;
 
+
+    private static final int buttonsWidth = 85;
+    private static final int buttonsHeight = 25;
+
+    private static final int tableViewWidth = 500;
+    private static final int tableViewHeight = 300;
+
+    private static final int stageWidth = 600;
+    private static final int stageHeight = 450;
+
+    private static final int vBoxSpacing = 10;
+    private static final int hBoxButtonsSpacing = 50;
+
     /**
      * Entry point of <i>ViewIssue</i>.
      * */
@@ -160,34 +173,15 @@ public class ViewIssue {
      * */
     private void fillHBoxButtons(){
 
-        settleIssueButton.setPrefWidth(85);
-        resetIssueButton.setPrefWidth(85);
-        deleteIssueButton.setPrefWidth(85);
-        cancelIssueButton.setPrefWidth(85);
+        setButtonsWidth(buttonsWidth);
 
+        setButtonsHeight(buttonsHeight);
 
-        settleIssueButton.setPrefHeight(25);
-        resetIssueButton.setPrefHeight(25);
-        deleteIssueButton.setPrefHeight(25);
-        cancelIssueButton.setPrefHeight(25);
+        setHandCursorToButtons();
 
+        setButtonsAlignments();
 
-        settleIssueButton.setCursor(Cursor.HAND);
-        resetIssueButton.setCursor(Cursor.HAND);
-        deleteIssueButton.setCursor(Cursor.HAND);
-        cancelIssueButton.setCursor(Cursor.HAND);
-
-
-        settleIssueButton.setContentDisplay(ContentDisplay.LEFT);
-        resetIssueButton.setContentDisplay(ContentDisplay.LEFT);
-        deleteIssueButton.setContentDisplay(ContentDisplay.LEFT);
-        cancelIssueButton.setContentDisplay(ContentDisplay.LEFT);
-
-
-        settleIssueButton.setAlignment(Pos.CENTER_LEFT);
-        resetIssueButton.setAlignment(Pos.CENTER_LEFT);
-        deleteIssueButton.setAlignment(Pos.CENTER_LEFT);
-        cancelIssueButton.setAlignment(Pos.CENTER_LEFT);
+        setContentsDisplay();
 
         settleIssueButton.setStyle("-fx-background-color: #546E7A;" +
                 "-fx-text-fill: white");
@@ -207,7 +201,61 @@ public class ViewIssue {
                 cancelIssueButton
         );
         hBoxButtons.setAlignment(Pos.CENTER);
-        hBoxButtons.setSpacing(50);
+        hBoxButtons.setSpacing(hBoxButtonsSpacing);
+    }
+
+    /**
+     * Setter for buttons width.
+     * @param width : double
+     * */
+    private void setButtonsWidth(double width){
+        settleIssueButton.setPrefWidth(width);
+        resetIssueButton.setPrefWidth(width);
+        deleteIssueButton.setPrefWidth(width);
+        cancelIssueButton.setPrefWidth(width);
+    }
+
+    /**
+     * Setter for buttons height.
+     * @param height : double
+     * */
+    private void setButtonsHeight(double height){
+        settleIssueButton.setPrefHeight(height);
+        resetIssueButton.setPrefHeight(height);
+        deleteIssueButton.setPrefHeight(height);
+        cancelIssueButton.setPrefHeight(height);
+    }
+
+    /**
+     * Set buttons cursor to HAND.
+     * */
+    private void setHandCursorToButtons(){
+        settleIssueButton.setCursor(Cursor.HAND);
+        resetIssueButton.setCursor(Cursor.HAND);
+        deleteIssueButton.setCursor(Cursor.HAND);
+        cancelIssueButton.setCursor(Cursor.HAND);
+    }
+
+    /**
+     * Set buttons contents alignment LEFT.
+     * */
+    private void setButtonsAlignments(){
+
+        settleIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        resetIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        deleteIssueButton.setContentDisplay(ContentDisplay.LEFT);
+        cancelIssueButton.setContentDisplay(ContentDisplay.LEFT);
+
+    }
+
+    /**
+     * Set buttons contents display ENTER_LEFT.
+     * */
+    private void setContentsDisplay(){
+        settleIssueButton.setAlignment(Pos.CENTER_LEFT);
+        resetIssueButton.setAlignment(Pos.CENTER_LEFT);
+        deleteIssueButton.setAlignment(Pos.CENTER_LEFT);
+        cancelIssueButton.setAlignment(Pos.CENTER_LEFT);
     }
 
 
@@ -221,7 +269,7 @@ public class ViewIssue {
                 hBoxButtons
         );
         vbox.setAlignment(Pos.CENTER);
-        vbox.setSpacing(10);
+        vbox.setSpacing(vBoxSpacing);
     }
 
     /**
@@ -236,8 +284,8 @@ public class ViewIssue {
                 titleColumn,
                 descriptionColumn
         );
-        tableView.setPrefWidth(500);
-        tableView.setPrefHeight(300);
+        tableView.setPrefWidth(tableViewWidth);
+        tableView.setPrefHeight(tableViewHeight);
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         hBoxTableView.getChildren().add(tableView);
         hBoxTableView.setAlignment(Pos.CENTER);
@@ -287,8 +335,8 @@ public class ViewIssue {
         stage.setScene(scene);
         stage.setTitle("ISSUES");
         stage.setResizable(false);
-        stage.setWidth(600);
-        stage.setHeight(450);
+        stage.setWidth(stageWidth);
+        stage.setHeight(stageHeight);
         stage.show();
     }
 
@@ -299,6 +347,9 @@ public class ViewIssue {
         tableView.setItems(ControllerPrincipal.modelIssueObservableList);
     }
 
+    /**
+     * Method used to get a selected issue in the issueTableView.
+     * */
     public ModelIssue getSelectedItem(){
         return tableView.getSelectionModel().getSelectedItem();
     }

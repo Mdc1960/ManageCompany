@@ -62,6 +62,11 @@ public class ModelIssue implements Serializable {
         this.typeIssue = typeIssue;
     }
 
+    /**
+     * Compare two instances of <i><b>ModelIssue</b></i>.
+     * @param obj : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

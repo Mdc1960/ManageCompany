@@ -50,9 +50,9 @@ public class DataUtil {
     public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "department.ser";
 
     /**
-     * Path to the check In/Out serialized file.
+     * Path to the second check In/Out serialized file.
      * */
-    public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "checkInOut.ser";
+    public static final String SECOND_CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "secondCheckInOut.ser";
 
 
     /**
@@ -71,7 +71,41 @@ public class DataUtil {
      * Path to the reset checkInOut serialized file.
      * */
     public static final String PATH_TO_RESET = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOut.csv";
+
+    /**
+     * Path to the delete employee serialized file.
+     * */
     public static final String DELETE_EMPLOYEE = "CompanyData"+ File.separator + "DeleteEmployee" + File.separator + "deleteEmployee.ser";
+
+    /**
+     * Path to the initial employee serialized file.
+     * */
+    public static final String INITIAL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "initialEmployee.ser";
+
+    /**
+     * Path to the initial department serialized file.
+     * */
+    public static final String INITIAL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "initialDepartment.ser";
+
+    /**
+     * Path to all company department serialized file.
+     * */
+    public static final String ALL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyDepartment.ser";
+
+    /**
+     * Path to all company employee serialized file.
+     * */
+    public static final String ALL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyEmployee.ser";
+
+    /**
+     * Path to all company delete employee serialized file.
+     * */
+    public static final String COMPANY_DELETE_EMPLOYEE = "CompanyData"+ File.separator + "BackUpData" + File.separator + "companyDeleteEmployee.ser";
+
+    /**
+     * Path to all company employee checkInOut serialized file.
+     * */
+    public static final String COMPANY_EMPLOYEE_CHECK_IN_OUT_BACK_UP = "CompanyData"+ File.separator + "BackUpData" + File.separator + "companyEmployeeCheckInOutBackUp.ser";
 
 
 
@@ -122,7 +156,43 @@ public class DataUtil {
 
     }
 
+    /**
+     * Method used to <i>deserialize and serialize</i> collection data in a specific file.
+     * @param <T> : Generic type.
+     * @param data : ArrayList<T>.
+     * @param path : String representing the path.
+     * */
+    public static <T> void loadAndSaveDataCollection(ArrayList<T> data,String path){
+        ArrayList<T> listToSerialize = new ArrayList<>();
+        ArrayList<T> list = DataUtil.deserialize(path);
+
+        if (list != null && !list.isEmpty()){
+            listToSerialize.addAll(list);
+        }
+
+        listToSerialize.addAll(data);
+
+        DataUtil.serialize(listToSerialize,path);
+
+    }
+
+    /**
+     * Method used to <i>export</i> data in a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @param tableView : TableView<T>
+     * */
     public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         dataManager.exportInCsvFormat(path,tableView);
+    }
+
+    /**
+     * Method used to <i>import</i> data from a specific <code>csv</code> file.
+     * @param <T> : Generic type.
+     * @param path : String representing the path.
+     * @return ArrayList<T>.
+     * */
+    public static <T> ArrayList<T> readImportData(String path){
+        return dataManager.readImportData(path);
     }
 }
