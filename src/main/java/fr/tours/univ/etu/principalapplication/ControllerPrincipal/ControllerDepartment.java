@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
+import javafx.beans.value.ObservableValue;
 
 public class ControllerDepartment {
 
@@ -142,6 +143,15 @@ public class ControllerDepartment {
         }
     }
 
-
-
+    public void filter(){
+        viewDepartment.fieldReturn().textProperty().addListener((obs, oldVal, newVal) -> {
+            ViewDepartment.filteredList.setPredicate(dept -> {
+                if (newVal == null || newVal.isEmpty()) return true;
+                String lower = newVal.toLowerCase();
+                return String.valueOf(dept.getIdentifier()).contains(lower)
+                        || dept.getName().toLowerCase().contains(lower)
+                        || dept.getNameRes().toLowerCase().contains(lower);
+            });
+        });
+    }
 }
