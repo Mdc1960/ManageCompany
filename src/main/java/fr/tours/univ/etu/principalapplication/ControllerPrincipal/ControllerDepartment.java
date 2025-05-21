@@ -17,6 +17,7 @@ public class ControllerDepartment {
     private static final String UPDATE_DEPARTMENT = "Update Department";
     private static final String SHOW_EMPLOYEE_LIST_IN_DEPARTMENT = "Show Employee List";
 
+
     private ControllerDepartment() {}
 
     public static ControllerDepartment getInstance() {
@@ -104,9 +105,41 @@ public class ControllerDepartment {
     }
 
     private void answerUpdateDepartment() {
+
+        Department selected = viewDepartment.getSelectedDepartment();
+        if (selected != null) {
+            String newName = viewDepartment.getDepartmentName();
+            String newIdText = viewDepartment.getDepartmentId();
+            String newResp = viewDepartment.getDepartmentResponsible();
+            try {
+                int newId = Integer.parseInt(newIdText);
+                boolean idExists = ViewDepartment.departmentList.stream()
+                        .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
+                if (idExists) {
+                    AlertMessage.showError("this id is already used..");
+                    return;
+                }
+
+                selected.setName(newName);
+                selected.setIdentifier(newId);
+                selected.setNameRes(newResp);
+                viewDepartment.displayRefresh();
+                viewDepartment.clearTextFields();
+            } catch (NumberFormatException ex) {
+                AlertMessage.showError("Id must to be a valide number.");
+            }
+        } else {
+            AlertMessage.showError("please, choose the departement to modify.");
+        }
     }
 
     private void answerShowEmployeeListInDepartment() {
+        Department selected = viewDepartment.getSelectedDepartment();
+        if (selected == null) {
+            AlertMessage.showError("Please select a department.");
+        } else {
+            viewDepartment.showEmployees(selected);
+        }
     }
 
 
