@@ -41,7 +41,7 @@ public class ConnexionView implements Initializable {
             PrincipalUtil.clearCenterItem();
         }else{
             AlertMessage.showAlert("Connexion error !","The password entered is incorrect.");
-            //PrincipalUtil.clearCenterItem();
+            
         }
 
     }
