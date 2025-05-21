@@ -1,6 +1,7 @@
 package fr.tours.univ.etu.principalapplication.CheckInOutIssue.PointigIncident;
 import java.time.LocalTime;
 
+/***/
 public class PointingIncident {
     private final LocalTime expectedStartTime;
     private final LocalTime expectedEndTime;
