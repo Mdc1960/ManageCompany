@@ -19,7 +19,7 @@ public class ViewDepartment {
     private ControllerDepartment controllerDepartment;
 
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
-    private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
+    public static final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
     private TextField textId;
     private TextField textName;
@@ -72,15 +72,7 @@ public class ViewDepartment {
     private void initializeFilterField() {
         filterField = new TextField();
         filterField.setPromptText("search by ID, name or responsible...");
-        filterField.textProperty().addListener((obs, oldVal, newVal) -> {
-            filteredList.setPredicate(dept -> {
-                if (newVal == null || newVal.isEmpty()) return true;
-                String lower = newVal.toLowerCase();
-                return String.valueOf(dept.getIdentifier()).contains(lower)
-                        || dept.getName().toLowerCase().contains(lower)
-                        || dept.getNameRes().toLowerCase().contains(lower);
-            });
-        });
+        controllerDepartment.filter();
     }
 
     /* *
@@ -207,6 +199,13 @@ public class ViewDepartment {
     }
 
     /* *
+     * return the filelterField objet;
+     * */
+    public TextField getField(){
+        return filterField;
+    }
+
+    /* *
      * Clears all text input fields
      * */
     public void clearTextFields() {
@@ -244,7 +243,9 @@ public class ViewDepartment {
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }
-
+    /* *
+     * Load employees from file serialized and show it in the comboResponsible
+     * */
     private void loadEmployeesFromFile() {
         ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         employeeNames.clear();
