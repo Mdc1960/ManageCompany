@@ -4,7 +4,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewCheckInOutVersionOne;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;

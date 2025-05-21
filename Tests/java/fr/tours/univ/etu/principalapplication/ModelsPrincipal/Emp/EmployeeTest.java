@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp;
+package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;

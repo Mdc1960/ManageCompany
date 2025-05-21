@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;

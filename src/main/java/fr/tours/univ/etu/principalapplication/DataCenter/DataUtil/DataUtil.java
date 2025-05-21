@@ -2,7 +2,6 @@ package fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
 
 import fr.tours.univ.etu.principalapplication.DataCenter.DataManager.DataManager;
 import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import javafx.scene.control.TableView;
 
 import java.io.File;

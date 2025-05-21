@@ -19,8 +19,8 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.DataCenter.DataUtil;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status;
     exports fr.tours.univ.etu.principalapplication.Connexion;
-    exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp;
-    exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept;
+    exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee;
+    exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing;
     exports fr.tours.univ.etu.principalapplication.Issues;
@@ -48,8 +48,8 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.DataCenter.DataUtil to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Connexion to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Issues to javafx.fxml;

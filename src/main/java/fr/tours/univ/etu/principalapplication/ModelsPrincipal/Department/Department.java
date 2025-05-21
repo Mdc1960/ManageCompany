@@ -1,7 +1,7 @@
-package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept;
+package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department;
 
 
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 
 import java.io.Serial;
 import java.io.Serializable;

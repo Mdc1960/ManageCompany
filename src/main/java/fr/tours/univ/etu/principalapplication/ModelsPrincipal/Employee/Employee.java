@@ -1,11 +1,9 @@
-package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp;
+package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee;
 
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Objects;
 import java.util.UUID;
 
 /**

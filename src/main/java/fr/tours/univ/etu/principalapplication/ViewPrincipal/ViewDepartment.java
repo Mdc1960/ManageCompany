@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerDepartment;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -11,7 +11,7 @@ import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
 
 import java.util.ArrayList;
 

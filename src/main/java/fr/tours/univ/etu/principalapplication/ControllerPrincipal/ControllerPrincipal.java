@@ -11,9 +11,8 @@ import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Issues.ViewIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
@@ -31,7 +30,6 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -1315,9 +1313,11 @@ public class ControllerPrincipal {
 
         if (modelIssue != null){
             ViewIssue.stage.close();
-            answerEmployeeRequest();
+
 
             if (modelIssue.getIssues() instanceof Employee employee){
+                answerEmployeeRequest();
+
                 viewPrincipalEmployee.setItemSelected(employee);
 
                 ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
@@ -1342,6 +1342,10 @@ public class ControllerPrincipal {
                 }else{
                     AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Settle Issue",null,"This employee doesn't exist.\n" +
                             "You have to delete a related issue.");
+                }
+            }else{
+                if (modelIssue.getIssues() instanceof Department department){
+                    System.out.println("Settle department issue !!!");
                 }
             }
 

@@ -1,8 +1,8 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company;
 
 import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 
 import java.util.ArrayList;

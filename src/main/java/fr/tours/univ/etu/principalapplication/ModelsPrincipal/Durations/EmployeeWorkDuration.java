@@ -1,6 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations;
 
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 
 import java.time.Duration;
