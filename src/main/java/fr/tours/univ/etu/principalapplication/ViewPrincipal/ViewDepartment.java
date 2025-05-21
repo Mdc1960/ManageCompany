@@ -1,4 +1,6 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Emp.Employee;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerDepartment;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
@@ -17,6 +19,7 @@ import java.util.ArrayList;
 public class ViewDepartment {
 
     private ControllerDepartment controllerDepartment;
+    private ControllerPrincipal controllerPrincipal;
 
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     public static final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
@@ -107,7 +110,7 @@ public class ViewDepartment {
         btnAdd = new Button("Add Départment");
         btnMod = new Button("Update Départment");
         btnDel = new Button("Delete Départment");
-        btnDisplay = new Button("Show Liste");
+        btnDisplay = new Button("Show Employee List");
 
         setButtonsOnAction();
     }
@@ -178,28 +181,28 @@ public class ViewDepartment {
     }
 
     /**
-     * Returns the text entered in the ID field
+     * Returns the text inside the ID field
      **/
     public String getDepartmentId() {
         return textId.getText();
     }
 
     /**
-     * Returns the text entered in the name field
+     * Returns the text inside the name field
      **/
     public String getDepartmentName() {
         return textName.getText();
     }
 
     /**
-     * Returns the text entered in the responsible field
+     * Returns the text inside the responsible field
      **/
     public String getDepartmentResponsible() {
         return comboResponsible.getValue();
     }
 
     /**
-     * return the filelterField objet;
+     * return the filterField objet;
      **/
     public TextField getField(){
         return filterField;
@@ -254,4 +257,13 @@ public class ViewDepartment {
         }
         comboResponsible.setItems(employeeNames);
     }
+
+    public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
+        this.controllerPrincipal = controllerPrincipal;
+    }
+
+    public void takeIssueRequest(TypeIssue typeIssue, Department department){
+        controllerPrincipal.takeIssueRequest(typeIssue, department);
+    }
+
 }

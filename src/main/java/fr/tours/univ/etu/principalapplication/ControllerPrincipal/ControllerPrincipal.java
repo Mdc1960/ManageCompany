@@ -212,7 +212,7 @@ public class ControllerPrincipal {
 
         DataUtil.loadAndSaveDataCollection(list,DataUtil.COMPANY_EMPLOYEE_CHECK_IN_OUT_BACK_UP);
 
-        FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
+        FileManager.clearFile(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
         modelIssueObservableList.clear();
 
     }
@@ -258,6 +258,7 @@ public class ControllerPrincipal {
     private void answerDepartmentRequest(){
         viewDepartment = new ViewDepartment();
 
+        viewDepartment.setControllerPrincipal(this);
         ControllerDepartment controllerDepartment = ControllerDepartment.getInstance();
         controllerDepartment.setViewDepartment(viewDepartment);
         viewDepartment.setControllerDepartment(controllerDepartment);
@@ -1259,9 +1260,9 @@ public class ControllerPrincipal {
      * */
     private void showIssueView() {
         viewIssue = new ViewIssue();
-        viewIssue.initialize();
         viewIssue.setControllerPrincipal(this);
-        loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+        viewIssue.initialize();
+        loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
         viewIssue.fillTableView();
         viewIssue.showIssueView();
     }
@@ -1358,7 +1359,7 @@ public class ControllerPrincipal {
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
             if (!modelIssueObservableList.isEmpty()){
-                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_ISSUES);
+                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
                 modelIssueObservableList.clear();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty issueTableView");
@@ -1376,7 +1377,7 @@ public class ControllerPrincipal {
         ModelIssue modelIssue = viewIssue.getSelectedItem();
 
         if (modelIssue != null){
-            ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_ISSUES);
+            ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
 
             if (list != null && !list.isEmpty()){
                 if (list.contains(modelIssue)){
@@ -1386,8 +1387,8 @@ public class ControllerPrincipal {
 
                 }
                 modelIssueObservableList.remove(modelIssue);
-                DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_ISSUES);
-                loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+                DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
             }
 
 
@@ -1426,37 +1427,48 @@ public class ControllerPrincipal {
     private void manageIssues() {
 
         switch(typeIssue.getType()){
-            case 1:
+            case PrincipalUtil.ONE:
                 if (modelIssue.getIssues() instanceof Employee emp){
 
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
 
                         typeIssue.setMessage("This employee doesn't have a status and department");
                         modelIssue.setTypeIssue(typeIssue);
-                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
 
                     }else{
                         if (emp.getDept().isEmpty()){
                             typeIssue.setMessage("This employee doesn't have department");
                             modelIssue.setTypeIssue(typeIssue);
-                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
                         }else if(emp.getStatus() == null){
                             typeIssue.setMessage("This employee doesn't have a status");
                             modelIssue.setTypeIssue(typeIssue);
-                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_ISSUES);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
                         }
                     }
 
                 }
+
                 break;
-            case 2:
-                //TODO : Department.
+            case PrincipalUtil.TWO:
+
+                if (modelIssue.getIssues() instanceof Department department){
+                    if (department.getNameRes() == null || department.getNameRes().isEmpty()){
+                        typeIssue.setMessage("This department doesn't have a responsible");
+                        modelIssue.setTypeIssue(typeIssue);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                    }
+                }
+
                 break;
+
             default:
                 break;
         }
 
-        loadIssues(DataUtil.NEW_EMPLOYEE_ISSUES);
+        loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+
 
     }
 
@@ -1468,6 +1480,7 @@ public class ControllerPrincipal {
         ArrayList<ModelIssue> list = DataUtil.deserialize(path);
 
         if (list != null && !list.isEmpty()){
+
             modelIssueObservableList.clear();
             modelIssueObservableList.addAll(list);
         }

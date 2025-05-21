@@ -47,7 +47,7 @@ public class DataUtil {
     /**
      * Path to the department serialized file.
      * */
-    public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "department.ser";
+    public static final String DEPARTMENT_PATH = "CompanyData" + File.separator + "Department" + File.separator + "department.ser";
 
     /**
      * Path to the second check In/Out serialized file.
@@ -62,9 +62,10 @@ public class DataUtil {
 
 
     /**
-     * Path to the new employee issues serialized file.
+     * Path to the new employee or department issues serialized file.
      * */
-    public static final String NEW_EMPLOYEE_ISSUES = "CompanyData" + File.separator + "IssuesData" + File.separator + "newEmployeeIssues.ser";
+    public static final String NEW_EMPLOYEE_Or_Department_ISSUES = "CompanyData" + File.separator + "IssuesData" + File.separator + "newEmployeeOrDepartmentIssues.ser";
+
 
 
     /**

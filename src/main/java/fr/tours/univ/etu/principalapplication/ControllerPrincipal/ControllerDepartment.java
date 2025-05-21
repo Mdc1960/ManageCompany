@@ -1,9 +1,11 @@
 package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Dept.Department;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
-import javafx.beans.value.ObservableValue;
 
 public class ControllerDepartment {
 
@@ -69,7 +71,7 @@ public class ControllerDepartment {
         String name = viewDepartment.getDepartmentName();
         String responsible = viewDepartment.getDepartmentResponsible();
 
-        if (!idText.isEmpty() && !name.isEmpty() && !responsible.isEmpty()) {
+        if (!idText.isEmpty() && !name.isEmpty()) {
             try {
                 int deptId = Integer.parseInt(idText);
                 boolean idExists = ViewDepartment.departmentList.stream()
@@ -80,6 +82,11 @@ public class ControllerDepartment {
                 }
                 Department department = new Department(name, deptId, responsible);
                 ViewDepartment.departmentList.add(department);
+
+                DataUtil.loadAndSaveData(department,DataUtil.DEPARTMENT_PATH);
+
+                viewDepartment.takeIssueRequest(new TypeIssue(PrincipalUtil.TWO),department);
+
                 viewDepartment.clearTextFields();
 
             } catch (NumberFormatException ex) {
@@ -117,7 +124,7 @@ public class ControllerDepartment {
                 boolean idExists = ViewDepartment.departmentList.stream()
                         .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
                 if (idExists) {
-                    AlertMessage.showError("this id is already used..");
+                    AlertMessage.showError("This id is already used..");
                     return;
                 }
 
@@ -127,10 +134,10 @@ public class ControllerDepartment {
                 viewDepartment.displayRefresh();
                 viewDepartment.clearTextFields();
             } catch (NumberFormatException ex) {
-                AlertMessage.showError("Id must to be a valide number.");
+                AlertMessage.showError("Id must to be a valid number.");
             }
         } else {
-            AlertMessage.showError("please, choose the departement to modify.");
+            AlertMessage.showError("Please, choose the department to modify.");
         }
     }
 
