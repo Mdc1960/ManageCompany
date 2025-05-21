@@ -39,9 +39,9 @@ public class ViewDepartment {
     HBox hbox;
 
 
-    /* *
+    /**
      * Initializes all UI components and layouts for the department view
-     * */
+     **/
     public void initialize() {
         initializeTextFields();
         initializeFilterField();
@@ -51,9 +51,9 @@ public class ViewDepartment {
         initializeLayouts();
     }
 
-    /* *
+    /**
      * Initializes the text input fields (ID, Name, Responsible)
-     * */
+     **/
     private void initializeTextFields() {
         textId = new TextField();
         textId.setPromptText("ID");
@@ -66,18 +66,18 @@ public class ViewDepartment {
         loadEmployeesFromFile();
     }
 
-    /* *
+    /**
      * Initializes the search filter for department list
-     * */
+     **/
     private void initializeFilterField() {
         filterField = new TextField();
         filterField.setPromptText("search by ID, name or responsible...");
         controllerDepartment.filter();
     }
 
-    /* *
+    /**
      * Initializes the TableView and its columns
-     * */
+     **/
     private void initializeTableView() {
         tableDisplay = new TableView<>();
         tableDisplay.setEditable(true);
@@ -100,9 +100,9 @@ public class ViewDepartment {
         tableDisplay.setItems(filteredList);
     }
 
-    /* *
+    /**
      * Initializes the buttons and their actions
-     * */
+     **/
     private void initializeButtons() {
         btnAdd = new Button("Add Départment");
         btnMod = new Button("Update Départment");
@@ -112,9 +112,9 @@ public class ViewDepartment {
         setButtonsOnAction();
     }
 
-    /* *
+    /**
      * Sets listener for table row selection to update input fields
-     * */
+     **/
     private void initializeSelectionListener() {
         tableDisplay.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
@@ -125,9 +125,9 @@ public class ViewDepartment {
         });
     }
 
-    /* *
+    /**
      * Sets up the layout with VBox and HBox containers
-     * */
+     **/
     private void initializeLayouts() {
         vbox = new VBox(10);
         vbox.getChildren().addAll(
@@ -144,24 +144,24 @@ public class ViewDepartment {
         hbox.getChildren().addAll(vbox, tableZone);
     }
 
-    /* *
+    /**
      * Displays the department view in the main window
-     * */
+     **/
     public void showDepartmentView() {
         initialize();
         PrincipalUtil.setCenterHBox(hbox);
     }
 
-    /* *
+    /**
      * Sets the department controller used for managing department operations
-     * */
+     **/
     public void setControllerDepartment(ControllerDepartment controllerDepartment) {
         this.controllerDepartment = controllerDepartment;
     }
 
-    /* *
+    /**
      * Attaches action listeners to the buttons (Add, Update, Delete, Display)
-     * */
+     **/
     private void setButtonsOnAction() {
         btnAdd.setOnAction(e -> {
             controllerDepartment.takeDepartmentRequest("Add Department");
@@ -177,75 +177,75 @@ public class ViewDepartment {
         });
     }
 
-    /* *
+    /**
      * Returns the text entered in the ID field
-     * */
+     **/
     public String getDepartmentId() {
         return textId.getText();
     }
 
-    /* *
+    /**
      * Returns the text entered in the name field
-     * */
+     **/
     public String getDepartmentName() {
         return textName.getText();
     }
 
-    /* *
+    /**
      * Returns the text entered in the responsible field
-     * */
+     **/
     public String getDepartmentResponsible() {
         return comboResponsible.getValue();
     }
 
-    /* *
+    /**
      * return the filelterField objet;
-     * */
+     **/
     public TextField getField(){
         return filterField;
     }
 
-    /* *
+    /**
      * Clears all text input fields
-     * */
+     **/
     public void clearTextFields() {
         textId.clear();
         textName.clear();
         comboResponsible.getSelectionModel().clearSelection();
     }
 
-    /* *
+    /**
      * Returns the currently selected department from the TableView
-     * */
+     **/
     public Department getSelectedDepartment() {
         return tableDisplay.getSelectionModel().getSelectedItem();
     }
 
-    /* *
+    /**
      * Refreshes the content of the TableView
-     * */
+     **/
     public void displayRefresh() {
         tableDisplay.refresh();
     }
 
-    /* *
+    /**
      * Public method to show employees of a given department
-     * */
+     **/
     public void showEmployees(Department department) {
         showEmployeesInNewWindow(department);
     }
 
-    /* *
+    /**
      * Opens a new window showing the list of employees filtered by department name
-     * */
+     **/
     private void showEmployeesInNewWindow(Department department) {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }
-    /* *
+    /**
      * Load employees from file serialized and show it in the comboResponsible
-     * */
+     **/
     private void loadEmployeesFromFile() {
         ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         employeeNames.clear();
