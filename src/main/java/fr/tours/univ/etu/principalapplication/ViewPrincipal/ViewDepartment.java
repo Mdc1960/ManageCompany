@@ -19,18 +19,18 @@ public class ViewDepartment {
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     private final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
-    TextField textId;
-    TextField textName;
-    TextField textResponsible;
-    TextField filterField;
-    TableView<Department> tableDisplay;
+    private TextField textId;
+    private TextField textName;
+    private TextField textResponsible;
+    private TextField filterField;
+    private TableView<Department> tableDisplay;
     TableColumn<Department, Integer> idColumn;
     TableColumn<Department, String> nameColumn;
     TableColumn<Department, String> responsibleColumn;
-    Button btnAdd;
-    Button btnMod;
-    Button btnDel;
-    Button btnDisplay;
+    private Button btnAdd;
+    private Button btnMod;
+    private Button btnDel;
+    private Button btnDisplay;
 
     VBox vbox;
     VBox mainVBox;
