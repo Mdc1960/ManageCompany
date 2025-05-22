@@ -6,6 +6,11 @@ import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ControllerDepartment {
 
@@ -19,6 +24,11 @@ public class ControllerDepartment {
     private static final String DELETE_DEPARTMENT = "Delete Department";
     private static final String UPDATE_DEPARTMENT = "Update Department";
     private static final String SHOW_EMPLOYEE_LIST_IN_DEPARTMENT = "Show Employee List";
+
+    /**
+     * Attribute used to determine number of click update button.
+     * */
+    private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 
 
     private ControllerDepartment() {}
@@ -104,7 +114,15 @@ public class ControllerDepartment {
         Department selected = viewDepartment.getSelectedDepartment();
 
         if (selected != null) {
-            ViewDepartment.departmentList.remove(selected);
+
+            AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to delete this department ?");
+
+            if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+                ViewDepartment.departmentList.remove(selected);
+
+                deleteDepartment(selected);
+            }
+
             viewDepartment.clearTextFields();
         } else {
             AlertMessage.showError("Please, choose the department to delete.");
@@ -112,33 +130,93 @@ public class ControllerDepartment {
 
     }
 
+    private void deleteDepartment(Department selected) {
+        ArrayList<Department> list = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+        if (list != null && !list.isEmpty()) {
+            list.remove(selected);
+        }
+        DataUtil.serialize(list, DataUtil.DEPARTMENT_PATH);
+    }
+
     private void answerUpdateDepartment() {
 
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected != null) {
-            String newName = viewDepartment.getDepartmentName();
-            String newIdText = viewDepartment.getDepartmentId();
-            String newResp = viewDepartment.getDepartmentResponsible();
-            try {
-                int newId = Integer.parseInt(newIdText);
-                boolean idExists = ViewDepartment.departmentList.stream()
-                        .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
-                if (idExists) {
-                    AlertMessage.showError("This id is already used..");
-                    return;
-                }
 
-                selected.setName(newName);
-                selected.setIdentifier(newId);
-                selected.setNameRes(newResp);
-                viewDepartment.displayRefresh();
-                viewDepartment.clearTextFields();
-            } catch (NumberFormatException ex) {
-                AlertMessage.showError("Id must to be a valid number.");
+            counter.incrementAndGet();
+
+            if (counter.get() == PrincipalUtil.ONE) {
+                AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this department ?");
+
+                if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+
+                    viewDepartment.setDisableTableView(true);
+                    viewDepartment.setDisableButtonsExceptUpdateButton(true);
+
+                }else{
+                    counter.set(PrincipalUtil.ZERO);
+                    viewDepartment.clearTextFields();
+                    viewDepartment.clearSelectionTableView();
+                }
+            }else{
+                if (counter.get() == PrincipalUtil.TWO) {
+                    if (sameValueWithTextFields(selected)){
+                        System.out.println("Same Value");
+                        viewDepartment.clearTextFields();
+                    }else{
+                        String newName = viewDepartment.getDepartmentName();
+                        String newIdText = viewDepartment.getDepartmentId();
+                        String newResp = viewDepartment.getDepartmentResponsible();
+                        int newId;
+
+                        if (!newIdText.equals(String.valueOf(selected.getIdentifier()))) {
+                            try {
+                                newId = Integer.parseInt(newIdText);
+                                boolean idExists = ViewDepartment.departmentList.stream()
+                                        .anyMatch(dept -> dept.getIdentifier() == newId && dept != selected);
+                                if (idExists) {
+                                    AlertMessage.showError("This id is already used..");
+                                    return;
+                                }
+
+                                selected.setName(newName);
+                                selected.setIdentifier(newId);
+                                selected.setNameRes(newResp);
+                                viewDepartment.displayRefresh();
+                                viewDepartment.clearTextFields();
+
+                            } catch (NumberFormatException ex) {
+                                AlertMessage.showError("DepartmentId must be a valid number.");
+                            }
+                        }else{
+                            newId = selected.getIdentifier();
+                            selected.setName(newName);
+                            selected.setIdentifier(newId);
+                            selected.setNameRes(newResp);
+                            viewDepartment.displayRefresh();
+                            viewDepartment.clearTextFields();
+                        }
+
+                    }
+                    viewDepartment.displayRefresh();
+                    viewDepartment.clearTextFields();
+                    viewDepartment.clearSelectionTableView();
+                    viewDepartment.setDisableTableView(false);
+                    viewDepartment.setDisableButtonsExceptUpdateButton(false);
+                    counter.set(PrincipalUtil.ZERO);
+                }
             }
+
         } else {
             AlertMessage.showError("Please, choose the department to modify.");
         }
+    }
+
+    private boolean sameValueWithTextFields(Department selected) {
+        return String.valueOf(selected.getIdentifier()).equals(viewDepartment.getDepartmentId()) &&
+                selected.getName().equals(viewDepartment.getDepartmentName()) &&
+                (selected.getNameRes() != null && viewDepartment.getDepartmentResponsible() != null &&
+                        selected.getNameRes().equals(viewDepartment.getDepartmentResponsible()));
     }
 
     private void answerShowEmployeeListInDepartment() {

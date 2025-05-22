@@ -25,14 +25,12 @@ public class ConnexionView implements Initializable {
     private Button validateButton;
 
     /**
-    * We handle the connexion of the user.
+    * We handle the connexion of the user.<br>
+    * If he logs in with the username 'admin' and the password 'admin', he is connected.
     **/
     @FXML
     void handleValidationConnexion() {
-        /**
-         * If he logs in with the username 'admin' and the password 'admin', he is connected.
 
-         **/
         String password ="admin";
         String username="admin";
         if(Objects.equals(passwordController.getText(), password) && Objects.equals(identifiantController.getText(), username)){

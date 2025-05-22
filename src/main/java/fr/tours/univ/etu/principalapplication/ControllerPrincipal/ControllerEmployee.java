@@ -43,7 +43,7 @@ public class ControllerEmployee {
     private String employeeRequest;
 
     /**
-     * Attribute used to determine if an employee pointing is a <i>Check In</i> or a <i>Check Out</i>.
+     * Attribute used to determine number of click update button.
      * */
     private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
 

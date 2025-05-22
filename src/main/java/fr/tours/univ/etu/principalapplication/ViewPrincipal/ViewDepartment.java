@@ -258,12 +258,34 @@ public class ViewDepartment {
         comboResponsible.setItems(employeeNames);
     }
 
+    /**
+     * Setter for controllerPrincipal.
+     * @param controllerPrincipal : ControllerPrincipal
+     * */
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal){
         this.controllerPrincipal = controllerPrincipal;
     }
 
+    /**
+     * Method used to take department issue.
+     * @param typeIssue : TypeIssue
+     * @param department : Department
+     * */
     public void takeIssueRequest(TypeIssue typeIssue, Department department){
         controllerPrincipal.takeIssueRequest(typeIssue, department);
     }
 
+    public void clearSelectionTableView() {
+        tableDisplay.getSelectionModel().clearSelection();
+    }
+
+    public void setDisableTableView(boolean b) {
+        tableDisplay.setDisable(b);
+    }
+
+    public void setDisableButtonsExceptUpdateButton(boolean b) {
+        btnAdd.setDisable(b);
+        btnDel.setDisable(b);
+        btnDisplay.setDisable(b);
+    }
 }

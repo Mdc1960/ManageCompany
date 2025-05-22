@@ -72,7 +72,17 @@ public class Department implements Serializable {
 
     @Override
     public String toString(){
-        return deptIdentifier + ", " + deptName + ", " + nameResponsible;
+        return deptIdentifier + ", " + deptName + ", " + nameResponsible + "\n";
+    }
+
+    @Override
+    public boolean equals(Object obj){
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Department department = (Department) obj;
+
+        return deptIdentifier == department.deptIdentifier && deptName.equals(department.deptName);
     }
 
     /**
