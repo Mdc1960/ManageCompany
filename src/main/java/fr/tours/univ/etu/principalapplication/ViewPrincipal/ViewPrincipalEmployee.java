@@ -13,6 +13,7 @@ import javafx.collections.*;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.*;
 import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -63,6 +64,16 @@ public class ViewPrincipalEmployee {
     Spinner<Integer> departureColHour;
     Spinner<Integer> departureColMinute;
 
+    private Label nameLabel;
+    private Label surnameLabel;
+    private Label departmentLabel;
+    private Label statusLabel;
+    private Label checkOutLabel;
+    private Label checkInLabel;
+
+    private Label titleLabel;
+    private HBox hBoxForTitle;
+
     GridPane grid;
     ComboBox<Status> statusBox;
 
@@ -111,6 +122,7 @@ public class ViewPrincipalEmployee {
 
     private static final int tableWithSearchSpacing = 10;
     private static final int tableWithSearchInsets = 10;
+    private static final int hBoxForTitleSpacing = 10;
 
 
     private static final int buttonsWith = 140;
@@ -144,16 +156,53 @@ public class ViewPrincipalEmployee {
 
         initContents();
         initAndFillTableViewColumn();
+        initializeLabels();
         fillTableViewSearch();
         fillGrid();
         initData();
         fillMainLayout();
         loadDataToTableViewData();
+        fillHBoxForTitle();
         fillTimeSpinner();
         fillArrivalHBox();
         fillDepartureHBox();
         setOnActionAllButton();
 
+    }
+
+    /**
+     * Method used to initialize and fill HBox for title.
+     * */
+    private void fillHBoxForTitle(){
+        hBoxForTitle.getChildren().add(titleLabel);
+        hBoxForTitle.setSpacing(hBoxForTitleSpacing);
+        hBoxForTitle.setAlignment(Pos.CENTER);
+    }
+
+    /**
+     * Method used to fill labels.
+     * */
+    private void initializeLabels(){
+        nameLabel = new Label("Name:");
+        surnameLabel = new Label("Surname:");
+
+        departmentLabel = new Label("Department:");
+        statusLabel = new Label("Status:");
+        checkOutLabel = new Label("Departure Time:");
+        checkInLabel = new Label("Arrival Time:");
+
+        titleLabel = new Label("MANAGE COMPANY EMPLOYEES");
+        titleLabel.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+        nameLabel.setStyle("-fx-text-fill: white");
+        surnameLabel.setStyle("-fx-text-fill: white");
+
+        departmentLabel.setStyle("-fx-text-fill: white");
+        statusLabel.setStyle("-fx-text-fill: white");
+        checkOutLabel.setStyle("-fx-text-fill: white");
+        checkInLabel.setStyle("-fx-text-fill: white");
     }
 
     /**
@@ -177,6 +226,13 @@ public class ViewPrincipalEmployee {
         mainLayout.setPadding(new Insets(mainLayoutPaddingInsets));
         mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
+        mainLayout.setTop(hBoxForTitle);
+
+        BorderPane.setMargin(tableWithSearch,new Insets(25,0,0,0));
+        BorderPane.setMargin(grid,new Insets(25,0,0,0));
+        BorderPane.setMargin(hBoxForTitle,new Insets(25,0,0,0));
+
+        mainLayout.setStyle("-fx-background-color: #4D3D10 #582E35 #C7B480 #ffa");
     }
 
     /**
@@ -200,25 +256,46 @@ public class ViewPrincipalEmployee {
         grid.setVgap(gridVGap);
         grid.setAlignment(Pos.TOP_LEFT);
 
-        grid.add(new Label("Name:"), firstColumn, firstRow);
-        grid.add(nameField, secondColumn, firstRow);
-        grid.add(new Label("Surname:"), firstColumn, secondRow);
-        grid.add(surnameField, secondColumn, secondRow);
-        grid.add(new Label("Department:"), firstColumn, thirdRow);
-        grid.add(deptBox, secondColumn, thirdRow);
-        grid.add(new Label("Status:"), firstColumn, fourthRow);
-        grid.add(statusBox, secondColumn, fourthRow);
-        grid.add(new Label("Arrival Time:"), firstColumn, fifthRow);
-        grid.add(arrivalHbox, secondColumn, fifthRow);
-        grid.add(new Label("Departure Time:"), firstColumn, sixthRow);
-        grid.add(departureHbox, secondColumn, sixthRow);
+        addNodeToGrid(nameLabel,firstColumn,firstRow);
+        addNodeToGrid(surnameLabel,firstColumn,secondRow);
+        addNodeToGrid(departmentLabel,firstColumn,thirdRow);
+        addNodeToGrid(statusLabel,firstColumn,fourthRow);
+        addNodeToGrid(checkInLabel,firstColumn,fifthRow);
+        addNodeToGrid(checkOutLabel,firstColumn,sixthRow);
 
-        grid.add(addButton, secondColumn, seventhRow);
-        grid.add(deleteButton, secondColumn, eighthRow);
-        grid.add(updateButton, secondColumn, ninthRow);
-        grid.add(showPointingButton, secondColumn, tenthRow);
-        grid.add(employeeDetail, secondColumn, eleventhRow);
+        addNodeToGrid(nameField,secondColumn,firstRow);
+        addNodeToGrid(surnameField,secondColumn,secondRow);
+        addNodeToGrid(deptBox,secondColumn,thirdRow);
+        addNodeToGrid(statusBox,secondColumn,fourthRow);
+        addNodeToGrid(arrivalHbox,secondColumn,fifthRow);
+        addNodeToGrid(departureHbox,secondColumn,sixthRow);
 
+        addNodeToGridInSpecificRow(addButton,seventhRow);
+        addNodeToGridInSpecificRow(deleteButton,eighthRow);
+        addNodeToGridInSpecificRow(updateButton,ninthRow);
+        addNodeToGridInSpecificRow(showPointingButton,tenthRow);
+        addNodeToGridInSpecificRow(employeeDetail,eleventhRow);
+
+
+    }
+
+    /**
+     * Add node to grid in specific column and row.
+     * @param node : Node
+     * @param column : int
+     * @param row : int
+     * */
+    private void addNodeToGrid(Node node,int column,int row){
+        grid.add(node,column,row);
+    }
+
+    /**
+     * Add node to grid in specific row.
+     * @param node : Node
+     * @param row : int
+     * */
+    private void addNodeToGridInSpecificRow(Node node,int row){
+        grid.add(node,secondColumn,row);
     }
 
     /**
@@ -261,6 +338,7 @@ public class ViewPrincipalEmployee {
         departureColMinute = new Spinner<>();
         arrivalHbox = new HBox();
         departureHbox = new HBox();
+        hBoxForTitle = new HBox();
 
         grid = new GridPane();
         statusBox = new ComboBox<>();
@@ -866,6 +944,7 @@ public class ViewPrincipalEmployee {
     public void initializeFilterEmployeeByDepartmentName() {
         initContents();
         initAndFillTableViewColumn();
+        initializeLabels();
         fillTableViewSearch();
         fillGrid();
         fillMainLayout();

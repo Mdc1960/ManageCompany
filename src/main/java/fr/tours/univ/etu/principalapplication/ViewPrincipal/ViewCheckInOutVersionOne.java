@@ -209,7 +209,7 @@ public class ViewCheckInOutVersionOne {
         hBoxTableView = new HBox();
         hBoxButtons = new HBox();
         hBoxFilter = new HBox();
-        titleLabel = new Label("MANAGE CHECK IN OUT");
+        titleLabel = new Label("MANAGE EMPLOYEES CHECK IN OUT");
         filterTextField = new TextField();
         tableView = new TableView<>();
         employeeId = new TableColumn<>("EMPLOYEE UUID");
@@ -240,6 +240,9 @@ public class ViewCheckInOutVersionOne {
      * Method used to fill HBoxTitle with titleLabel.
      * */
     private void fillHBoxTitle(){
+        titleLabel.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
         hBoxTitle.getChildren().add(titleLabel);
         hBoxTitle.setAlignment(Pos.CENTER);
     }
@@ -451,6 +454,7 @@ public class ViewCheckInOutVersionOne {
         );
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(vBoxSpacing);
+        vbox.setStyle("-fx-background-color: #403542 #582E35 #C7B480 #ffa");
     }
 
     /**

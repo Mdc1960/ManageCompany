@@ -202,6 +202,12 @@ public class PrincipalUtil {
     public static final String MANUAL_ADD_POINTING = "AddPointing";
 
     /**
+     * A static final <i>String</i> representing Issues CheckInOut <br>
+     * request. (<code>ISSUES_CHECK_IN_OUT</code>)
+     * */
+    public static final String ISSUES_CHECK_IN_OUT = "IssuesCheckInOut";
+
+    /**
      * A static final <i>String</i> representing Export <br>
      * request. (<code>FIRST_VERSION_CHECK_IN_OUT_EXPORT</code>)
      * */

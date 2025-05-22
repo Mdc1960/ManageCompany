@@ -85,9 +85,9 @@ public class ControllerDepartment {
             try {
                 int deptId = Integer.parseInt(idText);
                 boolean idExists = ViewDepartment.departmentList.stream()
-                        .anyMatch(dept -> dept.getIdentifier() == deptId);
+                        .anyMatch(dept -> dept.getIdentifier() == deptId || dept.getName().equals(name));
                 if (idExists) {
-                    AlertMessage.showError("This id is already used.");
+                    AlertMessage.showError("This department id or name is already used.");
                     return;
                 }
                 Department department = new Department(name, deptId, responsible);
@@ -98,13 +98,15 @@ public class ControllerDepartment {
                 viewDepartment.takeIssueRequest(new TypeIssue(PrincipalUtil.TWO),department);
 
                 viewDepartment.clearTextFields();
+                viewDepartment.clearSelectionTableView();
 
             } catch (NumberFormatException ex) {
                 AlertMessage.showError("Id should be an integer");
+                viewDepartment.clearSelectionTableView();
             }
         } else {
-            AlertMessage.showError("Please, all fields required.");
-
+            AlertMessage.showError("Please, department Id and Name are required.");
+            viewDepartment.clearSelectionTableView();
         }
     }
 
@@ -124,7 +126,9 @@ public class ControllerDepartment {
             }
 
             viewDepartment.clearTextFields();
+            viewDepartment.clearSelectionTableView();
         } else {
+            viewDepartment.clearSelectionTableView();
             AlertMessage.showError("Please, choose the department to delete.");
         }
 
@@ -164,6 +168,7 @@ public class ControllerDepartment {
                         System.out.println("Same Value");
                         viewDepartment.clearTextFields();
                     }else{
+
                         String newName = viewDepartment.getDepartmentName();
                         String newIdText = viewDepartment.getDepartmentId();
                         String newResp = viewDepartment.getDepartmentResponsible();
@@ -196,7 +201,7 @@ public class ControllerDepartment {
                             viewDepartment.displayRefresh();
                             viewDepartment.clearTextFields();
                         }
-
+                        deleteDepartment(selected);
                     }
                     viewDepartment.displayRefresh();
                     viewDepartment.clearTextFields();
@@ -223,9 +228,14 @@ public class ControllerDepartment {
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected == null) {
             AlertMessage.showError("Please select a department.");
+            viewDepartment.clearSelectionTableView();
+
         } else {
             viewDepartment.showEmployees(selected);
+            viewDepartment.clearSelectionTableView();
+
         }
+        viewDepartment.clearTextFields();
     }
 
     public void filter(){

@@ -135,7 +135,7 @@ public class ControllerPrincipal {
                 answerManualAddPointing();
                 System.out.println("Principal Issues");
                 break;
-            case "IssuesCheckInOut":
+            case PrincipalUtil.ISSUES_CHECK_IN_OUT:
                 answerIssuesCheckInOut();
                 System.out.println("Principal Issues CheckInOut");
                 break;
@@ -201,7 +201,6 @@ public class ControllerPrincipal {
             DataUtil.serialize(PrincipalUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
             DataUtil.serialize(PrincipalUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
 
-            //TODO : Clear all company data.
 
             clearAllEmployeesAndSaveDefaultEmployees(PrincipalUtil.company.getAllEmployee());
 
@@ -213,6 +212,7 @@ public class ControllerPrincipal {
             System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());
         }
     }
+
 
     private void clearAllOthersCompanyData() {
         ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
@@ -228,6 +228,17 @@ public class ControllerPrincipal {
     }
 
     private void clearAllDepartmentAndSaveDefaultDepartments(ArrayList<Department> listDept) {
+
+        ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+        FileManager.clearFile(DataUtil.DEPARTMENT_PATH);
+        DataUtil.loadAndSaveDataCollection(listDept,DataUtil.DEPARTMENT_PATH);
+
+        ViewDepartment.departmentList.clear();
+        ViewDepartment.departmentList.addAll(listDept);
+
+        DataUtil.loadAndSaveDataCollection(listDepartment,DataUtil.COMPANY_DELETE_DEPARTMENT);
+
     }
 
     private void clearAllEmployeesAndSaveDefaultEmployees(ArrayList<Employee> allEmployee) {

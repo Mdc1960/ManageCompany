@@ -8,12 +8,16 @@ import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 
 public class ViewDepartment {
@@ -38,6 +42,13 @@ public class ViewDepartment {
     private Button btnDel;
     private Button btnDisplay;
 
+    private Label idLabel;
+    private Label nameLabel;
+    private Label responsibleLabel;
+    private Label titleLabel;
+
+    private HBox hBoxForTitle;
+
     VBox vbox;
     HBox hbox;
 
@@ -49,9 +60,29 @@ public class ViewDepartment {
         initializeTextFields();
         initializeFilterField();
         initializeTableView();
+        initializeLabels();
         initializeButtons();
         initializeSelectionListener();
         initializeLayouts();
+        loadDepartment();
+    }
+
+    /**
+     * Method used to fill labels.
+     * */
+    private void initializeLabels(){
+        idLabel = new Label("ID :");
+        nameLabel = new Label("Name :");
+        responsibleLabel = new Label("Responsible :");
+        titleLabel = new Label("MANAGE COMPANY DEPARTMENTS");
+
+        titleLabel.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+        idLabel.setStyle("-fx-text-fill: white");
+        nameLabel.setStyle("-fx-text-fill: white");
+        responsibleLabel.setStyle("-fx-text-fill: white");
     }
 
     /**
@@ -66,6 +97,7 @@ public class ViewDepartment {
 
         comboResponsible = new ComboBox<>();
         comboResponsible.setPromptText("Select Responsible");
+        comboResponsible.setPrefWidth(155);
         loadEmployeesFromFile();
     }
 
@@ -107,12 +139,45 @@ public class ViewDepartment {
      * Initializes the buttons and their actions
      **/
     private void initializeButtons() {
-        btnAdd = new Button("Add Départment");
-        btnMod = new Button("Update Départment");
-        btnDel = new Button("Delete Départment");
-        btnDisplay = new Button("Show Employee List");
+        btnAdd = new Button("Add Départment",PrincipalUtil.getImageView(PrincipalUtil.PLUS_IMAGE_PATHS));
+        btnMod = new Button("Update Départment",PrincipalUtil.getImageView(PrincipalUtil.UPDATE_IMAGE_PATHS));
+        btnDel = new Button("Delete Départment",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
+        btnDisplay = new Button("Show Employee List",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
+
+        configureButtons();
 
         setButtonsOnAction();
+    }
+
+    /**
+     * Configure buttons values.
+     * */
+    private void configureButtons() {
+        btnAdd.setPrefWidth(155);
+        btnMod.setPrefWidth(155);
+        btnDel.setPrefWidth(155);
+        btnDisplay.setPrefWidth(155);
+
+        btnAdd.setPrefHeight(30);
+        btnMod.setPrefHeight(30);
+        btnDel.setPrefHeight(30);
+        btnDisplay.setPrefHeight(30);
+
+        btnAdd.setContentDisplay(ContentDisplay.LEFT);
+        btnMod.setContentDisplay(ContentDisplay.LEFT);
+        btnDel.setContentDisplay(ContentDisplay.LEFT);
+        btnDisplay.setContentDisplay(ContentDisplay.LEFT);
+
+        btnAdd.setCursor(Cursor.HAND);
+        btnMod.setCursor(Cursor.HAND);
+        btnDel.setCursor(Cursor.HAND);
+        btnDisplay.setCursor(Cursor.HAND);
+
+        btnAdd.setAlignment(Pos.CENTER_LEFT);
+        btnMod.setAlignment(Pos.CENTER_LEFT);
+        btnDel.setAlignment(Pos.CENTER_LEFT);
+        btnDisplay.setAlignment(Pos.CENTER_LEFT);
+
     }
 
     /**
@@ -134,17 +199,26 @@ public class ViewDepartment {
     private void initializeLayouts() {
         vbox = new VBox(10);
         vbox.getChildren().addAll(
-                new Label("ID :"), textId,
-                new Label("Name :"), textName,
-                new Label("Responsible :"), comboResponsible,
+                idLabel, textId,
+                nameLabel, textName,
+                responsibleLabel, comboResponsible,
                 btnAdd, btnMod, btnDel, btnDisplay
         );
+        vbox.setAlignment(Pos.CENTER);
 
-        VBox tableZone = new VBox(10, filterField, tableDisplay);
+        hBoxForTitle = new HBox(10,titleLabel);
+        hBoxForTitle.setAlignment(Pos.CENTER);
+
+        VBox tableZone = new VBox(10, hBoxForTitle, filterField, tableDisplay);
 
         hbox = new HBox(50);
         hbox.setStyle("-fx-padding: 10;");
         hbox.getChildren().addAll(vbox, tableZone);
+
+        hbox.setAlignment(Pos.CENTER);
+        hbox.setStyle("-fx-background-color: #582E35 #C7B480 #ffa");
+        HBox.setMargin(vbox, new Insets(100, 10, 10, 10));
+        HBox.setMargin(tableZone, new Insets(100, 10, 10, 10));
     }
 
     /**
@@ -256,6 +330,23 @@ public class ViewDepartment {
             employeeNames.add(emp.getName() + " " + emp.getSurname());
         }
         comboResponsible.setItems(employeeNames);
+    }
+
+    /**
+     * Method used to load <i>Department</i> instances into tableView.
+     * */
+    private void loadDepartment(){
+        ArrayList<Department> departments = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+        if (departments != null && !departments.isEmpty()){
+            departments.forEach(department -> {
+                if (!departmentList.contains(department)){
+                    departmentList.add(department);
+                }
+            });
+
+        }
+        tableDisplay.setItems(departmentList);
     }
 
     /**
