@@ -390,4 +390,22 @@ public class ViewDepartment {
         btnDel.setDisable(b);
         btnDisplay.setDisable(b);
     }
+
+    /**
+     * Selects the specified department in the table view.
+     *
+     * @param department the department to select
+     */
+    public void setItemSelected(Department department) {
+        tableDisplay.getSelectionModel().select(department);
+    }
+
+    /**
+     * Fires the update button action programmatically.
+     */
+    public void fireHandleUpDate() {
+        btnMod.fire();
+    }
+
+
 }

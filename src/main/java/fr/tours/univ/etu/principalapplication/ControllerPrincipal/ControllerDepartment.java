@@ -168,7 +168,7 @@ public class ControllerDepartment {
                         System.out.println("Same Value");
                         viewDepartment.clearTextFields();
                     }else{
-
+                        deleteDepartment(selected);
                         String newName = viewDepartment.getDepartmentName();
                         String newIdText = viewDepartment.getDepartmentId();
                         String newResp = viewDepartment.getDepartmentResponsible();
@@ -201,7 +201,7 @@ public class ControllerDepartment {
                             viewDepartment.displayRefresh();
                             viewDepartment.clearTextFields();
                         }
-                        deleteDepartment(selected);
+                        DataUtil.loadAndSaveData(selected,DataUtil.DEPARTMENT_PATH);
                     }
                     viewDepartment.displayRefresh();
                     viewDepartment.clearTextFields();

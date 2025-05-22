@@ -1368,6 +1368,33 @@ public class ControllerPrincipal {
                 }
             }else{
                 if (modelIssue.getIssues() instanceof Department department){
+
+                    ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+                    if (listDepartment != null && !listDepartment.isEmpty()){
+                        if (listDepartment.contains(department)){
+                            Department dept = findDepartment(department);
+
+                            if (dept != null){
+                                if (dept.getNameRes() == null || dept.getNameRes() .isEmpty()){
+                                    answerDepartmentRequest();
+                                    viewDepartment.setItemSelected(department);
+                                    viewDepartment.fireHandleUpDate();
+                                }else{
+                                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue",null,"Issues are corrected.\n" +
+                                            "You have to delete a related issue.");
+                                }
+                            }
+
+                        }else{
+                            AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue",null,"Issues are corrected.\n" +
+                                    "You have to delete a related issue.");
+                        }
+                    }else{
+                        AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Settle Issue",null,"This department doesn't exist.\n" +
+                                "You have to delete a related issue.");
+                    }
+
                     System.out.println("Settle department issue !!!");
                 }
             }
@@ -1375,6 +1402,16 @@ public class ControllerPrincipal {
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Settle Issue Error",null,"You have to select an issue first !!!");
         }
+    }
+
+    private Department findDepartment(Department department){
+        ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+        for (Department dept : listDepartment){
+            if (dept.equals(department)){
+                return dept;
+            }
+        }
+        return null;
     }
 
     /**
