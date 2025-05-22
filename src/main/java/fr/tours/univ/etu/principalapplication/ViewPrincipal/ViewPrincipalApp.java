@@ -29,6 +29,7 @@ public class ViewPrincipalApp implements Initializable {
     @FXML private Button employeeButton;
     @FXML private Button company;
     @FXML private Button issues;
+    @FXML private Button issuesCheckInOut;
     @FXML private Button addPointingButton;
     @FXML private Label timeLabel;
 
@@ -86,6 +87,12 @@ public class ViewPrincipalApp implements Initializable {
         System.out.println("Add New Pointing");
     }
 
+    @FXML
+    void handleIssuesCheckInOut() {
+        controllerPrincipal.takePrincipalRequest("IssuesCheckInOut");
+        System.out.println("Issues Check In Out");
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initializing ViewPrincipalApp");
@@ -115,6 +122,7 @@ public class ViewPrincipalApp implements Initializable {
         company.setDisable(disable);
         issues.setDisable(disable);
         addPointingButton.setDisable(disable);
+        issuesCheckInOut.setDisable(disable);
 
     }
 

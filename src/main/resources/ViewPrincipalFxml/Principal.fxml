@@ -6,6 +6,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -118,9 +119,9 @@
    <left>
       <VBox prefHeight="619.0" prefWidth="170.0" spacing="100.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="170.0">
+            <VBox alignment="TOP_CENTER" prefHeight="353.0" prefWidth="170.0">
                <children>
-                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Add Pointing" textFill="#f2ebeb">
+                  <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="149.0" style="-fx-background-color: transparent;" text="Add Pointing" textFill="#f2ebeb">
                      <graphic>
                         <ImageView fitHeight="26.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -135,7 +136,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
-                  <Button fx:id="issues" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleIssues" prefHeight="36.0" prefWidth="126.0" style="-fx-background-color: transparent;" text="Issues" textFill="#eeebeb">
+                  <Button fx:id="issues" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleIssues" prefHeight="36.0" prefWidth="149.0" style="-fx-background-color: transparent;" text="Issues" textFill="#eeebeb">
                      <graphic>
                         <ImageView fitHeight="28.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -150,11 +151,29 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </Button>
+                  <Button fx:id="issuesCheckInOut" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleIssuesCheckInOut" prefHeight="36.0" prefWidth="149.0" style="-fx-background-color: transparent;" text="CheckInOutIssues" textFill="#eeebeb">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="22.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/LOGO.png" />
+                           </image>
+                           <effect>
+                              <ColorAdjust brightness="0.38" contrast="0.31" hue="0.42" saturation="0.42" />
+                           </effect>
+                        </ImageView>
+                     </graphic>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </Button>
                </children>
             </VBox>
-            <VBox alignment="BOTTOM_CENTER" prefHeight="320.0" prefWidth="170.0">
+            <VBox alignment="BOTTOM_LEFT" prefHeight="320.0" prefWidth="170.0">
                <children>
-                  <Label fx:id="timeLabel" alignment="CENTER" prefHeight="51.0" prefWidth="151.0">
+                  <Label fx:id="timeLabel" alignment="CENTER" prefHeight="42.0" prefWidth="151.0">
                      <font>
                         <Font name="System Bold" size="25.0" />
                      </font>

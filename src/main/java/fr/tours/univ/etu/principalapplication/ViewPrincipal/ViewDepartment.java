@@ -275,14 +275,25 @@ public class ViewDepartment {
         controllerPrincipal.takeIssueRequest(typeIssue, department);
     }
 
+    /**
+     * Method used to clear tableView selectionModel.
+     * */
     public void clearSelectionTableView() {
         tableDisplay.getSelectionModel().clearSelection();
     }
 
+    /**
+     * Method used to set tableView disable.
+     * @param b : boolean
+     * */
     public void setDisableTableView(boolean b) {
         tableDisplay.setDisable(b);
     }
 
+    /**
+     * Method used to set all buttons disable except update button.
+     * @param b : boolean
+     * */
     public void setDisableButtonsExceptUpdateButton(boolean b) {
         btnAdd.setDisable(b);
         btnDel.setDisable(b);

@@ -135,9 +135,21 @@ public class ControllerPrincipal {
                 answerManualAddPointing();
                 System.out.println("Principal Issues");
                 break;
+            case "IssuesCheckInOut":
+                answerIssuesCheckInOut();
+                System.out.println("Principal Issues CheckInOut");
+                break;
             default:
                 break;
         }
+    }
+
+    /**
+     * Method called when user click on <i>Issues Check in/out</i> button<br>
+     * in order to answer a related action.
+     * */
+    private void answerIssuesCheckInOut(){
+
     }
 
     /**
