@@ -184,6 +184,11 @@ public class ViewCheckInOutVersionOne {
     private static final int tableViewWidth = 900;
 
     /**
+     * A static final <i>integer</i> representing employeeId Width (<code>employeeIdWidth</code>).
+     * */
+    private static final int employeeIdWidth = 125;
+
+    /**
      * Method called to initialize <b><i>ViewCheckInOutVersionOne</i></b> interface.
      * */
     public void initialize(){
@@ -370,6 +375,7 @@ public class ViewCheckInOutVersionOne {
      * */
     @SuppressWarnings("unchecked")
     private void initTableViewAndTableColumns(){
+        employeeId.setPrefWidth(employeeIdWidth);
         tableView.getColumns().addAll(
                 employeeId,
                 employeeFullName,

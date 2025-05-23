@@ -213,7 +213,9 @@ public class ControllerPrincipal {
         }
     }
 
-
+    /**
+     * Method used to clear all other data such as check in/out or issues data.
+     * */
     private void clearAllOthersCompanyData() {
         ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
         FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
@@ -227,6 +229,10 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to clear department data and add some default departments.
+     * @param listDept : ArrayList<Department>
+     * */
     private void clearAllDepartmentAndSaveDefaultDepartments(ArrayList<Department> listDept) {
 
         ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
@@ -241,6 +247,10 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to clear employee data and add some default employees.
+     * @param allEmployee : ArrayList<Employee>
+     * */
     private void clearAllEmployeesAndSaveDefaultEmployees(ArrayList<Employee> allEmployee) {
 
         ArrayList<Employee> clearList = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
@@ -1096,7 +1106,9 @@ public class ControllerPrincipal {
         }
     }
 
-
+    /**
+     * Method used to add filter to comboBox in add pointing view.
+     * */
     public void addListenerToAddPointingComboBoxForEmployeeId(){
         ObservableList<String> listFiltered = FXCollections.observableArrayList();
 
