@@ -247,6 +247,7 @@ public class ControllerDepartment {
                         || dept.getName().toLowerCase().contains(lower)
                         || dept.getNameRes().toLowerCase().contains(lower);
             });
+            viewDepartment.setFilteredList(ViewDepartment.filteredList);
         });
     }
 }

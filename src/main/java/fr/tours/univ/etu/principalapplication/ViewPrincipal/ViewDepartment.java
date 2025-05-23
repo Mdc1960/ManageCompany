@@ -408,4 +408,11 @@ public class ViewDepartment {
     }
 
 
+    /**
+     * Method used to set filtered list to tableView.
+     * @param filteredList : FilteredList<Department>
+     * */
+    public void setFilteredList(FilteredList<Department> filteredList) {
+        tableDisplay.setItems(filteredList);
+    }
 }
