@@ -8,6 +8,9 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewCheckInOutVersionOne;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
@@ -441,6 +444,51 @@ public class ControllerEmployee {
     }
 
 
+    /**
+     * Filters the employee table based on the search input in the search field.
+     * <p>
+     * Updates the displayed employees in the table as the user types in the search field.
+     * </p>
+     */
+    public void handleFilterEmployee() {
+        ViewPrincipalEmployee.filteredData = new FilteredList<>(ViewPrincipalEmployee.masterData, p -> true);
+
+        view.getSearchField().textProperty().addListener((observable, oldValue, newValue) -> {
+            ViewPrincipalEmployee.filteredData.setPredicate(emp -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
 
 
+                return emp.getName().toLowerCase().contains(lowerCaseFilter) ||
+                        emp.getSurname().toLowerCase().contains(lowerCaseFilter);
+            });
+        });
+
+        view.setFilteredListToTableView(ViewPrincipalEmployee.filteredData);
+    }
+
+
+    /**
+     * Filters the employees based on the department name and displays the results in the table view.
+     *
+     * @param name the department name to filter by
+     */
+    public void filterEmployeeByDepartment(String name) {
+
+        ObservableList<Employee> observableList = FXCollections.observableArrayList();
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            for (Employee employee : listEmployee) {
+                if (name.equals(employee.getDept())) {
+                    observableList.add(employee);
+                }
+            }
+        }
+        view.setObservableListToTableView(observableList);
+        view.showFilterEmployeeTableView();
+
+    }
 }

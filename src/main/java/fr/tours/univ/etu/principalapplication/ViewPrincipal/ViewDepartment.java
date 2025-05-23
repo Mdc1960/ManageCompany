@@ -1,4 +1,5 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
+import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerEmployee;
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
@@ -317,6 +318,11 @@ public class ViewDepartment {
      **/
     private void showEmployeesInNewWindow(Department department) {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
+
+        ControllerEmployee controllerEmployee = ControllerEmployee.getInstance();
+        controllerEmployee.setView(viewPrincipalEmployee);
+
+        viewPrincipalEmployee.setControllerEmployee(controllerEmployee);
         viewPrincipalEmployee.initializeFilterEmployeeByDepartmentName();
         viewPrincipalEmployee.filterEmployeeByDepartmentName(department.getName());
     }

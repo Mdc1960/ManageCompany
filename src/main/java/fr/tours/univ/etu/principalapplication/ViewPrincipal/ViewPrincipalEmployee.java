@@ -44,7 +44,7 @@ public class ViewPrincipalEmployee {
     private ControllerEmployee controllerEmployee;
 
     public static final ObservableList<Employee> masterData = FXCollections.observableArrayList();
-    FilteredList<Employee> filteredData;
+    public static FilteredList<Employee> filteredData;
     TableView<Employee> tableView;
 
 
@@ -523,23 +523,9 @@ public class ViewPrincipalEmployee {
      * </p>
      */
     public void handleFilter() {
-        filteredData = new FilteredList<>(masterData, p -> true);
 
-        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredData.setPredicate(emp -> {
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
+        controllerEmployee.handleFilterEmployee();
 
-                String lowerCaseFilter = newValue.toLowerCase();
-
-
-                return emp.getName().toLowerCase().contains(lowerCaseFilter) ||
-                        emp.getSurname().toLowerCase().contains(lowerCaseFilter);
-            });
-        });
-
-        tableView.setItems(filteredData);
     }
 
     /**
@@ -925,17 +911,9 @@ public class ViewPrincipalEmployee {
      * @param name the department name to filter by
      */
     public void filterEmployeeByDepartmentName(String name) {
-        ObservableList<Employee> observableList = FXCollections.observableArrayList();
-        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-        if (listEmployee != null && !listEmployee.isEmpty()) {
-            for (Employee employee : listEmployee) {
-                if (name.equals(employee.getDept())) {
-                    observableList.add(employee);
-                }
-            }
-        }
-        tableView.setItems(observableList);
-        showFilterEmployeeTableView();
+
+        controllerEmployee.filterEmployeeByDepartment(name);
+
     }
 
     /**
@@ -957,7 +935,7 @@ public class ViewPrincipalEmployee {
     /**
      * Displays the table view of filtered employees by department name.
      */
-    private void showFilterEmployeeTableView() {
+    public void showFilterEmployeeTableView() {
         Scene scene = new Scene(mainLayout);
         stage.setScene(scene);
         stage.setTitle("Filter Employee Table By Department Name");
@@ -1005,5 +983,29 @@ public class ViewPrincipalEmployee {
      */
     public void clearSelectionTableView() {
         tableView.getSelectionModel().clearSelection();
+    }
+
+    /**
+     * Getter for search textField.
+     * @return <code>searchField</code> : TextField
+     * */
+    public TextField getSearchField() {
+        return searchField;
+    }
+
+    /**
+     * Fill tableView with filtered list.
+     * @param filteredData : FilteredList<Employee>
+     * */
+    public void setFilteredListToTableView(FilteredList<Employee> filteredData) {
+        tableView.setItems(filteredData);
+    }
+
+    /**
+     * Fill tableView with observableList.
+     * @param observableList : ObservableList<Employee>
+     * */
+    public void setObservableListToTableView(ObservableList<Employee> observableList) {
+        tableView.setItems(observableList);
     }
 };
