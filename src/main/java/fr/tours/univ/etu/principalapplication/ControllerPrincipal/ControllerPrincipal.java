@@ -263,6 +263,7 @@ public class ControllerPrincipal {
     private void clearAllEmployeesAndSaveDefaultEmployees(ArrayList<Employee> allEmployee) {
 
         ArrayList<Employee> clearList = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+        sendInitialDeleteEmployeeToPointingApplication(clearList);
 
         FileManager.clearFile(DataUtil.EMPLOYEE_PATH);
         DataUtil.loadAndSaveDataCollection(allEmployee,DataUtil.EMPLOYEE_PATH);
@@ -272,6 +273,15 @@ public class ControllerPrincipal {
 
         DataUtil.loadAndSaveDataCollection(clearList,DataUtil.COMPANY_DELETE_EMPLOYEE);
 
+    }
+
+    private void sendInitialDeleteEmployeeToPointingApplication(ArrayList<Employee> list){
+        ArrayList<String> listToSend = new ArrayList<>();
+        for (Employee employee : list) {
+            String employeeUuid = "Delete " + "; " + employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
+            listToSend.add(employeeUuid);
+        }
+        sendUpdateUuidToPointingApplication(listToSend);
     }
 
     /**
