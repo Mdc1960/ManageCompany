@@ -201,6 +201,7 @@ public class ControllerPrincipal {
 
             DataUtil.serialize(PrincipalUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
             DataUtil.serialize(PrincipalUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
+            sendInitialEmployeeToPointingApplication(PrincipalUtil.company.getAllEmployee());
 
 
             clearAllEmployeesAndSaveDefaultEmployees(PrincipalUtil.company.getAllEmployee());
@@ -211,6 +212,13 @@ public class ControllerPrincipal {
 
             System.out.println("My company : \n" + PrincipalUtil.company);
             System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());
+        }
+    }
+
+    private void sendInitialEmployeeToPointingApplication(ArrayList<Employee> list){
+        for (Employee employee : list) {
+            String employeeUuid = employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
+            sendNewEmployeeToPointing(employeeUuid);
         }
     }
 
@@ -445,7 +453,6 @@ public class ControllerPrincipal {
 
         if (list != null && !list.isEmpty()) {
             ControllerPrincipal.checkInOutObservableList.clear();
-            //System.out.println("CHECK !=! " + checkInOutFirstModel);
             ControllerPrincipal.checkInOutObservableList.addAll(list);
         }
     }
