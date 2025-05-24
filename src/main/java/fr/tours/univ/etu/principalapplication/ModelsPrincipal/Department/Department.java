@@ -6,6 +6,8 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Objects;
+
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.IntegerProperty;
@@ -83,6 +85,11 @@ public class Department implements Serializable {
         Department department = (Department) obj;
 
         return deptIdentifier == department.deptIdentifier && deptName.equals(department.deptName);
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hashCode(deptIdentifier) + deptName.hashCode();
     }
 
     /**

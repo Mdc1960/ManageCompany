@@ -199,9 +199,11 @@ public class ControllerPrincipal {
             System.err.println("Company D : " + PrincipalUtil.company.getListDept());
             System.err.println("Company E : " + PrincipalUtil.company.getAllEmployee());
 
+            FileManager.clearFile(DataUtil.INITIAL_COMPANY_DEPARTMENT);
+            FileManager.clearFile(DataUtil.INITIAL_COMPANY_EMPLOYEE);
+
             DataUtil.serialize(PrincipalUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
             DataUtil.serialize(PrincipalUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
-            sendInitialEmployeeToPointingApplication(PrincipalUtil.company.getAllEmployee());
 
 
             clearAllEmployeesAndSaveDefaultEmployees(PrincipalUtil.company.getAllEmployee());
@@ -209,6 +211,8 @@ public class ControllerPrincipal {
             clearAllDepartmentAndSaveDefaultDepartments(PrincipalUtil.company.getListDept());
 
             clearAllOthersCompanyData();
+
+            sendInitialEmployeeToPointingApplication(PrincipalUtil.company.getAllEmployee());
 
             System.out.println("My company : \n" + PrincipalUtil.company);
             System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());

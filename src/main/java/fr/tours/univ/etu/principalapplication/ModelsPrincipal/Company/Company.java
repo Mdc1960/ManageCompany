@@ -44,7 +44,7 @@ public class Company {
     }
 
     public ArrayList<Department> getListDept(){
-        return listDept;
+        return new ArrayList<>(listEmployeeByDept.keySet());
     }
 
     public void setName(String name){
