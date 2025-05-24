@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrin
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -307,8 +308,7 @@ public class ViewAddPointing {
         setOnActionAddPointingButton();
         setOnActionCloseButton();
         initComboBoxInOut();
-        setEditableComboBoxForEmployeeId(true);
-        addListenerToComboBoxForEmployeeId();
+
     }
 
     /**
@@ -323,7 +323,7 @@ public class ViewAddPointing {
         comboBoxForEmployeeId =  new ComboBox<>();
         comboBoxInOut = new ComboBox<>();
         inOutLabel = new Label("Check In/Out : ");
-        labelForTitle = new Label("Add New Pointing");
+        labelForTitle = new Label("Add New Pointing Manually");
         timeLabel = new Label("Pointing Time : ");
         hourSpinner = new Spinner<>();
         minuteSpinner = new Spinner<>();
@@ -503,7 +503,7 @@ public class ViewAddPointing {
 
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
-        stage.setTitle("Add Pointing");
+        stage.setTitle("Add Pointing Manually");
         stage.setHeight(stageHeight);
         stage.setWidth(stageWidth);
         stage.setResizable(false);
@@ -566,35 +566,5 @@ public class ViewAddPointing {
         return minuteSpinner.getValue();
     }
 
-    private void setEditableComboBoxForEmployeeId(boolean boll){
-        comboBoxForEmployeeId.setEditable(boll);
-    }
 
-    private void addListenerToComboBoxForEmployeeId(){
-        controllerPrincipal.addListenerToAddPointingComboBoxForEmployeeId();
-    }
-
-    public ComboBox<String> getComboBoxForEmployeeId() {
-        return comboBoxForEmployeeId;
-    }
-
-    public void showComboBoxForEmployeeId() {
-        if (!comboBoxForEmployeeId.isShowing()){
-            comboBoxForEmployeeId.show();
-        }
-    }
-
-    public ObservableList<String> getComboBoxForEmployeeIdList(){
-        return comboBoxForEmployeeId.getItems();
-    }
-
-    public void addItemsToComboBoxForEmployeeId(ObservableList<String> list){
-        Platform.runLater(()->{
-            if (!list.isEmpty()){
-                comboBoxForEmployeeId.setItems(list);
-            }
-        });
-
-
-    }
 }

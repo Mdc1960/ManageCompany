@@ -19,6 +19,7 @@ import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
+import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -133,7 +134,7 @@ public class ControllerPrincipal {
                 break;
             case PrincipalUtil.MANUAL_ADD_POINTING:
                 answerManualAddPointing();
-                System.out.println("Principal Issues");
+                System.out.println("Principal Add Manual Pointing");
                 break;
             case PrincipalUtil.ISSUES_CHECK_IN_OUT:
                 answerIssuesCheckInOut();
@@ -1095,7 +1096,6 @@ public class ControllerPrincipal {
                     AlertMessage.setAlert(Alert.AlertType.ERROR,"Employee UUID And Name Error",null,e.getMessage());
                 }
 
-                System.out.println("Add Pointing");
                 break;
             case PrincipalUtil.CLOSE_POINTING:
                 ViewAddPointing.stage.close();
@@ -1106,35 +1106,6 @@ public class ControllerPrincipal {
         }
     }
 
-    /**
-     * Method used to add filter to comboBox in add pointing view.
-     * */
-    public void addListenerToAddPointingComboBoxForEmployeeId(){
-        ObservableList<String> listFiltered = FXCollections.observableArrayList();
-
-
-        viewAddPointing.getComboBoxForEmployeeId().getEditor().
-                textProperty().addListener(new ChangeListener<String>() {
-                    @Override
-                    public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                        viewAddPointing.showComboBoxForEmployeeId();
-
-                        for (String item : observableListForAddPointingFilter){
-                            if (item.toLowerCase().contains(newValue.toLowerCase())){
-                                if (!listFiltered.contains(item)){
-                                    listFiltered.add(item);
-                                }
-
-                            }
-                        }
-                        if (!listFiltered.isEmpty()){
-                            viewAddPointing.addItemsToComboBoxForEmployeeId(listFiltered);
-                        }
-
-                    }
-                });
-
-    }
 
 
     /**
@@ -1181,25 +1152,16 @@ public class ControllerPrincipal {
                 CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
 
                 if (employeeId.length == PrincipalUtil.TWO){
-                    System.out.println("ID :: " + employeeId[0]);
-                    System.out.println("FULL NAME :: " + employeeId[1]);
 
                     String date = viewAddPointing.getSelectDate().format(PrincipalUtil.dateFormatter);
 
-                    System.out.println("DATE :: " + date);
-                    System.out.println("Time :: " + addNewPointingModel.getTime());
-                    System.out.println("UUID ?=? " + UUID.fromString(employeeId[0]));
-
-
-                    checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[0]));
-                    checkInOutFirstModel.setEmployeeFullName(employeeId[1]);
+                    checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[PrincipalUtil.ZERO]));
+                    checkInOutFirstModel.setEmployeeFullName(employeeId[PrincipalUtil.ONE]);
                     checkInOutFirstModel.setDayPointing(date);
                 }else{
                     System.err.println("Error, employee selected is not correct !!!");
                     throw new PrincipalException("Error, employee selected is not correct !!!",new IllegalArgumentException());
                 }
-
-
 
                 switch(inOutValue){
                     case "IN":
