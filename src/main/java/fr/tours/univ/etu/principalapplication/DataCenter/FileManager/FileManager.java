@@ -91,6 +91,18 @@ public class FileManager implements DataInterface {
         }*/
     }
 
+    public void closeOutputStream(){
+        try{
+            if (bufferedOutputStream != null && objectOutputStream != null) {
+                bufferedOutputStream.close();
+                objectOutputStream.close();
+            }
+
+        } catch (IOException e) {
+            System.err.println("File cannot be closed : " + e.getMessage() + " : " + e.getCause());
+        }
+    }
+
     /**
      * Method used to <i>deserialize</i> data in a specific file.
      * @param <T> : Generic type.
@@ -126,6 +138,18 @@ public class FileManager implements DataInterface {
         }*/
 
         return listData;
+    }
+
+    public void closeInputStream(){
+        try{
+            if (bufferedInputStream != null && objectInputStream != null) {
+                bufferedInputStream.close();
+                objectInputStream.close();
+            }
+
+        } catch (IOException e) {
+            System.err.println("File cannot be closed : " + e.getMessage() + " : " + e.getCause());
+        }
     }
 
     /**

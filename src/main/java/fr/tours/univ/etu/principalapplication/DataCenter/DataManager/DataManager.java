@@ -72,4 +72,16 @@ public class DataManager extends Decorator {
         return new ArrayList<>();
     }
 
+    public void closeInputStream(){
+        if (this.dataInterface instanceof FileManager fileManager){
+            fileManager.closeInputStream();
+        }
+    }
+
+    public void closeOutputStream(){
+        if (this.dataInterface instanceof FileManager fileManager){
+            fileManager.closeOutputStream();
+        }
+    }
+
 }

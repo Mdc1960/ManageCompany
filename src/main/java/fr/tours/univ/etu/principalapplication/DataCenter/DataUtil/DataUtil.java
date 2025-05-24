@@ -200,4 +200,14 @@ public class DataUtil {
     public static <T> ArrayList<T> readImportData(String path){
         return dataManager.readImportData(path);
     }
+
+
+    public static void closeInputStream(){
+        dataManager.closeInputStream();
+    }
+
+    public static void closeOutputStream(){
+        dataManager.closeOutputStream();
+    }
+
 }

@@ -1424,8 +1424,9 @@ public class ControllerPrincipal {
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty issueTableView");
             }
 
+        }else{
+            viewIssue.clearSelectionModel();
         }
-
 
     }
 
@@ -1436,20 +1437,26 @@ public class ControllerPrincipal {
         ModelIssue modelIssue = viewIssue.getSelectedItem();
 
         if (modelIssue != null){
-            ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
 
-            if (list != null && !list.isEmpty()){
-                if (list.contains(modelIssue)){
-                    System.err.println("Issue is found !!!");
+            AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to delete this issues ?");
 
-                    list.remove(modelIssue);
+            if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
+                ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
 
+                if (list != null && !list.isEmpty()){
+                    if (list.contains(modelIssue)){
+                        System.err.println("Issue is found !!!");
+
+                        list.remove(modelIssue);
+
+                    }
+                    modelIssueObservableList.remove(modelIssue);
+                    DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                    loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
                 }
-                modelIssueObservableList.remove(modelIssue);
-                DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
-                loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+            }else{
+                viewIssue.clearSelectionModel();
             }
-
 
         }else{
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Delete Issue Error",null,"You have to select an issue first !!!");

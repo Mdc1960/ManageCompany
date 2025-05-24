@@ -353,4 +353,11 @@ public class ViewIssue {
     public ModelIssue getSelectedItem(){
         return tableView.getSelectionModel().getSelectedItem();
     }
+
+    /**
+     * Method used to clear selectionModel in the issueTableView.
+     * */
+    public void clearSelectionModel(){
+        tableView.getSelectionModel().clearSelection();
+    }
 }
