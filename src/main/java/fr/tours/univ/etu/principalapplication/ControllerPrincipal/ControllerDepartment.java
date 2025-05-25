@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.ControllerPrincipal;
 
 import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -56,11 +57,26 @@ public class ControllerDepartment {
     private void manageDepartmentRequest() {
         switch(departmentRequest){
             case ADD_DEPARTMENT:
-                answerAddDepartment();
+                try{
+                    answerAddDepartment();
+                }catch(PrincipalException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Department ID Error",null,e.getMessage());
+                }
+
                 System.out.println("Add Department");
                 break;
             case UPDATE_DEPARTMENT:
-                answerUpdateDepartment();
+                try{
+                    answerUpdateDepartment();
+                }catch(PrincipalException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Department Update ID Error",null,e.getMessage());
+                    viewDepartment.clearTextFields();
+                    viewDepartment.clearSelectionTableView();
+                    viewDepartment.setDisableTableView(false);
+                    viewDepartment.setDisableButtonsExceptUpdateButton(false);
+                    counter.set(PrincipalUtil.ZERO);
+                }
+
                 System.out.println("Update Department");
                 break;
             case DELETE_DEPARTMENT:
@@ -89,6 +105,9 @@ public class ControllerDepartment {
                 if (idExists) {
                     AlertMessage.showError("This department id or name is already used.");
                     return;
+                }
+                if (deptId == PrincipalUtil.ZERO) {
+                    throw new PrincipalException("Error, department ID cannot be zero.",new IllegalArgumentException());
                 }
                 Department department = new Department(name, deptId, responsible);
                 ViewDepartment.departmentList.add(department);
@@ -182,6 +201,10 @@ public class ControllerDepartment {
                                 if (idExists) {
                                     AlertMessage.showError("This id is already used..");
                                     return;
+                                }
+
+                                if (newId == PrincipalUtil.ZERO) {
+                                    throw new PrincipalException("Error, department ID cannot be updated to zero.",new IllegalArgumentException());
                                 }
 
                                 selected.setName(newName);
