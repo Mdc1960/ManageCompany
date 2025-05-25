@@ -337,6 +337,7 @@ public class ViewIssue {
         stage.setResizable(false);
         stage.setWidth(stageWidth);
         stage.setHeight(stageHeight);
+        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         stage.show();
     }
 

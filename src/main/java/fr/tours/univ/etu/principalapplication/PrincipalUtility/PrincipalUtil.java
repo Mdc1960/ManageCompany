@@ -36,7 +36,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -54,9 +53,24 @@ public class PrincipalUtil {
     public static final String ICON_IMAGE_PATH = "/Images/iconPolytech.jpg";
 
     /**
-     * Path to find Icon for our Principal Application.
+     * Path to find Icon for our Issues view.
      * */
-    public static final String ICON_IMAGE_PATHS = "/Images/Polytech.png";
+    public static final String ICON_IMAGE_PATH_FOR_ISSUES = "/Images/issues.png";
+
+    /**
+     * Path to find Icon for our alert warning.
+     * */
+    public static final String ICON_IMAGE_PATH_FOR_ALERT_WARNING = "/Images/alertWarning.png";
+
+    /**
+     * Path to find Icon for our alert confirmation.
+     * */
+    public static final String ICON_IMAGE_PATH_FOR_ALERT_CONF = "/Images/alertConf.png";
+
+    /**
+     * Path to find Icon for our alert information.
+     * */
+    public static final String ICON_IMAGE_PATH_FOR_ALERT_INFO = "/Images/alertInfo.png";
 
     /**
      * Path to find Icon for our Principal Application.

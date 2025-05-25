@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.AlertMessage;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -35,6 +36,27 @@ public class AlertMessage {
 
 
         alert.getDialogPane().setStyle("-fx-background-color: #EE99");
+
+        String alertIcon = "";
+
+        switch(alertType) {
+            case INFORMATION:
+                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_INFO;
+                break;
+            case ERROR:
+                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING;
+                break;
+            case CONFIRMATION:
+                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_CONF;
+                break;
+            case WARNING:
+                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES;
+                break;
+            default:
+                break;
+        }
+
+        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), alertIcon);
 
         option = alert.showAndWait();
     }
