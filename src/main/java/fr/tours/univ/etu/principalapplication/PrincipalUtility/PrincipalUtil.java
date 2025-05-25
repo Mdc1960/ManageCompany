@@ -623,8 +623,9 @@ public class PrincipalUtil {
             System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
         }
 
+    }
 
-
+    public static void saveAllCompanyData(){
 
     }
 
