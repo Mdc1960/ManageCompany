@@ -1371,7 +1371,7 @@ public class ControllerPrincipal {
                             Department dept = findDepartment(department);
 
                             if (dept != null){
-                                if (dept.getNameRes() == null || dept.getNameRes() .isEmpty()){
+                                if (dept.getNameRes() == null || dept.getNameRes().isEmpty()){
                                     answerDepartmentRequest();
                                     viewDepartment.setItemSelected(department);
                                     viewDepartment.fireHandleUpDate();

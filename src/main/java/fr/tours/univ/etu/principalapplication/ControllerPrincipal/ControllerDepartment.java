@@ -187,7 +187,7 @@ public class ControllerDepartment {
                         System.out.println("Same Value");
                         viewDepartment.clearTextFields();
                     }else{
-                        deleteDepartment(selected);
+
                         String newName = viewDepartment.getDepartmentName();
                         String newIdText = viewDepartment.getDepartmentId();
                         String newResp = viewDepartment.getDepartmentResponsible();
@@ -207,6 +207,8 @@ public class ControllerDepartment {
                                     throw new PrincipalException("Error, department ID cannot be updated to zero.",new IllegalArgumentException());
                                 }
 
+                                deleteDepartment(selected);
+
                                 selected.setName(newName);
                                 selected.setIdentifier(newId);
                                 selected.setNameRes(newResp);
@@ -217,6 +219,8 @@ public class ControllerDepartment {
                                 AlertMessage.showError("DepartmentId must be a valid number.");
                             }
                         }else{
+                            deleteDepartment(selected);
+
                             newId = selected.getIdentifier();
                             selected.setName(newName);
                             selected.setIdentifier(newId);
@@ -224,6 +228,7 @@ public class ControllerDepartment {
                             viewDepartment.displayRefresh();
                             viewDepartment.clearTextFields();
                         }
+
                         DataUtil.loadAndSaveData(selected,DataUtil.DEPARTMENT_PATH);
                     }
                     viewDepartment.displayRefresh();
