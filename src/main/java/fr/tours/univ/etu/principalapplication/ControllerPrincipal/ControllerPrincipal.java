@@ -375,7 +375,7 @@ public class ControllerPrincipal {
     public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
 
 
-    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(1);
+    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(PrincipalUtil.ONE);
 
     /**
      * Setter for check in/out request.
@@ -393,21 +393,21 @@ public class ControllerPrincipal {
 
         int counter;
 
-        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(0)));
+        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(PrincipalUtil.ZERO)));
 
         if (employee != null) {
             System.err.println("Employee found using the UUID !!!");
             CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
-            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(0)));
+            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(PrincipalUtil.ZERO)));
             modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
-            modelCheckInOut.setDayPointing(list.get(1));
+            modelCheckInOut.setDayPointing(list.get(PrincipalUtil.ONE));
             counter = countModelInCheckInOutObservableList(modelCheckInOut);
-            if ((counter % 2) == 0){
-                modelCheckInOut.setCheckIn(list.get(2));
+            if ((counter % PrincipalUtil.TWO) == PrincipalUtil.ZERO){
+                modelCheckInOut.setCheckIn(list.get(PrincipalUtil.TWO));
                 modelCheckInOut.setCheckOut("-");
             }else{
                 modelCheckInOut.setCheckIn("-");
-                modelCheckInOut.setCheckOut(list.get(2));
+                modelCheckInOut.setCheckOut(list.get(PrincipalUtil.TWO));
             }
             checkInOutObservableList.add(modelCheckInOut);
 

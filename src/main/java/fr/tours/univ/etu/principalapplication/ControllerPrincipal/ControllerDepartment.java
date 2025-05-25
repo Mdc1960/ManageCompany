@@ -5,8 +5,10 @@ import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
@@ -142,6 +144,7 @@ public class ControllerDepartment {
                 ViewDepartment.departmentList.remove(selected);
 
                 deleteDepartment(selected);
+                updateEmployeesInDeletedDepartment(selected);
             }
 
             viewDepartment.clearTextFields();
@@ -159,6 +162,27 @@ public class ControllerDepartment {
             list.remove(selected);
         }
         DataUtil.serialize(list, DataUtil.DEPARTMENT_PATH);
+    }
+
+    private void updateEmployeesInDeletedDepartment(Department department){
+        ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        if (employees != null && !employees.isEmpty()) {
+            employees.forEach(employee -> {
+                if (employee.getDept().equals(department.getName())) {
+                    employee.setDept("");
+                    ControllerPrincipal.getInstance().takeIssueRequest(new TypeIssue(PrincipalUtil.ONE),employee);
+                }
+            });
+        }
+        DataUtil.serialize(employees, DataUtil.EMPLOYEE_PATH);
+
+        for (Employee employee : ViewPrincipalEmployee.masterData) {
+            if (employee.getDept().equals(department.getName())) {
+                employee.setDept("");
+            }
+        }
+
     }
 
     private void answerUpdateDepartment() {

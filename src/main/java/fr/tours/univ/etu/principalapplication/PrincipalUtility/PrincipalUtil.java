@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
 import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
@@ -35,6 +36,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -626,6 +628,35 @@ public class PrincipalUtil {
     }
 
     public static void saveAllCompanyData(){
+        ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        for (Department department : listDepartment) {
+            if (!company.isDepartmentExist(department.getName())){
+                company.addDept(department);
+            }
+            for (Employee employee : listEmployee) {
+                if (department.getName().equals(employee.getDept())){
+                    try{
+                        company.addEmployeeInDepartment(employee);
+                    }catch (PrincipalException e){
+                        System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
+                    }
+                }
+            }
+        }
+
+        FileManager.clearFile(DataUtil.ALL_COMPANY_DEPARTMENT);
+        FileManager.clearFile(DataUtil.ALL_COMPANY_EMPLOYEE);
+        FileManager.clearFile(DataUtil.ALL_COMPANY_DATA);
+
+        ArrayList<Company> companyList = new ArrayList<>();
+        companyList.add(company);
+
+        DataUtil.serialize(company.getListDept(),DataUtil.ALL_COMPANY_DEPARTMENT);
+        DataUtil.serialize(company.getAllEmployee(),DataUtil.ALL_COMPANY_EMPLOYEE);
+        DataUtil.serialize(companyList,DataUtil.ALL_COMPANY_DATA);
 
     }
 

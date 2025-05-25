@@ -2,10 +2,13 @@ package fr.tours.univ.etu.principalapplication.MainPrincipalApp;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company.Company;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
 
 /**
  * MainPrincipalApp is the main class for our Principal Application.<br>
@@ -37,6 +40,8 @@ public class MainPrincipalApp extends Application {
             DataUtil.closeInputStream();
             DataUtil.closeOutputStream();
 
+            PrincipalUtil.saveAllCompanyData();
+
             e.consume();
             Platform.exit();
         });
@@ -48,6 +53,10 @@ public class MainPrincipalApp extends Application {
      * @param args : String[]
      * */
     public static void main(String[] args) {
+        ArrayList<Company> listCompany = DataUtil.deserialize(DataUtil.ALL_COMPANY_DATA);
+        System.err.println("Deserialized Company : " + listCompany);
+
         launch(args);
+
     }
 }

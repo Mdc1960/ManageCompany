@@ -90,12 +90,19 @@ public class DataUtil {
     /**
      * Path to all company department serialized file.
      * */
-    public static final String ALL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyDepartment.ser";
+    public static final String ALL_COMPANY_DEPARTMENT = "CompanyData"+ File.separator + "RootData" + File.separator + "allCompanyDepartment.ser";
 
     /**
      * Path to all company employee serialized file.
      * */
-    public static final String ALL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "InitialCompanyData" + File.separator + "allCompanyEmployee.ser";
+    public static final String ALL_COMPANY_EMPLOYEE = "CompanyData"+ File.separator + "RootData" + File.separator + "allCompanyEmployee.ser";
+
+
+    /**
+     * Path to all company data serialized file.
+     * */
+    public static final String ALL_COMPANY_DATA = "CompanyData"+ File.separator + "RootData" + File.separator + "allCompanyData.ser";
+
 
     /**
      * Path to all company delete employee serialized file.

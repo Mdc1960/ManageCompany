@@ -5,10 +5,15 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Departm
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class Company {
+public class Company implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private int compIdentifier;
     private static int numberOfCompanies = PrincipalUtil.ZERO;

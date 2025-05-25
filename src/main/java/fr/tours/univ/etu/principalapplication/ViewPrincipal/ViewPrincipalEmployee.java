@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerEmpl
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
@@ -242,6 +243,16 @@ public class ViewPrincipalEmployee {
      */
     private void initData(){
         deptBox.getItems().addAll(PrincipalUtil.DI_DEPARTMENT, PrincipalUtil.DMS_DEPARTMENT, PrincipalUtil.DAE_DEPARTMENT);
+
+        ArrayList<Department> list = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+        if (list != null && !list.isEmpty()){
+            for (Department department : list){
+                if (!deptBox.getItems().contains(department.getName())){
+                    deptBox.getItems().add(department.getName());
+                }
+            }
+        }
 
         statusBox.getItems().addAll(Status.DG, Status.DRH, Status.SimpleEMP);
 
