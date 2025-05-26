@@ -511,6 +511,7 @@ public class ViewCheckInOutVersionOne {
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Filter Check In Out By Employee UUID");
+        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

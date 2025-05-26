@@ -950,6 +950,7 @@ public class ViewPrincipalEmployee {
         Scene scene = new Scene(mainLayout);
         stage.setScene(scene);
         stage.setTitle("Filter Employee Table By Department Name");
+        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

@@ -72,6 +72,7 @@ public class AlertMessage {
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
+        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         alert.showAndWait();
     }
 
@@ -85,6 +86,7 @@ public class AlertMessage {
         alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
+        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING);
         alert.showAndWait();
     }
 

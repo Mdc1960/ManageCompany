@@ -359,6 +359,7 @@ public class ExportView {
         );
         vBox.setAlignment(Pos.CENTER);
         vBox.setSpacing(vBoxSpacing);
+        vBox.setStyle("-fx-background-color: #0CABB2 #A18A8A #ffa #403542 #582E35 #C7B480");
     }
 
     /**
@@ -393,6 +394,7 @@ public class ExportView {
         stage.setResizable(false);
         stage.setWidth(exportStageWidth);
         stage.setHeight(exportStageHeight);
+        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 
@@ -484,6 +486,7 @@ public class ExportView {
         importStage.setResizable(false);
         importStage.setWidth(importStageWidth);
         importStage.setHeight(importStageHeight);
+        PrincipalUtil.addIcon(importStage, PrincipalUtil.ICON_IMAGE_PATH);
         importStage.show();
     }
 
