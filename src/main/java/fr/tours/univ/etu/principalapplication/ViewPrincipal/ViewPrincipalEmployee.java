@@ -96,6 +96,11 @@ public class ViewPrincipalEmployee {
 
     BorderPane mainLayout;
 
+    private HBox hBoxForTotalEmployees;
+    private Label totalEmployeeLabel;
+    private Label totalEmployeeNumberLabel;
+    private GridPane totalEmployeeGrid;
+
     private static final Stage stage = new Stage();
 
     private static final int mainLayoutPaddingInsets = 10;
@@ -169,6 +174,39 @@ public class ViewPrincipalEmployee {
         fillDepartureHBox();
         setOnActionAllButton();
 
+    }
+
+    public void fillTotalEmployeesLabel(String title){
+        if (totalEmployeeLabel != null){
+            totalEmployeeLabel.setText(title);
+        }
+    }
+
+    public void fillTotalEmployeesNumberLabel(String number){
+        if (totalEmployeeLabel != null){
+            totalEmployeeNumberLabel.setText(number);
+        }
+    }
+
+    private void initTotalEmployees() {
+        hBoxForTotalEmployees = new HBox();
+        totalEmployeeLabel = new Label("Total Employees By Department : ");
+        totalEmployeeNumberLabel = new Label();
+        totalEmployeeGrid = new GridPane();
+
+        totalEmployeeLabel.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+        totalEmployeeNumberLabel.setStyle("-fx-text-fill: green;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+        totalEmployeeGrid.add(totalEmployeeLabel, PrincipalUtil.ZERO, PrincipalUtil.ZERO);
+        totalEmployeeGrid.add(totalEmployeeNumberLabel, PrincipalUtil.ONE, PrincipalUtil.ZERO);
+
+        hBoxForTotalEmployees.setAlignment(Pos.CENTER);
+        hBoxForTotalEmployees.getChildren().add(totalEmployeeGrid);
     }
 
     /**
@@ -927,12 +965,14 @@ public class ViewPrincipalEmployee {
 
     }
 
+
     /**
      * Initializes the content for filtering employees by department.
      */
     public void initializeFilterEmployeeByDepartmentName() {
         initContents();
         initAndFillTableViewColumn();
+        initTotalEmployees();
         initializeLabels();
         fillTableViewSearch();
         fillGrid();
@@ -940,7 +980,12 @@ public class ViewPrincipalEmployee {
         fillTimeSpinner();
         fillArrivalHBox();
         fillDepartureHBox();
+        addItemToMainLayout();
         setVisibleAllContentExceptEmployeeTableView(false);
+    }
+
+    private void addItemToMainLayout(){
+        mainLayout.setTop(hBoxForTotalEmployees);
     }
 
     /**

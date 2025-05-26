@@ -487,6 +487,10 @@ public class ControllerEmployee {
                 }
             }
         }
+
+        view.fillTotalEmployeesLabel("Total Employees In " + name + " : ");
+        view.fillTotalEmployeesNumberLabel(String.valueOf(observableList.size()));
+
         view.setObservableListToTableView(observableList);
         view.showFilterEmployeeTableView();
 
