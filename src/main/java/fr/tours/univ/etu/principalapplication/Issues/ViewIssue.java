@@ -132,7 +132,7 @@ public class ViewIssue {
         hBoxTitle = new HBox();
         hBoxTableView = new HBox();
         hBoxButtons = new HBox();
-        titleLabel = new Label("ISSUE MANAGEMENT");
+        titleLabel = new Label("ISSUES MANAGEMENTS");
         tableView = new TableView<>();
         titleColumn = new TableColumn<>("ISSUE TITLE");
         descriptionColumn = new TableColumn<>("DESCRIPTION");
@@ -164,6 +164,9 @@ public class ViewIssue {
      * Method used to fill the title HBox.
      * */
     private void fillHBoxTitle(){
+        titleLabel.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
         hBoxTitle.getChildren().add(titleLabel);
         hBoxTitle.setAlignment(Pos.CENTER);
     }
@@ -270,6 +273,7 @@ public class ViewIssue {
         );
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(vBoxSpacing);
+        vbox.setStyle("-fx-background-color: #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
     /**

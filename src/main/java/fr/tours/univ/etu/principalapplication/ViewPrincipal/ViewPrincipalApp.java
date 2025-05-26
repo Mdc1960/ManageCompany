@@ -1,8 +1,12 @@
 package fr.tours.univ.etu.principalapplication.ViewPrincipal;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
+import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -14,6 +18,7 @@ import javafx.stage.Stage;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class ViewPrincipalApp implements Initializable {
@@ -32,6 +37,11 @@ public class ViewPrincipalApp implements Initializable {
     @FXML private Button issuesCheckInOut;
     @FXML private Button addPointingButton;
     @FXML private Label timeLabel;
+    @FXML private Label numberDepartment;
+    @FXML private Label numberEmployees;
+
+    private static int totalDepartment = 0;
+    private static int totalEmployee = 0;
 
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
@@ -106,6 +116,11 @@ public class ViewPrincipalApp implements Initializable {
         };
         timer.start();
         disableALLButtons(true);
+
+        fillDepartmentsAndEmployeesTotal();
+
+        fillDepartmentsTotalLabel();
+        fillEmployeesTotalLabel();
     }
 
     public void showLogin() {
@@ -129,5 +144,39 @@ public class ViewPrincipalApp implements Initializable {
     public void fireFirstVersionCheckInOut() {
         firstVersion.fire();
     }
+
+    public static void fillDepartmentsAndEmployeesTotal(){
+        Platform.runLater(()->{
+            ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+            ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+            if (listDepartment != null && !listDepartment.isEmpty()){
+                totalDepartment = listDepartment.size();
+            }
+
+            if (listEmployee != null && !listEmployee.isEmpty()){
+                totalEmployee = listEmployee.size();
+            }
+        });
+    }
+
+    public void fillDepartmentsTotalLabel(){
+        Platform.runLater(()->{
+            if (numberDepartment != null){
+                numberDepartment.setText(String.valueOf(totalDepartment));
+            }
+        });
+    }
+
+    public void fillEmployeesTotalLabel(){
+        Platform.runLater(()->{
+            if (numberEmployees != null){
+                numberEmployees.setText(String.valueOf(totalEmployee));
+            }
+        });
+    }
+
+
 
 }

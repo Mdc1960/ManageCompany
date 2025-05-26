@@ -8,6 +8,7 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Departm
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewDepartment;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -116,6 +117,9 @@ public class ControllerDepartment {
 
                 DataUtil.loadAndSaveData(department,DataUtil.DEPARTMENT_PATH);
 
+                ViewPrincipalApp.fillDepartmentsAndEmployeesTotal();
+                ControllerPrincipal.getInstance().getViewPrincipalApp().fillDepartmentsTotalLabel();
+
                 viewDepartment.takeIssueRequest(new TypeIssue(PrincipalUtil.TWO),department);
 
                 viewDepartment.clearTextFields();
@@ -145,6 +149,8 @@ public class ControllerDepartment {
 
                 deleteDepartment(selected);
                 updateEmployeesInDeletedDepartment(selected);
+                ViewPrincipalApp.fillDepartmentsAndEmployeesTotal();
+                ControllerPrincipal.getInstance().getViewPrincipalApp().fillDepartmentsTotalLabel();
             }
 
             viewDepartment.clearTextFields();

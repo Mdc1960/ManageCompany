@@ -7,6 +7,7 @@ import fr.tours.univ.etu.principalapplication.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewCheckInOutVersionOne;
+import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalEmployee;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -164,6 +165,9 @@ public class ControllerEmployee {
 
                 saveEmployee(newEmp);
 
+                ViewPrincipalApp.fillDepartmentsAndEmployeesTotal();
+                ControllerPrincipal.getInstance().getViewPrincipalApp().fillEmployeesTotalLabel();
+
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
                 view.sendNewEmployeeToPointing(employeeUuid);
@@ -204,6 +208,9 @@ public class ControllerEmployee {
                 ViewPrincipalEmployee.masterData.remove(selected);
                 deleteEmployee(selected);
                 saveDeleteEmployee(selected);
+
+                ViewPrincipalApp.fillDepartmentsAndEmployeesTotal();
+                ControllerPrincipal.getInstance().getViewPrincipalApp().fillEmployeesTotalLabel();
 
             }
             view.clearSelectionTableView();

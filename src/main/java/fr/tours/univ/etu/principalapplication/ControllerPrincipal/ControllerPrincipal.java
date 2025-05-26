@@ -640,6 +640,14 @@ public class ControllerPrincipal {
         viewPrincipalApp.fireFirstVersionCheckInOut();
     }
 
+    /**
+     * Getter for viewPrincipalApp.
+     * @return <code>viewPrincipalApp</code> : ViewPrincipalApp
+     * */
+    public ViewPrincipalApp getViewPrincipalApp(){
+        return viewPrincipalApp;
+    }
+
 
 
     /*-----------------------CHECK IN OUT---------------------------*/
