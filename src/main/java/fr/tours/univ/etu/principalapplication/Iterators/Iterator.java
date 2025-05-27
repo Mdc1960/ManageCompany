@@ -67,7 +67,7 @@ public class Iterator implements IteratorInterface{
         return index;
     }
 
-    protected void setCollection(CollectionInterface collection) {
+    public void setCollection(CollectionInterface collection) {
         this.collection = collection;
     }
 }
