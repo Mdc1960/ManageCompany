@@ -26,7 +26,7 @@ public class ViewStatistic {
 
     private static final Stage stage = new Stage();
 
-    public void Initialize(){
+    public void initialize(){
         initAllContents();
         setButtonsOnActions();
     }

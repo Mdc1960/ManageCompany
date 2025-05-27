@@ -106,17 +106,20 @@ public class ViewPrincipalApp implements Initializable {
 
     @FXML
     void handleDueTmeStatistic() {
-
+        controllerPrincipal.takePrincipalRequest("DueTmeStatistic");
+        System.out.println("Due Time Statistic");
     }
 
     @FXML
     void handleTotalWorkStatistic() {
-
+        controllerPrincipal.takePrincipalRequest("TotalWorkStatistic");
+        System.out.println("Total Work Statistic");
     }
 
     @FXML
     void handlePlusTimeStatistic() {
-
+        controllerPrincipal.takePrincipalRequest("PlusTimeStatistic");
+        System.out.println("Plus Time Statistic");
     }
 
     @Override

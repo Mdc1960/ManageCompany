@@ -18,10 +18,9 @@ import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
 import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import fr.tours.univ.etu.principalapplication.Statistics.ControllerStatistic;
+import fr.tours.univ.etu.principalapplication.Statistics.ViewStatistic;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
-import javafx.application.Platform;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -140,9 +139,65 @@ public class ControllerPrincipal {
                 answerIssuesCheckInOut();
                 System.out.println("Principal Issues CheckInOut");
                 break;
+            case "DueTmeStatistic":
+                answerDueTimeStatistic();
+                System.out.println("Principal DueTmeStatistic");
+                break;
+            case "TotalWorkStatistic":
+                answerTotalWorkStatistic();
+                System.out.println("Principal TotalWorkStatistic");
+                break;
+            case "PlusTimeStatistic":
+                answerPlusTimeStatistic();
+                System.out.println("Principal PlusTimeStatistic");
+                break;
             default:
                 break;
         }
+    }
+
+    private void setTotalWorkStatisticView(ViewStatistic viewStatistic) {
+        this.totalWorkStatisticView = viewStatistic;
+    }
+    private void setDueTimeStatisticView(ViewStatistic viewStatistic) {
+        this.dueTimeStatisticView = viewStatistic;
+    }
+    private void setPlusTimeStatisticView(ViewStatistic viewStatistic) {
+        this.plusTimeStatisticView = viewStatistic;
+    }
+
+    private void answerPlusTimeStatistic() {
+        plusTimeStatisticView = new ViewStatistic();
+
+        answerStatisticView(plusTimeStatisticView);
+    }
+
+    private void answerTotalWorkStatistic() {
+        totalWorkStatisticView = new ViewStatistic();
+
+        answerStatisticView(totalWorkStatisticView);
+
+    }
+
+    private void answerDueTimeStatistic() {
+        dueTimeStatisticView = new ViewStatistic();
+
+        answerStatisticView(dueTimeStatisticView);
+    }
+
+    private void answerStatisticView(ViewStatistic viewStatistic) {
+
+        viewStatistic.setControllerPrincipal(this);
+        setTotalWorkStatisticView(viewStatistic);
+
+        ControllerStatistic controllerStatistic = ControllerStatistic.getInstance();
+        controllerStatistic.setViewStatistic(viewStatistic);
+        viewStatistic.setControllerStatistic(controllerStatistic);
+
+        controllerStatistic.initAndFillCollection();
+
+        viewStatistic.initialize();
+        viewStatistic.showStatistics();
     }
 
     /**
@@ -1572,6 +1627,19 @@ public class ControllerPrincipal {
 
 
     /*-----------------------ISSUES---------------------------*/
+
+
+    /*-----------------------TOTAL WORK STATISTICS---------------------------*/
+    ViewStatistic totalWorkStatisticView;
+    /*-----------------------TOTAL WORK STATISTICS---------------------------*/
+
+    /*-----------------------DUE TIME STATISTICS---------------------------*/
+    ViewStatistic dueTimeStatisticView;
+    /*-----------------------DUE TIME STATISTICS---------------------------*/
+
+    /*-----------------------PLUS TIME STATISTICS---------------------------*/
+    ViewStatistic plusTimeStatisticView;
+    /*-----------------------PLUS TIME STATISTICS---------------------------*/
 
 
 }
