@@ -43,7 +43,7 @@ public class ControllerStatistic {
             BarChartFactory barChartFactory = BarChartFactory.getInstance();
 
             barChartFactory.setModelStatistic(ms);
-            barChartFactory.setAbsOrdName("Employee Name","Employees Work Time : " + counter);
+            barChartFactory.setAbsOrdName("Employee Name","Employees Work Time (hours) : " + counter);
 
             switch (color){
                 case PrincipalUtil.ZERO:

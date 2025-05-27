@@ -137,6 +137,16 @@ public class PrincipalUtil {
     public static final String SETTLE_IMAGE_PATHS = "/Images/settle.png";
 
     /**
+     * Path to find Icon for our next button.
+     * */
+    public static final String NEXT_IMAGE_PATHS = "/Images/next.png";
+
+    /**
+     * Path to find Icon for our back button.
+     * */
+    public static final String BACK_IMAGE_PATHS = "/Images/back.png";
+
+    /**
      * Path to find Icon for our lock button.
      * */
     public static final String LOCK_IMAGE_PATHS = "/Images/lock.png";
@@ -509,7 +519,7 @@ public class PrincipalUtil {
 
                         employeeWorkDuration.setActualWorkDuration(getPointingTime(listAllPointingByEmployee));
 
-                        String employeeUUIDName = employee.getID() + "\n\t\t\t\t" + employee.getName();
+                        String employeeUUIDName = employee.getID() + "\n\t\t\t\t" + employee.getName() + " " + employee.getSurname();
 
                         employeeWorkDurationMap.put(employeeUUIDName, employeeWorkDuration);
                     }

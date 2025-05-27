@@ -1,7 +1,9 @@
 package fr.tours.univ.etu.principalapplication.Statistics;
 
 import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.control.Button;
@@ -21,10 +23,20 @@ public class ViewStatistic {
     private HBox hBoxForButtons;
 
     private Label labelTitle;
+    private Label labelGraph;
     private Button next;
     private Button back;
 
     private static final Stage stage = new Stage();
+
+    private static final int vBoxForGraphHeight = 400;
+
+    private static final int hBoxForButtonsSpacing = 700;
+
+    private static final int vboxRootSpacing = 20;
+
+    private static final int stageWidth = 900;
+    private static final int stageHeight = 550;
 
     public void initialize(){
         initAllContents();
@@ -37,11 +49,34 @@ public class ViewStatistic {
         vBoxForGraph = new VBox();
         hBoxForButtons = new HBox();
         labelTitle = new Label("Employee Daily Statistic");
-        next = new Button("Next");
-        back = new Button("Back");
+        labelGraph = new Label("CLICK ON A BUTTON TO SEE THE GRAPH");
+
+        next = new Button("",PrincipalUtil.getImageView(PrincipalUtil.NEXT_IMAGE_PATHS));
+        back = new Button("",PrincipalUtil.getImageView(PrincipalUtil.BACK_IMAGE_PATHS));
+
+        next.setStyle("-fx-background-color: transparent;" +
+                "-fx-text-fill: white");
+
+        back.setStyle("-fx-background-color: transparent;" +
+                "-fx-text-fill: white");
+
+        labelGraph.setStyle("-fx-text-fill: white;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+        labelTitle.setStyle("-fx-text-fill: black;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 25px");
+
+
+        next.setCursor(Cursor.HAND);
+        back.setCursor(Cursor.HAND);
+
+        labelGraph.setAlignment(Pos.CENTER);
 
         vBoxForGraph.setAlignment(Pos.CENTER);
-        vBoxForGraph.setPrefHeight(400);
+        vBoxForGraph.setPrefHeight(vBoxForGraphHeight);
+        vBoxForGraph.getChildren().add(labelGraph);
 
         hBoxForTitle.getChildren().add(labelTitle);
 
@@ -50,19 +85,22 @@ public class ViewStatistic {
         hBoxForTitle.setAlignment(Pos.CENTER);
         hBoxForButtons.setAlignment(Pos.CENTER);
 
-        hBoxForButtons.setSpacing(50);
+        hBoxForButtons.setSpacing(hBoxForButtonsSpacing);
 
         vboxRoot.getChildren().addAll(hBoxForTitle, vBoxForGraph, hBoxForButtons);
-        vboxRoot.setSpacing(20);
+        vboxRoot.setSpacing(vboxRootSpacing);
         vboxRoot.setAlignment(Pos.CENTER);
+        vboxRoot.setStyle("-fx-background-color: #E0A088 #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
     public void showStatistics(){
+        stage.close();
         Scene scene = new Scene(vboxRoot);
         stage.setScene(scene);
         stage.setTitle("Employee Daily Statistic");
-        stage.setWidth(600);
-        stage.setHeight(500);
+        stage.setWidth(stageWidth);
+        stage.setHeight(stageHeight);
+        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 
