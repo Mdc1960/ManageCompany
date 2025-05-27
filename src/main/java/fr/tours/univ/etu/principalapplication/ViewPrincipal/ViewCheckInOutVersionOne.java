@@ -70,7 +70,10 @@ public class ViewCheckInOutVersionOne {
      * */
     private Button filterButton;
 
-    private Button dayPointing;
+    /**
+     * Button used to display current day pointing.
+     * */
+    private Button dayPointingButton;
 
     /**
      * Label for pointing title.
@@ -283,7 +286,7 @@ public class ViewCheckInOutVersionOne {
         hBoxFilter.getChildren().addAll(
                 filterTextField,
                 filterButton,
-                dayPointing
+                dayPointingButton
         );
         filterButton.setCursor(Cursor.HAND);
         filterTextField.setPromptText("Filter");
@@ -304,7 +307,7 @@ public class ViewCheckInOutVersionOne {
         filterButton = new Button("",PrincipalUtil.getImageView(PrincipalUtil.SEARCH_IMAGE_PATHS));
         filterButton.setStyle("-fx-background-color: transparent;");
 
-        dayPointing = new Button("Current Day Pointing");
+        dayPointingButton = new Button("Current Day Pointing");
 
 
 
@@ -338,7 +341,7 @@ public class ViewCheckInOutVersionOne {
         filterButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Filter Button");
         });
-        dayPointing.setOnAction(e -> {
+        dayPointingButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Day Pointing");
         });
 
@@ -557,4 +560,5 @@ public class ViewCheckInOutVersionOne {
     public TableView<CheckInOutFirstModel> getTableView() {
         return tableView;
     }
+
 }

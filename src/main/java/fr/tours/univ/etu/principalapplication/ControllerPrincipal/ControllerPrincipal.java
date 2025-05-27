@@ -34,8 +34,11 @@ import javafx.stage.Stage;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 
 /**
  * ControllerPrincipal class representing a <i>Controller</i> between <i>View</i><br>
@@ -62,6 +65,11 @@ public class ControllerPrincipal {
      * An instance of ControllerPrincipal.
      * */
     private static ControllerPrincipal instance;
+
+    /**
+     * Counter for current day pointing button click.
+     * */
+    AtomicInteger counterForDayPointing = new AtomicInteger(PrincipalUtil.ZERO);
 
     /**
      * Default constructor.
@@ -618,6 +626,25 @@ public class ControllerPrincipal {
     }
 
     private void answerCurrentDayPointing(){
+
+        counterForDayPointing.incrementAndGet();
+
+        if (counterForDayPointing.get() == PrincipalUtil.ONE){
+            String day = PrincipalUtil.dateFormatter.format(LocalDate.now());
+
+            ObservableList<CheckInOutFirstModel> finalList = FXCollections.observableArrayList();
+
+            for (CheckInOutFirstModel checkInOutFirstModel : checkInOutObservableList) {
+                if (Objects.equals(day, checkInOutFirstModel.getDayPointing())){
+                    finalList.add(checkInOutFirstModel);
+                }
+            }
+
+            viewCheckInOutVersionOne.getTableView().setItems(finalList);
+        }else{
+            viewCheckInOutVersionOne.getTableView().setItems(checkInOutObservableList);
+            counterForDayPointing.set(PrincipalUtil.ZERO);
+        }
 
     }
 
