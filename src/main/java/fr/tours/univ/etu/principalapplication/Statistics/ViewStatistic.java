@@ -89,4 +89,8 @@ public class ViewStatistic {
         vBoxForGraph.getChildren().add(barChart);
     }
 
+    public void setLabelTitleText(String titleText){
+        labelTitle.setText(titleText);
+    }
+
 }

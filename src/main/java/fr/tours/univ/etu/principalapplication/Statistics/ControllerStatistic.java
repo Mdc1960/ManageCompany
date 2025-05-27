@@ -1,8 +1,11 @@
 package fr.tours.univ.etu.principalapplication.Statistics;
 
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
 import javafx.scene.chart.BarChart;
 import fr.tours.univ.etu.principalapplication.Collections.Collection;
 import fr.tours.univ.etu.principalapplication.Iterators.Iterator;
+
+import java.util.ArrayList;
 
 public class ControllerStatistic {
 
@@ -21,44 +24,50 @@ public class ControllerStatistic {
 
     String request;
 
+    private static final int barChartItemNumber = 4;
+
 
 
     private Collection collection;
     private Iterator iterator;
 
-    public void initAndFillCollection() {
+    public void initAndFillCollection(ModelStatistic modelStatistic,int color) {
         collection = new Collection();
 
-        ModelStatistic modelStatistic = new ModelStatistic();
+        ArrayList<ModelStatistic> list = divideModelStatistics(modelStatistic);
 
-        modelStatistic.add("Albert",5);
-        modelStatistic.add("Mark",9);
-        modelStatistic.add("Clemence",8);
-        modelStatistic.add("Kaer",7);
+        int counter = PrincipalUtil.ONE;
 
-        ModelStatistic modelStatisticBis = new ModelStatistic();
+        for (ModelStatistic ms : list) {
 
-        modelStatisticBis.add("Jean",6);
-        modelStatisticBis.add("Cristian",3);
-        modelStatisticBis.add("Adou",4);
-        modelStatisticBis.add("Kou",2);
+            BarChartFactory barChartFactory = BarChartFactory.getInstance();
 
-        BarChartFactory barChartFactory = BarChartFactory.getInstance();
+            barChartFactory.setModelStatistic(ms);
+            barChartFactory.setAbsOrdName("Employee Name","Employees Work Time : " + counter);
 
-        barChartFactory.setModelStatisticBis(modelStatistic);
-        barChartFactory.setAbsOrdName("Employee Name","Employee Work Time");
+            switch (color){
+                case PrincipalUtil.ZERO:
+                    collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Green"));
+                    break;
+                case PrincipalUtil.ONE:
+                    collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Orange"));
+                    break;
+                case PrincipalUtil.TWO:
+                    collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:red"));
+                    break;
+                default:
+                    break;
+            }
 
-        collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Green"));
-
-        barChartFactory.setModelStatisticBis(modelStatisticBis);
-        barChartFactory.setAbsOrdName("Employee Name","Employee Work Time");
-
-        collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Green"));
-
-
+            counter++;
+        }
 
         iterator = (Iterator)collection.createIterator();
 
+    }
+
+    public void setTitleForLabel(String title) {
+        viewStatistic.setLabelTitleText(title);
     }
 
     private void setRequest(String request) {
@@ -108,6 +117,31 @@ public class ControllerStatistic {
 
     public void setIterator(Iterator iterator) {
         this.iterator = iterator;
+    }
+
+    private ArrayList<ModelStatistic> divideModelStatistics(ModelStatistic modelStatistic) {
+        ArrayList<ModelStatistic> modelStatistics = new ArrayList<>();
+
+        ModelStatistic modelStatisticForBarChart = new ModelStatistic();
+
+        int index = 0;
+
+        for (String name : modelStatistic.getNameAndWork().keySet()){
+            modelStatisticForBarChart.add(name,modelStatistic.getNameAndWork().get(name));
+            index++;
+            if (index == barChartItemNumber){
+                modelStatistics.add(modelStatisticForBarChart);
+                modelStatisticForBarChart = new ModelStatistic();
+                index = PrincipalUtil.ZERO;
+            }
+        }
+
+        if (!modelStatisticForBarChart.getNameAndWork().isEmpty()) {
+            modelStatistics.add(modelStatisticForBarChart);
+        }
+
+        return modelStatistics;
+
     }
 
 }

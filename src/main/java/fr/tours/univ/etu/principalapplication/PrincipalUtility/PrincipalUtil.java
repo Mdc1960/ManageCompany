@@ -11,6 +11,7 @@ import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Departm
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
+import fr.tours.univ.etu.principalapplication.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
 import javafx.application.Platform;
@@ -36,6 +37,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -222,6 +224,24 @@ public class PrincipalUtil {
      * request. (<code>ISSUES_CHECK_IN_OUT</code>)
      * */
     public static final String ISSUES_CHECK_IN_OUT = "IssuesCheckInOut";
+
+    /**
+     * A static final <i>String</i> representing Due Time Statistic <br>
+     * request. (<code>DUE_TIME_STATISTIC</code>)
+     * */
+    public static final String DUE_TIME_STATISTIC = "DueTmeStatistic";
+
+    /**
+     * A static final <i>String</i> representing Plus Time Statistic <br>
+     * request. (<code>PLUS_TIME_STATISTIC</code>)
+     * */
+    public static final String PLUS_TIME_STATISTIC = "PlusTimeStatistic";
+
+    /**
+     * A static final <i>String</i> representing Total Work Time Statistic <br>
+     * request. (<code>TOTAL_WORK_TIME_STATISTIC</code>)
+     * */
+    public static final String TOTAL_WORK_TIME_STATISTIC = "TotalWorkStatistic";
 
     /**
      * A static final <i>String</i> representing Export <br>
@@ -456,6 +476,88 @@ public class PrincipalUtil {
 
         }
 
+    }
+
+    private static final HashMap<String,EmployeeWorkDuration> employeeWorkDurationMap = new HashMap<>();
+
+    private static void barChartData(){
+
+        ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+        ArrayList<CheckInOutFirstModel> listPointing = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+
+        if (listEmployee != null && !listEmployee.isEmpty()) {
+            if (listPointing != null && !listPointing.isEmpty()) {
+                for (Employee employee : listEmployee) {
+                    EmployeeWorkDuration employeeWorkDuration = new EmployeeWorkDuration(employee);
+                    ArrayList<CheckInOutFirstModel> listAllPointingByEmployee = new ArrayList<>();
+                    for (CheckInOutFirstModel checkInOutFirstModel : listPointing) {
+                        if (employee.getID().equals(checkInOutFirstModel.getEmployeeId())){
+                            listAllPointingByEmployee.add(checkInOutFirstModel);
+                        }
+                    }
+
+                    if (!listAllPointingByEmployee.isEmpty()) {
+                        LocalDate startDate = LocalDate.parse(listAllPointingByEmployee.getFirst().getDayPointing(),dateFormatter);
+                        LocalDate endDate = LocalDate.parse(listAllPointingByEmployee.getLast().getDayPointing(),dateFormatter);
+
+                        employeeWorkDuration.setStartDate(startDate);
+                        employeeWorkDuration.setEndDate(endDate);
+
+                        employeeWorkDuration.determineTotalDays();
+                        employeeWorkDuration.determineExpectedWorkDuration();
+
+                        employeeWorkDuration.setActualWorkDuration(getPointingTime(listAllPointingByEmployee));
+
+                        String employeeUUIDName = employee.getID() + "\n\t\t\t\t" + employee.getName();
+
+                        employeeWorkDurationMap.put(employeeUUIDName, employeeWorkDuration);
+                    }
+                }
+            }
+        }
+
+    }
+
+    public static ModelStatistic getTotalWorkForBarChart(){
+
+        ModelStatistic modelStatistics = new ModelStatistic();
+
+        barChartData();
+
+        employeeWorkDurationMap.forEach((name,duration)->{
+            modelStatistics.add(name,duration.getActualWorkDuration()/60);
+        });
+
+        return modelStatistics;
+    }
+
+    public static ArrayList<ModelStatistic> getDueAndPlusTimeForBarChart(){
+
+        ModelStatistic dueTimeStatistics = new ModelStatistic();
+        ModelStatistic plusTimeStatistics = new ModelStatistic();
+
+        barChartData();
+
+        employeeWorkDurationMap.forEach((name,duration)->{
+            if (duration.getExpectedWorkDuration() > duration.getActualWorkDuration()){
+                long min = duration.getActualWorkDuration() - duration.getExpectedWorkDuration();
+                dueTimeStatistics.add(name,min/60);
+                plusTimeStatistics.add(name,PrincipalUtil.ZERO);
+            }else{
+                long max = duration.getActualWorkDuration() - duration.getExpectedWorkDuration();
+                plusTimeStatistics.add(name,max/60);
+                dueTimeStatistics.add(name,PrincipalUtil.ZERO);
+            }
+
+        });
+
+        ArrayList<ModelStatistic> modelStatistics = new ArrayList<>();
+
+        modelStatistics.add(dueTimeStatistics);
+        modelStatistics.add(plusTimeStatistics);
+
+        return modelStatistics;
     }
 
     /**

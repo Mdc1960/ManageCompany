@@ -4,17 +4,17 @@ import java.util.HashMap;
 
 public class ModelStatistic {
 
-    private HashMap<String,Double> nameAndWork;
+    private HashMap<String,Long> nameAndWork;
 
     public ModelStatistic() {
         nameAndWork = new HashMap<>();
     }
 
-    public void add(String name, double work) {
+    public void add(String name, long work) {
         nameAndWork.put(name,work);
     }
 
-    public HashMap<String,Double> getNameAndWork() {
+    public HashMap<String,Long> getNameAndWork() {
         return nameAndWork;
     }
 }

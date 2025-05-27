@@ -19,6 +19,7 @@ import fr.tours.univ.etu.principalapplication.Server.Server;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsModel;
 import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
 import fr.tours.univ.etu.principalapplication.Statistics.ControllerStatistic;
+import fr.tours.univ.etu.principalapplication.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.Statistics.ViewStatistic;
 import fr.tours.univ.etu.principalapplication.ViewPrincipal.*;
 import javafx.collections.FXCollections;
@@ -139,15 +140,15 @@ public class ControllerPrincipal {
                 answerIssuesCheckInOut();
                 System.out.println("Principal Issues CheckInOut");
                 break;
-            case "DueTmeStatistic":
+            case PrincipalUtil.DUE_TIME_STATISTIC:
                 answerDueTimeStatistic();
                 System.out.println("Principal DueTmeStatistic");
                 break;
-            case "TotalWorkStatistic":
+            case PrincipalUtil.TOTAL_WORK_TIME_STATISTIC:
                 answerTotalWorkStatistic();
                 System.out.println("Principal TotalWorkStatistic");
                 break;
-            case "PlusTimeStatistic":
+            case PrincipalUtil.PLUS_TIME_STATISTIC:
                 answerPlusTimeStatistic();
                 System.out.println("Principal PlusTimeStatistic");
                 break;
@@ -156,47 +157,53 @@ public class ControllerPrincipal {
         }
     }
 
-    private void setTotalWorkStatisticView(ViewStatistic viewStatistic) {
-        this.totalWorkStatisticView = viewStatistic;
-    }
-    private void setDueTimeStatisticView(ViewStatistic viewStatistic) {
-        this.dueTimeStatisticView = viewStatistic;
-    }
-    private void setPlusTimeStatisticView(ViewStatistic viewStatistic) {
-        this.plusTimeStatisticView = viewStatistic;
-    }
-
+    /**
+     * Method used to show barChart for employees plus work time.
+     * */
     private void answerPlusTimeStatistic() {
         plusTimeStatisticView = new ViewStatistic();
-
-        answerStatisticView(plusTimeStatisticView);
+        String title = "Employee Daily Statistic ( Plus Time )";
+        answerStatisticView(plusTimeStatisticView,PrincipalUtil.getDueAndPlusTimeForBarChart().getLast(),PrincipalUtil.ONE,title);
     }
 
+    /**
+     * Method used to show barChart for employees total work time.
+     * */
     private void answerTotalWorkStatistic() {
         totalWorkStatisticView = new ViewStatistic();
-
-        answerStatisticView(totalWorkStatisticView);
+        String title = "Employee Daily Statistic ( Total Work Time )";
+        answerStatisticView(totalWorkStatisticView,PrincipalUtil.getTotalWorkForBarChart(),PrincipalUtil.ZERO,title);
 
     }
 
+    /**
+     * Method used to show barChart for employees due work time.
+     * */
     private void answerDueTimeStatistic() {
         dueTimeStatisticView = new ViewStatistic();
-
-        answerStatisticView(dueTimeStatisticView);
+        String title = "Employee Daily Statistic ( Due Time )";
+        answerStatisticView(dueTimeStatisticView,PrincipalUtil.getDueAndPlusTimeForBarChart().getFirst(),PrincipalUtil.TWO,title);
     }
 
-    private void answerStatisticView(ViewStatistic viewStatistic) {
+    /**
+     * Method used to initialize ViewStatistic.
+     * @param viewStatistic : ViewStatistic
+     * @param modelStatistic : ModelStatistic
+     * @param color : int
+     * @param title : String
+     * */
+    private void answerStatisticView(ViewStatistic viewStatistic, ModelStatistic modelStatistic,int color,String title) {
 
         viewStatistic.setControllerPrincipal(this);
-        setTotalWorkStatisticView(viewStatistic);
 
         ControllerStatistic controllerStatistic = ControllerStatistic.getInstance();
         controllerStatistic.setViewStatistic(viewStatistic);
         viewStatistic.setControllerStatistic(controllerStatistic);
 
-        controllerStatistic.initAndFillCollection();
+        controllerStatistic.initAndFillCollection(modelStatistic,color);
 
         viewStatistic.initialize();
+        viewStatistic.setLabelTitleText(title);
         viewStatistic.showStatistics();
     }
 
@@ -1630,14 +1637,23 @@ public class ControllerPrincipal {
 
 
     /*-----------------------TOTAL WORK STATISTICS---------------------------*/
+    /**
+     * An instance of <i>ViewStatistic</i>.
+     * */
     ViewStatistic totalWorkStatisticView;
     /*-----------------------TOTAL WORK STATISTICS---------------------------*/
 
     /*-----------------------DUE TIME STATISTICS---------------------------*/
+    /**
+     * An instance of <i>ViewStatistic</i>.
+     * */
     ViewStatistic dueTimeStatisticView;
     /*-----------------------DUE TIME STATISTICS---------------------------*/
 
     /*-----------------------PLUS TIME STATISTICS---------------------------*/
+    /**
+     * An instance of <i>ViewStatistic</i>.
+     * */
     ViewStatistic plusTimeStatisticView;
     /*-----------------------PLUS TIME STATISTICS---------------------------*/
 

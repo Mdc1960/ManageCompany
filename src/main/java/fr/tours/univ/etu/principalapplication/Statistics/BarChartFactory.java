@@ -13,7 +13,7 @@ public class BarChartFactory {
     private CategoryAxis abs;
     private NumberAxis ord;
     private BarChart<String,Number> barChart;
-    private ModelStatistic modelStatisticBis;
+    private ModelStatistic modelStatistic;
     private XYChart.Series<String,Number> absOrdSeries;
 
     private static BarChartFactory instance;
@@ -27,8 +27,8 @@ public class BarChartFactory {
         return instance;
     }
 
-    public void setModelStatisticBis(ModelStatistic modelStatisticBis) {
-        this.modelStatisticBis = modelStatisticBis;
+    public void setModelStatistic(ModelStatistic modelStatistic) {
+        this.modelStatistic = modelStatistic;
     }
 
     public void setAbsOrdName(String abs,String ord) {
@@ -49,7 +49,7 @@ public class BarChartFactory {
     private void initSeries(String fillBarStyle){
         absOrdSeries = new XYChart.Series<>();
 
-        modelStatisticBis.getNameAndWork().forEach((name,work)->{
+        modelStatistic.getNameAndWork().forEach((name, work)->{
             XYChart.Data<String,Number> data = new XYChart.Data<>(name,work);
             data.nodeProperty().addListener(new ChangeListener<Node>() {
 
