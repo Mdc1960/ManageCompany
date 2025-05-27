@@ -609,9 +609,16 @@ public class ControllerPrincipal {
                 answerFilterButtonAction();
                 System.out.println("Filter Button");
                 break;
+            case "Day Pointing":
+                answerCurrentDayPointing();
+                System.out.println("Current Day Pointing");
             default:
                 break;
         }
+    }
+
+    private void answerCurrentDayPointing(){
+
     }
 
     /**
