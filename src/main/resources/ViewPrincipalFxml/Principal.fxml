@@ -6,9 +6,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -120,9 +122,9 @@
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="619.0" prefWidth="170.0" spacing="100.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
+      <VBox prefHeight="619.0" prefWidth="170.0" spacing="50.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="353.0" prefWidth="170.0">
+            <VBox alignment="TOP_CENTER" prefHeight="442.0" prefWidth="177.0">
                <children>
                   <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="149.0" style="-fx-background-color: transparent;" text="Add Pointing" textFill="#f2ebeb">
                      <graphic>
@@ -172,6 +174,67 @@
                         <Insets top="15.0" />
                      </VBox.margin>
                   </Button>
+                  <TitledPane fx:id="statistics" animated="false" expanded="false" prefHeight="164.0" prefWidth="170.0" text="Statistics">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="96.0" prefWidth="175.0">
+                           <children>
+                              <VBox layoutX="2.0" layoutY="1.0" prefHeight="111.0" prefWidth="147.0" spacing="7.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-8.0" AnchorPane.rightAnchor="-2.0" AnchorPane.topAnchor="-9.0">
+                                 <children>
+                                    <Button fx:id="totalWorkStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleTotalWorkStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Total Work">
+                                       <graphic>
+                                          <ImageView fitHeight="25.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/solution.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                    <Button fx:id="dueTmeStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleDueTmeStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Due Time">
+                                       <graphic>
+                                          <ImageView fitHeight="26.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/decrease.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                    <Button fx:id="plusTimeStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handlePlusTimeStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Plus Time">
+                                       <graphic>
+                                          <ImageView fitHeight="25.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/increase.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                    </content>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/menu-bar.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets left="16.0" right="15.0" />
+                     </padding>
+                  </TitledPane>
                </children>
             </VBox>
             <VBox alignment="BOTTOM_LEFT" prefHeight="320.0" prefWidth="170.0">

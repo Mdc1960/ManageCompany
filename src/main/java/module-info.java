@@ -27,6 +27,9 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Export;
     exports fr.tours.univ.etu.principalapplication.Exception;
     exports fr.tours.univ.etu.principalapplication.CheckInOutIssue;
+    exports fr.tours.univ.etu.principalapplication.Iterators;
+    exports fr.tours.univ.etu.principalapplication.Collections;
+    exports fr.tours.univ.etu.principalapplication.Statistics;
     exports fr.tours.univ.etu.principalapplication.CheckInOutIssue.PointigIncident;
     exports fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut;
 
@@ -55,6 +58,9 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Issues to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Export to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Exception to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Iterators to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Collections to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Statistics to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.CheckInOutIssue to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.CheckInOutIssue.PointigIncident to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut to javafx.fxml;

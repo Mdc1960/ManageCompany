@@ -9,10 +9,7 @@ import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -39,6 +36,10 @@ public class ViewPrincipalApp implements Initializable {
     @FXML private Label timeLabel;
     @FXML private Label numberDepartment;
     @FXML private Label numberEmployees;
+    @FXML private TitledPane statistics;
+    @FXML private Button totalWorkStatistic;
+    @FXML private Button dueTmeStatistic;
+    @FXML private Button plusTimeStatistic;
 
     private static int totalDepartment = 0;
     private static int totalEmployee = 0;
@@ -103,6 +104,21 @@ public class ViewPrincipalApp implements Initializable {
         System.out.println("Issues Check In Out");
     }
 
+    @FXML
+    void handleDueTmeStatistic() {
+
+    }
+
+    @FXML
+    void handleTotalWorkStatistic() {
+
+    }
+
+    @FXML
+    void handlePlusTimeStatistic() {
+
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initializing ViewPrincipalApp");
@@ -138,6 +154,7 @@ public class ViewPrincipalApp implements Initializable {
         issues.setDisable(disable);
         addPointingButton.setDisable(disable);
         issuesCheckInOut.setDisable(disable);
+        statistics.setDisable(disable);
 
     }
 
