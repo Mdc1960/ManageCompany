@@ -1,19 +1,19 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
-import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.DataCenter.FileManager.FileManager;
-import fr.tours.univ.etu.principalapplication.Exception.PrincipalException;
-import fr.tours.univ.etu.principalapplication.Issues.ModelIssue;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Company.Company;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Department.Department;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Durations.EmployeeWorkDuration;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.ModelsPrincipal.Status.Status;
-import fr.tours.univ.etu.principalapplication.Statistics.ModelStatistic;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController;
-import fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp;
+import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
+import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.Company.Company;
+import fr.tours.univ.etu.principalapplication.Model.Department.Department;
+import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDuration;
+import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
+import fr.tours.univ.etu.principalapplication.Model.Status.Status;
+import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
+import fr.tours.univ.etu.principalapplication.View.EmployeeDetailView.ViewEmployeeDetail;
+import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -357,9 +357,9 @@ public class PrincipalUtil {
 
     /**
      * An instance of EmployeeDetailController.
-     * <see>{@link EmployeeDetailController}</see>
+     * <see>{@link ViewEmployeeDetail}</see>
      * */
-    private static EmployeeDetailController employeeDetailController;
+    private static ViewEmployeeDetail employeeDetailController;
 
     public static final Company company = new Company("PolyCompany");
 

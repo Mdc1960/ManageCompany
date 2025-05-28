@@ -1,9 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Connexion;
 
-import fr.tours.univ.etu.principalapplication.AlertMessage.AlertMessage;
-import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;

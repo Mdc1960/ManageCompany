@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.PrincipalUtility;
 
-import fr.tours.univ.etu.principalapplication.ControllerPrincipal.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.Settings.SettingsView;
+import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
+import fr.tours.univ.etu.principalapplication.View.ViewSettings;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
@@ -97,9 +97,9 @@ public class SettingsUtil {
 
     /**
      * An instance of SettingsView.
-     * <see>{@link SettingsView}</see>
+     * <see>{@link ViewSettings}</see>
      * */
-    private static SettingsView settingsView;
+    private static ViewSettings settingsView;
 
     /**
      * Method used to initialize settings view.
@@ -112,7 +112,7 @@ public class SettingsUtil {
             fxmlLoader.setLocation(SettingsUtil.class.getResource("/ViewPrincipalFxml/Settings.fxml"));
 
             anchorPane = fxmlLoader.load();
-            settingsView = (SettingsView) fxmlLoader.getController();
+            settingsView = (ViewSettings) fxmlLoader.getController();
 
             settingsView.setController(controllerPrincipal);
             controllerPrincipal.setSettingsView(settingsView);
@@ -181,7 +181,7 @@ public class SettingsUtil {
      * Getter for settingsView.
      * @return {@code settingsView} : SettingsView
      * */
-    public static SettingsView getSettingsView() {
+    public static ViewSettings getSettingsView() {
         return settingsView;
     }
 }
