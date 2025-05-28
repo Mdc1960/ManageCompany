@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.PrincipalUtility;
+package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.View.ViewSettings;
@@ -17,7 +17,7 @@ import java.util.Arrays;
  * @author SUPER CODEURS
  * @version 1.0
  * */
-public class SettingsUtil {
+public class SettingsViewUtil {
 
     /**
      * A static final <i>String</i> representing Cancel <br>
@@ -109,7 +109,7 @@ public class SettingsUtil {
         try{
 
             FXMLLoader fxmlLoader = new FXMLLoader();
-            fxmlLoader.setLocation(SettingsUtil.class.getResource("/ViewPrincipalFxml/Settings.fxml"));
+            fxmlLoader.setLocation(SettingsViewUtil.class.getResource("/ViewPrincipalFxml/Settings.fxml"));
 
             anchorPane = fxmlLoader.load();
             settingsView = (ViewSettings) fxmlLoader.getController();

@@ -1,8 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Controller.StatisticController;
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.ViewStatistic;
 import javafx.scene.chart.BarChart;
@@ -41,7 +41,7 @@ public class ControllerStatistic {
 
         ArrayList<ModelStatistic> list = divideModelStatistics(modelStatistic);
 
-        int counter = PrincipalUtil.ONE;
+        int counter = PrincipalViewUtil.ONE;
 
         for (ModelStatistic ms : list) {
 
@@ -51,13 +51,13 @@ public class ControllerStatistic {
             barChartFactory.setAbsOrdName("Employee Name","Employees Work Time (hours) : " + counter);
 
             switch (color){
-                case PrincipalUtil.ZERO:
+                case PrincipalViewUtil.ZERO:
                     collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Orange"));
                     break;
-                case PrincipalUtil.ONE:
+                case PrincipalViewUtil.ONE:
                     collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:Green"));
                     break;
-                case PrincipalUtil.TWO:
+                case PrincipalViewUtil.TWO:
                     collection.addItem(barChartFactory.createBarChart("-fx-bar-fill:red"));
                     break;
                 default:
@@ -147,7 +147,7 @@ public class ControllerStatistic {
             if (index == barChartItemNumber){
                 modelStatistics.add(modelStatisticForBarChart);
                 modelStatisticForBarChart = new ModelStatistic();
-                index = PrincipalUtil.ZERO;
+                index = PrincipalViewUtil.ZERO;
             }
         }
 

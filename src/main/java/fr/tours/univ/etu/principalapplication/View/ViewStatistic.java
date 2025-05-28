@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.Controller.StatisticController.ControllerStatistic;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -53,8 +53,8 @@ public class ViewStatistic {
         labelTitle = new Label("Employee Daily Statistic");
         labelGraph = new Label("CLICK ON A BUTTON TO SEE THE GRAPH");
 
-        next = new Button("",PrincipalUtil.getImageView(PrincipalUtil.NEXT_IMAGE_PATHS));
-        back = new Button("",PrincipalUtil.getImageView(PrincipalUtil.BACK_IMAGE_PATHS));
+        next = new Button("", PrincipalViewUtil.getImageView(PrincipalViewUtil.NEXT_IMAGE_PATHS));
+        back = new Button("", PrincipalViewUtil.getImageView(PrincipalViewUtil.BACK_IMAGE_PATHS));
 
         next.setStyle("-fx-background-color: transparent;" +
                 "-fx-text-fill: white");
@@ -102,7 +102,7 @@ public class ViewStatistic {
         stage.setTitle("Employee Daily Statistic");
         stage.setWidth(stageWidth);
         stage.setHeight(stageHeight);
-        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

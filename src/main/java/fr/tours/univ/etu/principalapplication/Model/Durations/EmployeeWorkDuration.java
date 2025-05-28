@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Model.Durations;
 
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -63,13 +63,13 @@ public class EmployeeWorkDuration {
     public EmployeeWorkDuration(Employee employee) {
         this.employee = employee;
 
-        startTime = LocalTime.parse(employee.getArrivalTime(), PrincipalUtil.timeFormatter);
-        endTime = LocalTime.parse(employee.getDepartureTime(), PrincipalUtil.timeFormatter);
+        startTime = LocalTime.parse(employee.getArrivalTime(), PrincipalViewUtil.timeFormatter);
+        endTime = LocalTime.parse(employee.getDepartureTime(), PrincipalViewUtil.timeFormatter);
         startDate = null;
         endDate = null;
-        totalDays = PrincipalUtil.ZERO;
-        expectedWorkDuration = PrincipalUtil.ZERO;
-        actualWorkDuration = PrincipalUtil.ZERO;
+        totalDays = PrincipalViewUtil.ZERO;
+        expectedWorkDuration = PrincipalViewUtil.ZERO;
+        actualWorkDuration = PrincipalViewUtil.ZERO;
     }
 
     /**
@@ -117,7 +117,7 @@ public class EmployeeWorkDuration {
      * */
     public void determineTotalDays() {
         if (startDate != null && endDate != null) {
-            totalDays = (endDate.getDayOfYear() - startDate.getDayOfYear() != PrincipalUtil.ZERO) ? endDate.getDayOfYear() - startDate.getDayOfYear() : PrincipalUtil.ONE;
+            totalDays = (endDate.getDayOfYear() - startDate.getDayOfYear() != PrincipalViewUtil.ZERO) ? endDate.getDayOfYear() - startDate.getDayOfYear() : PrincipalViewUtil.ONE;
         }
     }
 
@@ -126,7 +126,7 @@ public class EmployeeWorkDuration {
      * */
     public void determineExpectedWorkDuration() {
         expectedWorkDuration = totalDays * (
-                (Duration.between(endTime,startTime).toMinutes() > PrincipalUtil.ZERO) ?
+                (Duration.between(endTime,startTime).toMinutes() > PrincipalViewUtil.ZERO) ?
                         Duration.between(endTime,startTime).toMinutes():
                         Duration.between(startTime,endTime).toMinutes()
         );

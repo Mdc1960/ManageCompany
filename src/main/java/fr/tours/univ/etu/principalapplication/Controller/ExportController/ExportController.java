@@ -1,11 +1,11 @@
 package fr.tours.univ.etu.principalapplication.Controller.ExportController;
 
 import fr.tours.univ.etu.principalapplication.Model.Export.ExportModel;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ExportView.ViewExport;
 import fr.tours.univ.etu.principalapplication.View.ExternalExportView.ViewExternalExport;
 import javafx.beans.value.ChangeListener;
@@ -202,7 +202,7 @@ public class ExportController {
             System.out.println("Error, " + e.getMessage());
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Export Error",null,e.getMessage());
         }
-        if (!model.getFileName().isEmpty() && model.getFileName().matches(PrincipalUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
+        if (!model.getFileName().isEmpty() && model.getFileName().matches(PrincipalViewUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
             switch (internalOrExternal) {
                 case "Internal Export":
                     switch (model.getFileType()){

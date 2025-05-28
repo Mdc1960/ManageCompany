@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.PrincipalUtility;
+package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
@@ -47,7 +47,7 @@ import java.util.Objects;
  * @author SUPER CODEURS
  * @version 1.0
  * */
-public class PrincipalUtil {
+public class PrincipalViewUtil {
 
     /**
      * Path to find Icon for our Principal Application.
@@ -405,7 +405,7 @@ public class PrincipalUtil {
     public static void initConnexionPrincipalView() {
         try{
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
+            loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
             anchorPane = (AnchorPane) loader.load();
 
 
@@ -422,7 +422,7 @@ public class PrincipalUtil {
     public static void initEmployeeDetailView() {
         try{
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(PrincipalUtil.class.getResource("/ViewPrincipalFxml/EmployeeDetail.fxml"));
+            loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/EmployeeDetail.fxml"));
             detailAnchorPane = (AnchorPane) loader.load();
 
             employeeDetailController = loader.getController();
@@ -553,11 +553,11 @@ public class PrincipalUtil {
             if (duration.getExpectedWorkDuration() > duration.getActualWorkDuration()){
                 long min = duration.getActualWorkDuration() - duration.getExpectedWorkDuration();
                 dueTimeStatistics.add(name,min/60);
-                plusTimeStatistics.add(name,PrincipalUtil.ZERO);
+                plusTimeStatistics.add(name, PrincipalViewUtil.ZERO);
             }else{
                 long max = duration.getActualWorkDuration() - duration.getExpectedWorkDuration();
                 plusTimeStatistics.add(name,max/60);
-                dueTimeStatistics.add(name,PrincipalUtil.ZERO);
+                dueTimeStatistics.add(name, PrincipalViewUtil.ZERO);
             }
 
         });
@@ -676,7 +676,7 @@ public class PrincipalUtil {
     public static ImageView getImageView(String path){
         ImageView imageView = null;
         try{
-            imageView = new ImageView(new Image(Objects.requireNonNull(PrincipalUtil.class.getResourceAsStream(path))));
+            imageView = new ImageView(new Image(Objects.requireNonNull(PrincipalViewUtil.class.getResourceAsStream(path))));
             imageView.setFitHeight(buttonImageHeight);
             imageView.setFitWidth(buttonImageWidth);
 
@@ -720,7 +720,7 @@ public class PrincipalUtil {
     public static void addIcon(Stage stage, String path){
         Platform.runLater(()->{
             try {
-                stage.getIcons().add(new Image(Objects.requireNonNull(PrincipalUtil.class.getResourceAsStream(path))));
+                stage.getIcons().add(new Image(Objects.requireNonNull(PrincipalViewUtil.class.getResourceAsStream(path))));
             }catch (NullPointerException e){
                 System.err.println("Error while loading icon : " + e.getMessage() + " : " + e.getCause());
             }

@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller.Server;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.SettingsViewUtil;
 import fr.tours.univ.etu.principalapplication.Model.Settings.ModelSettings;
 
 import java.io.*;
@@ -98,7 +98,7 @@ public class Server {
                         while((message = bufferedReader.readLine()) != null){
                             System.out.println("Server received: " + message);
                             if (message.contains("{") && message.contains("}") && message.contains("=")) {
-                                ArrayList<String> list = SettingsUtil.parseEmployeePointing(message);
+                                ArrayList<String> list = SettingsViewUtil.parseEmployeePointing(message);
                                 System.out.println("Settings My list : " + list);
                                 ControllerPrincipal.fillCheckInOutTableView(list);
                             }

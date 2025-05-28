@@ -1,8 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Connexion;
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -35,7 +35,7 @@ public class ConnexionView implements Initializable {
         if(Objects.equals(passwordController.getText(), password) && Objects.equals(identifiantController.getText(), username)){
             System.out.println("Connexion OK");
             ControllerPrincipal.getInstance().disableAllButtons(false);
-            PrincipalUtil.clearCenterItem();
+            PrincipalViewUtil.clearCenterItem();
         }else{
             AlertMessage.showAlert("Connexion error !","The password entered is incorrect.");
             

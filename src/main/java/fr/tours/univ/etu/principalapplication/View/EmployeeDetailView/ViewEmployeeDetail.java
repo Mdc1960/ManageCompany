@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View.EmployeeDetailView;
 
 import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalEmployee;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -184,7 +184,7 @@ public class ViewEmployeeDetail implements Initializable {
     @FXML
     void handleClose() {
         System.out.println("Close detail");
-        PrincipalUtil.closeDetail();
+        PrincipalViewUtil.closeDetail();
         ViewPrincipalEmployee.setDetailAble();
     }
 
@@ -260,11 +260,11 @@ public class ViewEmployeeDetail implements Initializable {
         if (employeeWorkDuration.getExpectedWorkDuration() > employeeWorkDuration.getActualWorkDuration()) {
             long min = employeeWorkDuration.getActualWorkDuration() - employeeWorkDuration.getExpectedWorkDuration();
             dueTimeTextField.setText(min + MINUTE);
-            plusTimeTextField.setText(PrincipalUtil.ZERO + MINUTE);
+            plusTimeTextField.setText(PrincipalViewUtil.ZERO + MINUTE);
         }else{
             long max = employeeWorkDuration.getActualWorkDuration() - employeeWorkDuration.getExpectedWorkDuration();
             plusTimeTextField.setText(max + MINUTE);
-            dueTimeTextField.setText(PrincipalUtil.ZERO + MINUTE);
+            dueTimeTextField.setText(PrincipalViewUtil.ZERO + MINUTE);
         }
 
         durationTextField.setText(employeeWorkDuration.getActualWorkDuration() + MINUTE);

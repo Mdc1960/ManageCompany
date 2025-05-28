@@ -1,11 +1,11 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ViewCheckInOutVersionOne;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalEmployee;
@@ -49,7 +49,7 @@ public class ControllerEmployee {
     /**
      * Attribute used to determine number of click update button.
      * */
-    private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
+    private final AtomicInteger counter = new AtomicInteger(PrincipalViewUtil.ZERO);
 
 
     /**
@@ -147,10 +147,10 @@ public class ControllerEmployee {
 
         if (!view.getNameFromTextField().isEmpty() && !view.getSurnameFromTextField().isEmpty()) {
 
-            if (PrincipalUtil.isWorkingTimeValid(view.getArrivalHour(),view.getDepartureHour())){
+            if (PrincipalViewUtil.isWorkingTimeValid(view.getArrivalHour(),view.getDepartureHour())){
 
-                String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
-                String departureTime = PrincipalUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
+                String arrivalTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
+                String departureTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
                 Employee newEmp = new Employee(
                         view.getDeptFromComboBox() != null ? view.getDeptFromComboBox() : "",
                         view.getNameFromTextField(),
@@ -171,7 +171,7 @@ public class ControllerEmployee {
                 String employeeUuid = newEmp.getID() + " : " + newEmp.getName() + " " + newEmp.getSurname();
 
                 view.sendNewEmployeeToPointing(employeeUuid);
-                view.takeIssueRequest(new TypeIssue(PrincipalUtil.ONE),newEmp);
+                view.takeIssueRequest(new TypeIssue(PrincipalViewUtil.ONE),newEmp);
 
                 view.clearFields();
 
@@ -234,7 +234,7 @@ public class ControllerEmployee {
         if (selected != null) {
 
             counter.incrementAndGet();
-            if (counter.get() == PrincipalUtil.ONE){
+            if (counter.get() == PrincipalViewUtil.ONE){
 
                 AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this employee ?");
 
@@ -257,13 +257,13 @@ public class ControllerEmployee {
 
                     System.out.println("Update Employee");
                 }else{
-                    counter.set(PrincipalUtil.ZERO);
+                    counter.set(PrincipalViewUtil.ZERO);
                     view.clearSelectionTableView();
                 }
 
 
             }else{
-                if (counter.get() == PrincipalUtil.TWO){
+                if (counter.get() == PrincipalViewUtil.TWO){
 
                     if (sameValueWithTextFields(selected)){
                         System.out.println("Same Value");
@@ -288,7 +288,7 @@ public class ControllerEmployee {
                     view.setDisableTableView(false);
                     view.setDisableButtonsExceptUpdateButton(false);
                     view.clearSelectionTableView();
-                    counter.set(PrincipalUtil.ZERO);
+                    counter.set(PrincipalViewUtil.ZERO);
                 }
             }
 
@@ -309,9 +309,9 @@ public class ControllerEmployee {
         Employee employee = view.getSelectedItem();
 
         if (employee != null){
-            PrincipalUtil.initEmployeeDetailView();
-            PrincipalUtil.showEmployeeDetailView(new Stage());
-            PrincipalUtil.fillTextsField(employee);
+            PrincipalViewUtil.initEmployeeDetailView();
+            PrincipalViewUtil.showEmployeeDetailView(new Stage());
+            PrincipalViewUtil.fillTextsField(employee);
             System.out.println("Show Employee Details By ControllerEmployee");
             view.setEmployeeDetailButtonDisable(true);
             view.clearSelectionTableView();
@@ -395,8 +395,8 @@ public class ControllerEmployee {
      */
     private boolean sameValueWithTextFields(Employee employee){
 
-        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
-        String departureTime = PrincipalUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
+        String arrivalTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
+        String departureTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
 
 
         return  employee.getName().equals(view.getNameFromTextField()) &&
@@ -414,8 +414,8 @@ public class ControllerEmployee {
      */
     private void fillEmployee(Employee employee){
 
-        String arrivalTime = PrincipalUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
-        String departureTime = PrincipalUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
+        String arrivalTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getArrivalHour(),view.getArrivalMinute());
+        String departureTime = PrincipalViewUtil.changeIntegersToHourMinute(view.getDepartureHour(),view.getDepartureMinute());
 
         employee.setName(view.getNameFromTextField());
         employee.setSurname(view.getSurnameFromTextField());

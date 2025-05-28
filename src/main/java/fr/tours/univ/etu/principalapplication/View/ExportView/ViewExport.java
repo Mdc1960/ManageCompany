@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.View.ExportView;
 
 import fr.tours.univ.etu.principalapplication.Controller.ExportController.ExportController;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
@@ -219,7 +219,7 @@ public class ViewExport {
      * Method used to init <i>save</i> button.
      * */
     private void initSaveButton(){
-        save = new Button("Save",PrincipalUtil.getImageView(PrincipalUtil.SAVE_IMAGE_PATHS));
+        save = new Button("Save", PrincipalViewUtil.getImageView(PrincipalViewUtil.SAVE_IMAGE_PATHS));
         save.setFocusTraversable(false);
         save.setOnAction(e -> {
             exportController.takeExportRequest("Save");
@@ -230,7 +230,7 @@ public class ViewExport {
      * Method used to init <i>cancel</i> button.
      * */
     private void initCancelButton(){
-        cancel = new Button("Cancel", PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
+        cancel = new Button("Cancel", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
         cancel.setFocusTraversable(false);
 
     }
@@ -395,7 +395,7 @@ public class ViewExport {
         stage.setResizable(false);
         stage.setWidth(exportStageWidth);
         stage.setHeight(exportStageHeight);
-        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 
@@ -462,7 +462,7 @@ public class ViewExport {
      * Method used change <code>save</code> button into <code>Import</code> one.
      * */
     private void changeButtonToImportButton(){
-        save = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
+        save = new Button("Import", PrincipalViewUtil.getImageView(PrincipalViewUtil.IMPORT_IMAGE_PATHS));
         save.setOnAction(e -> {
             exportController.takeExportRequest("Import");
         });
@@ -487,7 +487,7 @@ public class ViewExport {
         importStage.setResizable(false);
         importStage.setWidth(importStageWidth);
         importStage.setHeight(importStageHeight);
-        PrincipalUtil.addIcon(importStage, PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(importStage, PrincipalViewUtil.ICON_IMAGE_PATH);
         importStage.show();
     }
 

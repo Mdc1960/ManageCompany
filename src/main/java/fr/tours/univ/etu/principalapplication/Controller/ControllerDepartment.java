@@ -1,12 +1,12 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ViewDepartment;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalEmployee;
@@ -39,7 +39,7 @@ public class ControllerDepartment {
     /**
      * Attribute used to determine number of click update button.
      * */
-    private final AtomicInteger counter = new AtomicInteger(PrincipalUtil.ZERO);
+    private final AtomicInteger counter = new AtomicInteger(PrincipalViewUtil.ZERO);
 
     /**
      * Singleton pattern to get the unique instance of ControllerDepartment
@@ -101,7 +101,7 @@ public class ControllerDepartment {
                     viewDepartment.clearSelectionTableView();
                     viewDepartment.setDisableTableView(false);
                     viewDepartment.setDisableButtonsExceptUpdateButton(false);
-                    counter.set(PrincipalUtil.ZERO);
+                    counter.set(PrincipalViewUtil.ZERO);
                 }
 
                 System.out.println("Update Department");
@@ -136,7 +136,7 @@ public class ControllerDepartment {
                     AlertMessage.showError("This department id or name is already used.");
                     return;
                 }
-                if (deptId == PrincipalUtil.ZERO) {
+                if (deptId == PrincipalViewUtil.ZERO) {
                     throw new PrincipalException("Error, department ID cannot be zero.",new IllegalArgumentException());
                 }
                 Department department = new Department(name, deptId, responsible);
@@ -147,7 +147,7 @@ public class ControllerDepartment {
                 ViewPrincipalApp.fillDepartmentsAndEmployeesTotal();
                 ControllerPrincipal.getInstance().getViewPrincipalApp().fillDepartmentsTotalLabel();
 
-                viewDepartment.takeIssueRequest(new TypeIssue(PrincipalUtil.TWO),department);
+                viewDepartment.takeIssueRequest(new TypeIssue(PrincipalViewUtil.TWO),department);
 
                 viewDepartment.clearTextFields();
                 viewDepartment.clearSelectionTableView();
@@ -215,7 +215,7 @@ public class ControllerDepartment {
             employees.forEach(employee -> {
                 if (employee.getDept().equals(department.getName())) {
                     employee.setDept("");
-                    ControllerPrincipal.getInstance().takeIssueRequest(new TypeIssue(PrincipalUtil.ONE),employee);
+                    ControllerPrincipal.getInstance().takeIssueRequest(new TypeIssue(PrincipalViewUtil.ONE),employee);
                 }
             });
         }
@@ -239,7 +239,7 @@ public class ControllerDepartment {
 
             counter.incrementAndGet();
 
-            if (counter.get() == PrincipalUtil.ONE) {
+            if (counter.get() == PrincipalViewUtil.ONE) {
                 AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to update this department ?");
 
                 if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
@@ -248,12 +248,12 @@ public class ControllerDepartment {
                     viewDepartment.setDisableButtonsExceptUpdateButton(true);
 
                 }else{
-                    counter.set(PrincipalUtil.ZERO);
+                    counter.set(PrincipalViewUtil.ZERO);
                     viewDepartment.clearTextFields();
                     viewDepartment.clearSelectionTableView();
                 }
             }else{
-                if (counter.get() == PrincipalUtil.TWO) {
+                if (counter.get() == PrincipalViewUtil.TWO) {
                     if (sameValueWithTextFields(selected)){
                         System.out.println("Same Value");
                         viewDepartment.clearTextFields();
@@ -274,7 +274,7 @@ public class ControllerDepartment {
                                     return;
                                 }
 
-                                if (newId == PrincipalUtil.ZERO) {
+                                if (newId == PrincipalViewUtil.ZERO) {
                                     throw new PrincipalException("Error, department ID cannot be updated to zero.",new IllegalArgumentException());
                                 }
 
@@ -307,7 +307,7 @@ public class ControllerDepartment {
                     viewDepartment.clearSelectionTableView();
                     viewDepartment.setDisableTableView(false);
                     viewDepartment.setDisableButtonsExceptUpdateButton(false);
-                    counter.set(PrincipalUtil.ZERO);
+                    counter.set(PrincipalViewUtil.ZERO);
                 }
             }
 
