@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.Model.Iterators;
 
 import fr.tours.univ.etu.principalapplication.Model.Collections.Collection;
 import fr.tours.univ.etu.principalapplication.Model.Collections.CollectionInterface;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.scene.chart.BarChart;
 
 /**
@@ -40,7 +40,7 @@ public class Iterator implements IteratorInterface{
      * */
     @Override
     public boolean hasLast() {
-        return index >= PrincipalUtil.ZERO;
+        return index >= PrincipalViewUtil.ZERO;
     }
 
     /**
@@ -51,12 +51,12 @@ public class Iterator implements IteratorInterface{
     public Object next() {
         if(hasNext()){
             if (collection instanceof Collection col){
-                if (col.size() > PrincipalUtil.ZERO){
+                if (col.size() > PrincipalViewUtil.ZERO){
                     BarChart<String,Number> item = col.getItem(index);
-                    if (index < collection.size()-PrincipalUtil.ONE) {
+                    if (index < collection.size()- PrincipalViewUtil.ONE) {
                         setIndex(++index);
                     }else {
-                        setIndex(PrincipalUtil.ZERO);
+                        setIndex(PrincipalViewUtil.ZERO);
                     }
 
                     return (Object) item;
@@ -78,12 +78,12 @@ public class Iterator implements IteratorInterface{
     public Object last() {
         if(hasLast()){
             if (collection instanceof Collection col){
-                if (col.size() > PrincipalUtil.ZERO) {
+                if (col.size() > PrincipalViewUtil.ZERO) {
                     BarChart<String,Number> item = col.getItem(index);
-                    if (index > PrincipalUtil.ZERO){
+                    if (index > PrincipalViewUtil.ZERO){
                         setIndex(--index);
                     }else {
-                        setIndex(collection.size() - PrincipalUtil.ONE);
+                        setIndex(collection.size() - PrincipalViewUtil.ONE);
                     }
 
                     return (Object) item;

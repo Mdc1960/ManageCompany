@@ -1,12 +1,10 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
-import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Controller.ExportController.ExportController;
-import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.ViewAddPointing;
 import fr.tours.univ.etu.principalapplication.View.ExportView.ViewExport;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
@@ -16,8 +14,8 @@ import fr.tours.univ.etu.principalapplication.Model.AddPointing.AddNewPointing;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.SettingsViewUtil;
 import fr.tours.univ.etu.principalapplication.Controller.Server.Server;
 import fr.tours.univ.etu.principalapplication.Model.Settings.ModelSettings;
 import fr.tours.univ.etu.principalapplication.View.ViewSettings;
@@ -25,7 +23,6 @@ import fr.tours.univ.etu.principalapplication.Controller.StatisticController.Con
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.ViewStatistic;
 import fr.tours.univ.etu.principalapplication.View.*;
-import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -71,7 +68,7 @@ public class ControllerPrincipal {
     /**
      * Counter for current day pointing button click.
      * */
-    AtomicInteger counterForDayPointing = new AtomicInteger(PrincipalUtil.ZERO);
+    AtomicInteger counterForDayPointing = new AtomicInteger(PrincipalViewUtil.ZERO);
 
     /**
      * Default constructor.
@@ -114,51 +111,51 @@ public class ControllerPrincipal {
      * */
     private void managePrincipalRequest(){
         switch(principalRequest){
-            case PrincipalUtil.SETTING :
+            case PrincipalViewUtil.SETTING :
                 answerSettingsRequest();
                 System.out.println("Principal Settings");
                 break;
-            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT:
+            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT:
                 answerFirstVersionCheckInOut();
                 System.out.println("Principal CheckInOut First Version");
                 break;
-            case PrincipalUtil.SECOND_VERSION_CHECK_IN_OUT:
+            case PrincipalViewUtil.SECOND_VERSION_CHECK_IN_OUT:
                 answerSecondVersionCheckInOut();
                 System.out.println("Principal CheckInOut Second Version");
                 break;
-            case PrincipalUtil.DEPARTMENT:
+            case PrincipalViewUtil.DEPARTMENT:
                 answerDepartmentRequest();
                 System.out.println("Principal Department");
                 break;
-            case PrincipalUtil.EMPLOYEE:
+            case PrincipalViewUtil.EMPLOYEE:
                 answerEmployeeRequest();
                 System.out.println("Principal Employee");
                 break;
-            case PrincipalUtil.COMPANY:
+            case PrincipalViewUtil.COMPANY:
                 answerCompany();
                 System.out.println("Principal Company");
                 break;
-            case PrincipalUtil.ISSUES:
+            case PrincipalViewUtil.ISSUES:
                 answerIssues();
                 System.out.println("Principal Issues");
                 break;
-            case PrincipalUtil.MANUAL_ADD_POINTING:
+            case PrincipalViewUtil.MANUAL_ADD_POINTING:
                 answerManualAddPointing();
                 System.out.println("Principal Add Manual Pointing");
                 break;
-            case PrincipalUtil.ISSUES_CHECK_IN_OUT:
+            case PrincipalViewUtil.ISSUES_CHECK_IN_OUT:
                 answerIssuesCheckInOut();
                 System.out.println("Principal Issues CheckInOut");
                 break;
-            case PrincipalUtil.DUE_TIME_STATISTIC:
+            case PrincipalViewUtil.DUE_TIME_STATISTIC:
                 answerDueTimeStatistic();
                 System.out.println("Principal DueTmeStatistic");
                 break;
-            case PrincipalUtil.TOTAL_WORK_TIME_STATISTIC:
+            case PrincipalViewUtil.TOTAL_WORK_TIME_STATISTIC:
                 answerTotalWorkStatistic();
                 System.out.println("Principal TotalWorkStatistic");
                 break;
-            case PrincipalUtil.PLUS_TIME_STATISTIC:
+            case PrincipalViewUtil.PLUS_TIME_STATISTIC:
                 answerPlusTimeStatistic();
                 System.out.println("Principal PlusTimeStatistic");
                 break;
@@ -173,7 +170,7 @@ public class ControllerPrincipal {
     private void answerPlusTimeStatistic() {
         plusTimeStatisticView = new ViewStatistic();
         String title = "Employee Daily Statistic ( Plus Time )";
-        answerStatisticView(plusTimeStatisticView,PrincipalUtil.getDueAndPlusTimeForBarChart().getLast(),PrincipalUtil.ONE,title);
+        answerStatisticView(plusTimeStatisticView, PrincipalViewUtil.getDueAndPlusTimeForBarChart().getLast(), PrincipalViewUtil.ONE,title);
     }
 
     /**
@@ -182,7 +179,7 @@ public class ControllerPrincipal {
     private void answerTotalWorkStatistic() {
         totalWorkStatisticView = new ViewStatistic();
         String title = "Employee Daily Statistic ( Total Work Time )";
-        answerStatisticView(totalWorkStatisticView,PrincipalUtil.getTotalWorkForBarChart(),PrincipalUtil.ZERO,title);
+        answerStatisticView(totalWorkStatisticView, PrincipalViewUtil.getTotalWorkForBarChart(), PrincipalViewUtil.ZERO,title);
 
     }
 
@@ -192,7 +189,7 @@ public class ControllerPrincipal {
     private void answerDueTimeStatistic() {
         dueTimeStatisticView = new ViewStatistic();
         String title = "Employee Daily Statistic ( Due Time )";
-        answerStatisticView(dueTimeStatisticView,PrincipalUtil.getDueAndPlusTimeForBarChart().getFirst(),PrincipalUtil.TWO,title);
+        answerStatisticView(dueTimeStatisticView, PrincipalViewUtil.getDueAndPlusTimeForBarChart().getFirst(), PrincipalViewUtil.TWO,title);
     }
 
     /**
@@ -222,21 +219,8 @@ public class ControllerPrincipal {
      * in order to answer a related action.
      * */
     private void answerIssuesCheckInOut(){
-        viewCheckInOutIssue = new ViewCheckInOutIssue();
-        ControllerCheckInOutIssue controllerCheckInOutIssue = ControllerCheckInOutIssue.getInstance();
-        controllerCheckInOutIssue.setViewIssue(viewCheckInOutIssue);
-        viewCheckInOutIssue.setControllerCheckInOutIssue(controllerCheckInOutIssue);
-        Platform.runLater(controllerCheckInOutIssue::loadCheckInOutIssue);
-
-        viewCheckInOutIssue.initialize();
-        viewCheckInOutIssue.showViewCheckInOutIssue();
-
 
     }
-
-    /*-----------------------CHECK IN OUT ISSUES-------------------------*/
-    ViewCheckInOutIssue viewCheckInOutIssue;
-    /*-----------------------CHECK IN OUT ISSUES-------------------------*/
 
     /**
      * Method called when user click on <i>Check in/out</i> button<br>
@@ -279,28 +263,28 @@ public class ControllerPrincipal {
                 "All data will be deleted.");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
-            PrincipalUtil.virtualCompany();
+            PrincipalViewUtil.virtualCompany();
 
-            System.err.println("Company D : " + PrincipalUtil.company.getListDept());
-            System.err.println("Company E : " + PrincipalUtil.company.getAllEmployee());
+            System.err.println("Company D : " + PrincipalViewUtil.company.getListDept());
+            System.err.println("Company E : " + PrincipalViewUtil.company.getAllEmployee());
 
             FileManager.clearFile(DataUtil.INITIAL_COMPANY_DEPARTMENT);
             FileManager.clearFile(DataUtil.INITIAL_COMPANY_EMPLOYEE);
 
-            DataUtil.serialize(PrincipalUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
-            DataUtil.serialize(PrincipalUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
+            DataUtil.serialize(PrincipalViewUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
+            DataUtil.serialize(PrincipalViewUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
 
 
-            clearAllEmployeesAndSaveDefaultEmployees(PrincipalUtil.company.getAllEmployee());
+            clearAllEmployeesAndSaveDefaultEmployees(PrincipalViewUtil.company.getAllEmployee());
 
-            clearAllDepartmentAndSaveDefaultDepartments(PrincipalUtil.company.getListDept());
+            clearAllDepartmentAndSaveDefaultDepartments(PrincipalViewUtil.company.getListDept());
 
             clearAllOthersCompanyData();
 
-            sendInitialEmployeeToPointingApplication(PrincipalUtil.company.getAllEmployee());
+            sendInitialEmployeeToPointingApplication(PrincipalViewUtil.company.getAllEmployee());
 
-            System.out.println("My company : \n" + PrincipalUtil.company);
-            System.out.println("Dept Number : " + PrincipalUtil.company.getNumberDept());
+            System.out.println("My company : \n" + PrincipalViewUtil.company);
+            System.out.println("Dept Number : " + PrincipalViewUtil.company.getNumberDept());
         }
     }
 
@@ -437,8 +421,8 @@ public class ControllerPrincipal {
      * @param primaryStage : Stage
      * */
     public void initAndShowPrincipalView(Stage primaryStage) {
-        PrincipalUtil.initPrincipalView(this);
-        PrincipalUtil.showPrincipalView(primaryStage);
+        PrincipalViewUtil.initPrincipalView(this);
+        PrincipalViewUtil.showPrincipalView(primaryStage);
     }
 
     /*-----------------------CHECK IN OUT---------------------------*/
@@ -460,7 +444,7 @@ public class ControllerPrincipal {
     public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
 
 
-    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(PrincipalUtil.ONE);
+    private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(PrincipalViewUtil.ONE);
 
     /**
      * Setter for check in/out request.
@@ -478,21 +462,21 @@ public class ControllerPrincipal {
 
         int counter;
 
-        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(PrincipalUtil.ZERO)));
+        Employee employee = findEmployeeByUUID(UUID.fromString(list.get(PrincipalViewUtil.ZERO)));
 
         if (employee != null) {
             System.err.println("Employee found using the UUID !!!");
             CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
-            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(PrincipalUtil.ZERO)));
+            modelCheckInOut.setEmployeeId(UUID.fromString(list.get(PrincipalViewUtil.ZERO)));
             modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
-            modelCheckInOut.setDayPointing(list.get(PrincipalUtil.ONE));
+            modelCheckInOut.setDayPointing(list.get(PrincipalViewUtil.ONE));
             counter = countModelInCheckInOutObservableList(modelCheckInOut);
-            if ((counter % PrincipalUtil.TWO) == PrincipalUtil.ZERO){
-                modelCheckInOut.setCheckIn(list.get(PrincipalUtil.TWO));
+            if ((counter % PrincipalViewUtil.TWO) == PrincipalViewUtil.ZERO){
+                modelCheckInOut.setCheckIn(list.get(PrincipalViewUtil.TWO));
                 modelCheckInOut.setCheckOut("-");
             }else{
                 modelCheckInOut.setCheckIn("-");
-                modelCheckInOut.setCheckOut(list.get(PrincipalUtil.TWO));
+                modelCheckInOut.setCheckOut(list.get(PrincipalViewUtil.TWO));
             }
             checkInOutObservableList.add(modelCheckInOut);
 
@@ -616,15 +600,15 @@ public class ControllerPrincipal {
      * */
     private void manageCheckInOutRequest(){
         switch(checkInOutRequest){
-            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
+            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
                 answerExportCheckInOut();
                 System.out.println("Export");
                 break;
-            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
+            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
                 answerResetCheckInOut();
                 System.out.println("Reset");
                 break;
-            case PrincipalUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
+            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
                 answerImportCheckInOut();
                 System.out.println("Import");
                 break;
@@ -644,8 +628,8 @@ public class ControllerPrincipal {
 
         counterForDayPointing.incrementAndGet();
 
-        if (counterForDayPointing.get() == PrincipalUtil.ONE){
-            String day = PrincipalUtil.dateFormatter.format(LocalDate.now());
+        if (counterForDayPointing.get() == PrincipalViewUtil.ONE){
+            String day = PrincipalViewUtil.dateFormatter.format(LocalDate.now());
 
             ObservableList<CheckInOutFirstModel> finalList = FXCollections.observableArrayList();
 
@@ -658,7 +642,7 @@ public class ControllerPrincipal {
             viewCheckInOutVersionOne.getTableView().setItems(finalList);
         }else{
             viewCheckInOutVersionOne.getTableView().setItems(checkInOutObservableList);
-            counterForDayPointing.set(PrincipalUtil.ZERO);
+            counterForDayPointing.set(PrincipalViewUtil.ZERO);
         }
 
     }
@@ -996,12 +980,12 @@ public class ControllerPrincipal {
     private void manageSettingsRequest() {
 
         switch (settingsRequest){
-            case SettingsUtil.CANCEL :
+            case SettingsViewUtil.CANCEL :
                 closeSettings();
                 System.out.println("CANCEL");
                 break;
 
-            case SettingsUtil.OPEN_CONNEXION :
+            case SettingsViewUtil.OPEN_CONNEXION :
 
                 stringIP = settingsView.getIP();
                 stringPort = settingsView.getPort();
@@ -1092,9 +1076,9 @@ public class ControllerPrincipal {
      * */
     private boolean isIPCorrect(String ip) {
 
-        if (ip.matches(SettingsUtil.IP_STRING_PATTERN) || ip.matches(SettingsUtil.IP_STRING_UP_PATTERN)){
+        if (ip.matches(SettingsViewUtil.IP_STRING_PATTERN) || ip.matches(SettingsViewUtil.IP_STRING_UP_PATTERN)){
             return true;
-        }else if (ip.matches(SettingsUtil.IP_NUMBER_PATTERN)){
+        }else if (ip.matches(SettingsViewUtil.IP_NUMBER_PATTERN)){
             return !ipStartWithZero(ip) && !ipStartWithDotAndNotEndWithDot(ip);
         }else {
             return false;
@@ -1109,8 +1093,8 @@ public class ControllerPrincipal {
      * */
     private boolean ipStartWithDotAndNotEndWithDot(String ip) {
         char[] list = ip.toCharArray();
-        return String.valueOf(list[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT) ||
-                String.valueOf(list[list.length-SettingsUtil.ONE]).equals(SettingsUtil.IP_CANNOT_START_OR_END_WITH_DOT);
+        return String.valueOf(list[SettingsViewUtil.ZERO]).equals(SettingsViewUtil.IP_CANNOT_START_OR_END_WITH_DOT) ||
+                String.valueOf(list[list.length- SettingsViewUtil.ONE]).equals(SettingsViewUtil.IP_CANNOT_START_OR_END_WITH_DOT);
     }
 
     /**
@@ -1119,7 +1103,7 @@ public class ControllerPrincipal {
      * @return true if IP address doesn't start with zero, false otherwise.
      * */
     private boolean ipStartWithZero(String ip) {
-        return String.valueOf(ip.toCharArray()[SettingsUtil.ZERO]).equals(SettingsUtil.IP_CANNOT_START_WITH_ZERO);
+        return String.valueOf(ip.toCharArray()[SettingsViewUtil.ZERO]).equals(SettingsViewUtil.IP_CANNOT_START_WITH_ZERO);
     }
 
     /**
@@ -1134,7 +1118,7 @@ public class ControllerPrincipal {
      * Method used to close <i>Settings</i> interface.
      * */
     private void closeSettings(){
-        SettingsUtil.settingStage.close();
+        SettingsViewUtil.settingStage.close();
     }
 
 
@@ -1143,9 +1127,9 @@ public class ControllerPrincipal {
      * on <i>Settings</i> button.
      * */
     public void initAndShowSettingsView(){
-        SettingsUtil.initSettingsView(this);
-        SettingsUtil.showSettingsView(SettingsUtil.settingStage);
-        PrincipalUtil.addIcon(SettingsUtil.settingStage, PrincipalUtil.ICON_IMAGE_PATH);
+        SettingsViewUtil.initSettingsView(this);
+        SettingsViewUtil.showSettingsView(SettingsViewUtil.settingStage);
+        PrincipalViewUtil.addIcon(SettingsViewUtil.settingStage, PrincipalViewUtil.ICON_IMAGE_PATH);
     }
 
     /**
@@ -1227,7 +1211,7 @@ public class ControllerPrincipal {
      * */
     private void manageAddPointingRequest() {
         switch (stringAddPointingRequest){
-            case PrincipalUtil.ADD_POINTING :
+            case PrincipalViewUtil.ADD_POINTING :
                 try{
                     answerAddNewPointing();
                 }catch (IllegalArgumentException e){
@@ -1237,7 +1221,7 @@ public class ControllerPrincipal {
                 }
 
                 break;
-            case PrincipalUtil.CLOSE_POINTING:
+            case PrincipalViewUtil.CLOSE_POINTING:
                 ViewAddPointing.stage.close();
                 System.out.println("Close Pointing");
                 break;
@@ -1267,8 +1251,8 @@ public class ControllerPrincipal {
             if(!isDayAfterCurrentDate(checkLocalDate,selectLocalDate)){
                 addNewPointingModel.setUuidEmployee(uuid);
 
-                if (checkLocalDate.format(PrincipalUtil.dateFormatter).equals(
-                        selectLocalDate.format(PrincipalUtil.dateFormatter)
+                if (checkLocalDate.format(PrincipalViewUtil.dateFormatter).equals(
+                        selectLocalDate.format(PrincipalViewUtil.dateFormatter)
                 )){
                     if (LocalDateTime.now().getHour() < inHour){
 
@@ -1291,12 +1275,12 @@ public class ControllerPrincipal {
 
                 CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
 
-                if (employeeId.length == PrincipalUtil.TWO){
+                if (employeeId.length == PrincipalViewUtil.TWO){
 
-                    String date = viewAddPointing.getSelectDate().format(PrincipalUtil.dateFormatter);
+                    String date = viewAddPointing.getSelectDate().format(PrincipalViewUtil.dateFormatter);
 
-                    checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[PrincipalUtil.ZERO]));
-                    checkInOutFirstModel.setEmployeeFullName(employeeId[PrincipalUtil.ONE]);
+                    checkInOutFirstModel.setEmployeeId(UUID.fromString(employeeId[PrincipalViewUtil.ZERO]));
+                    checkInOutFirstModel.setEmployeeFullName(employeeId[PrincipalViewUtil.ONE]);
                     checkInOutFirstModel.setDayPointing(date);
                 }else{
                     System.err.println("Error, employee selected is not correct !!!");
@@ -1612,7 +1596,7 @@ public class ControllerPrincipal {
     private void manageIssues() {
 
         switch(typeIssue.getType()){
-            case PrincipalUtil.ONE:
+            case PrincipalViewUtil.ONE:
                 if (modelIssue.getIssues() instanceof Employee emp){
 
                     if(emp.getDept().isEmpty() && emp.getStatus() == null){
@@ -1636,7 +1620,7 @@ public class ControllerPrincipal {
                 }
 
                 break;
-            case PrincipalUtil.TWO:
+            case PrincipalViewUtil.TWO:
 
                 if (modelIssue.getIssues() instanceof Department department){
                     if (department.getNameRes() == null || department.getNameRes().isEmpty()){

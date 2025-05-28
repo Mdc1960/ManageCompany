@@ -1,6 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Model.Export;
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -42,7 +42,7 @@ public class ExportModel implements Serializable {
      * @throws IllegalArgumentException if the file name doesn't match the pattern [a-zA-Z]+
      * */
     public void setFileName(String fileName) {
-        if (fileName != null && fileName.matches(PrincipalUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
+        if (fileName != null && fileName.matches(PrincipalViewUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
             this.fileName = fileName;
         }else{
             throw new IllegalArgumentException("Invalid file name. Please provide a valid file name !!!");

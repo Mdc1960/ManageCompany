@@ -3,7 +3,7 @@ package fr.tours.univ.etu.principalapplication.MainPrincipalApp;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Company.Company;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -28,7 +28,7 @@ public class MainPrincipalApp extends Application {
 
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
-        PrincipalUtil.addIcon(primaryStage,PrincipalUtil.POLY_COMPANY_IMAGE_PATHS);
+        PrincipalViewUtil.addIcon(primaryStage, PrincipalViewUtil.POLY_COMPANY_IMAGE_PATHS);
 
         primaryStage.setOnCloseRequest(e -> {
 
@@ -40,7 +40,7 @@ public class MainPrincipalApp extends Application {
             DataUtil.closeInputStream();
             DataUtil.closeOutputStream();
 
-            PrincipalUtil.saveAllCompanyData();
+            PrincipalViewUtil.saveAllCompanyData();
 
             e.consume();
             Platform.exit();

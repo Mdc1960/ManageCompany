@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
@@ -321,8 +321,8 @@ public class ViewAddPointing {
         hourSpinner = new Spinner<>();
         minuteSpinner = new Spinner<>();
         grid = new GridPane();
-        addPointingButton = new Button("Add",PrincipalUtil.getImageView(PrincipalUtil.ADD_IMAGE_PATHS));
-        closeButton = new Button("Close",PrincipalUtil.getImageView(PrincipalUtil.CLOSE_IMAGE_PATHS));
+        addPointingButton = new Button("Add", PrincipalViewUtil.getImageView(PrincipalViewUtil.ADD_IMAGE_PATHS));
+        closeButton = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.CLOSE_IMAGE_PATHS));
         datePicker = new DatePicker(LocalDate.now());
 
         dateLabel = new Label("Pointing Date :");
@@ -500,7 +500,7 @@ public class ViewAddPointing {
         stage.setHeight(stageHeight);
         stage.setWidth(stageWidth);
         stage.setResizable(false);
-        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

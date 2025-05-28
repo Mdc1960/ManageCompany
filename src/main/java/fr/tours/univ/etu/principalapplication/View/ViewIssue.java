@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.geometry.Pos;
@@ -137,10 +137,10 @@ public class ViewIssue {
         tableView = new TableView<>();
         titleColumn = new TableColumn<>("ISSUE TITLE");
         descriptionColumn = new TableColumn<>("DESCRIPTION");
-        settleIssueButton = new Button("Settle",PrincipalUtil.getImageView(PrincipalUtil.SETTLE_IMAGE_PATHS));
-        resetIssueButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
-        deleteIssueButton = new Button("Delete",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
-        cancelIssueButton = new Button("Cancel",PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
+        settleIssueButton = new Button("Settle", PrincipalViewUtil.getImageView(PrincipalViewUtil.SETTLE_IMAGE_PATHS));
+        resetIssueButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
+        deleteIssueButton = new Button("Delete", PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
+        cancelIssueButton = new Button("Cancel", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
     }
 
     /**
@@ -324,8 +324,8 @@ public class ViewIssue {
             }
         });
 
-        PrincipalUtil.wrappingTableViewColumn(titleColumn);
-        PrincipalUtil.wrappingTableViewColumn(descriptionColumn);
+        PrincipalViewUtil.wrappingTableViewColumn(titleColumn);
+        PrincipalViewUtil.wrappingTableViewColumn(descriptionColumn);
 
 
 
@@ -341,7 +341,7 @@ public class ViewIssue {
         stage.setResizable(false);
         stage.setWidth(stageWidth);
         stage.setHeight(stageHeight);
-        PrincipalUtil.addIcon(stage,PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         stage.show();
     }
 

@@ -3,7 +3,7 @@ package fr.tours.univ.etu.principalapplication.Model.Company;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -16,7 +16,7 @@ public class Company implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private int compIdentifier;
-    private static int numberOfCompanies = PrincipalUtil.ZERO;
+    private static int numberOfCompanies = PrincipalViewUtil.ZERO;
     private String compName;
     private int numberDept;
 
@@ -58,7 +58,7 @@ public class Company implements Serializable {
 
     public void deleteDept(Department department){
         int indexToRemove = listDept.indexOf(department);
-        if(indexToRemove !=(-PrincipalUtil.ONE)){
+        if(indexToRemove !=(-PrincipalViewUtil.ONE)){
             listDept.remove(indexToRemove);
             deleteEmployeeInDepartment(department);
         }
@@ -84,7 +84,7 @@ public class Company implements Serializable {
 
     @Override
     public String toString(){
-        return compName + " : [ " + getAllDepartmentString().substring(PrincipalUtil.ZERO,getAllDepartmentString().length()-PrincipalUtil.TWO) + " ]\n";
+        return compName + " : [ " + getAllDepartmentString().substring(PrincipalViewUtil.ZERO,getAllDepartmentString().length()- PrincipalViewUtil.TWO) + " ]\n";
     }
 
     private String getAllDepartmentString(){
