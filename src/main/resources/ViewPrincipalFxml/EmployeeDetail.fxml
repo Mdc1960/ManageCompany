@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="727.0" prefWidth="926.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.ViewPrincipal.EmployeeDetailController">
+<AnchorPane prefHeight="727.0" prefWidth="926.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.View.EmployeeDetailView.ViewEmployeeDetail">
    <children>
       <VBox alignment="CENTER" prefHeight="727.0" prefWidth="926.0" spacing="5.0" style="-fx-background-color: #B7B9CD;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>

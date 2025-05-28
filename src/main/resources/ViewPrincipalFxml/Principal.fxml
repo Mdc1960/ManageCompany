@@ -6,15 +6,20 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="1353.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.ViewPrincipal.ViewPrincipalApp">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="1353.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp">
    <top>
       <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #10143E;" BorderPane.alignment="CENTER">
          <children>
@@ -117,9 +122,9 @@
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="619.0" prefWidth="170.0" spacing="100.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
+      <VBox prefHeight="619.0" prefWidth="170.0" spacing="50.0" style="-fx-background-color: #277D86;" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="353.0" prefWidth="170.0">
+            <VBox alignment="TOP_CENTER" prefHeight="442.0" prefWidth="177.0">
                <children>
                   <Button fx:id="addPointingButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleAddPointingButton" prefHeight="36.0" prefWidth="149.0" style="-fx-background-color: transparent;" text="Add Pointing" textFill="#f2ebeb">
                      <graphic>
@@ -169,6 +174,67 @@
                         <Insets top="15.0" />
                      </VBox.margin>
                   </Button>
+                  <TitledPane fx:id="statistics" animated="false" expanded="false" prefHeight="164.0" prefWidth="170.0" text="Statistics">
+                    <content>
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="96.0" prefWidth="175.0">
+                           <children>
+                              <VBox layoutX="2.0" layoutY="1.0" prefHeight="111.0" prefWidth="147.0" spacing="7.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-8.0" AnchorPane.rightAnchor="-2.0" AnchorPane.topAnchor="-9.0">
+                                 <children>
+                                    <Button fx:id="totalWorkStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleTotalWorkStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Total Work">
+                                       <graphic>
+                                          <ImageView fitHeight="25.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/solution.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                    <Button fx:id="dueTmeStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handleDueTmeStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Due Time">
+                                       <graphic>
+                                          <ImageView fitHeight="26.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/decrease.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                    <Button fx:id="plusTimeStatistic" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#handlePlusTimeStatistic" prefWidth="125.0" style="-fx-background-color: transparent;" text="Plus Time">
+                                       <graphic>
+                                          <ImageView fitHeight="25.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../Images/increase.png" />
+                                             </image>
+                                          </ImageView>
+                                       </graphic>
+                                       <cursor>
+                                          <Cursor fx:constant="HAND" />
+                                       </cursor>
+                                    </Button>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                    </content>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                     <graphic>
+                        <ImageView fitHeight="30.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/menu-bar.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <padding>
+                        <Insets left="16.0" right="15.0" />
+                     </padding>
+                  </TitledPane>
                </children>
             </VBox>
             <VBox alignment="BOTTOM_LEFT" prefHeight="320.0" prefWidth="170.0">
@@ -183,4 +249,42 @@
          </children>
       </VBox>
    </left>
+   <bottom>
+      <HBox alignment="TOP_CENTER" prefHeight="72.0" prefWidth="1353.0" style="-fx-background-color: #4E4551;" BorderPane.alignment="CENTER">
+         <children>
+            <GridPane prefHeight="72.0" prefWidth="501.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="246.0" minWidth="10.0" prefWidth="224.0" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.0" minWidth="10.0" prefWidth="277.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label alignment="TOP_RIGHT" prefHeight="23.0" prefWidth="200.0" text="TOTAL  DEPARTMENTS  :" textFill="#ebe5e5">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label alignment="TOP_RIGHT" prefHeight="24.0" prefWidth="202.0" text="TOTAL  EMPLOYEES  :" textFill="#ebe5e5" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="numberDepartment" prefHeight="23.0" prefWidth="100.0" textFill="#056b0c" GridPane.columnIndex="1">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="numberEmployees" prefHeight="23.0" prefWidth="100.0" textFill="#056b0c" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                  </Label>
+               </children>
+            </GridPane>
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>
