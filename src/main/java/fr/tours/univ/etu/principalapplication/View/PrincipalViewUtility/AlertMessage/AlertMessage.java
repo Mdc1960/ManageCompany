@@ -1,6 +1,6 @@
-package fr.tours.univ.etu.principalapplication.PrincipalUtility.AlertMessage;
+package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage;
 
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
@@ -41,22 +41,22 @@ public class AlertMessage {
 
         switch(alertType) {
             case INFORMATION:
-                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_INFO;
+                alertIcon = PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ALERT_INFO;
                 break;
             case ERROR:
-                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING;
+                alertIcon = PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING;
                 break;
             case CONFIRMATION:
-                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_CONF;
+                alertIcon = PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ALERT_CONF;
                 break;
             case WARNING:
-                alertIcon = PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES;
+                alertIcon = PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES;
                 break;
             default:
                 break;
         }
 
-        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), alertIcon);
+        PrincipalViewUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), alertIcon);
 
         option = alert.showAndWait();
     }
@@ -72,7 +72,7 @@ public class AlertMessage {
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
-        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalUtil.ICON_IMAGE_PATH_FOR_ISSUES);
+        PrincipalViewUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         alert.showAndWait();
     }
 
@@ -86,7 +86,7 @@ public class AlertMessage {
         alert.setTitle("Error");
         alert.setHeaderText(null);
         alert.setContentText(message);
-        PrincipalUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING);
+        PrincipalViewUtil.addIcon((Stage)alert.getDialogPane().getScene().getWindow(), PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ALERT_WARNING);
         alert.showAndWait();
     }
 

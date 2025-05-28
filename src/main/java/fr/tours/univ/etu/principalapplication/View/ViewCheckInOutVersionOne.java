@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.ObservableList;
@@ -300,11 +300,11 @@ public class ViewCheckInOutVersionOne {
      * */
     private void initButtons(){
 
-        exportButton = new Button("Export",PrincipalUtil.getImageView(PrincipalUtil.EXPORT_IMAGE_PATHS));
-        resetButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
-        importButton = new Button("Import",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
+        exportButton = new Button("Export", PrincipalViewUtil.getImageView(PrincipalViewUtil.EXPORT_IMAGE_PATHS));
+        resetButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
+        importButton = new Button("Import", PrincipalViewUtil.getImageView(PrincipalViewUtil.IMPORT_IMAGE_PATHS));
 
-        filterButton = new Button("",PrincipalUtil.getImageView(PrincipalUtil.SEARCH_IMAGE_PATHS));
+        filterButton = new Button("", PrincipalViewUtil.getImageView(PrincipalViewUtil.SEARCH_IMAGE_PATHS));
         filterButton.setStyle("-fx-background-color: transparent;");
 
         dayPointingButton = new Button("Current Day Pointing");
@@ -478,7 +478,7 @@ public class ViewCheckInOutVersionOne {
      * Method used to show <i>ViewCheckInOutVersionOne</i> interface.
      * */
     public void showCheckInOut(){
-        PrincipalUtil.setCenterVBox(vbox);
+        PrincipalViewUtil.setCenterVBox(vbox);
     }
 
     /**
@@ -522,7 +522,7 @@ public class ViewCheckInOutVersionOne {
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Filter Check In Out By Employee UUID");
-        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

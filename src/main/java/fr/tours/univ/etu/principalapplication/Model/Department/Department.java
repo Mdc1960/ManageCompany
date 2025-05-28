@@ -21,7 +21,7 @@ public class Department implements Serializable {
 
     private int deptIdentifier;
     private String deptName;
-    private ArrayList<Employee> employeeList = new ArrayList<>();
+    private final ArrayList<Employee> employeeList = new ArrayList<>();
     private String nameResponsible;
 
 

@@ -4,7 +4,7 @@ import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -143,7 +143,7 @@ public class ViewPrincipalApp implements Initializable {
     }
 
     public void showLogin() {
-        PrincipalUtil.initConnexionPrincipalView();
+        PrincipalViewUtil.initConnexionPrincipalView();
     }
 
     public void disableALLButtons(boolean disable){

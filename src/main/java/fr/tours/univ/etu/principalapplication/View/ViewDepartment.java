@@ -5,7 +5,7 @@ import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerDepartment;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -139,10 +139,10 @@ public class ViewDepartment {
      * Initializes the buttons and their actions
      **/
     private void initializeButtons() {
-        btnAdd = new Button("Add Départment",PrincipalUtil.getImageView(PrincipalUtil.PLUS_IMAGE_PATHS));
-        btnMod = new Button("Update Départment",PrincipalUtil.getImageView(PrincipalUtil.UPDATE_IMAGE_PATHS));
-        btnDel = new Button("Delete Départment",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
-        btnDisplay = new Button("Show Employee List",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
+        btnAdd = new Button("Add Départment", PrincipalViewUtil.getImageView(PrincipalViewUtil.PLUS_IMAGE_PATHS));
+        btnMod = new Button("Update Départment", PrincipalViewUtil.getImageView(PrincipalViewUtil.UPDATE_IMAGE_PATHS));
+        btnDel = new Button("Delete Départment", PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
+        btnDisplay = new Button("Show Employee List", PrincipalViewUtil.getImageView(PrincipalViewUtil.SHOW_IMAGE_PATHS));
 
         configureButtons();
 
@@ -226,7 +226,7 @@ public class ViewDepartment {
      **/
     public void showDepartmentView() {
         initialize();
-        PrincipalUtil.setCenterHBox(hbox);
+        PrincipalViewUtil.setCenterHBox(hbox);
     }
 
     /**

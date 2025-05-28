@@ -7,7 +7,7 @@ import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Status.Status;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.collections.*;
@@ -202,8 +202,8 @@ public class ViewPrincipalEmployee {
                 "-fx-font-family: Consolas;" +
                 "-fx-font-size: 25px");
 
-        totalEmployeeGrid.add(totalEmployeeLabel, PrincipalUtil.ZERO, PrincipalUtil.ZERO);
-        totalEmployeeGrid.add(totalEmployeeNumberLabel, PrincipalUtil.ONE, PrincipalUtil.ZERO);
+        totalEmployeeGrid.add(totalEmployeeLabel, PrincipalViewUtil.ZERO, PrincipalViewUtil.ZERO);
+        totalEmployeeGrid.add(totalEmployeeNumberLabel, PrincipalViewUtil.ONE, PrincipalViewUtil.ZERO);
 
         hBoxForTotalEmployees.setAlignment(Pos.CENTER);
         hBoxForTotalEmployees.getChildren().add(totalEmployeeGrid);
@@ -280,7 +280,7 @@ public class ViewPrincipalEmployee {
      * and adds two default employees to the master data list if they are not already present.
      */
     private void initData(){
-        deptBox.getItems().addAll(PrincipalUtil.DI_DEPARTMENT, PrincipalUtil.DMS_DEPARTMENT, PrincipalUtil.DAE_DEPARTMENT);
+        deptBox.getItems().addAll(PrincipalViewUtil.DI_DEPARTMENT, PrincipalViewUtil.DMS_DEPARTMENT, PrincipalViewUtil.DAE_DEPARTMENT);
 
         ArrayList<Department> list = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
 
@@ -393,11 +393,11 @@ public class ViewPrincipalEmployee {
         statusBox = new ComboBox<>();
 
 
-        addButton = new Button("Add Employee",PrincipalUtil.getImageView(PrincipalUtil.PLUS_IMAGE_PATHS));
-        deleteButton = new Button("Delete Employee",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
-        updateButton = new Button("Update Employee",PrincipalUtil.getImageView(PrincipalUtil.UPDATE_IMAGE_PATHS));
-        showPointingButton = new Button("Show Pointing",PrincipalUtil.getImageView(PrincipalUtil.SHOW_IMAGE_PATHS));
-        employeeDetail = new Button("Employee Detail",PrincipalUtil.getImageView(PrincipalUtil.DETAIL_IMAGE_PATHS));
+        addButton = new Button("Add Employee", PrincipalViewUtil.getImageView(PrincipalViewUtil.PLUS_IMAGE_PATHS));
+        deleteButton = new Button("Delete Employee", PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
+        updateButton = new Button("Update Employee", PrincipalViewUtil.getImageView(PrincipalViewUtil.UPDATE_IMAGE_PATHS));
+        showPointingButton = new Button("Show Pointing", PrincipalViewUtil.getImageView(PrincipalViewUtil.SHOW_IMAGE_PATHS));
+        employeeDetail = new Button("Employee Detail", PrincipalViewUtil.getImageView(PrincipalViewUtil.DETAIL_IMAGE_PATHS));
 
         addButton.setPrefWidth(buttonsWith);
         deleteButton.setPrefWidth(buttonsWith);
@@ -869,7 +869,7 @@ public class ViewPrincipalEmployee {
      * Displays the employee view by setting the main layout in the center pane.
      */
     public void showEmployeeView() {
-        PrincipalUtil.setCenterBorderPane(mainLayout);
+        PrincipalViewUtil.setCenterBorderPane(mainLayout);
     }
 
     /**
@@ -995,7 +995,7 @@ public class ViewPrincipalEmployee {
         Scene scene = new Scene(mainLayout);
         stage.setScene(scene);
         stage.setTitle("Filter Employee Table By Department Name");
-        PrincipalUtil.addIcon(stage, PrincipalUtil.ICON_IMAGE_PATH);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 

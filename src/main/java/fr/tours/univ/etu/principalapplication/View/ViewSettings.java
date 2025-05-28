@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.SettingsUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.SettingsViewUtil;
 import fr.tours.univ.etu.principalapplication.Model.Settings.ModelSettings;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -90,14 +90,14 @@ public class ViewSettings implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         textAreaIPAndPort.setEditable(false);
-        textAreaIPAndPort.setText(SettingsUtil.IP_ADDRESS + "\n" + SettingsUtil.PORT);
+        textAreaIPAndPort.setText(SettingsViewUtil.IP_ADDRESS + "\n" + SettingsViewUtil.PORT);
 
         Platform.runLater(()->{
             ArrayList<ModelSettings> listSettings = DataUtil.deserialize(DataUtil.SETTING_PATH);
 
             if (listSettings != null && !listSettings.isEmpty()) {
-                textAreaIPAndPort.setText(SettingsUtil.IP_ADDRESS + listSettings.getLast().getIpAddress()
-                        + "\n" + SettingsUtil.PORT + listSettings.getLast().getPort());
+                textAreaIPAndPort.setText(SettingsViewUtil.IP_ADDRESS + listSettings.getLast().getIpAddress()
+                        + "\n" + SettingsViewUtil.PORT + listSettings.getLast().getPort());
             }
         });
 
@@ -136,6 +136,6 @@ public class ViewSettings implements Initializable {
      * @param stringPort : String for Port.
      * */
     public void fillTextArea(String stringIP, String stringPort) {
-        textAreaIPAndPort.setText(SettingsUtil.IP_ADDRESS + stringIP+ "\n" + SettingsUtil.PORT + stringPort);
+        textAreaIPAndPort.setText(SettingsViewUtil.IP_ADDRESS + stringIP+ "\n" + SettingsViewUtil.PORT + stringPort);
     }
 }
