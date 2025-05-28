@@ -2,7 +2,7 @@ package fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView;
 
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
-import fr.tours.univ.etu.principalapplication.PrincipalUtility.PrincipalUtil;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.geometry.Pos;
@@ -71,9 +71,9 @@ public class ViewCheckInOutIssue {
         columnUUIDFullName = new TableColumn<>("Full Name");
         columnDate = new TableColumn<>("Date");
         columnDescription = new TableColumn<>("Description");
-        resetButton = new Button("Reset", PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
-        deleteButton = new Button("Delete",PrincipalUtil.getImageView(PrincipalUtil.DELETE_IMAGE_PATHS));
-        closeButton = new Button("Close",PrincipalUtil.getImageView(PrincipalUtil.LOCK_IMAGE_PATHS));
+        resetButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
+        deleteButton = new Button("Delete",PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
+        closeButton = new Button("Close",PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
 
     }
 
@@ -141,27 +141,7 @@ public class ViewCheckInOutIssue {
         vbox.setStyle("-fx-background-color: #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
-    private void initButtons(){
 
-        deleteButton = new Button("Delete",PrincipalUtil.getImageView(PrincipalUtil.EXPORT_IMAGE_PATHS));
-        resetButton = new Button("Reset",PrincipalUtil.getImageView(PrincipalUtil.RESET_IMAGE_PATHS));
-        closeButton = new Button("Close",PrincipalUtil.getImageView(PrincipalUtil.IMPORT_IMAGE_PATHS));
-
-
-
-
-        deleteButton.setCursor(Cursor.HAND);
-        resetButton.setCursor(Cursor.HAND);
-        closeButton.setCursor(Cursor.HAND);
-
-        deleteButton.setContentDisplay(ContentDisplay.LEFT);
-        resetButton.setContentDisplay(ContentDisplay.LEFT);
-        closeButton.setContentDisplay(ContentDisplay.LEFT);
-
-        deleteButton.setPrefWidth(buttonsWidth);
-        resetButton.setPrefWidth(buttonsWidth);
-        closeButton.setPrefWidth(buttonsWidth);
-    }
     private void setOnActionButtons(){
         deleteButton.setOnAction(e -> {
             controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Delete");

@@ -1,5 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
+import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
@@ -23,6 +25,7 @@ import fr.tours.univ.etu.principalapplication.Controller.StatisticController.Con
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.ViewStatistic;
 import fr.tours.univ.etu.principalapplication.View.*;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -219,8 +222,20 @@ public class ControllerPrincipal {
      * in order to answer a related action.
      * */
     private void answerIssuesCheckInOut(){
+        viewCheckInOutIssue = new ViewCheckInOutIssue();
+        ControllerCheckInOutIssue controllerCheckInOutIssue = ControllerCheckInOutIssue.getInstance();
+        controllerCheckInOutIssue.setViewIssue(viewCheckInOutIssue);
+        viewCheckInOutIssue.setControllerCheckInOutIssue(controllerCheckInOutIssue);
 
+        viewCheckInOutIssue.initialize();
+        viewCheckInOutIssue.showViewCheckInOutIssue();
+
+        Platform.runLater(controllerCheckInOutIssue::loadCheckInOutIssue);
     }
+
+    /*-----------------------CHECK IN OUT ISSUES-----------------------------------*/
+    ViewCheckInOutIssue viewCheckInOutIssue;
+    /*-----------------------CHECK IN OUT ISSUES-----------------------------------*/
 
     /**
      * Method called when user click on <i>Check in/out</i> button<br>
