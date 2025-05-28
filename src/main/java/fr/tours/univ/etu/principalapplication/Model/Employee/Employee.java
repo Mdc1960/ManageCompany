@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -185,6 +186,11 @@ public class Employee implements Serializable {
 
         return empID.equals(emp.empID) && empName.equals(emp.empName) && empSurname.equals(emp.empSurname);
 
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hashCode(empID) + empName.hashCode() + empSurname.hashCode();
     }
 
     /**

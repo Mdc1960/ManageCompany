@@ -16,6 +16,13 @@ import javafx.scene.control.ButtonType;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
+/**
+ * The ControllerDepartment class manages the business logic related to departments.
+ * It acts as a bridge between the user interface and the data.
+ * @author SUPER CODEURS
+ * @version 1.0
+ */
 public class ControllerDepartment {
 
     private ViewDepartment viewDepartment;
@@ -34,7 +41,9 @@ public class ControllerDepartment {
      * */
     private final AtomicInteger counter = new AtomicInteger(PrincipalViewUtil.ZERO);
 
-
+    /**
+     * Singleton pattern to get the unique instance of ControllerDepartment
+     **/
     private ControllerDepartment() {}
 
     public static ControllerDepartment getInstance() {
@@ -44,19 +53,34 @@ public class ControllerDepartment {
         return instance;
     }
 
+    /**
+     * Sets the associated view for department management
+     * @param viewDepartment : ViewDepartment
+     **/
     public void setViewDepartment(ViewDepartment viewDepartment) {
         this.viewDepartment = viewDepartment;
     }
 
+    /**
+     * Sets the current department request type
+     * @param departmentRequest : String
+     **/
     private void setDepartmentRequest(String departmentRequest) {
         this.departmentRequest = departmentRequest;
     }
 
+    /**
+     * Handles the department request by storing and dispatching it to appropriate handler
+     * @param departmentRequest : String
+     **/
     public void takeDepartmentRequest(String departmentRequest) {
         setDepartmentRequest(departmentRequest);
         manageDepartmentRequest();
     }
 
+    /**
+     * Directs the request to the appropriate method based on the action type
+     **/
     private void manageDepartmentRequest() {
         switch(departmentRequest){
             case ADD_DEPARTMENT:
@@ -95,6 +119,9 @@ public class ControllerDepartment {
         }
     }
 
+    /**
+     * Adds a new department based on data entered in the view
+     **/
     private void answerAddDepartment() {
         String idText = viewDepartment.getDepartmentId();
         String name = viewDepartment.getDepartmentName();
@@ -136,6 +163,9 @@ public class ControllerDepartment {
     }
 
 
+    /**
+     * Deletes a selected department from the view and data store
+     **/
     private void answerDeleteDepartment() {
 
         Department selected = viewDepartment.getSelectedDepartment();
@@ -162,6 +192,10 @@ public class ControllerDepartment {
 
     }
 
+    /**
+     * Deletes the given department from the serialized department data
+     * @param selected : Department
+     **/
     private void deleteDepartment(Department selected) {
         ArrayList<Department> list = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
         if (list != null && !list.isEmpty()) {
@@ -170,6 +204,10 @@ public class ControllerDepartment {
         DataUtil.serialize(list, DataUtil.DEPARTMENT_PATH);
     }
 
+    /**
+     * Updates all employees who belonged to the deleted department
+     * @param department : Department
+     **/
     private void updateEmployeesInDeletedDepartment(Department department){
         ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
@@ -191,6 +229,9 @@ public class ControllerDepartment {
 
     }
 
+    /**
+     * Updates department details after confirmation and second click
+     **/
     private void answerUpdateDepartment() {
 
         Department selected = viewDepartment.getSelectedDepartment();
@@ -275,6 +316,11 @@ public class ControllerDepartment {
         }
     }
 
+    /**
+     * Checks if the values in the form are the same as those in the selected department
+     * @param selected : Department
+     * @return boolean
+     **/
     private boolean sameValueWithTextFields(Department selected) {
         return String.valueOf(selected.getIdentifier()).equals(viewDepartment.getDepartmentId()) &&
                 selected.getName().equals(viewDepartment.getDepartmentName()) &&
@@ -282,6 +328,9 @@ public class ControllerDepartment {
                         selected.getNameRes().equals(viewDepartment.getDepartmentResponsible()));
     }
 
+    /**
+     * Displays the list of employees within the selected department
+     **/
     private void answerShowEmployeeListInDepartment() {
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected == null) {
@@ -296,6 +345,9 @@ public class ControllerDepartment {
         viewDepartment.clearTextFields();
     }
 
+    /**
+     * Filters the displayed department list based on user input in the search field
+     **/
     public void filter(){
         viewDepartment.getField().textProperty().addListener((obs, oldVal, newVal) -> {
             ViewDepartment.filteredList.setPredicate(dept -> {

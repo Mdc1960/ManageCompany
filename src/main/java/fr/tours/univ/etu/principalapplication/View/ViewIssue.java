@@ -175,7 +175,7 @@ public class ViewIssue {
     /**
      * Method used to fill buttons HBox.
      * */
-    private void fillHBoxButtons(){
+    private void fillHBoxButtons() {
 
         setButtonsWidth(buttonsWidth);
 
@@ -195,7 +195,6 @@ public class ViewIssue {
                 "-fx-text-fill: black");
         cancelIssueButton.setStyle("-fx-background-color: #546E7A;" +
                 "-fx-text-fill: white");
-
 
 
         hBoxButtons.getChildren().addAll(

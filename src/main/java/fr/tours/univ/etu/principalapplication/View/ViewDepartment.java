@@ -20,9 +20,24 @@ import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import java.util.ArrayList;
 
 
+/**
+ * This class represents the main view for managing Department in the application.
+ * It handles the display, input, filtering, and interaction components related to department data.
+ * @author SUPER CODEURS
+ * @version 1.0
+ */
 public class ViewDepartment {
 
+    /**
+     * Attribute representing an instance of <b><i>ControllerDepartment/i></b>.
+     * <see>{@link ControllerDepartment}</see>
+     * */
     private ControllerDepartment controllerDepartment;
+
+    /**
+     * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
+     * <see>{@link ControllerPrincipal}</see>
+     * */
     private ControllerPrincipal controllerPrincipal;
 
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
@@ -52,6 +67,20 @@ public class ViewDepartment {
     VBox vbox;
     HBox hbox;
 
+    private static final int widthComboresponsible = 155;
+    private static final int widthIdcolumn = 100;
+    private static final int widthNamecolumn = 250;
+    private static final int widthResponsiblecolumn = 200;
+    private static final int widthBtn = 155;
+    private static final int heightBtn = 30;
+    private static final int hboxSize = 50;
+    private static final int hboxTitleSize = 10;
+    private static final int vboxSize = 10;
+    private static final int hboxPadding = 10;
+    private static final int hboxMarginv = 100;
+    private static final int hboxMarginv1 = 10;
+    private static final int hboxMarginv2 = 10;
+    private static final int hboxMarginv3 = 10;
 
     /**
      * Initializes all UI components and layouts for the department view
@@ -94,10 +123,9 @@ public class ViewDepartment {
 
         textName = new TextField();
         textName.setPromptText("Name");
-
         comboResponsible = new ComboBox<>();
         comboResponsible.setPromptText("Select Responsible");
-        comboResponsible.setPrefWidth(155);
+        comboResponsible.setPrefWidth(widthComboresponsible);
         loadEmployeesFromFile();
     }
 
@@ -119,15 +147,15 @@ public class ViewDepartment {
 
         idColumn = new TableColumn<>("ID");
         idColumn.setCellValueFactory(cellData -> cellData.getValue().deptIdentifierProperty().asObject());
-        idColumn.setPrefWidth(100);
+        idColumn.setPrefWidth(widthIdcolumn);
 
         nameColumn = new TableColumn<>("Name Départment");
         nameColumn.setCellValueFactory(cellData -> cellData.getValue().deptNameProperty());
-        nameColumn.setPrefWidth(250);
+        nameColumn.setPrefWidth(widthNamecolumn);
 
         responsibleColumn = new TableColumn<>("Name responsible");
         responsibleColumn.setCellValueFactory(cellData -> cellData.getValue().nameResponsibleProperty());
-        responsibleColumn.setPrefWidth(200);
+        responsibleColumn.setPrefWidth(widthResponsiblecolumn);
 
         tableDisplay.getColumns().add(idColumn);
         tableDisplay.getColumns().add(nameColumn);
@@ -153,15 +181,15 @@ public class ViewDepartment {
      * Configure buttons values.
      * */
     private void configureButtons() {
-        btnAdd.setPrefWidth(155);
-        btnMod.setPrefWidth(155);
-        btnDel.setPrefWidth(155);
-        btnDisplay.setPrefWidth(155);
+        btnAdd.setPrefWidth(widthBtn);
+        btnMod.setPrefWidth(widthBtn);
+        btnDel.setPrefWidth(widthBtn);
+        btnDisplay.setPrefWidth(widthBtn);
 
-        btnAdd.setPrefHeight(30);
-        btnMod.setPrefHeight(30);
-        btnDel.setPrefHeight(30);
-        btnDisplay.setPrefHeight(30);
+        btnAdd.setPrefHeight(heightBtn);
+        btnMod.setPrefHeight(heightBtn);
+        btnDel.setPrefHeight(heightBtn);
+        btnDisplay.setPrefHeight(heightBtn);
 
         btnAdd.setContentDisplay(ContentDisplay.LEFT);
         btnMod.setContentDisplay(ContentDisplay.LEFT);
@@ -197,7 +225,7 @@ public class ViewDepartment {
      * Sets up the layout with VBox and HBox containers
      **/
     private void initializeLayouts() {
-        vbox = new VBox(10);
+        vbox = new VBox(vboxSize);
         vbox.getChildren().addAll(
                 idLabel, textId,
                 nameLabel, textName,
@@ -205,20 +233,19 @@ public class ViewDepartment {
                 btnAdd, btnMod, btnDel, btnDisplay
         );
         vbox.setAlignment(Pos.CENTER);
-
-        hBoxForTitle = new HBox(10,titleLabel);
+        hBoxForTitle = new HBox(hboxTitleSize,titleLabel);
         hBoxForTitle.setAlignment(Pos.CENTER);
 
-        VBox tableZone = new VBox(10, hBoxForTitle, filterField, tableDisplay);
+        VBox tableZone = new VBox(vboxSize, hBoxForTitle, filterField, tableDisplay);
 
-        hbox = new HBox(50);
-        hbox.setStyle("-fx-padding: 10;");
+        hbox = new HBox(hboxSize);
+        hbox.setStyle("-fx-padding: hboxPadding;");
         hbox.getChildren().addAll(vbox, tableZone);
 
         hbox.setAlignment(Pos.CENTER);
         hbox.setStyle("-fx-background-color: #582E35 #C7B480 #ffa");
-        HBox.setMargin(vbox, new Insets(100, 10, 10, 10));
-        HBox.setMargin(tableZone, new Insets(100, 10, 10, 10));
+        HBox.setMargin(vbox, new Insets(hboxMarginv , hboxMarginv1, hboxMarginv2, hboxMarginv3));
+        HBox.setMargin(tableZone, new Insets(hboxMarginv, hboxMarginv1 , hboxMarginv2, hboxMarginv3));
     }
 
     /**
@@ -231,6 +258,7 @@ public class ViewDepartment {
 
     /**
      * Sets the department controller used for managing department operations
+     * @param controllerDepartment : ControllerDepartment
      **/
     public void setControllerDepartment(ControllerDepartment controllerDepartment) {
         this.controllerDepartment = controllerDepartment;
@@ -256,6 +284,7 @@ public class ViewDepartment {
 
     /**
      * Returns the text inside the ID field
+     * @return textId.getText(): String
      **/
     public String getDepartmentId() {
         return textId.getText();
@@ -263,6 +292,7 @@ public class ViewDepartment {
 
     /**
      * Returns the text inside the name field
+     * @return textName.getText(): String
      **/
     public String getDepartmentName() {
         return textName.getText();
@@ -270,6 +300,7 @@ public class ViewDepartment {
 
     /**
      * Returns the text inside the responsible field
+     * @return comboResponsible.getValue(): String
      **/
     public String getDepartmentResponsible() {
         return comboResponsible.getValue();
@@ -277,6 +308,7 @@ public class ViewDepartment {
 
     /**
      * return the filterField objet;
+     * @return filterField: TextFied
      **/
     public TextField getField(){
         return filterField;
@@ -293,6 +325,7 @@ public class ViewDepartment {
 
     /**
      * Returns the currently selected department from the TableView
+     * @return tableDisplay.getSelectionModel().getSelectedItem(): Department
      **/
     public Department getSelectedDepartment() {
         return tableDisplay.getSelectionModel().getSelectedItem();
@@ -307,6 +340,7 @@ public class ViewDepartment {
 
     /**
      * Public method to show employees of a given department
+     * @param department : Department
      **/
     public void showEmployees(Department department) {
         showEmployeesInNewWindow(department);
@@ -314,6 +348,7 @@ public class ViewDepartment {
 
     /**
      * Opens a new window showing the list of employees filtered by department name
+     * @param department : Department
      **/
     private void showEmployeesInNewWindow(Department department) {
         ViewPrincipalEmployee viewPrincipalEmployee = new ViewPrincipalEmployee();
