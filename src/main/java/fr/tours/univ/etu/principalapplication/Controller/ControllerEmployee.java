@@ -1,6 +1,8 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
 
+import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
+import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
@@ -133,10 +135,49 @@ public class ControllerEmployee {
                 answerShowEmployeeDetail();
                 System.out.println("Employee Detail Button");
                 break;
+            case "Hire Info":
+                answerHireInfo();
+                System.out.println("Hire Info Button");
+                break;
             default:
                 break;
         }
     }
+
+    /**
+     * Method called when user click on <i>HireInfo</i> button in <i>ViewPrincipalEmployee</i><br>
+     * interface. This method will show information about employee hire day and salary.
+     * */
+    private void answerHireInfo() {
+
+        Employee selected = view.getSelectedItem();
+
+        if (selected != null) {
+
+            view.clearSelectionTableView();
+            view.clearFields();
+
+            viewHireInfo = new ViewHireInfo();
+            ControllerHireInfo controllerHireInfo = ControllerHireInfo.getInstance();
+            controllerHireInfo.setViewHireInfo(viewHireInfo);
+            viewHireInfo.setControllerHireInfo(controllerHireInfo);
+
+            viewHireInfo.setEmployee(selected);
+
+            viewHireInfo.initialize();
+            viewHireInfo.showHireInfo();
+        }else{
+            view.clearFields();
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Hire Info Error",null,"You have to select an employee first !!!");
+        }
+
+
+
+    }
+
+    /*-------------------------------HIRE INFO----------------------------------*/
+    ViewHireInfo viewHireInfo;
+    /*-------------------------------HIRE INFO----------------------------------*/
 
     /**
      * Method called when user click on add button in <i>ViewPrincipalEmployee</i><br>

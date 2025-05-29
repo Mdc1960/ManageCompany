@@ -1,0 +1,164 @@
+package fr.tours.univ.etu.principalapplication.View.HireInfoView;
+
+import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
+import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class ViewHireInfo {
+
+    ControllerHireInfo controllerHireInfo;
+
+    Employee employee;
+
+
+    private SplitPane splitPane;
+    private VBox vBoxForInfo;
+    private VBox vBoxForVisualInfo;
+    private ListView<HireInfoModel> listViewForInfo;
+    private TextField hireDateTextField;
+    private TextField salaryTextField;
+
+    private Label hireDateLabel;
+    private Label salaryLabel;
+
+    private GridPane gridPaneForInfo;
+
+    private HBox hBoxTitle;
+    private Label titleLabel;
+
+    private HBox hBoxForButtons;
+
+    private Button save;
+    private Button close;
+
+    private Stage stage;
+
+    public void initialize() {
+        initAllContents();
+        fillHBoxTitle();
+        fillVBoxForVisualInfo();
+        fillGridPane();
+        fillHBoxForButtons();
+        fillVBoxForInfo();
+        fillSplitPane();
+        setButtonsOnActions();
+    }
+
+    private void initAllContents(){
+        splitPane = new SplitPane();
+        splitPane.setDividerPositions(0.3);
+        splitPane.setOrientation(Orientation.HORIZONTAL);
+        vBoxForInfo = new VBox();
+        vBoxForVisualInfo = new VBox();
+        listViewForInfo = new ListView<>();
+        hireDateTextField = new TextField();
+        salaryTextField = new TextField();
+        hBoxTitle = new HBox();
+        hBoxForButtons = new HBox();
+        titleLabel = new Label("Employee Hire & Salary Information");
+
+        gridPaneForInfo = new GridPane();
+        hireDateLabel = new Label("Hire Date : ");
+        salaryLabel = new Label("Salary : ");
+
+        save = new Button("Save", PrincipalViewUtil.getImageView(PrincipalViewUtil.SAVE_IMAGE_PATHS));
+        close = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
+    }
+
+    private void fillHBoxTitle() {
+        titleLabel.setAlignment(Pos.CENTER);
+
+        titleLabel.setStyle("-fx-text-fill: blue;" +
+                "-fx-font-family: Consolas;" +
+                "-fx-font-size: 15px");
+
+        hBoxTitle.getChildren().add(titleLabel);
+        hBoxTitle.setAlignment(Pos.CENTER);
+
+    }
+
+    private void fillVBoxForVisualInfo() {
+        vBoxForVisualInfo.setAlignment(Pos.CENTER);
+        vBoxForVisualInfo.setSpacing(10);
+
+        vBoxForVisualInfo.getChildren().addAll(hBoxTitle,listViewForInfo);
+
+    }
+
+    private void fillGridPane(){
+
+        gridPaneForInfo.setHgap(10);
+        gridPaneForInfo.setVgap(10);
+        gridPaneForInfo.setAlignment(Pos.CENTER);
+
+        gridPaneForInfo.add(hireDateLabel,PrincipalViewUtil.ZERO,PrincipalViewUtil.ZERO);
+        gridPaneForInfo.add(hireDateTextField,PrincipalViewUtil.ONE,PrincipalViewUtil.ZERO);
+        gridPaneForInfo.add(salaryLabel,PrincipalViewUtil.ZERO,PrincipalViewUtil.ONE);
+        gridPaneForInfo.add(salaryTextField,PrincipalViewUtil.ONE,PrincipalViewUtil.ONE);
+    }
+
+    private void fillHBoxForButtons() {
+        hBoxForButtons.setAlignment(Pos.CENTER);
+        hBoxForButtons.setSpacing(50);
+        hBoxForButtons.getChildren().addAll(close,save);
+    }
+
+    private void fillVBoxForInfo(){
+        vBoxForInfo.setAlignment(Pos.CENTER);
+        vBoxForInfo.setSpacing(30);
+
+        VBox.setMargin(gridPaneForInfo,new Insets(25,0,0,0));
+
+        vBoxForInfo.getChildren().addAll(gridPaneForInfo,hBoxForButtons);
+
+    }
+
+    private void fillSplitPane(){
+        splitPane.getItems().addAll(vBoxForInfo,vBoxForVisualInfo);
+    }
+
+    private void setButtonsOnActions() {
+        save.setOnAction(e -> {
+            controllerHireInfo.takeHireRequest("Save");
+        });
+        close.setOnAction(e -> {
+            controllerHireInfo.takeHireRequest("Close");
+        });
+    }
+
+    public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
+        this.controllerHireInfo = controllerHireInfo;
+    }
+
+    public Employee getEmployee() {
+        return employee;
+    }
+
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
+    }
+
+    public void showHireInfo(){
+        stage = new Stage();
+        Scene scene = new Scene(splitPane);
+        stage.setScene(scene);
+        stage.setTitle("Hire Information");
+        stage.setWidth(670);
+        stage.setHeight(300);
+        stage.show();
+    }
+
+    public void closeStage() {
+        stage.close();
+    }
+}

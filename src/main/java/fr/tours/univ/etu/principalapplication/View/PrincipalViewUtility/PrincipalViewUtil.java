@@ -56,6 +56,11 @@ public class PrincipalViewUtil {
     public static final String ICON_IMAGE_PATH = "/Images/iconPolytech.jpg";
 
     /**
+     * Path to find Icon for our <i>HireInfo</i> button.
+     * */
+    public static final String HIRE_ICON_IMAGE_PATH = "/Images/hire.png";
+
+    /**
      * Path to find Icon for our Issues view.
      * */
     public static final String ICON_IMAGE_PATH_FOR_ISSUES = "/Images/issues.png";

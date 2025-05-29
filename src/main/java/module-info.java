@@ -38,6 +38,9 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController;
     exports fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView;
     exports fr.tours.univ.etu.principalapplication.Controller.ExportController;
+    exports fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
+    exports fr.tours.univ.etu.principalapplication.Model.HireInfo;
+    exports fr.tours.univ.etu.principalapplication.View.HireInfoView;
 
 
 
@@ -76,6 +79,9 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.View.EmployeeDetailView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.View.ExportView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.View.ExternalExportView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.View.HireInfoView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.HireInfoController to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Model.HireInfo to javafx.fxml;
 
 
 }
