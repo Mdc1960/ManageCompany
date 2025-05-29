@@ -406,7 +406,7 @@ public class PrincipalViewUtil {
     public static void initConnexionPrincipalView() {
         try{
             FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/Connexion.fxml"));
+            loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/Authentication.fxml"));
             anchorPane = (AnchorPane) loader.load();
 
 

@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.Connexion;
+package fr.tours.univ.etu.principalapplication.Authentication;
 
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
@@ -12,10 +12,10 @@ import javafx.scene.control.TextField;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
-public class ConnexionView implements Initializable {
+public class AuthenticationView implements Initializable {
 
     @FXML
-    private TextField identifiantController;
+    private TextField usernameController;
 
     @FXML
     private PasswordField passwordController;
@@ -28,16 +28,15 @@ public class ConnexionView implements Initializable {
     * If he logs in with the username 'admin' and the password 'admin', he is connected.
     **/
     @FXML
-    void handleValidationConnexion() {
-
+    void handleValidationAuthentication() {
         String password ="admin";
         String username="admin";
-        if(Objects.equals(passwordController.getText(), password) && Objects.equals(identifiantController.getText(), username)){
-            System.out.println("Connexion OK");
+        if(Objects.equals(passwordController.getText(), password) && Objects.equals(usernameController.getText(), username)){
+            System.out.println("Authentication OK");
             ControllerPrincipal.getInstance().disableAllButtons(false);
             PrincipalViewUtil.clearCenterItem();
         }else{
-            AlertMessage.showAlert("Connexion error !","The password entered is incorrect.");
+            AlertMessage.showAlert("Authentication error !","The password entered is incorrect.");
             
         }
 
@@ -45,6 +44,6 @@ public class ConnexionView implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("Initializing Connexion View");
+        System.out.println("Initializing Authentication View");
     }
 }
