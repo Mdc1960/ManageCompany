@@ -504,7 +504,7 @@ public class ViewAddPointing {
      * Method used to display <b><i>ViewAddPointing</i></b>.
      * */
     public void showAddPointing(){
-
+        stage.close();
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Add Pointing Manually");

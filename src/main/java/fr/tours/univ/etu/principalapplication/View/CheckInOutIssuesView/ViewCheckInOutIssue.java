@@ -32,7 +32,7 @@ public class ViewCheckInOutIssue {
     private HBox hBoxTableView;
     private HBox hBoxButtons;
 
-    public Stage stage;
+    private static final Stage stage = new Stage();
 
     private static final int tableViewWidth = 800;
 
@@ -190,7 +190,7 @@ public class ViewCheckInOutIssue {
 
 
     public void showViewCheckInOutIssue(){
-        stage = new Stage();
+        stage.close();
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Check In Out Issues");

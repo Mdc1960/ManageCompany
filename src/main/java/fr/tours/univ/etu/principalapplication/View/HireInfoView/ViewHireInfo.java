@@ -25,11 +25,24 @@ public class ViewHireInfo {
     private VBox vBoxForInfo;
     private VBox vBoxForVisualInfo;
     private ListView<HireInfoModel> listViewForInfo;
+
     private TextField hireDateTextField;
     private TextField salaryTextField;
+    private TextField emailTextField;
+    private TextField phoneTextField;
+    private TextField addressTextField;
+    private TextField cityTextField;
+    private TextField stateTextField;
+
+
 
     private Label hireDateLabel;
     private Label salaryLabel;
+    private Label emailLabel;
+    private Label phoneLabel;
+    private Label addressLabel;
+    private Label cityLabel;
+    private Label stateLabel;
 
     private GridPane gridPaneForInfo;
 
@@ -56,7 +69,7 @@ public class ViewHireInfo {
 
     private void initAllContents(){
         splitPane = new SplitPane();
-        splitPane.setDividerPositions(0.3);
+        splitPane.setDividerPositions(0.5);
         splitPane.setOrientation(Orientation.HORIZONTAL);
         vBoxForInfo = new VBox();
         vBoxForVisualInfo = new VBox();
@@ -71,8 +84,32 @@ public class ViewHireInfo {
         hireDateLabel = new Label("Hire Date : ");
         salaryLabel = new Label("Salary : ");
 
+        emailLabel = new Label("Email : ");
+        phoneLabel = new Label("Phone : ");
+        addressLabel = new Label("Address : ");
+        cityLabel = new Label("City : ");
+        stateLabel = new Label("State : ");
+
+        emailTextField = new TextField();
+        phoneTextField = new TextField();
+        addressTextField = new TextField();
+        cityTextField = new TextField();
+        stateTextField = new TextField();
+
+        setPromptTextToTextFields();
+
         save = new Button("Save", PrincipalViewUtil.getImageView(PrincipalViewUtil.SAVE_IMAGE_PATHS));
         close = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
+    }
+
+    private void setPromptTextToTextFields(){
+        hireDateTextField.setPromptText("Hire Date");
+        salaryTextField.setPromptText("Salary");
+        emailTextField.setPromptText("Email");
+        phoneTextField.setPromptText("Phone");
+        addressTextField.setPromptText("Address");
+        cityTextField.setPromptText("City");
+        stateTextField.setPromptText("State");
     }
 
     private void fillHBoxTitle() {
@@ -101,10 +138,21 @@ public class ViewHireInfo {
         gridPaneForInfo.setVgap(10);
         gridPaneForInfo.setAlignment(Pos.CENTER);
 
-        gridPaneForInfo.add(hireDateLabel,PrincipalViewUtil.ZERO,PrincipalViewUtil.ZERO);
-        gridPaneForInfo.add(hireDateTextField,PrincipalViewUtil.ONE,PrincipalViewUtil.ZERO);
-        gridPaneForInfo.add(salaryLabel,PrincipalViewUtil.ZERO,PrincipalViewUtil.ONE);
-        gridPaneForInfo.add(salaryTextField,PrincipalViewUtil.ONE,PrincipalViewUtil.ONE);
+        gridPaneForInfo.add(hireDateLabel,0,0);
+        gridPaneForInfo.add(hireDateTextField,1,0);
+        gridPaneForInfo.add(salaryLabel,0,1);
+        gridPaneForInfo.add(salaryTextField,1,1);
+        gridPaneForInfo.add(emailLabel,0,2);
+        gridPaneForInfo.add(emailTextField,1,2);
+        gridPaneForInfo.add(phoneLabel,0,3);
+        gridPaneForInfo.add(phoneTextField,1,3);
+        gridPaneForInfo.add(addressLabel,0,4);
+        gridPaneForInfo.add(addressTextField,1,4);
+        gridPaneForInfo.add(cityLabel,0,5);
+        gridPaneForInfo.add(cityTextField,1,5);
+        gridPaneForInfo.add(stateLabel,0,6);
+        gridPaneForInfo.add(stateTextField,1,6);
+
     }
 
     private void fillHBoxForButtons() {
@@ -153,8 +201,8 @@ public class ViewHireInfo {
         Scene scene = new Scene(splitPane);
         stage.setScene(scene);
         stage.setTitle("Hire Information");
-        stage.setWidth(670);
-        stage.setHeight(300);
+        stage.setWidth(900);
+        stage.setHeight(800);
         stage.show();
     }
 

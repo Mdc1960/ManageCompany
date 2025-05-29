@@ -340,6 +340,7 @@ public class PrincipalViewUtil {
      * */
     public static Stage detailStage;
 
+
     /**
      * Principal Application root layout.
      * */

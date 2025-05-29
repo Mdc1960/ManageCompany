@@ -227,6 +227,7 @@ public class ControllerPrincipal {
         controllerCheckInOutIssue.setViewIssue(viewCheckInOutIssue);
         viewCheckInOutIssue.setControllerCheckInOutIssue(controllerCheckInOutIssue);
 
+
         viewCheckInOutIssue.initialize();
         viewCheckInOutIssue.showViewCheckInOutIssue();
 
@@ -1447,7 +1448,7 @@ public class ControllerPrincipal {
                 System.out.println("Delete");
                 break;
             case "Cancel":
-                ViewIssue.stage.close();
+                viewIssue.closeStage();
                 System.out.println("Cancel");
                 break;
             default:
@@ -1462,7 +1463,7 @@ public class ControllerPrincipal {
         ModelIssue modelIssue = viewIssue.getSelectedItem();
 
         if (modelIssue != null){
-            ViewIssue.stage.close();
+            viewIssue.closeStage();
 
 
             if (modelIssue.getIssues() instanceof Employee employee){
