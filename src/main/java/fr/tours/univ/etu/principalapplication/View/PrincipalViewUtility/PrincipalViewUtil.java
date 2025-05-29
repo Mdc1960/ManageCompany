@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
@@ -658,6 +659,36 @@ public class PrincipalViewUtil {
             };
         });
     }
+
+    /**
+     * Method used to wrap tableColumn text.
+     * @param tableColumn : TableColumn<CheckInOutIssue,String>
+     * */
+    public static void wrappingCheckInOutTableViewColumn(TableColumn<CheckInOutIssue,String> tableColumn){
+        tableColumn.setCellFactory(new Callback<TableColumn<CheckInOutIssue, String>, TableCell<CheckInOutIssue, String>>() {
+            @Override
+            public TableCell<CheckInOutIssue, String> call(TableColumn<CheckInOutIssue, String> param) {
+
+                return new TableCell<CheckInOutIssue, String>() {
+                    @Override
+                    protected void updateItem(String item, boolean empty) {
+                        super.updateItem(item, empty);
+                        Text text = new Text();
+
+                        text.wrappingWidthProperty().bind(param.widthProperty().subtract(5));
+                        text.setText(item);
+                        setVisible(true);
+                        setGraphic(text);
+                        setPrefHeight(Control.USE_COMPUTED_SIZE);
+
+
+                    }
+                };
+
+            };
+        });
+    }
+
 
     /**
      * Change integers to time.

@@ -1321,17 +1321,29 @@ public class ControllerPrincipal {
 
                 DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
 
+                initAddPointingValues();
+
+                AlertMessage.setAlert(Alert.AlertType.INFORMATION,"Add Pointing",null,"Employee pointing is successfully added");
 
                 System.out.println("New Pointing : " + addNewPointingModel.toString());
             }
             else {
+                initAddPointingValues();
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Date Error",null,"Choose a valid day !!!");
             }
 
         }else{
+            initAddPointingValues();
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
         }
 
+    }
+
+    private void initAddPointingValues(){
+        viewAddPointing.fillTimeSpinner();
+        viewAddPointing.setComboBoxInOutInitValue();
+        viewAddPointing.setComboBoxForEmployeeIdValueToNull();
+        viewAddPointing.setDatePickerValueToLocalDateNow();
     }
 
     /**

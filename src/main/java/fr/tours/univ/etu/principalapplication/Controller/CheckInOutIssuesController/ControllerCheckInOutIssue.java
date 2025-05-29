@@ -46,12 +46,15 @@ public class ControllerCheckInOutIssue {
     private void manageRequest() {
         switch (requestIssue){
             case "Delete":
+                answerDelete();
                 System.out.println("Delete affected");
                 break;
             case "Reset":
+                answerReset();
                 System.out.println("Reset affected");
                 break;
             case "Close":
+                viewIssue.closeStage();
                 System.out.println("Close affected");
                 break;
 
@@ -59,6 +62,12 @@ public class ControllerCheckInOutIssue {
             default:
                 break;
         }
+    }
+
+    private void answerReset() {
+    }
+
+    private void answerDelete() {
     }
 
     private void getEmployeePointing(){

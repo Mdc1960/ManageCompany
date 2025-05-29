@@ -330,9 +330,16 @@ public class ViewAddPointing {
     }
 
     /**
+     * Set datePicker value to <i>LocalDate.now()</i>.
+     * */
+    public void setDatePickerValueToLocalDateNow(){
+        datePicker.setValue(LocalDate.now());
+    }
+
+    /**
      * Method used to fill spinners with initial values.
      * */
-    private void fillTimeSpinner(){
+    public void fillTimeSpinner(){
         hourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
                 minHour,maxHour,initHourValue,stepHour
         ));
@@ -359,6 +366,10 @@ public class ViewAddPointing {
         if (!comboBoxInOut.getItems().contains(in) && !comboBoxInOut.getItems().contains(out)){
             comboBoxInOut.getItems().addAll(in,out);
         }
+        setComboBoxInOutInitValue();
+    }
+
+    public void setComboBoxInOutInitValue(){
         comboBoxInOut.setValue(comboBoxInOut.getItems().getFirst());
     }
 
@@ -557,6 +568,13 @@ public class ViewAddPointing {
      * */
     public int getInMinute() {
         return minuteSpinner.getValue();
+    }
+
+    /**
+     * Clear selected value in <code>comboBoxForEmployeeId</code>.
+     * */
+    public void setComboBoxForEmployeeIdValueToNull(){
+        comboBoxForEmployeeId.setValue(null);
     }
 
 
