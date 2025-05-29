@@ -1,12 +1,27 @@
 package fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
 
+import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
+import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
+
+import java.time.LocalDate;
 
 public class ControllerHireInfo {
 
     private ViewHireInfo viewHireInfo;
 
     private String hireRequest;
+    private Employee employee;
+
+    private HireInfoModel hireInfoModel = new HireInfoModel();
+
+    public static final ObservableList<HireInfoModel> hireInfoModelObservableList = FXCollections.observableArrayList();
 
     private static ControllerHireInfo instance;
     private ControllerHireInfo() {}
@@ -16,6 +31,21 @@ public class ControllerHireInfo {
             instance = new ControllerHireInfo();
         }
         return instance;
+    }
+
+    public Employee getEmployee() {
+        return employee;
+    }
+
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
+        fillHireInfoModelWithEmployeeInfo(employee);
+    }
+
+    private void fillHireInfoModelWithEmployeeInfo(Employee employee) {
+        hireInfoModel.setEmployeeId(employee.getID());
+        hireInfoModel.setFirstName(employee.getName());
+        hireInfoModel.setLastName(employee.getSurname());
     }
 
     private void setHireRequest(String hireRequest) {
@@ -34,7 +64,14 @@ public class ControllerHireInfo {
     private void manageHireRequest() {
         switch (hireRequest){
             case "Save":
-                saveHireInfo();
+                try{
+                    saveHireInfo();
+                }catch(PrincipalException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"HireInfo Error",null,e.getMessage());
+                }catch(NumberFormatException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"HireInfo salary Error",null,"Salary error : " + e.getMessage());
+                }
+
                 System.out.println("Hire Info saved");
                 break;
             case "Close":
@@ -47,6 +84,165 @@ public class ControllerHireInfo {
     }
 
     private void saveHireInfo() {
+        LocalDate hireDate = viewHireInfo.getHireDatePicker().getValue();
+        String salary = viewHireInfo.getSalaryTextField().getText();
+        String email = viewHireInfo.getEmailTextField().getText();
+        String address = viewHireInfo.getAddressTextField().getText();
+        String phone = viewHireInfo.getPhoneTextField().getText();
+        String city = viewHireInfo.getCityTextField().getText();
+        String state = viewHireInfo.getStateTextField().getText();
+
+        double realSalary = 0;
+
+        if (hireDate == null) {
+            throwIssueIfMessageIsNull("Hire date is null or empty.");
+        }else{
+            if (hireDate.isAfter(LocalDate.now())) {
+                throwIssueIfMessageIsNull("Hire date is after current date.");
+            }else{
+                hireInfoModel.setHireDate(hireDate);
+            }
+        }
+        if (salary == null || salary.isEmpty()) {
+            throwIssueIfMessageIsNull("Salary is null or empty.");
+        }else{
+            if (String.valueOf(salary.toCharArray()[PrincipalViewUtil.ZERO]).equals(String.valueOf(PrincipalViewUtil.ZERO))){
+                throwIssueIfMessageIsNull("Salary is zero.");
+            }else{
+                realSalary = Double.parseDouble(salary);
+                hireInfoModel.setSalary(realSalary);
+            }
+        }
+        if (email == null || email.isEmpty()) {
+            throwIssueIfMessageIsNull("Email is null or empty.");
+        }else{
+
+            if (!String.valueOf(email.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-z]")){
+                throwIssueIfMessageIsNull("Email have to start with a lower case letter.");
+            }
+            if (!String.valueOf(email.toCharArray()[email.length() - PrincipalViewUtil.ONE]).matches("[a-z]")){
+                throwIssueIfMessageIsNull("Email have to end with a lower case letter.");
+            }
+            if (countItem(email,"@") == PrincipalViewUtil.ZERO || countItem(email,"@") > PrincipalViewUtil.ONE){
+                throwIssueIfMessageIsNull("Email contains more than one @ or none @.");
+            }
+            if (email.matches("[a-z0-9.-]+@[a-z0-9.-]+")){
+                hireInfoModel.setEmail(email);
+            }
+        }
+        if (phone == null || phone.isEmpty()) {
+            throwIssueIfMessageIsNull("Phone is null or empty.");
+        }else{
+            if (phone.matches(("[0-9+]+"))){
+
+                if (countItem(phone,"+") == PrincipalViewUtil.ZERO || countItem(phone,"+") > PrincipalViewUtil.ONE){
+                    throwIssueIfMessageIsNull("Phone contains more than one + or none + signe.");
+                }
+
+                if (phone.length() != 11){
+                    throwIssueIfMessageIsNull("Phone number should have ten digits and start with a + signe.");
+                }
+
+                if (!String.valueOf(phone.toCharArray()[PrincipalViewUtil.ZERO]).matches("[+]")){
+                    throwIssueIfMessageIsNull("Phone number have to start with a + signe.");
+                }
+                if (!String.valueOf(phone.toCharArray()[phone.length() - PrincipalViewUtil.ONE]).matches("[0-9]")){
+                    throwIssueIfMessageIsNull("Phone number have to end with digit.");
+                }
+                hireInfoModel.setPhone(phone);
+            }else{
+                throwIssueIfMessageIsNull("Phone number is not correct");
+            }
+        }
+        if (address == null || address.isEmpty()) {
+            throwIssueIfMessageIsNull("Address is null or empty.");
+        }else{
+            if (address.matches("[a-z A-Z0-9-]+")){
+
+                if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("Address have to start with a letter.");
+                }
+                if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("Address have to end with a letter.");
+                }
+                hireInfoModel.setAddress(address);
+            }else {
+                throwIssueIfMessageIsNull("Address is not correct");
+            }
+        }
+        if (city == null || city.isEmpty()) {
+            throwIssueIfMessageIsNull("City is null or empty.");
+        }else{
+            if (city.matches("[a-z A-Z-]+")){
+
+                if (!String.valueOf(city.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("City have to start with a letter.");
+                }
+                if (!String.valueOf(city.toCharArray()[city.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("City have to end with a letter.");
+                }
+
+                hireInfoModel.setCity(city);
+            }else {
+                throwIssueIfMessageIsNull("City is not correct");
+            }
+        }
+        if (state == null || state.isEmpty()) {
+            throwIssueIfMessageIsNull("State is null or empty.");
+        }else{
+            if (state.matches("[a-z A-Z-]+")){
+
+                if (!String.valueOf(state.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("State have to start with a letter.");
+                }
+                if (!String.valueOf(state.toCharArray()[state.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                    throwIssueIfMessageIsNull("State have to end with a letter.");
+                }
+
+                hireInfoModel.setState(state);
+            }else {
+                throwIssueIfMessageIsNull("State is not correct");
+            }
+        }
+
+        System.out.println("Hire For Employee : " + hireInfoModel);
+
+        if (!hireInfoModelObservableList.contains(hireInfoModel)){
+            hireInfoModelObservableList.add(hireInfoModel);
+        }
+
+        viewHireInfo.getListViewForInfo().getItems().addAll(hireInfoModelObservableList);
+
+        clearTextFields();
+
     }
+
+    private int countItem(String base, String item){
+        int count = 0;
+        char[] values = base.toCharArray();
+
+        for (char c : values) {
+            if (String.valueOf(c).equals(item)){
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void throwIssueIfMessageIsNull(String message){
+        throw new PrincipalException("Error, " + message);
+    }
+
+    private void clearTextFields(){
+        viewHireInfo.getHireDatePicker().setValue(null);
+        viewHireInfo.getSalaryTextField().clear();
+        viewHireInfo.getEmailTextField().clear();
+        viewHireInfo.getAddressTextField().clear();
+        viewHireInfo.getPhoneTextField().clear();
+        viewHireInfo.getCityTextField().clear();
+        viewHireInfo.getStateTextField().clear();
+    }
+
+
 
 }

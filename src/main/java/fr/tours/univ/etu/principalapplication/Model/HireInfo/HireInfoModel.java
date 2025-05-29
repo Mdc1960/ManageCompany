@@ -1,8 +1,14 @@
 package fr.tours.univ.etu.principalapplication.Model.HireInfo;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.UUID;
 
-public class HireInfoModel {
+public class HireInfoModel implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private UUID employeeId;
     private String firstName;
@@ -12,8 +18,8 @@ public class HireInfoModel {
     private String address;
     private String city;
     private String state;
-    private String hireDate;
-    private String salary;
+    private LocalDate hireDate;
+    private double salary;
 
     public HireInfoModel() {}
 
@@ -81,19 +87,37 @@ public class HireInfoModel {
         this.state = state;
     }
 
-    public String getHireDate() {
+    public LocalDate getHireDate() {
         return hireDate;
     }
 
-    public void setHireDate(String hireDate) {
+    public void setHireDate(LocalDate hireDate) {
         this.hireDate = hireDate;
     }
 
-    public String getSalary() {
+    public double getSalary() {
         return salary;
     }
 
-    public void setSalary(String salary) {
+    public void setSalary(double salary) {
         this.salary = salary;
     }
+
+
+    @Override
+    public String toString(){
+        return "New HireInfo :\n"+
+               "             - UUID       : " + employeeId + "\n" +
+               "             - First Name : " + firstName + "\n" +
+               "             - Last Name  : " + lastName + "\n" +
+               "             - Hire Date  : " + hireDate + "\n" +
+               "             - Salary     : " + salary + "€" + "\n" +
+               "             - Email      : " + email + "\n" +
+               "             - Phone      : " + phone + "\n" +
+               "             - Address    : " + address + "\n" +
+               "             - City       : " + city + "\n" +
+               "             - State      : " + state + "\n" ;
+
+    }
+
 }

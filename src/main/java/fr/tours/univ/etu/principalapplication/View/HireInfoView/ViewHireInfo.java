@@ -1,7 +1,6 @@
 package fr.tours.univ.etu.principalapplication.View.HireInfoView;
 
 import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
-import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.geometry.Insets;
@@ -14,11 +13,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.time.LocalDate;
+
 public class ViewHireInfo {
 
     ControllerHireInfo controllerHireInfo;
-
-    Employee employee;
 
 
     private SplitPane splitPane;
@@ -26,7 +25,7 @@ public class ViewHireInfo {
     private VBox vBoxForVisualInfo;
     private ListView<HireInfoModel> listViewForInfo;
 
-    private TextField hireDateTextField;
+    private DatePicker hireDatePicker;
     private TextField salaryTextField;
     private TextField emailTextField;
     private TextField phoneTextField;
@@ -54,7 +53,7 @@ public class ViewHireInfo {
     private Button save;
     private Button close;
 
-    private Stage stage;
+    private static final Stage stage = new Stage();;
 
     public void initialize() {
         initAllContents();
@@ -74,7 +73,7 @@ public class ViewHireInfo {
         vBoxForInfo = new VBox();
         vBoxForVisualInfo = new VBox();
         listViewForInfo = new ListView<>();
-        hireDateTextField = new TextField();
+        hireDatePicker = new DatePicker();
         salaryTextField = new TextField();
         hBoxTitle = new HBox();
         hBoxForButtons = new HBox();
@@ -97,13 +96,14 @@ public class ViewHireInfo {
         stateTextField = new TextField();
 
         setPromptTextToTextFields();
+        hireDatePicker.setEditable(false);
 
         save = new Button("Save", PrincipalViewUtil.getImageView(PrincipalViewUtil.SAVE_IMAGE_PATHS));
         close = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
     }
 
     private void setPromptTextToTextFields(){
-        hireDateTextField.setPromptText("Hire Date");
+
         salaryTextField.setPromptText("Salary");
         emailTextField.setPromptText("Email");
         phoneTextField.setPromptText("Phone");
@@ -117,7 +117,7 @@ public class ViewHireInfo {
 
         titleLabel.setStyle("-fx-text-fill: blue;" +
                 "-fx-font-family: Consolas;" +
-                "-fx-font-size: 15px");
+                "-fx-font-size: 20px");
 
         hBoxTitle.getChildren().add(titleLabel);
         hBoxTitle.setAlignment(Pos.CENTER);
@@ -139,7 +139,7 @@ public class ViewHireInfo {
         gridPaneForInfo.setAlignment(Pos.CENTER);
 
         gridPaneForInfo.add(hireDateLabel,0,0);
-        gridPaneForInfo.add(hireDateTextField,1,0);
+        gridPaneForInfo.add(hireDatePicker,1,0);
         gridPaneForInfo.add(salaryLabel,0,1);
         gridPaneForInfo.add(salaryTextField,1,1);
         gridPaneForInfo.add(emailLabel,0,2);
@@ -188,25 +188,53 @@ public class ViewHireInfo {
         this.controllerHireInfo = controllerHireInfo;
     }
 
-    public Employee getEmployee() {
-        return employee;
-    }
 
-    public void setEmployee(Employee employee) {
-        this.employee = employee;
-    }
 
     public void showHireInfo(){
-        stage = new Stage();
+        stage.close();
         Scene scene = new Scene(splitPane);
         stage.setScene(scene);
         stage.setTitle("Hire Information");
         stage.setWidth(900);
-        stage.setHeight(800);
+        stage.setHeight(600);
         stage.show();
     }
 
+
+
     public void closeStage() {
         stage.close();
+    }
+
+    public ListView<HireInfoModel> getListViewForInfo() {
+        return listViewForInfo;
+    }
+
+    public DatePicker getHireDatePicker() {
+        return hireDatePicker;
+    }
+
+    public TextField getSalaryTextField() {
+        return salaryTextField;
+    }
+
+    public TextField getEmailTextField() {
+        return emailTextField;
+    }
+
+    public TextField getPhoneTextField() {
+        return phoneTextField;
+    }
+
+    public TextField getAddressTextField() {
+        return addressTextField;
+    }
+
+    public TextField getCityTextField() {
+        return cityTextField;
+    }
+
+    public TextField getStateTextField() {
+        return stateTextField;
     }
 }

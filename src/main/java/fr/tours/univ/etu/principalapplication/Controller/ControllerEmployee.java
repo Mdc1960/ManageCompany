@@ -162,7 +162,7 @@ public class ControllerEmployee {
             controllerHireInfo.setViewHireInfo(viewHireInfo);
             viewHireInfo.setControllerHireInfo(controllerHireInfo);
 
-            viewHireInfo.setEmployee(selected);
+            controllerHireInfo.setEmployee(selected);
 
             viewHireInfo.initialize();
             viewHireInfo.showHireInfo();
