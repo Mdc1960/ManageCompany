@@ -1,16 +1,13 @@
 package fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController;
 
-import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
-import javafx.beans.value.ObservableValueBase;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -93,38 +90,90 @@ public class ControllerCheckInOutIssue {
         if (map != null && !map.isEmpty()){
             map.forEach((emp,check)->{
                 String arrival;
-                String checkDate;
+                String checkDateIn;
 
-                LocalTime localeTimeCheck = null;
-                LocalTime localTimeEmp = null;
+                String departure;
+                String checkDateOut;
+
+                LocalTime localeTimeCheckIn = null;
+                LocalTime localTimeEmpIn = null;
+
+                LocalTime localeTimeCheckOut = null;
+                LocalTime localTimeEmpOut = null;
+
                 if (!check.isEmpty()){
-                    checkDate = check.getFirst().getCheckIn();
-                    localeTimeCheck = LocalTime.parse(checkDate);
+                    checkDateIn = check.getFirst().getCheckIn();
+                    if (!checkDateIn.equals("-")){
+                        localeTimeCheckIn = LocalTime.parse(checkDateIn);
+                    }
+
+                    checkDateOut = check.getLast().getCheckOut();
+                    if (!checkDateOut.equals("-")){
+                        localeTimeCheckOut = LocalTime.parse(checkDateOut);
+                    }
+
                 }
                 if (emp != null){
                     arrival = emp.getArrivalTime();
-                    localTimeEmp = LocalTime.parse(arrival);
+                    localTimeEmpIn = LocalTime.parse(arrival);
+
+                    departure = emp.getDepartureTime();
+                    localTimeEmpOut = LocalTime.parse(departure);
                 }
                 //System.out.println("map"+map);
                 if(emp != null){
-                    System.out.println(localeTimeCheck + "=" + localTimeEmp +"Employee Name" + emp.getName());
-                    CheckInOutIssue modelCheckInOutIssue = new CheckInOutIssue();
 
-                    if (localeTimeCheck != null){
-                        if(localTimeEmp.isBefore(localeTimeCheck)){
-                            modelCheckInOutIssue.setUUIDFullName(emp.toString());
-                            modelCheckInOutIssue.setDate(localeTimeCheck.toString());
-                            modelCheckInOutIssue.setDescription("This employee check in late");
-                            observableList.add(modelCheckInOutIssue);
-                            viewIssue.getTableViewPointingIssue().setItems(observableList);
+                    System.out.println(localeTimeCheckIn + "=" + localTimeEmpIn +"Employee Name" + emp.getName());
+                    System.out.println(localeTimeCheckOut + "=" + localTimeEmpOut +"Employee Name" + emp.getName());
+
+                    CheckInOutIssue modelCheckInOutIssueIn = new CheckInOutIssue();
+
+                    if (localeTimeCheckIn != null){
+                        modelCheckInOutIssueIn.setUuidFullName(emp.toString());
+                        modelCheckInOutIssueIn.setDate(localeTimeCheckIn.toString());
+                        if(localTimeEmpIn.isBefore(localeTimeCheckIn)){
+                            modelCheckInOutIssueIn.setDescription("This employee check in late.");
+                            if (!observableList.contains(modelCheckInOutIssueIn)){
+                                observableList.add(modelCheckInOutIssueIn);
+                            }
+                        }else{
+                            if (tolerateCheckIn(localeTimeCheckIn,localTimeEmpIn)){
+                                modelCheckInOutIssueIn.setDescription("This employee check in early.");
+                                if (!observableList.contains(modelCheckInOutIssueIn)){
+                                    observableList.add(modelCheckInOutIssueIn);
+                                }
+                            }
 
                         }
+
+                        viewIssue.getTableViewPointingIssue().setItems(observableList);
+                    }
+
+                    CheckInOutIssue modelCheckInOutIssueOut = new CheckInOutIssue();
+
+                    if (localeTimeCheckOut != null){
+                        modelCheckInOutIssueOut.setUuidFullName(emp.toString());
+                        modelCheckInOutIssueOut.setDate(localeTimeCheckOut.toString());
+                        if (localeTimeCheckOut.isAfter(localTimeEmpOut)){
+                            modelCheckInOutIssueOut.setDescription("This employee check out late.");
+                        }else{
+                            modelCheckInOutIssueOut.setDescription("This employee check out early.");
+                        }
+
+                        if (!observableList.contains(modelCheckInOutIssueOut)){
+                            observableList.add(modelCheckInOutIssueOut);
+                        }
+                        viewIssue.getTableViewPointingIssue().setItems(observableList);
                     }
 
                 }
             });
         }
         
+    }
+
+    private boolean tolerateCheckIn(LocalTime firstTime, LocalTime secondTime){
+        return ((firstTime.getHour()*60 + firstTime.getMinute()) - (secondTime.getHour()*60 + secondTime.getMinute())) > 0;
     }
 
 }

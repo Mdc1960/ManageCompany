@@ -655,9 +655,11 @@ public class ControllerPrincipal {
             }
 
             viewCheckInOutVersionOne.getTableView().setItems(finalList);
+            viewCheckInOutVersionOne.changeButtonName("Show All Pointing");
         }else{
             viewCheckInOutVersionOne.getTableView().setItems(checkInOutObservableList);
             counterForDayPointing.set(PrincipalViewUtil.ZERO);
+            viewCheckInOutVersionOne.changeButtonName("Show to Day Pointing");
         }
 
     }

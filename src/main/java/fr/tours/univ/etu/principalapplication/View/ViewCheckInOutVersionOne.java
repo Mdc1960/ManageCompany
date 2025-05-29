@@ -307,7 +307,9 @@ public class ViewCheckInOutVersionOne {
         filterButton = new Button("", PrincipalViewUtil.getImageView(PrincipalViewUtil.SEARCH_IMAGE_PATHS));
         filterButton.setStyle("-fx-background-color: transparent;");
 
-        dayPointingButton = new Button("Current Day Pointing");
+        dayPointingButton = new Button("Show to Day Pointing");
+        dayPointingButton.setStyle("-fx-background-color: #546E7A;" +
+                "-fx-text-fill: white");
 
 
 
@@ -322,6 +324,10 @@ public class ViewCheckInOutVersionOne {
         exportButton.setPrefWidth(buttonsWidth);
         resetButton.setPrefWidth(buttonsWidth);
         importButton.setPrefWidth(buttonsWidth);
+    }
+
+    public void changeButtonName(String name){
+        dayPointingButton.setText(name);
     }
 
     /**
