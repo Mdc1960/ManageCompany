@@ -66,7 +66,7 @@ public class ViewCheckInOutIssue {
         hBoxTitle = new HBox();
         hBoxTableView = new HBox();
         hBoxButtons = new HBox();
-        titleLabel = new Label("Manage Check In Out Issue");
+        titleLabel = new Label("Manage Check In Out Issues");
         tableViewPointingIssue = new TableView<>();
         columnUUIDFullName = new TableColumn<>("Full Name");
         columnDate = new TableColumn<>("Date & Time");
@@ -196,6 +196,7 @@ public class ViewCheckInOutIssue {
         stage.setTitle("Check In Out Issues");
         stage.setWidth(stageWidth);
         stage.setHeight(stageHeight);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         stage.show();
     }
 
