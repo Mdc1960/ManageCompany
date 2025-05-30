@@ -19,7 +19,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager;
     exports fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil;
     exports fr.tours.univ.etu.principalapplication.Model.Status;
-    exports fr.tours.univ.etu.principalapplication.Authentication;
+    exports fr.tours.univ.etu.principalapplication.View.AuthenticationView;
     exports fr.tours.univ.etu.principalapplication.Model.Employee;
     exports fr.tours.univ.etu.principalapplication.Model.Department;
     exports fr.tours.univ.etu.principalapplication.Model.Company;
@@ -59,7 +59,7 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Controller.DataCenter.Decorator to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Status to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.Authentication to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.View.AuthenticationView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Employee to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Department to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Company to javafx.fxml;

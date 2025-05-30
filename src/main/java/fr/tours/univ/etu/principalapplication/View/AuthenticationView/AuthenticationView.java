@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.Authentication;
+package fr.tours.univ.etu.principalapplication.View.AuthenticationView;
 
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
