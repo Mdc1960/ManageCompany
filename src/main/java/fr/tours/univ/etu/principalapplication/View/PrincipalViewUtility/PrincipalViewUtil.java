@@ -365,6 +365,9 @@ public class PrincipalViewUtil {
 
     public static final Company company = new Company("PolyCompany");
 
+    public static int totalDepartment = 0;
+    public static int totalEmployee = 0;
+
     /**
      * Method used to initialize Principal Application view.
      * @param controllerPrincipal : ControllerPrincipal
@@ -687,6 +690,23 @@ public class PrincipalViewUtil {
                 };
 
             };
+        });
+    }
+
+    public static void fillDepartmentsAndEmployeesTotal(){
+
+        Platform.runLater(()->{
+            ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
+
+            ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
+
+            if (listDepartment != null && !listDepartment.isEmpty()){
+                totalDepartment = listDepartment.size();
+            }
+
+            if (listEmployee != null && !listEmployee.isEmpty()){
+                totalEmployee = listEmployee.size();
+            }
         });
     }
 
