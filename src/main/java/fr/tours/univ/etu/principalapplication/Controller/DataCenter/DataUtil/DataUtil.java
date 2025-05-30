@@ -208,11 +208,16 @@ public class DataUtil {
         return dataManager.readImportData(path);
     }
 
-
+    /**
+     * Close inputStream for serialisation.
+     * */
     public static void closeInputStream(){
         dataManager.closeInputStream();
     }
 
+    /**
+     * Close outputStream for serialisation.
+     * */
     public static void closeOutputStream(){
         dataManager.closeOutputStream();
     }

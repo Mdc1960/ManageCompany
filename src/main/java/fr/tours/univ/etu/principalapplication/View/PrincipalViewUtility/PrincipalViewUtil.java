@@ -6,7 +6,7 @@ import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.Company.Company;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDuration;
@@ -363,10 +363,26 @@ public class PrincipalViewUtil {
      * */
     private static ViewEmployeeDetail employeeDetailController;
 
+    /**
+     * An instance of Company.
+     * <see>{@link Company}</see>
+     * */
     public static final Company company = new Company("PolyCompany");
 
+    /**
+     * Total department.
+     * */
     public static int totalDepartment = 0;
+
+    /**
+     * Total employee.
+     * */
     public static int totalEmployee = 0;
+
+    /**
+     * HashMap to carry barChart data.
+     * */
+    private static final HashMap<String,EmployeeWorkDuration> employeeWorkDurationMap = new HashMap<>();
 
     /**
      * Method used to initialize Principal Application view.
@@ -461,14 +477,14 @@ public class PrincipalViewUtil {
         LocalDate startDate;
         LocalDate endDate;
 
-        ArrayList<CheckInOutFirstModel> listAllPointing = new ArrayList<>();
+        ArrayList<CheckInOutModel> listAllPointing = new ArrayList<>();
 
         EmployeeWorkDuration employeeWorkDuration = new EmployeeWorkDuration(employee);
 
-        ArrayList<CheckInOutFirstModel> listCheckInOut = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> listCheckInOut = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listCheckInOut != null && !listCheckInOut.isEmpty()) {
-            for (CheckInOutFirstModel checkInOutFirstModel : listCheckInOut) {
+            for (CheckInOutModel checkInOutFirstModel : listCheckInOut) {
                 if (employee.getID().equals(checkInOutFirstModel.getEmployeeId())){
                     listAllPointing.add(checkInOutFirstModel);
                 }
@@ -493,20 +509,23 @@ public class PrincipalViewUtil {
 
     }
 
-    private static final HashMap<String,EmployeeWorkDuration> employeeWorkDurationMap = new HashMap<>();
 
+
+    /**
+     * Determine data in order to show barChart graph.
+     * */
     private static void barChartData(){
 
         ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
-        ArrayList<CheckInOutFirstModel> listPointing = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> listPointing = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
             if (listPointing != null && !listPointing.isEmpty()) {
                 for (Employee employee : listEmployee) {
                     EmployeeWorkDuration employeeWorkDuration = new EmployeeWorkDuration(employee);
-                    ArrayList<CheckInOutFirstModel> listAllPointingByEmployee = new ArrayList<>();
-                    for (CheckInOutFirstModel checkInOutFirstModel : listPointing) {
+                    ArrayList<CheckInOutModel> listAllPointingByEmployee = new ArrayList<>();
+                    for (CheckInOutModel checkInOutFirstModel : listPointing) {
                         if (employee.getID().equals(checkInOutFirstModel.getEmployeeId())){
                             listAllPointingByEmployee.add(checkInOutFirstModel);
                         }
@@ -534,6 +553,10 @@ public class PrincipalViewUtil {
 
     }
 
+    /**
+     * Determine employees total work time.
+     * @return {@code modelStatistics} : ModelStatistic
+     * */
     public static ModelStatistic getTotalWorkForBarChart(){
 
         ModelStatistic modelStatistics = new ModelStatistic();
@@ -547,6 +570,10 @@ public class PrincipalViewUtil {
         return modelStatistics;
     }
 
+    /**
+     * Determine employees due and plus work time.
+     * @return {@code modelStatistics} : ArrayList<ModelStatistic>
+     * */
     public static ArrayList<ModelStatistic> getDueAndPlusTimeForBarChart(){
 
         ModelStatistic dueTimeStatistics = new ModelStatistic();
@@ -579,7 +606,7 @@ public class PrincipalViewUtil {
      * Method used to calculate employee work duration using its check in/out data.
      * @param listCheckInOut : ArrayList<CheckInOutFirstModel>
      * */
-    private static long getPointingTime(ArrayList<CheckInOutFirstModel> listCheckInOut) {
+    private static long getPointingTime(ArrayList<CheckInOutModel> listCheckInOut) {
 
         long sum = ZERO;
         if (listCheckInOut.size() >= TWO){
@@ -780,6 +807,9 @@ public class PrincipalViewUtil {
     }
 
 
+    /**
+     * Method used to create default data for our company.
+     * */
     public static void virtualCompany(){
         Department di = new Department("DI",1,"Mark Kore");
         Department dms = new Department("DMS",2,"Albert Jen");
@@ -805,6 +835,9 @@ public class PrincipalViewUtil {
 
     }
 
+    /**
+     * Method used to serialize all company data when we close <i>Principal Application</i>.
+     * */
     public static void saveAllCompanyData(){
         ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
 

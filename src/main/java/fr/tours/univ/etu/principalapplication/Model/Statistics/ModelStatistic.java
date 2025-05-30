@@ -19,6 +19,11 @@ public class ModelStatistic {
         nameAndWork = new HashMap<>();
     }
 
+    /**
+     * Add employee name and its works times.
+     * @param name : String
+     * @param work : int
+     * */
     public void add(String name, long work) {
         nameAndWork.put(name,work);
     }

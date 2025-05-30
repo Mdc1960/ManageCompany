@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController;
 
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
@@ -18,7 +18,7 @@ public class ControllerCheckInOutIssue {
 
     }
 
-    public static final HashMap<Employee, ArrayList<CheckInOutFirstModel>> map = new HashMap<>();
+    public static final HashMap<Employee, ArrayList<CheckInOutModel>> map = new HashMap<>();
 
     private static final ObservableList<CheckInOutIssue> observableList = FXCollections.observableArrayList();
 
@@ -73,14 +73,14 @@ public class ControllerCheckInOutIssue {
     private void getEmployeePointing(){
 
 
-        ArrayList<CheckInOutFirstModel> listDeserialize = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> listDeserialize = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         ArrayList<Employee> listEmployeeDeserialize = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
         if (listDeserialize != null && !listDeserialize.isEmpty()){
             if (listEmployeeDeserialize != null && !listEmployeeDeserialize.isEmpty()){
                 for(Employee emp : listEmployeeDeserialize){
-                    ArrayList<CheckInOutFirstModel> checkInOutFirstModels = new ArrayList<>();
-                    for(CheckInOutFirstModel check: listDeserialize){
+                    ArrayList<CheckInOutModel> checkInOutFirstModels = new ArrayList<>();
+                    for(CheckInOutModel check: listDeserialize){
                         if(Objects.equals(emp.getID(),check.getEmployeeId())){
                             checkInOutFirstModels.add(check);
                         }

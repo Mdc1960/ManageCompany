@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager;
 
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataInterface.DataInterface;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -91,6 +91,9 @@ public class FileManager implements DataInterface {
         }*/
     }
 
+    /**
+     * Close outputStream for serialisation.
+     * */
     public void closeOutputStream(){
         try{
             if (bufferedOutputStream != null && objectOutputStream != null) {
@@ -140,6 +143,9 @@ public class FileManager implements DataInterface {
         return listData;
     }
 
+    /**
+     * Close inputStream for serialisation.
+     * */
     public void closeInputStream(){
         try{
             if (bufferedInputStream != null && objectInputStream != null) {
@@ -217,7 +223,7 @@ public class FileManager implements DataInterface {
             bufferedWriter.newLine();
 
             for (Object object : tableView.getItems()) {
-                if (object instanceof CheckInOutFirstModel check){
+                if (object instanceof CheckInOutModel check){
                     bufferedWriter.write(check.getEmployeeId() + ",");
                     bufferedWriter.write(check.getEmployeeFullName() + ",");
                     bufferedWriter.write(check.getDayPointing() + ",");

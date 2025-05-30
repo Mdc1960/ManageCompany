@@ -1,7 +1,7 @@
 package fr.tours.univ.etu.principalapplication.View;
 
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
@@ -21,13 +21,13 @@ import javafx.util.Callback;
 import java.util.UUID;
 
 /**
- * ViewCheckInOutVersionOne class representing a view for employee <b><i>Check In/Out</i></b> sent by<br>
+ * ViewCheckInOut class representing a view for employee <b><i>Check In/Out</i></b> sent by<br>
  * by <i>Pointing Application</i>. This class display employee pointing into a tableView.
  *
  * @author SUPER CODEURS
  * @version 1.0
  * */
-public class ViewCheckInOutVersionOne {
+public class ViewCheckInOut {
 
     /**
      * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
@@ -83,32 +83,32 @@ public class ViewCheckInOutVersionOne {
     /**
      * TableView to display employee pointing.
      * */
-    private TableView<CheckInOutFirstModel> tableView;
+    private TableView<CheckInOutModel> tableView;
 
     /**
      * TableColumn for employee UUID.
      * */
-    private TableColumn<CheckInOutFirstModel, UUID> employeeId;
+    private TableColumn<CheckInOutModel, UUID> employeeId;
 
     /**
      * TableColumn for employee full name.
      * */
-    private TableColumn<CheckInOutFirstModel, String> employeeFullName;
+    private TableColumn<CheckInOutModel, String> employeeFullName;
 
     /**
      * TableColumn for check in/out date.
      * */
-    private TableColumn<CheckInOutFirstModel, String> checkInOutDay;
+    private TableColumn<CheckInOutModel, String> checkInOutDay;
 
     /**
      * TableColumn for check in.
      * */
-    private TableColumn<CheckInOutFirstModel, String> checkIn;
+    private TableColumn<CheckInOutModel, String> checkIn;
 
     /**
      * TableColumn for check out.
      * */
-    private TableColumn<CheckInOutFirstModel, String> checkOut;
+    private TableColumn<CheckInOutModel, String> checkOut;
 
     /**
      * Button used to export employees pointing.
@@ -383,7 +383,7 @@ public class ViewCheckInOutVersionOne {
      * Method used get all pointing tableView items.
      * @return <code>tableView.getItems()</code> : <i>ObservableList<CheckInOutFirstModel></i>
      * */
-    public ObservableList<CheckInOutFirstModel> getTableViewItem(){
+    public ObservableList<CheckInOutModel> getTableViewItem(){
         return tableView.getItems();
     }
 
@@ -403,9 +403,9 @@ public class ViewCheckInOutVersionOne {
         tableView.setPrefWidth(tableViewWidth);
         tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
 
-        employeeId.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, UUID>, ObservableValue<UUID>>() {
+        employeeId.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutModel, UUID>, ObservableValue<UUID>>() {
             @Override
-            public ObservableValue<UUID> call(TableColumn.CellDataFeatures<CheckInOutFirstModel, UUID> param) {
+            public ObservableValue<UUID> call(TableColumn.CellDataFeatures<CheckInOutModel, UUID> param) {
                 return new ObservableValueBase<UUID>() {
                     @Override
                     public UUID getValue() {
@@ -415,9 +415,9 @@ public class ViewCheckInOutVersionOne {
             }
         });
 
-        employeeFullName.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, String>, ObservableValue<String>>() {
+        employeeFullName.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutModel, String>, ObservableValue<String>>() {
             @Override
-            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutFirstModel, String> param) {
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutModel, String> param) {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
@@ -427,9 +427,9 @@ public class ViewCheckInOutVersionOne {
             }
         });
 
-        checkInOutDay.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, String>, ObservableValue<String>>() {
+        checkInOutDay.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutModel, String>, ObservableValue<String>>() {
             @Override
-            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutFirstModel, String> param) {
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutModel, String> param) {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
@@ -439,9 +439,9 @@ public class ViewCheckInOutVersionOne {
             }
         });
 
-        checkIn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, String>, ObservableValue<String>>() {
+        checkIn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutModel, String>, ObservableValue<String>>() {
             @Override
-            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutFirstModel, String> param) {
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutModel, String> param) {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
@@ -451,9 +451,9 @@ public class ViewCheckInOutVersionOne {
             }
         });
 
-        checkOut.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutFirstModel, String>, ObservableValue<String>>() {
+        checkOut.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutModel, String>, ObservableValue<String>>() {
             @Override
-            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutFirstModel, String> param) {
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<CheckInOutModel, String> param) {
                 return new ObservableValueBase<String>() {
                     @Override
                     public String getValue() {
@@ -547,7 +547,7 @@ public class ViewCheckInOutVersionOne {
      * Method used to fill tableView with a filtered employee pointing.
      * @param checkInOutFirstModelSortedList : <i>SortedList<CheckInOutFirstModel></i>
      * */
-    public void bindSortedListWhitTableView(SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList) {
+    public void bindSortedListWhitTableView(SortedList<CheckInOutModel> checkInOutFirstModelSortedList) {
         checkInOutFirstModelSortedList.comparatorProperty().bind(tableView.comparatorProperty());
         tableView.setItems(checkInOutFirstModelSortedList);
     }
@@ -563,7 +563,7 @@ public class ViewCheckInOutVersionOne {
      * Getter for tableView.
      * @return <code>tableView</code> : <b><i>TableView<CheckInOutFirstModel></i></b>
      * */
-    public TableView<CheckInOutFirstModel> getTableView() {
+    public TableView<CheckInOutModel> getTableView() {
         return tableView;
     }
 

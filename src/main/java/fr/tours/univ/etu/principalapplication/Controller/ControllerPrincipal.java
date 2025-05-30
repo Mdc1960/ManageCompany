@@ -13,7 +13,7 @@ import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.View.ViewIssue;
 import fr.tours.univ.etu.principalapplication.Model.AddPointing.AddNewPointing;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
@@ -119,7 +119,7 @@ public class ControllerPrincipal {
                 System.out.println("Principal Settings");
                 break;
             case PrincipalViewUtil.CHECK_IN_OUT:
-                answerFirstVersionCheckInOut();
+                answerCheckInOut();
                 System.out.println("Principal CheckInOut");
                 break;
             case PrincipalViewUtil.DEPARTMENT:
@@ -238,11 +238,11 @@ public class ControllerPrincipal {
      * Method called when user click on <i>Check in/out</i> button<br>
      * and the <i>First Version</i> menu item in order to answer a related action.
      * */
-    private void answerFirstVersionCheckInOut(){
-        viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
-        viewCheckInOutVersionOne.setControllerPrincipal(this);
-        viewCheckInOutVersionOne.initialize();
-        viewCheckInOutVersionOne.showCheckInOut();
+    private void answerCheckInOut(){
+        viewCheckInOut = new ViewCheckInOut();
+        viewCheckInOut.setControllerPrincipal(this);
+        viewCheckInOut.initialize();
+        viewCheckInOut.showCheckInOut();
     }
 
     /**
@@ -303,7 +303,7 @@ public class ControllerPrincipal {
      * Method used to clear all other data such as check in/out or issues data.
      * */
     private void clearAllOthersCompanyData() {
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         FileManager.clearFile(DataUtil.CHECK_IN_OUT_PATH);
 
         checkInOutObservableList.clear();
@@ -434,7 +434,7 @@ public class ControllerPrincipal {
     /**
      * Attribute representing an instance of the first version of <i>CheckInOut</i> interface.
      * */
-    private static ViewCheckInOutVersionOne viewCheckInOutVersionOne;
+    private static ViewCheckInOut viewCheckInOut;
 
     /**
      * A String representing task to be performed when user click on <i>Check in/out</i> button<br>
@@ -445,7 +445,7 @@ public class ControllerPrincipal {
     /**
      * Temporary <i>ObservableList</i> to stock employee <i>Check In/Out</i>.
      * */
-    public static final ObservableList<CheckInOutFirstModel> checkInOutObservableList = FXCollections.observableArrayList();
+    public static final ObservableList<CheckInOutModel> checkInOutObservableList = FXCollections.observableArrayList();
 
 
     private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(PrincipalViewUtil.ONE);
@@ -470,7 +470,7 @@ public class ControllerPrincipal {
 
         if (employee != null) {
             System.err.println("Employee found using the UUID !!!");
-            CheckInOutFirstModel modelCheckInOut = new CheckInOutFirstModel();
+            CheckInOutModel modelCheckInOut = new CheckInOutModel();
             modelCheckInOut.setEmployeeId(UUID.fromString(list.get(PrincipalViewUtil.ZERO)));
             modelCheckInOut.setEmployeeFullName(employee.getName() + " " + employee.getSurname());
             modelCheckInOut.setDayPointing(list.get(PrincipalViewUtil.ONE));
@@ -496,9 +496,9 @@ public class ControllerPrincipal {
      * @param modelCheckInOut : CheckInOutFirstModel
      * @return counter : int
      * */
-    private static int countModelInCheckInOutObservableList(CheckInOutFirstModel modelCheckInOut){
+    private static int countModelInCheckInOutObservableList(CheckInOutModel modelCheckInOut){
         int counter = 0;
-        for (CheckInOutFirstModel model : checkInOutObservableList) {
+        for (CheckInOutModel model : checkInOutObservableList) {
             if (model.getEmployeeId().equals(modelCheckInOut.getEmployeeId())) {
                 counter++;
             }
@@ -536,7 +536,7 @@ public class ControllerPrincipal {
      * Method used to load employee pointing saved in a file.
      * */
     public void loadFirstVersionCheckInOut(){
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (list != null && !list.isEmpty()) {
             ControllerPrincipal.checkInOutObservableList.clear();
@@ -548,12 +548,12 @@ public class ControllerPrincipal {
      * Method used to filter employee <i>CheckInOut</i> using his UUID.
      * @param uuid : UUID
      * */
-    public ObservableList<CheckInOutFirstModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
-        ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
-        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+    public ObservableList<CheckInOutModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
+        ObservableList<CheckInOutModel> observableList = FXCollections.observableArrayList();
+        ArrayList<CheckInOutModel> listEmployee = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
-            for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
+            for (CheckInOutModel checkInOutFirstModel : listEmployee) {
 
                 if (uuid.equals(checkInOutFirstModel.getEmployeeId())){
                     System.out.println("OK !");
@@ -571,9 +571,9 @@ public class ControllerPrincipal {
      * */
     public void handleFilterCheckInOutVersionOne() {
 
-        FilteredList<CheckInOutFirstModel> filteredList = new FilteredList<>(viewCheckInOutVersionOne.getTableViewItem());
+        FilteredList<CheckInOutModel> filteredList = new FilteredList<>(viewCheckInOut.getTableViewItem());
 
-        viewCheckInOutVersionOne.getFilterTextField().textProperty().addListener((observable, oldValue, newValue) -> {
+        viewCheckInOut.getFilterTextField().textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(check -> {
                 if (newValue == null || newValue.isEmpty()) {
                     return true;
@@ -592,8 +592,8 @@ public class ControllerPrincipal {
                 }
 
             });
-            SortedList<CheckInOutFirstModel> checkInOutFirstModelSortedList = new SortedList<>(filteredList);
-            viewCheckInOutVersionOne.bindSortedListWhitTableView(checkInOutFirstModelSortedList);
+            SortedList<CheckInOutModel> checkInOutFirstModelSortedList = new SortedList<>(filteredList);
+            viewCheckInOut.bindSortedListWhitTableView(checkInOutFirstModelSortedList);
 
         });
 
@@ -635,20 +635,20 @@ public class ControllerPrincipal {
         if (counterForDayPointing.get() == PrincipalViewUtil.ONE){
             String day = PrincipalViewUtil.dateFormatter.format(LocalDate.now());
 
-            ObservableList<CheckInOutFirstModel> finalList = FXCollections.observableArrayList();
+            ObservableList<CheckInOutModel> finalList = FXCollections.observableArrayList();
 
-            for (CheckInOutFirstModel checkInOutFirstModel : checkInOutObservableList) {
+            for (CheckInOutModel checkInOutFirstModel : checkInOutObservableList) {
                 if (Objects.equals(day, checkInOutFirstModel.getDayPointing())){
                     finalList.add(checkInOutFirstModel);
                 }
             }
 
-            viewCheckInOutVersionOne.getTableView().setItems(finalList);
-            viewCheckInOutVersionOne.changeButtonName("Show All Pointing");
+            viewCheckInOut.getTableView().setItems(finalList);
+            viewCheckInOut.changeButtonName("Show All Pointing");
         }else{
-            viewCheckInOutVersionOne.getTableView().setItems(checkInOutObservableList);
+            viewCheckInOut.getTableView().setItems(checkInOutObservableList);
             counterForDayPointing.set(PrincipalViewUtil.ZERO);
-            viewCheckInOutVersionOne.changeButtonName("Show to Day Pointing");
+            viewCheckInOut.changeButtonName("Show to Day Pointing");
         }
 
     }
@@ -661,7 +661,7 @@ public class ControllerPrincipal {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Reset CheckInOut",null,"Are you sure you want to reset check in/out tableView items ?");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-            TableView<CheckInOutFirstModel> tableView = getCheckInOutVersionOneTableView();
+            TableView<CheckInOutModel> tableView = getCheckInOutVersionOneTableView();
 
             if (!tableView.getItems().isEmpty()){
                 DataUtil.exportDataInCsvFormat(DataUtil.PATH_TO_RESET,tableView);
@@ -706,11 +706,11 @@ public class ControllerPrincipal {
     private void answerFilterButtonAction(){
         switch(atomicIntegerForFilter.get()){
             case 1:
-                viewCheckInOutVersionOne.unHideFilterTextField(true);
+                viewCheckInOut.unHideFilterTextField(true);
                 atomicIntegerForFilter.incrementAndGet();
                 break;
             case 2:
-                viewCheckInOutVersionOne.unHideFilterTextField(false);
+                viewCheckInOut.unHideFilterTextField(false);
                 atomicIntegerForFilter.decrementAndGet();
                 break;
             default:
@@ -720,10 +720,10 @@ public class ControllerPrincipal {
 
     /**
      * Method used to get <i>ViewCheckInOutVersionOne</i> tableView.
-     * @return <code>viewCheckInOutVersionOne.getTableView()</code> : <i>TableView<CheckInOutFirstModel></i>
+     * @return <code>viewCheckInOut.getTableView()</code> : <i>TableView<CheckInOutFirstModel></i>
      * */
-    public TableView<CheckInOutFirstModel> getCheckInOutVersionOneTableView() {
-        return viewCheckInOutVersionOne.getTableView();
+    public TableView<CheckInOutModel> getCheckInOutVersionOneTableView() {
+        return viewCheckInOut.getTableView();
     }
 
     /**
@@ -1279,7 +1279,7 @@ public class ControllerPrincipal {
 
                 String[] employeeId = uuid.split(" : ");
 
-                CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+                CheckInOutModel checkInOutFirstModel = new CheckInOutModel();
 
                 if (employeeId.length == PrincipalViewUtil.TWO){
 

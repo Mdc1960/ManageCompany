@@ -8,7 +8,7 @@ import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.Dat
 import fr.tours.univ.etu.principalapplication.Model.Issues.TypeIssue;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
-import fr.tours.univ.etu.principalapplication.View.ViewCheckInOutVersionOne;
+import fr.tours.univ.etu.principalapplication.View.ViewCheckInOut;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalEmployee;
 import javafx.collections.FXCollections;
@@ -372,7 +372,7 @@ public class ControllerEmployee {
 
         Employee selected = view.getSelectedItem();
         if (selected != null) {
-            ViewCheckInOutVersionOne viewCheckInOutVersionOne = new ViewCheckInOutVersionOne();
+            ViewCheckInOut viewCheckInOutVersionOne = new ViewCheckInOut();
             viewCheckInOutVersionOne.setControllerPrincipal(ControllerPrincipal.getInstance());
             viewCheckInOutVersionOne.initializeFilterByEmployeeUUID();
             viewCheckInOutVersionOne.filteredByEmployeeUUID(selected.getID());

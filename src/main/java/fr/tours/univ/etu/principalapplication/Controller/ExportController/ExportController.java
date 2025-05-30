@@ -4,7 +4,7 @@ import fr.tours.univ.etu.principalapplication.Model.Export.ExportModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutFirstModel;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ExportView.ViewExport;
 import fr.tours.univ.etu.principalapplication.View.ExternalExportView.ViewExternalExport;
@@ -169,7 +169,7 @@ public class ExportController {
 
                     String[] splitList = s.split(",");
 
-                    CheckInOutFirstModel checkInOutFirstModel = new CheckInOutFirstModel();
+                    CheckInOutModel checkInOutFirstModel = new CheckInOutModel();
 
                     checkInOutFirstModel.setEmployeeId(UUID.fromString(splitList[0]));
                     checkInOutFirstModel.setEmployeeFullName(splitList[1]);
@@ -265,7 +265,7 @@ public class ExportController {
         System.out.println("Saved : " + path);
 
 
-        TableView<CheckInOutFirstModel> tableView = ControllerPrincipal.getInstance().getCheckInOutVersionOneTableView();
+        TableView<CheckInOutModel> tableView = ControllerPrincipal.getInstance().getCheckInOutVersionOneTableView();
 
         if (!tableView.getItems().isEmpty()){
             DataUtil.exportDataInCsvFormat(path,tableView);
@@ -285,7 +285,7 @@ public class ExportController {
                                     model.getFileName() + model.getFileType();
         System.out.println("Saved : " + path);
 
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         if (!list.isEmpty()){
             DataUtil.serialize(list, path);
             ViewExport.stage.close();
