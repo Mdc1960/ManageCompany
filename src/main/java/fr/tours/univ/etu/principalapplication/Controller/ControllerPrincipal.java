@@ -118,13 +118,9 @@ public class ControllerPrincipal {
                 answerSettingsRequest();
                 System.out.println("Principal Settings");
                 break;
-            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT:
+            case PrincipalViewUtil.CHECK_IN_OUT:
                 answerFirstVersionCheckInOut();
-                System.out.println("Principal CheckInOut First Version");
-                break;
-            case PrincipalViewUtil.SECOND_VERSION_CHECK_IN_OUT:
-                answerSecondVersionCheckInOut();
-                System.out.println("Principal CheckInOut Second Version");
+                System.out.println("Principal CheckInOut");
                 break;
             case PrincipalViewUtil.DEPARTMENT:
                 answerDepartmentRequest();
@@ -247,14 +243,6 @@ public class ControllerPrincipal {
         viewCheckInOutVersionOne.setControllerPrincipal(this);
         viewCheckInOutVersionOne.initialize();
         viewCheckInOutVersionOne.showCheckInOut();
-    }
-
-    /**
-     * Method called when user click on <i>Check in/out</i> button<br>
-     * and the <i>Second Version</i> menu item in order to answer a related action.
-     * */
-    private void answerSecondVersionCheckInOut(){
-
     }
 
     /**

@@ -24,8 +24,7 @@ public class ViewPrincipalApp implements Initializable {
     private Stage stage;
 
     @FXML private MenuButton versionCheckInOut;
-    @FXML private MenuItem firstVersion;
-    @FXML private MenuItem secondVersion;
+    @FXML private MenuItem checkInOut;
     @FXML private Button settingsButton;
     @FXML private Button departmentButton;
     @FXML private Button employeeButton;
@@ -52,13 +51,8 @@ public class ViewPrincipalApp implements Initializable {
 
 
     @FXML
-    void handleFirstVersion() {
-        controllerPrincipal.takePrincipalRequest("CheckInOut First Version");
-    }
-
-    @FXML
-    void handleSecondVersion() {
-        controllerPrincipal.takePrincipalRequest("CheckInOut Second Version");
+    void handleCheckInOut() {
+        controllerPrincipal.takePrincipalRequest("CheckInOut");
     }
 
 
@@ -148,8 +142,8 @@ public class ViewPrincipalApp implements Initializable {
 
     public void disableALLButtons(boolean disable){
         versionCheckInOut.setDisable(disable);
-        firstVersion.setDisable(disable);
-        secondVersion.setDisable(disable);
+        checkInOut.setDisable(disable);
+        //secondVersion.setDisable(disable);
         settingsButton.setDisable(disable);
         departmentButton.setDisable(disable);
         employeeButton.setDisable(disable);
@@ -162,7 +156,7 @@ public class ViewPrincipalApp implements Initializable {
     }
 
     public void fireFirstVersionCheckInOut() {
-        firstVersion.fire();
+        checkInOut.fire();
     }
 
     public static void fillDepartmentsAndEmployeesTotal(){

@@ -206,16 +206,11 @@ public class PrincipalViewUtil {
     public static final String DEPARTMENT = "Department";
 
     /**
-     * A static final <i>String</i> representing CheckInOut First Version <br>
-     * request. (<code>FIRST_VERSION_CHECK_IN_OUT</code>)
+     * A static final <i>String</i> representing CheckInOut <br>
+     * request. (<code>CHECK_IN_OUT</code>)
      * */
-    public static final String FIRST_VERSION_CHECK_IN_OUT = "CheckInOut First Version";
+    public static final String CHECK_IN_OUT = "CheckInOut";
 
-    /**
-     * A static final <i>String</i> representing CheckInOut Second Version <br>
-     * request. (<code>SECOND_VERSION_CHECK_IN_OUT</code>)
-     * */
-    public static final String SECOND_VERSION_CHECK_IN_OUT = "CheckInOut Second Version";
 
     /**
      * A static final <i>String</i> representing Company <br>
