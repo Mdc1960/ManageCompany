@@ -177,7 +177,7 @@ public class ExportController {
                     checkInOutFirstModel.setCheckIn(splitList[3]);
                     checkInOutFirstModel.setCheckOut(splitList[4]);
 
-                    DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+                    DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.CHECK_IN_OUT_PATH);
 
                 }
 
@@ -285,7 +285,7 @@ public class ExportController {
                                     model.getFileName() + model.getFileType();
         System.out.println("Saved : " + path);
 
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         if (!list.isEmpty()){
             DataUtil.serialize(list, path);
             ViewExport.stage.close();

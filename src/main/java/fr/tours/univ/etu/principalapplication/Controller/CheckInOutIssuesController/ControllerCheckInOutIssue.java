@@ -73,7 +73,7 @@ public class ControllerCheckInOutIssue {
     private void getEmployeePointing(){
 
 
-        ArrayList<CheckInOutFirstModel> listDeserialize = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> listDeserialize = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         ArrayList<Employee> listEmployeeDeserialize = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
         if (listDeserialize != null && !listDeserialize.isEmpty()){

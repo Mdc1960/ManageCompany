@@ -13,8 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.time.LocalDate;
-
 public class ViewHireInfo {
 
     ControllerHireInfo controllerHireInfo;
@@ -64,6 +62,7 @@ public class ViewHireInfo {
         fillVBoxForInfo();
         fillSplitPane();
         setButtonsOnActions();
+        loadInitialValues();
     }
 
     private void initAllContents(){
@@ -200,6 +199,9 @@ public class ViewHireInfo {
         stage.show();
     }
 
+    private void loadInitialValues(){
+        listViewForInfo.setItems(ControllerHireInfo.hireInfoModelObservableList);
+    }
 
 
     public void closeStage() {

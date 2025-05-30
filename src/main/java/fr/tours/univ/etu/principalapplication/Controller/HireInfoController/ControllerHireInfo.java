@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
 
+import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
@@ -11,6 +12,8 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Objects;
 
 public class ControllerHireInfo {
 
@@ -40,6 +43,23 @@ public class ControllerHireInfo {
     public void setEmployee(Employee employee) {
         this.employee = employee;
         fillHireInfoModelWithEmployeeInfo(employee);
+        loadSpecificData(employee);
+    }
+
+    private void loadSpecificData(Employee employee) {
+        ArrayList<HireInfoModel> list = DataUtil.deserialize(DataUtil.HIRE_INFO_PATH);
+
+        if (list != null && !list.isEmpty()){
+            hireInfoModelObservableList.clear();
+            for (HireInfoModel hireInfoModel : list){
+                if (Objects.equals(employee.getID(),hireInfoModel.getEmployeeId())){
+                    if (!hireInfoModelObservableList.contains(hireInfoModel)){
+                        hireInfoModelObservableList.add(hireInfoModel);
+                    }
+                }
+
+            }
+        }
     }
 
     private void fillHireInfoModelWithEmployeeInfo(Employee employee) {
@@ -84,6 +104,7 @@ public class ControllerHireInfo {
     }
 
     private void saveHireInfo() {
+
         LocalDate hireDate = viewHireInfo.getHireDatePicker().getValue();
         String salary = viewHireInfo.getSalaryTextField().getText();
         String email = viewHireInfo.getEmailTextField().getText();
@@ -212,6 +233,8 @@ public class ControllerHireInfo {
         }
 
         viewHireInfo.getListViewForInfo().getItems().addAll(hireInfoModelObservableList);
+
+        DataUtil.loadAndSaveData(hireInfoModel,DataUtil.HIRE_INFO_PATH);
 
         clearTextFields();
 

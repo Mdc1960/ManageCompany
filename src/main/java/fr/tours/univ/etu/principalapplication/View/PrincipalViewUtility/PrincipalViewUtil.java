@@ -462,7 +462,7 @@ public class PrincipalViewUtil {
 
         EmployeeWorkDuration employeeWorkDuration = new EmployeeWorkDuration(employee);
 
-        ArrayList<CheckInOutFirstModel> listCheckInOut = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> listCheckInOut = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listCheckInOut != null && !listCheckInOut.isEmpty()) {
             for (CheckInOutFirstModel checkInOutFirstModel : listCheckInOut) {
@@ -496,7 +496,7 @@ public class PrincipalViewUtil {
 
         ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
-        ArrayList<CheckInOutFirstModel> listPointing = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> listPointing = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
             if (listPointing != null && !listPointing.isEmpty()) {

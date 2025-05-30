@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.Model.HireInfo;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
 public class HireInfoModel implements Serializable {
@@ -118,6 +119,25 @@ public class HireInfoModel implements Serializable {
                "             - City       : " + city + "\n" +
                "             - State      : " + state + "\n" ;
 
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        HireInfoModel hireInfoModel = (HireInfoModel) obj;
+
+        return Objects.equals(employeeId, hireInfoModel.employeeId) &&
+                Objects.equals(firstName, hireInfoModel.firstName) &&
+                Objects.equals(lastName, hireInfoModel.lastName) &&
+                Objects.equals(hireDate,hireInfoModel.hireDate) &&
+                Objects.equals(salary, hireInfoModel.salary) &&
+                Objects.equals(email, hireInfoModel.email) &&
+                Objects.equals(phone, hireInfoModel.phone) &&
+                Objects.equals(address, hireInfoModel.address) &&
+                Objects.equals(city, hireInfoModel.city) &&
+                Objects.equals(state, hireInfoModel.state);
     }
 
 }

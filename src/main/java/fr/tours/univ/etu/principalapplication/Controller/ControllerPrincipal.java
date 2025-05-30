@@ -303,8 +303,8 @@ public class ControllerPrincipal {
      * Method used to clear all other data such as check in/out or issues data.
      * */
     private void clearAllOthersCompanyData() {
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
-        FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        FileManager.clearFile(DataUtil.CHECK_IN_OUT_PATH);
 
         checkInOutObservableList.clear();
 
@@ -484,7 +484,7 @@ public class ControllerPrincipal {
             }
             checkInOutObservableList.add(modelCheckInOut);
 
-            DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+            DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.CHECK_IN_OUT_PATH);
             System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
         }else{
             System.err.println("Employee not found using the UUID !!!");
@@ -536,7 +536,7 @@ public class ControllerPrincipal {
      * Method used to load employee pointing saved in a file.
      * */
     public void loadFirstVersionCheckInOut(){
-        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (list != null && !list.isEmpty()) {
             ControllerPrincipal.checkInOutObservableList.clear();
@@ -550,7 +550,7 @@ public class ControllerPrincipal {
      * */
     public ObservableList<CheckInOutFirstModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
         ObservableList<CheckInOutFirstModel> observableList = FXCollections.observableArrayList();
-        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        ArrayList<CheckInOutFirstModel> listEmployee = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
 
         if (listEmployee != null && !listEmployee.isEmpty()) {
             for (CheckInOutFirstModel checkInOutFirstModel : listEmployee) {
@@ -731,7 +731,7 @@ public class ControllerPrincipal {
      * */
     public void clearCheckInOutVersionOneTableView() {
         checkInOutObservableList.clear();
-        FileManager.clearFile(DataUtil.FIRST_CHECK_IN_OUT_PATH);
+        FileManager.clearFile(DataUtil.CHECK_IN_OUT_PATH);
     }
 
     /**
@@ -1308,7 +1308,7 @@ public class ControllerPrincipal {
 
                 checkInOutObservableList.add(checkInOutFirstModel);
 
-                DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.FIRST_CHECK_IN_OUT_PATH);
+                DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.CHECK_IN_OUT_PATH);
 
                 initAddPointingValues();
 
