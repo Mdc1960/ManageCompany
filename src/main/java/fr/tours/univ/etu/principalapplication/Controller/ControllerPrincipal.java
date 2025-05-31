@@ -38,6 +38,7 @@ import javafx.stage.Stage;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -1295,12 +1296,37 @@ public class ControllerPrincipal {
 
                 switch(inOutValue){
                     case "IN":
-                        checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
-                        checkInOutFirstModel.setCheckOut("-");
+                        if (!getAnEmployeePointingByDate(
+                                UUID.fromString(employeeId[PrincipalViewUtil.ZERO]),viewAddPointing.getSelectDate()
+                        ).isEmpty()){
+                            if (isManualPointingValidForEmployee("IN",getAnEmployeePointingByDate(
+                                    UUID.fromString(employeeId[PrincipalViewUtil.ZERO]),viewAddPointing.getSelectDate()
+                            ))){
+                                checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                                checkInOutFirstModel.setCheckOut("-");
+                            }else{
+                                throw new PrincipalException("Error, according to the date entered, it is a checkOut which is expected.");
+                            }
+                        }else{
+                            checkInOutFirstModel.setCheckIn(addNewPointingModel.getTime());
+                            checkInOutFirstModel.setCheckOut("-");
+                        }
                         break;
                     case "OUT":
-                        checkInOutFirstModel.setCheckIn("-");
-                        checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                        if (!getAnEmployeePointingByDate(
+                                UUID.fromString(employeeId[PrincipalViewUtil.ZERO]),viewAddPointing.getSelectDate()
+                        ).isEmpty()){
+                            if (isManualPointingValidForEmployee("OUT",getAnEmployeePointingByDate(
+                                    UUID.fromString(employeeId[PrincipalViewUtil.ZERO]),viewAddPointing.getSelectDate()
+                            ))){
+                                checkInOutFirstModel.setCheckIn("-");
+                                checkInOutFirstModel.setCheckOut(addNewPointingModel.getTime());
+                            }else{
+                                throw new PrincipalException("Error, according to the date entered, it is a checkIn which is expected.");
+                            }
+                        }else{
+                            throw new PrincipalException("Error, according to the date entered, it is a checkIn which is expected.");
+                        }
                         break;
                     default:
                         break;
@@ -1326,6 +1352,53 @@ public class ControllerPrincipal {
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Error About Employee ID",null,"Employee ID cannot be null !!!");
         }
 
+    }
+
+    private ArrayList<CheckInOutModel> getAllPointingByDate(LocalDate date){
+
+        ArrayList<CheckInOutModel> datePointingList = new ArrayList<>();
+
+        ArrayList<CheckInOutModel> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+
+        if (list != null && !list.isEmpty()){
+            for (CheckInOutModel checkInOutModel : list){
+                LocalDate checkDate = LocalDate.parse(checkInOutModel.getDayPointing(),PrincipalViewUtil.dateFormatter);
+                if (date.format(PrincipalViewUtil.dateFormatter).equals(
+                        checkDate.format(PrincipalViewUtil.dateFormatter)
+                )){
+                    datePointingList.add(checkInOutModel);
+                }
+            }
+        }
+
+
+        return datePointingList;
+    }
+
+    private ArrayList<CheckInOutModel> getAnEmployeePointingByDate(UUID uuid,LocalDate date){
+
+        ArrayList<CheckInOutModel> listEmployeePointing = new ArrayList<>();
+
+        ArrayList<CheckInOutModel> list = getAllPointingByDate(date);
+
+        if (!list.isEmpty()){
+            for (CheckInOutModel checkInOutModel : list){
+                if (Objects.equals(uuid,checkInOutModel.getEmployeeId())){
+                    listEmployeePointing.add(checkInOutModel);
+                }
+            }
+        }
+
+        return listEmployeePointing;
+
+    }
+
+    private boolean isManualPointingValidForEmployee(String inOutValue, ArrayList<CheckInOutModel> list){
+        return switch (inOutValue) {
+            case "IN" -> list.getLast().getCheckIn().equals("-") && !list.getLast().getCheckOut().equals("-");
+            case "OUT" -> !list.getLast().getCheckIn().equals("-") && list.getLast().getCheckOut().equals("-");
+            default -> false;
+        };
     }
 
     private void initAddPointingValues(){
