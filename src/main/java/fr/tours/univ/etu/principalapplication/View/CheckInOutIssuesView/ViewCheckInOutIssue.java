@@ -118,7 +118,7 @@ public class ViewCheckInOutIssue {
         );
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(vBoxSpacing);
-        vbox.setStyle("-fx-background-color: #E39495 #4D3D10 #582E35 #C7B480 #ffa");
+        vbox.setStyle("-fx-background-color: #530808 #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
 

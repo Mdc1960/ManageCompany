@@ -1224,7 +1224,7 @@ public class ControllerPrincipal {
                 }catch (IllegalArgumentException e){
                     AlertMessage.setAlert(Alert.AlertType.ERROR,"Add Pointing Error",null,e.getMessage());
                 }catch(PrincipalException e){
-                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Employee UUID And Name Error",null,e.getMessage());
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Manual Add Pointing Error",null,e.getMessage());
                 }
 
                 break;
