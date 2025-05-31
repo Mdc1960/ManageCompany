@@ -160,7 +160,7 @@ public class ControllerHireInfo {
                     throwIssueIfMessageIsNull("Phone contains more than one + or none + signe.");
                 }
 
-                if (phone.length() != 11){
+                if (phone.length() != 13){
                     throwIssueIfMessageIsNull("Phone number should have ten digits and start with a + signe.");
                 }
 
@@ -183,7 +183,7 @@ public class ControllerHireInfo {
                 if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
                     throwIssueIfMessageIsNull("Address have to start with a letter.");
                 }
-                if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z0-9]")){
                     throwIssueIfMessageIsNull("Address have to end with a letter.");
                 }
                 hireInfoModel.setAddress(address);

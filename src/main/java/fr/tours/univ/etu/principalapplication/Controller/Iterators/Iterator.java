@@ -1,7 +1,7 @@
-package fr.tours.univ.etu.principalapplication.Model.Iterators;
+package fr.tours.univ.etu.principalapplication.Controller.Iterators;
 
-import fr.tours.univ.etu.principalapplication.Model.Collections.Collection;
-import fr.tours.univ.etu.principalapplication.Model.Collections.CollectionInterface;
+import fr.tours.univ.etu.principalapplication.Controller.Collections.Collection;
+import fr.tours.univ.etu.principalapplication.Controller.Collections.CollectionInterface;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.scene.chart.BarChart;
 

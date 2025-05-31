@@ -1,6 +1,6 @@
-package fr.tours.univ.etu.principalapplication.Model.Collections;
+package fr.tours.univ.etu.principalapplication.Controller.Collections;
 
-import fr.tours.univ.etu.principalapplication.Model.Iterators.IteratorInterface;
+import fr.tours.univ.etu.principalapplication.Controller.Iterators.IteratorInterface;
 
 /**
  * CollectionInterface class representing an <i>Interface</i> for a collection.

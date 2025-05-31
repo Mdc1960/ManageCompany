@@ -77,18 +77,7 @@ public class FileManager implements DataInterface {
         }catch (IOException e){
             System.err.println("Data cannot be saved : " + path + " : " + e.getMessage() + " : " + e.getCause());
         }
-        /*finally {
-            try{
-                if (bufferedOutputStream != null && objectOutputStream != null) {
-                    bufferedOutputStream.close();
-                    objectOutputStream.close();
-                }
 
-            } catch (IOException e) {
-                System.err.println("File cannot be closed : " + path + " : " + e.getMessage() + " : " + e.getCause());
-            }
-
-        }*/
     }
 
     /**
@@ -126,19 +115,6 @@ public class FileManager implements DataInterface {
         }catch (IOException | ClassNotFoundException e){
             System.err.println("Data cannot be loaded : " + path + " : " + e.getMessage() + " : " + e.getCause());
         }
-
-        /*finally {
-            try{
-                if (bufferedInputStream != null && objectInputStream != null) {
-                    bufferedInputStream.close();
-                    objectInputStream.close();
-                }
-
-            } catch (IOException e) {
-                System.err.println("File cannot be closed : " + path + " : " + e.getMessage() + " : " + e.getCause());
-            }
-
-        }*/
 
         return listData;
     }

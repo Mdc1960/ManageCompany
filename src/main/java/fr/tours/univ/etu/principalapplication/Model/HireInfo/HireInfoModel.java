@@ -108,16 +108,16 @@ public class HireInfoModel implements Serializable {
     @Override
     public String toString(){
         return "New HireInfo :\n"+
-               "             - UUID       : " + employeeId + "\n" +
-               "             - First Name : " + firstName + "\n" +
-               "             - Last Name  : " + lastName + "\n" +
-               "             - Hire Date  : " + hireDate + "\n" +
-               "             - Salary     : " + salary + "€" + "\n" +
-               "             - Email      : " + email + "\n" +
-               "             - Phone      : " + phone + "\n" +
-               "             - Address    : " + address + "\n" +
-               "             - City       : " + city + "\n" +
-               "             - State      : " + state + "\n" ;
+               "             - UUID             : " + employeeId + "\n" +
+               "             - First Name       : " + firstName + "\n" +
+               "             - Last Name        : " + lastName + "\n" +
+               "             - Hire Date        : " + hireDate + "\n" +
+               "             - Salary           : " + salary + "€" + "\n" +
+               "             - Email            : " + email + "\n" +
+               "             - Phone            : " + phone + "\n" +
+               "             - Address          : " + address + "\n" +
+               "             - City             : " + city + "\n" +
+               "             - State            : " + state + "\n" ;
 
     }
 
