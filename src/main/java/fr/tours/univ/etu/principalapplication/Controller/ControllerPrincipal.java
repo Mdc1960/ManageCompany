@@ -1,6 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.PointingIncident;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
@@ -38,7 +39,6 @@ import javafx.stage.Stage;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -311,7 +311,7 @@ public class ControllerPrincipal {
 
         DataUtil.loadAndSaveDataCollection(list,DataUtil.COMPANY_EMPLOYEE_CHECK_IN_OUT_BACK_UP);
 
-        FileManager.clearFile(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+        FileManager.clearFile(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
         modelIssueObservableList.clear();
 
     }
@@ -486,7 +486,12 @@ public class ControllerPrincipal {
             checkInOutObservableList.add(modelCheckInOut);
 
             DataUtil.loadAndSaveData(modelCheckInOut,DataUtil.CHECK_IN_OUT_PATH);
+
+            ControllerCheckInOutIssue.takeCheckInOutIssue(new PointingIncident(3),modelCheckInOut);
+
             System.out.println("ModelCheckInOut ::: " + modelCheckInOut);
+
+
         }else{
             System.err.println("Employee not found using the UUID !!!");
         }
@@ -512,7 +517,7 @@ public class ControllerPrincipal {
      * @param uuid : UUID
      * @return An employee with the giving UUID if found; otherwise null.
      * */
-    private static Employee findEmployeeByUUID(UUID uuid){
+    public static Employee findEmployeeByUUID(UUID uuid){
         ArrayList<Employee> listEmployee = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
         if (listEmployee != null && !listEmployee.isEmpty()){
             for (Employee employee : listEmployee){
@@ -1354,7 +1359,7 @@ public class ControllerPrincipal {
 
     }
 
-    private ArrayList<CheckInOutModel> getAllPointingByDate(LocalDate date){
+    private static ArrayList<CheckInOutModel> getAllPointingByDate(LocalDate date){
 
         ArrayList<CheckInOutModel> datePointingList = new ArrayList<>();
 
@@ -1375,7 +1380,7 @@ public class ControllerPrincipal {
         return datePointingList;
     }
 
-    private ArrayList<CheckInOutModel> getAnEmployeePointingByDate(UUID uuid,LocalDate date){
+    public static ArrayList<CheckInOutModel> getAnEmployeePointingByDate(UUID uuid,LocalDate date){
 
         ArrayList<CheckInOutModel> listEmployeePointing = new ArrayList<>();
 
@@ -1472,7 +1477,7 @@ public class ControllerPrincipal {
         viewIssue = new ViewIssue();
         viewIssue.setControllerPrincipal(this);
         viewIssue.initialize();
-        loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+        loadIssues(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
         viewIssue.fillTableView();
         viewIssue.showIssueView();
     }
@@ -1612,7 +1617,7 @@ public class ControllerPrincipal {
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
             if (!modelIssueObservableList.isEmpty()){
-                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                FileManager.clearFile(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
                 modelIssueObservableList.clear();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty issueTableView");
@@ -1635,7 +1640,7 @@ public class ControllerPrincipal {
             AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice",null,"Are you sure you want to delete this issues ?");
 
             if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-                ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                ArrayList<ModelIssue> list = DataUtil.deserialize(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
 
                 if (list != null && !list.isEmpty()){
                     if (list.contains(modelIssue)){
@@ -1645,8 +1650,8 @@ public class ControllerPrincipal {
 
                     }
                     modelIssueObservableList.remove(modelIssue);
-                    DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
-                    loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                    DataUtil.serialize(list,DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
+                    loadIssues(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
                 }
             }else{
                 viewIssue.clearSelectionModel();
@@ -1694,17 +1699,17 @@ public class ControllerPrincipal {
 
                         typeIssue.setMessage("This employee doesn't have a status and department");
                         modelIssue.setTypeIssue(typeIssue);
-                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
 
                     }else{
                         if (emp.getDept().isEmpty()){
                             typeIssue.setMessage("This employee doesn't have department");
                             modelIssue.setTypeIssue(typeIssue);
-                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
                         }else if(emp.getStatus() == null){
                             typeIssue.setMessage("This employee doesn't have a status");
                             modelIssue.setTypeIssue(typeIssue);
-                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                            DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
                         }
                     }
 
@@ -1717,7 +1722,7 @@ public class ControllerPrincipal {
                     if (department.getNameRes() == null || department.getNameRes().isEmpty()){
                         typeIssue.setMessage("This department doesn't have a responsible");
                         modelIssue.setTypeIssue(typeIssue);
-                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+                        DataUtil.loadAndSaveData(modelIssue,DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
                     }
                 }
 
@@ -1727,7 +1732,7 @@ public class ControllerPrincipal {
                 break;
         }
 
-        loadIssues(DataUtil.NEW_EMPLOYEE_Or_Department_ISSUES);
+        loadIssues(DataUtil.NEW_EMPLOYEE_OR_Department_ISSUES);
 
 
     }

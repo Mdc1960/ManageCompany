@@ -1,12 +1,16 @@
 package fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController;
 
+import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.PointingIncident;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.util.Duration;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -14,14 +18,16 @@ import java.util.*;
 
 /***/
 public class ControllerCheckInOutIssue {
-    private String requestIssue;
+
+    private String checkInOutIssueManageRequest;
+
     private ControllerCheckInOutIssue() {
 
     }
 
     public static final HashMap<Employee, ArrayList<CheckInOutModel>> map = new HashMap<>();
 
-    private static final ObservableList<CheckInOutIssue> observableList = FXCollections.observableArrayList();
+    public static final ObservableList<CheckInOutIssue> observableCheckInOutIssueList = FXCollections.observableArrayList();
 
 
     private static ControllerCheckInOutIssue instance;
@@ -32,6 +38,100 @@ public class ControllerCheckInOutIssue {
 
     private ViewCheckInOutIssue viewIssue;
 
+    private static CheckInOutIssue checkInOutIssue;
+    private static PointingIncident pointingIncident;
+    private static CheckInOutModel checkInOut;
+
+
+
+
+    public static void takeCheckInOutIssue(PointingIncident incident,CheckInOutModel checkInOutModel) {
+        getInstance();
+        new Thread(()->{
+            pointingIncident = incident;
+            checkInOut = checkInOutModel;
+            managePointingIncident();
+        }).start();
+    }
+
+    private static void managePointingIncident() {
+
+        if (pointingIncident != null && pointingIncident.getType() == 3) {
+            checkInOutIssue = new CheckInOutIssue();
+            checkInOutIssue.setCheckInOutModel(checkInOut);
+            Employee employee = ControllerPrincipal.findEmployeeByUUID(checkInOutIssue.getCheckInOutModel().getEmployeeId());
+
+            if (employee != null) {
+
+                ArrayList<CheckInOutModel> check = ControllerPrincipal.getAnEmployeePointingByDate(
+                        checkInOutIssue.getCheckInOutModel().getEmployeeId(),
+                        LocalDate.parse(checkInOutIssue.getCheckInOutModel().getDayPointing(), PrincipalViewUtil.dateFormatter)
+                );
+
+
+                if (!check.isEmpty()) {
+                    if (!checkInOutIssue.getCheckInOutModel().getCheckIn().equals("-")){
+
+                        LocalTime empTime = LocalTime.parse(employee.getArrivalTime(), PrincipalViewUtil.timeFormatter);
+                        LocalTime checkInTime = LocalTime.parse(checkInOutIssue.getCheckInOutModel().getCheckIn(), PrincipalViewUtil.timeFormatter);
+
+                        System.err.println("IN ::: " + empTime + "?=?" + checkInTime);
+
+                        if (checkInTime.isAfter(empTime)) {
+
+                            pointingIncident.setMessage("This employee check in late.");
+
+                        }else{
+                            pointingIncident.setMessage("This employee check in early.");
+                        }
+                        checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
+                        checkInOutIssue.setDescription(pointingIncident.getMessage());
+
+                        DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
+
+
+                    }
+                }
+
+
+                if (!check.isEmpty()) {
+
+                    if (!checkInOutIssue.getCheckInOutModel().getCheckOut().equals("-")){
+
+                        LocalTime empTime = LocalTime.parse(employee.getDepartureTime(), PrincipalViewUtil.timeFormatter);
+                        LocalTime checkOutTime = LocalTime.parse(checkInOutIssue.getCheckInOutModel().getCheckOut(), PrincipalViewUtil.timeFormatter);
+
+                        System.err.println("OUT ::: " + empTime + "?=?" + checkOutTime);
+
+                        if (checkOutTime.isAfter(empTime)) {
+                            checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
+                            checkInOutIssue.setDescription(pointingIncident.getMessage());
+                            DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
+
+                            pointingIncident.setMessage("This employee check out late.");
+                        }else{
+                            if (empTime.getHour() == checkOutTime.getHour()) {
+                                if (empTime.getMinute() > checkOutTime.getMinute()) {
+                                    if (checkOutTime.getMinute() >= empTime.getMinute() - 1) {
+                                        pointingIncident.setMessage("This employee check out early.");
+                                    }
+                                }
+                            }
+                            checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
+                            checkInOutIssue.setDescription(pointingIncident.getMessage());
+                            DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
+                        }
+
+
+                    }
+
+                }
+
+            }
+
+        }
+    }
+
 
     public static ControllerCheckInOutIssue getInstance(){
         if(instance == null){
@@ -39,13 +139,14 @@ public class ControllerCheckInOutIssue {
         }
         return instance;
     }
-    public void takeCheckInOutIssuesRequest(String checkInOutIssue) {
-        requestIssue = checkInOutIssue;
+
+    public void takeCheckInOutIssuesManageRequest(String checkInOutIssueManageRequest) {
+        this.checkInOutIssueManageRequest = checkInOutIssueManageRequest;
         manageRequest();
     }
 
     private void manageRequest() {
-        switch (requestIssue){
+        switch (checkInOutIssueManageRequest){
             case "Delete":
                 answerDelete();
                 System.out.println("Delete affected");
@@ -94,6 +195,15 @@ public class ControllerCheckInOutIssue {
     }
 
     public void loadCheckInOutIssue(){
+        ArrayList<CheckInOutIssue> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_ISSUES_PATH);
+
+        if (list != null && !list.isEmpty()){
+            observableCheckInOutIssueList.addAll(list);
+        }
+        viewIssue.getTableViewPointingIssue().setItems(observableCheckInOutIssueList);
+    }
+
+    /*public void loadCheckInOutIssue(){
 
         getEmployeePointing();
 
@@ -127,13 +237,7 @@ public class ControllerCheckInOutIssue {
                     }
 
                 }
-                /*if (emp != null){
-                    arrival = emp.getArrivalTime();
-                    localTimeEmpIn = LocalTime.parse(arrival);
 
-                    departure = emp.getDepartureTime();
-                    localTimeEmpOut = LocalTime.parse(departure);
-                }*/
 
                 if(emp != null){
 
@@ -157,9 +261,7 @@ public class ControllerCheckInOutIssue {
                                 observableList.add(modelCheckInOutIssueIn);
                             }
                         }else{
-                            /*if (tolerateCheckIn(localeTimeCheckIn,localTimeEmpIn)){
 
-                            }*/
                             modelCheckInOutIssueIn.setDescription("This employee check in early.");
                             if (!observableList.contains(modelCheckInOutIssueIn)){
                                 observableList.add(modelCheckInOutIssueIn);
@@ -191,7 +293,7 @@ public class ControllerCheckInOutIssue {
             });
         }
         
-    }
+    }*/
 
     private boolean tolerateCheckIn(LocalTime firstTime, LocalTime secondTime){
         return ((firstTime.getHour()*60 + firstTime.getMinute()) - (secondTime.getHour()*60 + secondTime.getMinute())) > 0;

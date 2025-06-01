@@ -124,13 +124,13 @@ public class ViewCheckInOutIssue {
 
     private void setOnActionButtons(){
         deleteButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Delete");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Delete");
         });
         resetButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Reset");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Reset");
         });
         closeButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Close");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Close");
         });
 
     }
