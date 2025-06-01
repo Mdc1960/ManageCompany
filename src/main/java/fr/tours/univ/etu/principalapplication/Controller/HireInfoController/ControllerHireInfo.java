@@ -44,6 +44,22 @@ public class ControllerHireInfo {
         this.employee = employee;
         fillHireInfoModelWithEmployeeInfo(employee);
         loadSpecificData(employee);
+        fillTextArea(employee);
+    }
+
+    private void fillTextArea(Employee employee) {
+        String uuid =       "UUID       : " + employee.getID().toString();
+        String name =       "Name       : " + employee.getName();
+        String surname =    "Surname    : " + employee.getSurname();
+        String department = "Department : " + employee.getDept();
+        String status =     "Status     : " + employee.getStatus();
+        String inTime =     "Arrival    : " + employee.getArrivalTime();
+        String outTime =    "Departure  : " + employee.getDepartureTime();
+
+        String values = uuid + "\n" + name + "\n" + surname + "\n" + department + "\n" + status + "\n" + inTime + "\n" + outTime;
+
+        viewHireInfo.getTextAreaForInfo().setText(values);
+
     }
 
     private void loadSpecificData(Employee employee) {
@@ -101,9 +117,25 @@ public class ControllerHireInfo {
             case "Payment Slip":
                 answerPaymentSlip();
                 System.out.println("Hire Info Payment Slip");
+            case "Male":
+                answerMale();
+                System.out.println("Hire Male");
+                break;
+            case "Female":
+                answerFemale();
+                System.out.println("Hire Female");
+                break;
             default:
                 break;
         }
+    }
+
+    private void answerFemale() {
+        viewHireInfo.getMaleRadioButton().setSelected(false);
+    }
+
+    private void answerMale() {
+        viewHireInfo.getFemaleRadioButton().setSelected(false);
     }
 
     private void answerPaymentSlip() {

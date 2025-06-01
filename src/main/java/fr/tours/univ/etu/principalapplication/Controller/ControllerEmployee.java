@@ -162,10 +162,13 @@ public class ControllerEmployee {
             controllerHireInfo.setViewHireInfo(viewHireInfo);
             viewHireInfo.setControllerHireInfo(controllerHireInfo);
 
-            controllerHireInfo.setEmployee(selected);
+
 
             viewHireInfo.initialize();
             viewHireInfo.showHireInfo();
+
+            controllerHireInfo.setEmployee(selected);
+
         }else{
             view.clearFields();
             AlertMessage.setAlert(Alert.AlertType.ERROR,"Hire Info Error",null,"You have to select an employee first !!!");

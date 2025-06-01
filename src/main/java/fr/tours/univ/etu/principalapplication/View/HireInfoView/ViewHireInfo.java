@@ -3,6 +3,8 @@ package fr.tours.univ.etu.principalapplication.View.HireInfoView;
 import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -23,6 +25,25 @@ public class ViewHireInfo {
     private VBox vBoxForInfo;
     private VBox vBoxForVisualInfo;
     private ListView<HireInfoModel> listViewForInfo;
+
+    private TextArea textAreaForInfo;
+    private DatePicker birthDatePicker;
+
+    private RadioButton maleRadioButton;
+    private RadioButton femaleRadioButton;
+    private ChoiceBox<String> weddingStatusChoiceBox;
+    private TextField nbChildrenTextField;
+
+    private HBox hBoxForMale;
+    private HBox hBoxForFemale;
+
+    private Label nbChildrenLabel;
+    private Label weddingStatusLabel;
+    private Label femaleRadioButtonLabel;
+    private Label maleRadioButtonLabel;
+    private Label birthDateLabel;
+
+    private GridPane grid;
 
     private DatePicker hireDatePicker;
     private TextField salaryTextField;
@@ -65,6 +86,8 @@ public class ViewHireInfo {
         fillGridPane();
         fillHBoxForButtons();
         fillVBoxForInfo();
+        fillHBoxMF();
+        fillWeddingStatusChoiceBox();
         fillSplitPane();
         setButtonsOnActions();
         loadInitialValues();
@@ -83,6 +106,7 @@ public class ViewHireInfo {
         hBoxTitle = new HBox();
         hBoxForButtons = new HBox();
         titleLabel = new Label("Employee Hire & Salary Information");
+        grid = new GridPane();
 
         hBoxPaymentSlip = new HBox();
         paymentSlipButton = new Button("Payment Slip",PrincipalViewUtil.getImageView(PrincipalViewUtil.PAYMENT_SLIP_ICON_IMAGE_PATH));
@@ -103,8 +127,29 @@ public class ViewHireInfo {
         cityTextField = new TextField();
         stateTextField = new TextField();
 
+
+        textAreaForInfo = new TextArea();
+        birthDatePicker = new DatePicker();
+        maleRadioButton = new RadioButton();
+        femaleRadioButton = new RadioButton();
+        weddingStatusChoiceBox = new ChoiceBox<>();
+        nbChildrenTextField = new TextField();
+
+        hBoxForMale = new HBox();
+        hBoxForFemale = new HBox();
+
+        nbChildrenLabel = new Label("Number Of Children : ");
+        weddingStatusLabel = new Label("Wedding Status : ");
+        femaleRadioButtonLabel = new Label("Female");
+        maleRadioButtonLabel = new Label("Male");
+        birthDateLabel = new Label("Birth Date : ");
+
+
         setPromptTextToTextFields();
         hireDatePicker.setEditable(false);
+        birthDatePicker.setEditable(false);
+        textAreaForInfo.setEditable(false);
+
 
         save = new Button("Save", PrincipalViewUtil.getImageView(PrincipalViewUtil.SAVE_IMAGE_PATHS));
         close = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
@@ -118,6 +163,7 @@ public class ViewHireInfo {
         addressTextField.setPromptText("Address");
         cityTextField.setPromptText("City");
         stateTextField.setPromptText("State");
+        nbChildrenTextField.setPromptText("Number Of Children");
     }
 
     private void fillHBoxTitle() {
@@ -130,6 +176,17 @@ public class ViewHireInfo {
         hBoxTitle.getChildren().add(titleLabel);
         hBoxTitle.setAlignment(Pos.CENTER);
 
+    }
+
+    private void fillHBoxMF(){
+        hBoxForMale.setAlignment(Pos.CENTER);
+        hBoxForFemale.setAlignment(Pos.CENTER);
+
+        hBoxForFemale.getChildren().addAll(femaleRadioButtonLabel,femaleRadioButton);
+        hBoxForMale.getChildren().addAll(maleRadioButtonLabel,maleRadioButton);
+
+        hBoxForMale.setSpacing(10);
+        hBoxForFemale.setSpacing(10);
     }
 
     private void fillHBoxPaymentSlip(){
@@ -149,11 +206,33 @@ public class ViewHireInfo {
 
     }
 
+    private void fillWeddingStatusChoiceBox(){
+        ObservableList<String> observableList = FXCollections.observableArrayList();
+        observableList.addAll(
+                "Single",
+                "Married",
+                "Divorced");
+        weddingStatusChoiceBox.setItems(observableList);
+    }
+
     private void fillGridPane(){
 
         gridPaneForInfo.setHgap(10);
         gridPaneForInfo.setVgap(10);
         gridPaneForInfo.setAlignment(Pos.CENTER);
+
+        grid.setAlignment(Pos.CENTER);
+        grid.setHgap(10);
+        grid.setVgap(10);
+
+        grid.add(birthDateLabel,0,0);
+        grid.add(birthDatePicker,1,0);
+        grid.add(hBoxForMale,0,1);
+        grid.add(hBoxForFemale,1,1);
+        grid.add(weddingStatusLabel,0,2);
+        grid.add(weddingStatusChoiceBox,1,2);
+        grid.add(nbChildrenLabel,0,3);
+        grid.add(nbChildrenTextField,1,3);
 
         gridPaneForInfo.add(hireDateLabel,0,0);
         gridPaneForInfo.add(hireDatePicker,1,0);
@@ -182,9 +261,9 @@ public class ViewHireInfo {
         vBoxForInfo.setAlignment(Pos.CENTER);
         vBoxForInfo.setSpacing(30);
 
-        VBox.setMargin(gridPaneForInfo,new Insets(25,0,0,0));
+        VBox.setMargin(gridPaneForInfo,new Insets(0,0,0,0));
 
-        vBoxForInfo.getChildren().addAll(gridPaneForInfo,hBoxForButtons);
+        vBoxForInfo.getChildren().addAll(textAreaForInfo,grid,gridPaneForInfo,hBoxForButtons);
 
     }
 
@@ -203,12 +282,23 @@ public class ViewHireInfo {
         paymentSlipButton.setOnAction(e->{
             controllerHireInfo.takeHireRequest("Payment Slip");
         });
+
+        maleRadioButton.setOnAction(e->{
+            controllerHireInfo.takeHireRequest("Male");
+        });
+        femaleRadioButton.setOnAction(e->{
+            controllerHireInfo.takeHireRequest("Female");
+        });
     }
 
     private void setCursorToButtons(){
         save.setCursor(Cursor.HAND);
         close.setCursor(Cursor.HAND);
         paymentSlipButton.setCursor(Cursor.HAND);
+        maleRadioButton.setCursor(Cursor.HAND);
+        femaleRadioButton.setCursor(Cursor.HAND);
+        hireDatePicker.setCursor(Cursor.HAND);
+        birthDatePicker.setCursor(Cursor.HAND);
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
@@ -268,4 +358,28 @@ public class ViewHireInfo {
     public TextField getStateTextField() {
         return stateTextField;
     }
+    public RadioButton getMaleRadioButton() {
+        return maleRadioButton;
+    }
+
+    public RadioButton getFemaleRadioButton() {
+        return femaleRadioButton;
+    }
+
+    public TextArea getTextAreaForInfo() {
+        return textAreaForInfo;
+    }
+
+    public DatePicker getBirthDatePicker() {
+        return birthDatePicker;
+    }
+
+    public ChoiceBox<String> getWeddingStatusChoiceBox() {
+        return weddingStatusChoiceBox;
+    }
+
+    public TextField getNbChildrenTextField() {
+        return nbChildrenTextField;
+    }
+
 }
