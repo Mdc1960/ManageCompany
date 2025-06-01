@@ -98,9 +98,15 @@ public class ControllerHireInfo {
                 viewHireInfo.closeStage();
                 System.out.println("Hire Info closed");
                 break;
+            case "Payment Slip":
+                answerPaymentSlip();
+                System.out.println("Hire Info Payment Slip");
             default:
                 break;
         }
+    }
+
+    private void answerPaymentSlip() {
     }
 
     private void saveHireInfo() {

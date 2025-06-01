@@ -6,6 +6,7 @@ import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.Principa
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -46,6 +47,9 @@ public class ViewHireInfo {
     private HBox hBoxTitle;
     private Label titleLabel;
 
+    private HBox hBoxPaymentSlip;
+    private Button paymentSlipButton;
+
     private HBox hBoxForButtons;
 
     private Button save;
@@ -56,6 +60,7 @@ public class ViewHireInfo {
     public void initialize() {
         initAllContents();
         fillHBoxTitle();
+        fillHBoxPaymentSlip();
         fillVBoxForVisualInfo();
         fillGridPane();
         fillHBoxForButtons();
@@ -63,6 +68,7 @@ public class ViewHireInfo {
         fillSplitPane();
         setButtonsOnActions();
         loadInitialValues();
+        setCursorToButtons();
     }
 
     private void initAllContents(){
@@ -77,6 +83,9 @@ public class ViewHireInfo {
         hBoxTitle = new HBox();
         hBoxForButtons = new HBox();
         titleLabel = new Label("Employee Hire & Salary Information");
+
+        hBoxPaymentSlip = new HBox();
+        paymentSlipButton = new Button("Payment Slip",PrincipalViewUtil.getImageView(PrincipalViewUtil.PAYMENT_SLIP_ICON_IMAGE_PATH));
 
         gridPaneForInfo = new GridPane();
         hireDateLabel = new Label("Hire Date : ");
@@ -123,11 +132,20 @@ public class ViewHireInfo {
 
     }
 
+    private void fillHBoxPaymentSlip(){
+
+        paymentSlipButton.setContentDisplay(ContentDisplay.TOP);
+
+        hBoxPaymentSlip.setAlignment(Pos.CENTER);
+
+        hBoxPaymentSlip.getChildren().add(paymentSlipButton);
+    }
+
     private void fillVBoxForVisualInfo() {
         vBoxForVisualInfo.setAlignment(Pos.CENTER);
         vBoxForVisualInfo.setSpacing(10);
 
-        vBoxForVisualInfo.getChildren().addAll(hBoxTitle,listViewForInfo);
+        vBoxForVisualInfo.getChildren().addAll(hBoxTitle,listViewForInfo,hBoxPaymentSlip);
 
     }
 
@@ -171,6 +189,7 @@ public class ViewHireInfo {
     }
 
     private void fillSplitPane(){
+        splitPane.setStyle("-fx-background-color: #BDF #E39495 #4D3D10 #582E35 #C7B480 #ffa");
         splitPane.getItems().addAll(vBoxForInfo,vBoxForVisualInfo);
     }
 
@@ -181,6 +200,15 @@ public class ViewHireInfo {
         close.setOnAction(e -> {
             controllerHireInfo.takeHireRequest("Close");
         });
+        paymentSlipButton.setOnAction(e->{
+            controllerHireInfo.takeHireRequest("Payment Slip");
+        });
+    }
+
+    private void setCursorToButtons(){
+        save.setCursor(Cursor.HAND);
+        close.setCursor(Cursor.HAND);
+        paymentSlipButton.setCursor(Cursor.HAND);
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
@@ -196,6 +224,7 @@ public class ViewHireInfo {
         stage.setTitle("Hire Information");
         stage.setWidth(900);
         stage.setHeight(600);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH);
         stage.show();
     }
 
