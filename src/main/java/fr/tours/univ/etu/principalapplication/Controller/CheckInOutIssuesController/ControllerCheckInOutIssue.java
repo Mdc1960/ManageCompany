@@ -25,7 +25,6 @@ public class ControllerCheckInOutIssue {
 
     }
 
-    public static final HashMap<Employee, ArrayList<CheckInOutModel>> map = new HashMap<>();
 
     public static final ObservableList<CheckInOutIssue> observableCheckInOutIssueList = FXCollections.observableArrayList();
 
@@ -75,8 +74,6 @@ public class ControllerCheckInOutIssue {
                         LocalTime empTime = LocalTime.parse(employee.getArrivalTime(), PrincipalViewUtil.timeFormatter);
                         LocalTime checkInTime = LocalTime.parse(check.getFirst().getCheckIn(), PrincipalViewUtil.timeFormatter);
 
-                        System.err.println("IN ::: " + empTime + "?=?" + checkInTime);
-
                         if (checkInTime.isAfter(empTime)) {
 
                             pointingIncident.setMessage("This employee check in late.");
@@ -86,7 +83,7 @@ public class ControllerCheckInOutIssue {
                             pointingIncident.setMessage("This employee check in early.");
 
                         }
-                        checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
+                        checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing() + "    &   " + check.getFirst().getCheckIn());
                         checkInOutIssue.setDescription(pointingIncident.getMessage());
 
                         DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
@@ -103,25 +100,27 @@ public class ControllerCheckInOutIssue {
                         LocalTime empTime = LocalTime.parse(employee.getDepartureTime(), PrincipalViewUtil.timeFormatter);
                         LocalTime checkOutTime = LocalTime.parse(check.getLast().getCheckOut(), PrincipalViewUtil.timeFormatter);
 
-                        System.err.println("OUT ::: " + empTime + "?=?" + checkOutTime);
-
                         if (checkOutTime.isAfter(empTime)) {
-                            checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
+                            pointingIncident.setMessage("This employee check out late.");
+
+                            checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing() + "    &   " + check.getLast().getCheckOut());
                             checkInOutIssue.setDescription(pointingIncident.getMessage());
                             DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
 
-                            pointingIncident.setMessage("This employee check out late.");
                         }else{
                             if (empTime.getHour() == checkOutTime.getHour()) {
                                 if (empTime.getMinute() > checkOutTime.getMinute()) {
-                                    if (checkOutTime.getMinute() >= empTime.getMinute() - 1) {
+                                    if (checkOutTime.getMinute() >= empTime.getMinute() - 5) {
+
                                         pointingIncident.setMessage("This employee check out early.");
+
+                                        checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing() + "    &   " + check.getLast().getCheckOut());
+                                        checkInOutIssue.setDescription(pointingIncident.getMessage());
+                                        DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
                                     }
                                 }
                             }
-                            checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
-                            checkInOutIssue.setDescription(pointingIncident.getMessage());
-                            DataUtil.loadAndSaveData(checkInOutIssue,DataUtil.CHECK_IN_OUT_ISSUES_PATH);
+
                         }
 
 
@@ -174,27 +173,7 @@ public class ControllerCheckInOutIssue {
     private void answerDelete() {
     }
 
-    private void getEmployeePointing(){
 
-
-        ArrayList<CheckInOutModel> listDeserialize = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
-        ArrayList<Employee> listEmployeeDeserialize = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
-
-        if (listDeserialize != null && !listDeserialize.isEmpty()){
-            if (listEmployeeDeserialize != null && !listEmployeeDeserialize.isEmpty()){
-                for(Employee emp : listEmployeeDeserialize){
-                    ArrayList<CheckInOutModel> checkInOutModels = new ArrayList<>();
-                    for(CheckInOutModel check: listDeserialize){
-                        if(Objects.equals(emp.getID(),check.getEmployeeId())){
-                            checkInOutModels.add(check);
-                        }
-                    }
-                    map.put(emp, checkInOutModels);
-                }
-            }
-        }
-
-    }
 
     public void loadCheckInOutIssue(){
         ArrayList<CheckInOutIssue> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_ISSUES_PATH);
@@ -211,100 +190,6 @@ public class ControllerCheckInOutIssue {
         viewIssue.getTableViewPointingIssue().setItems(observableCheckInOutIssueList);
     }
 
-    /*public void loadCheckInOutIssue(){
 
-        getEmployeePointing();
-
-        if (map != null && !map.isEmpty()){
-            map.forEach((emp,check)->{
-                String dateIn = null;
-                String dateOut = null;
-                String arrival;
-                String checkDateIn;
-
-                String departure;
-                String checkDateOut;
-
-                LocalTime localeTimeCheckIn = null;
-                LocalTime localTimeEmpIn;
-
-                LocalTime localeTimeCheckOut = null;
-                LocalTime localTimeEmpOut;
-
-                if (!check.isEmpty()){
-                    dateIn = check.getFirst().getDayPointing();
-                    checkDateIn = check.getFirst().getCheckIn();
-                    if (!checkDateIn.equals("-")){
-                        localeTimeCheckIn = LocalTime.parse(checkDateIn);
-                    }
-
-                    dateOut = check.getLast().getDayPointing();
-                    checkDateOut = check.getLast().getCheckOut();
-                    if (!checkDateOut.equals("-")){
-                        localeTimeCheckOut = LocalTime.parse(checkDateOut);
-                    }
-
-                }
-
-
-                if(emp != null){
-
-                    arrival = emp.getArrivalTime();
-                    localTimeEmpIn = LocalTime.parse(arrival);
-
-                    departure = emp.getDepartureTime();
-                    localTimeEmpOut = LocalTime.parse(departure);
-
-                    System.out.println(localeTimeCheckIn + "=" + localTimeEmpIn +"Employee Name" + emp.getName());
-                    System.out.println(localeTimeCheckOut + "=" + localTimeEmpOut +"Employee Name" + emp.getName());
-
-                    CheckInOutIssue modelCheckInOutIssueIn = new CheckInOutIssue();
-
-                    if (localeTimeCheckIn != null){
-                        modelCheckInOutIssueIn.setUuidFullName(emp.toString());
-                        modelCheckInOutIssueIn.setDate(dateIn + "    &   " + localeTimeCheckIn);
-                        if(localTimeEmpIn.isBefore(localeTimeCheckIn)){
-                            modelCheckInOutIssueIn.setDescription("This employee check in late.");
-                            if (!observableList.contains(modelCheckInOutIssueIn)){
-                                observableList.add(modelCheckInOutIssueIn);
-                            }
-                        }else{
-
-                            modelCheckInOutIssueIn.setDescription("This employee check in early.");
-                            if (!observableList.contains(modelCheckInOutIssueIn)){
-                                observableList.add(modelCheckInOutIssueIn);
-                            }
-
-                        }
-
-                        viewIssue.getTableViewPointingIssue().setItems(observableList);
-                    }
-
-                    CheckInOutIssue modelCheckInOutIssueOut = new CheckInOutIssue();
-
-                    if (localeTimeCheckOut != null){
-                        modelCheckInOutIssueOut.setUuidFullName(emp.toString());
-                        modelCheckInOutIssueOut.setDate(dateOut + "    &   " + localeTimeCheckOut);
-                        if (localeTimeCheckOut.isAfter(localTimeEmpOut)){
-                            modelCheckInOutIssueOut.setDescription("This employee check out late.");
-                        }else{
-                            modelCheckInOutIssueOut.setDescription("This employee check out early.");
-                        }
-
-                        if (!observableList.contains(modelCheckInOutIssueOut)){
-                            observableList.add(modelCheckInOutIssueOut);
-                        }
-                        viewIssue.getTableViewPointingIssue().setItems(observableList);
-                    }
-
-                }
-            });
-        }
-        
-    }*/
-
-    private boolean tolerateCheckIn(LocalTime firstTime, LocalTime secondTime){
-        return ((firstTime.getHour()*60 + firstTime.getMinute()) - (secondTime.getHour()*60 + secondTime.getMinute())) > 0;
-    }
 
 }

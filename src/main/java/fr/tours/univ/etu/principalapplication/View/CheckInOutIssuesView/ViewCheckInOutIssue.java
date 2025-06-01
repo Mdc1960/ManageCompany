@@ -68,7 +68,7 @@ public class ViewCheckInOutIssue {
         hBoxButtons = new HBox();
         titleLabel = new Label("Manage Check In Out Issues");
         tableViewPointingIssue = new TableView<>();
-        columnUUIDFullName = new TableColumn<>("Full Name");
+        columnUUIDFullName = new TableColumn<>("UUID & Full Name");
         columnDate = new TableColumn<>("Date & Time");
         columnDescription = new TableColumn<>("Description");
         resetButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
