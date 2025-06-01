@@ -70,10 +70,10 @@ public class ControllerCheckInOutIssue {
 
 
                 if (!check.isEmpty()) {
-                    if (!checkInOutIssue.getCheckInOutModel().getCheckIn().equals("-")){
+                    if (!check.getFirst().getCheckIn().equals("-")){
 
                         LocalTime empTime = LocalTime.parse(employee.getArrivalTime(), PrincipalViewUtil.timeFormatter);
-                        LocalTime checkInTime = LocalTime.parse(checkInOutIssue.getCheckInOutModel().getCheckIn(), PrincipalViewUtil.timeFormatter);
+                        LocalTime checkInTime = LocalTime.parse(check.getFirst().getCheckIn(), PrincipalViewUtil.timeFormatter);
 
                         System.err.println("IN ::: " + empTime + "?=?" + checkInTime);
 
@@ -81,8 +81,10 @@ public class ControllerCheckInOutIssue {
 
                             pointingIncident.setMessage("This employee check in late.");
 
+
                         }else{
                             pointingIncident.setMessage("This employee check in early.");
+
                         }
                         checkInOutIssue.setDate(checkInOutIssue.getCheckInOutModel().getDayPointing());
                         checkInOutIssue.setDescription(pointingIncident.getMessage());
@@ -96,10 +98,10 @@ public class ControllerCheckInOutIssue {
 
                 if (!check.isEmpty()) {
 
-                    if (!checkInOutIssue.getCheckInOutModel().getCheckOut().equals("-")){
+                    if (!check.getLast().getCheckOut().equals("-")){
 
                         LocalTime empTime = LocalTime.parse(employee.getDepartureTime(), PrincipalViewUtil.timeFormatter);
-                        LocalTime checkOutTime = LocalTime.parse(checkInOutIssue.getCheckInOutModel().getCheckOut(), PrincipalViewUtil.timeFormatter);
+                        LocalTime checkOutTime = LocalTime.parse(check.getLast().getCheckOut(), PrincipalViewUtil.timeFormatter);
 
                         System.err.println("OUT ::: " + empTime + "?=?" + checkOutTime);
 
@@ -198,7 +200,13 @@ public class ControllerCheckInOutIssue {
         ArrayList<CheckInOutIssue> list = DataUtil.deserialize(DataUtil.CHECK_IN_OUT_ISSUES_PATH);
 
         if (list != null && !list.isEmpty()){
-            observableCheckInOutIssueList.addAll(list);
+            for (CheckInOutIssue issue : list){
+                if (!observableCheckInOutIssueList.contains(issue)){
+                    observableCheckInOutIssueList.add(issue);
+                }
+
+            }
+
         }
         viewIssue.getTableViewPointingIssue().setItems(observableCheckInOutIssueList);
     }

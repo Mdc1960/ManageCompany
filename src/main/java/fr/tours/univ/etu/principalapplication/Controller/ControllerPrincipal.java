@@ -1341,6 +1341,8 @@ public class ControllerPrincipal {
 
                 DataUtil.loadAndSaveData(checkInOutFirstModel,DataUtil.CHECK_IN_OUT_PATH);
 
+                ControllerCheckInOutIssue.takeCheckInOutIssue(new PointingIncident(3),checkInOutFirstModel);
+
                 initAddPointingValues();
 
                 AlertMessage.setAlert(Alert.AlertType.INFORMATION,"Add Pointing",null,"Employee pointing is successfully added");
