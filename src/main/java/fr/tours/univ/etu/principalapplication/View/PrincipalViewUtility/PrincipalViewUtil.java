@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
+import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
@@ -14,6 +15,7 @@ import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.EmployeeDetailView.ViewEmployeeDetail;
+import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -362,11 +364,16 @@ public class PrincipalViewUtil {
      * */
     private static AnchorPane detailAnchorPane;
 
+    private static BorderPane salarySlipBorderPane;
+
     /**
      * An instance of EmployeeDetailController.
      * <see>{@link ViewEmployeeDetail}</see>
      * */
     private static ViewEmployeeDetail employeeDetailController;
+
+    private static ViewPaymentSlip paymentSlipView;
+    public static final Stage paymentSlipStage = new Stage();
 
     /**
      * An instance of Company.
@@ -469,6 +476,33 @@ public class PrincipalViewUtil {
         detailStage.setTitle("Employee Detail");
         detailStage.initStyle(StageStyle.UNDECORATED);
         detailStage.show();
+    }
+
+    public static void initSalarySlipView(){
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/PaymentSlip.fxml"));
+            salarySlipBorderPane = (BorderPane) loader.load();
+
+            paymentSlipView = loader.getController();
+
+            ControllerHireInfo controllerHireInfo = ControllerHireInfo.getInstance();
+            controllerHireInfo.setViewPaymentSlip(paymentSlipView);
+            paymentSlipView.setControllerHireInfo(controllerHireInfo);
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void showSalarySlipView(){
+        paymentSlipStage.close();
+        Scene scene = new Scene(salarySlipBorderPane);
+        paymentSlipStage.setScene(scene);
+        paymentSlipStage.setTitle("Employee Payment Slip");
+        PrincipalViewUtil.addIcon(paymentSlipStage, PrincipalViewUtil.ICON_IMAGE_PATH);
+        paymentSlipStage.show();
+
     }
 
     /**

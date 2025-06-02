@@ -299,6 +299,7 @@ public class ViewHireInfo {
         femaleRadioButton.setCursor(Cursor.HAND);
         hireDatePicker.setCursor(Cursor.HAND);
         birthDatePicker.setCursor(Cursor.HAND);
+        weddingStatusChoiceBox.setCursor(Cursor.HAND);
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {

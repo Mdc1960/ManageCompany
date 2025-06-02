@@ -5,11 +5,13 @@ import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
+import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
+import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,6 +20,9 @@ import java.util.Objects;
 public class ControllerHireInfo {
 
     private ViewHireInfo viewHireInfo;
+
+    private ViewPaymentSlip viewPaymentSlip;
+    private String paymentSlipRequest;
 
     private String hireRequest;
     private Employee employee;
@@ -117,6 +122,7 @@ public class ControllerHireInfo {
             case "Payment Slip":
                 answerPaymentSlip();
                 System.out.println("Hire Info Payment Slip");
+                break;
             case "Male":
                 answerMale();
                 System.out.println("Hire Male");
@@ -139,6 +145,8 @@ public class ControllerHireInfo {
     }
 
     private void answerPaymentSlip() {
+        PrincipalViewUtil.initSalarySlipView();
+        PrincipalViewUtil.showSalarySlipView();
     }
 
     private void saveHireInfo() {
@@ -303,6 +311,46 @@ public class ControllerHireInfo {
         viewHireInfo.getCityTextField().clear();
         viewHireInfo.getStateTextField().clear();
     }
+
+    /*--------------------------------PAYMENT SLIP-------------------------------------*/
+    public void setViewPaymentSlip(ViewPaymentSlip viewPaymentSlip) {
+        this.viewPaymentSlip = viewPaymentSlip;
+    }
+
+    public void takePaymentSlipRequest(String request){
+        paymentSlipRequest = request;
+        managePaymentSlipRequest();
+    }
+
+    private void managePaymentSlipRequest() {
+        switch (paymentSlipRequest){
+            case "Close Payment Slip":
+                answerClosePaymentSlip();
+                System.out.println("Close Payment Slip");
+                break;
+            case "Export Payment Slip":
+                answerExportPaymentSlip();
+                System.out.println("Export Payment Slip");
+                break;
+            case "Save Payment Slip":
+                answerSavePaymentSlip();
+                System.out.println("Save Payment Slip");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void answerClosePaymentSlip() {
+        PrincipalViewUtil.paymentSlipStage.close();
+    }
+
+    private void answerExportPaymentSlip() {
+    }
+
+    private void answerSavePaymentSlip() {
+    }
+    /*--------------------------------PAYMENT SLIP-------------------------------------*/
 
 
 
