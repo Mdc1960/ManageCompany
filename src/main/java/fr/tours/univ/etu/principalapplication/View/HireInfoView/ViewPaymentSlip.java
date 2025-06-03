@@ -6,6 +6,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Cursor;
 import javafx.scene.control.*;
 import javafx.util.Callback;
 
@@ -82,7 +83,22 @@ public class ViewPaymentSlip implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         initTableViewAndColumns();
+        setEditable(false);
+        setCursor();
         System.out.println("Salary Slip View.");
+    }
+
+    private void setEditable(boolean editable) {
+        endMonth.setEditable(editable);
+        monthToPay.setEditable(editable);
+        salaryTextField.setEditable(editable);
+        startMonth.setEditable(editable);
+    }
+
+    private void setCursor(){
+        endMonth.setCursor(Cursor.HAND);
+        monthToPay.setCursor(Cursor.HAND);
+        startMonth.setCursor(Cursor.HAND);
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
@@ -191,7 +207,7 @@ public class ViewPaymentSlip implements Initializable {
         return tableView;
     }
 
-    public TableColumn<PaymentSlipModel, UUID> getUuidColumn() {
+    /*public TableColumn<PaymentSlipModel, UUID> getUuidColumn() {
         return uuidColumn;
     }
 
@@ -221,5 +237,5 @@ public class ViewPaymentSlip implements Initializable {
 
     public TableColumn<PaymentSlipModel, Double> getPrimeColumn() {
         return primeColumn;
-    }
+    }*/
 }
