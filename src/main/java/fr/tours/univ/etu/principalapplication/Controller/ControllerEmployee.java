@@ -168,6 +168,8 @@ public class ControllerEmployee {
             viewHireInfo.showHireInfo();
 
             controllerHireInfo.setEmployee(selected);
+            controllerHireInfo.setDisableOrAbleHireInfoContents();
+            controllerHireInfo.setOnActionCheckBox();
 
         }else{
             view.clearFields();

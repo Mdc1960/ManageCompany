@@ -22,6 +22,12 @@ public class HireInfoModel implements Serializable {
     private LocalDate hireDate;
     private double salary;
 
+    private LocalDate birthDate;
+    private String gender;
+    private String weddingStatus;
+    private int nbChildren;
+
+
     public HireInfoModel() {}
 
     public UUID getEmployeeId() {
@@ -104,6 +110,37 @@ public class HireInfoModel implements Serializable {
         this.salary = salary;
     }
 
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public String getWeddingStatus() {
+        return weddingStatus;
+    }
+
+    public void setWeddingStatus(String weddingStatus) {
+        this.weddingStatus = weddingStatus;
+    }
+
+    public int getNbChildren() {
+        return nbChildren;
+    }
+
+    public void setNbChildren(int nbChildren) {
+        this.nbChildren = nbChildren;
+    }
 
     @Override
     public String toString(){
@@ -111,6 +148,10 @@ public class HireInfoModel implements Serializable {
                "             - UUID             : " + employeeId + "\n" +
                "             - First Name       : " + firstName + "\n" +
                "             - Last Name        : " + lastName + "\n" +
+               "             - Birthdate        : " + birthDate + "\n" +
+               "             - Gender           : " + gender + "\n" +
+               "             - Wedding status   : " + weddingStatus + "\n" +
+               "             - Children         : " + nbChildren + "\n" +
                "             - Hire Date        : " + hireDate + "\n" +
                "             - Salary           : " + salary + "€" + "\n" +
                "             - Email            : " + email + "\n" +
@@ -137,7 +178,11 @@ public class HireInfoModel implements Serializable {
                 Objects.equals(phone, hireInfoModel.phone) &&
                 Objects.equals(address, hireInfoModel.address) &&
                 Objects.equals(city, hireInfoModel.city) &&
-                Objects.equals(state, hireInfoModel.state);
+                Objects.equals(state, hireInfoModel.state) &&
+                Objects.equals(birthDate,hireInfoModel.birthDate) &&
+                Objects.equals(gender,hireInfoModel.gender) &&
+                Objects.equals(weddingStatus,hireInfoModel.weddingStatus) &&
+                Objects.equals(nbChildren,hireInfoModel.nbChildren);
     }
 
 }

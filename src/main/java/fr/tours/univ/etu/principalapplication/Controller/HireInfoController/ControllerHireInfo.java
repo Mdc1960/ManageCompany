@@ -4,18 +4,24 @@ import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.Dat
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.PaymentSlipModel;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import javafx.beans.value.ObservableValue;
+import javafx.beans.value.ObservableValueBase;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TableColumn;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.UUID;
 
 public class ControllerHireInfo {
 
@@ -51,6 +57,26 @@ public class ControllerHireInfo {
         loadSpecificData(employee);
         fillTextArea(employee);
     }
+
+    public void setDisableOrAbleHireInfoContents() {
+        if (hireInfoModelObservableList.isEmpty()) {
+            viewHireInfo.getCheckBox().setVisible(false);
+            viewHireInfo.getCheckLabel().setVisible(false);
+            setDisableContents(false);
+        }else{
+            viewHireInfo.getCheckBox().setVisible(true);
+            viewHireInfo.getCheckLabel().setVisible(true);
+            setDisableContents(true);
+        }
+    }
+
+    public void setOnActionCheckBox() {
+        viewHireInfo.getCheckBox().setOnAction(e -> {
+            setDisableContents(!viewHireInfo.getCheckBox().isSelected());
+        });
+    }
+
+
 
     private void fillTextArea(Employee employee) {
         String uuid =       "UUID       : " + employee.getID().toString();
@@ -159,6 +185,54 @@ public class ControllerHireInfo {
         String city = viewHireInfo.getCityTextField().getText();
         String state = viewHireInfo.getStateTextField().getText();
 
+        LocalDate birthDate = viewHireInfo.getBirthDatePicker().getValue();
+        String weddingStatus = viewHireInfo.getWeddingStatusChoiceBox().getSelectionModel().getSelectedItem();
+        String nbChildren = viewHireInfo.getNbChildrenTextField().getText();
+        String gender = "";
+        int nbRealChildren = 0;
+
+        if (viewHireInfo.getMaleRadioButton().isSelected()){
+            gender = "Male";
+        }
+        if (viewHireInfo.getFemaleRadioButton().isSelected()){
+            gender = "Female";
+        }
+
+        if (birthDate == null){
+            throwIssueIfMessageIsNull("Birthdate is null or empty.");
+        }else{
+            if (birthDate.isAfter(LocalDate.now())) {
+                throwIssueIfMessageIsNull("Birthdate is after current date.");
+            }else{
+                hireInfoModel.setBirthDate(birthDate);
+            }
+        }
+
+        if (gender.isEmpty()){
+            throwIssueIfMessageIsNull("Gender issue, you have to choose a gender (Male/Female).");
+        }else{
+            hireInfoModel.setGender(gender);
+        }
+
+        if (weddingStatus == null || weddingStatus.isEmpty()){
+            throwIssueIfMessageIsNull("Wedding status is null or empty.");
+        }else{
+            hireInfoModel.setWeddingStatus(weddingStatus);
+        }
+
+        if (nbChildren == null || nbChildren.isEmpty()){
+            throwIssueIfMessageIsNull("Number of children is null or empty.");
+        }else{
+            if (nbChildren.matches("[0-9]+")){
+                nbRealChildren = Integer.parseInt(nbChildren);
+                hireInfoModel.setNbChildren(nbRealChildren);
+            }else{
+                throwIssueIfMessageIsNull("Number of children doesn't match expected value.");
+            }
+        }
+
+
+
         double realSalary = 0;
 
         if (hireDate == null) {
@@ -177,7 +251,7 @@ public class ControllerHireInfo {
                 throwIssueIfMessageIsNull("Salary is zero.");
             }else{
                 realSalary = Double.parseDouble(salary);
-                hireInfoModel.setSalary(realSalary);
+                hireInfoModel.setSalary(realSalary + nbRealChildren * 100);
             }
         }
         if (email == null || email.isEmpty()) {
@@ -278,7 +352,7 @@ public class ControllerHireInfo {
             hireInfoModelObservableList.add(hireInfoModel);
         }
 
-        viewHireInfo.getListViewForInfo().getItems().addAll(hireInfoModelObservableList);
+        //viewHireInfo.getListViewForInfo().getItems().addAll(hireInfoModelObservableList);
 
         DataUtil.loadAndSaveData(hireInfoModel,DataUtil.HIRE_INFO_PATH);
 
@@ -310,6 +384,27 @@ public class ControllerHireInfo {
         viewHireInfo.getPhoneTextField().clear();
         viewHireInfo.getCityTextField().clear();
         viewHireInfo.getStateTextField().clear();
+        viewHireInfo.getBirthDatePicker().setValue(null);
+        viewHireInfo.getCheckBox().setSelected(false);
+        viewHireInfo.getWeddingStatusChoiceBox().setValue(null);
+        viewHireInfo.getNbChildrenTextField().clear();
+        viewHireInfo.getMaleRadioButton().setSelected(false);
+        viewHireInfo.getFemaleRadioButton().setSelected(false);
+    }
+
+    private void setDisableContents(boolean disable) {
+        viewHireInfo.getHireDatePicker().setDisable(disable);
+        viewHireInfo.getSalaryTextField().setDisable(disable);
+        viewHireInfo.getEmailTextField().setDisable(disable);
+        viewHireInfo.getAddressTextField().setDisable(disable);
+        viewHireInfo.getPhoneTextField().setDisable(disable);
+        viewHireInfo.getCityTextField().setDisable(disable);
+        viewHireInfo.getStateTextField().setDisable(disable);
+        viewHireInfo.getBirthDatePicker().setDisable(disable);
+        viewHireInfo.getWeddingStatusChoiceBox().setDisable(disable);
+        viewHireInfo.getNbChildrenTextField().setDisable(disable);
+        viewHireInfo.getMaleRadioButton().setDisable(disable);
+        viewHireInfo.getFemaleRadioButton().setDisable(disable);
     }
 
     /*--------------------------------PAYMENT SLIP-------------------------------------*/
@@ -350,6 +445,10 @@ public class ControllerHireInfo {
 
     private void answerSavePaymentSlip() {
     }
+
+
+
+
     /*--------------------------------PAYMENT SLIP-------------------------------------*/
 
 

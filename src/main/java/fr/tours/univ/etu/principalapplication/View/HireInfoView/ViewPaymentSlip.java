@@ -1,15 +1,18 @@
 package fr.tours.univ.etu.principalapplication.View.HireInfoView;
 
 import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.PaymentSlipModel;
+import javafx.beans.value.ObservableValue;
+import javafx.beans.value.ObservableValueBase;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.util.Callback;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
+import java.util.UUID;
 
 public class ViewPaymentSlip implements Initializable {
 
@@ -42,7 +45,24 @@ public class ViewPaymentSlip implements Initializable {
     private DatePicker startMonth;
 
     @FXML
-    private TableView<?> tableView;
+    private TableView<PaymentSlipModel> tableView;
+
+    @FXML
+    private TableColumn<PaymentSlipModel, UUID> uuidColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, String> nameColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, String> surnameColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, LocalDate> hireDateColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, LocalDate> monthColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, Double> salaryColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, String> dateRangeColumn;
+    @FXML
+    private TableColumn<PaymentSlipModel, Double> primeColumn;
 
     @FXML
     void handleClose() {
@@ -61,10 +81,145 @@ public class ViewPaymentSlip implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initTableViewAndColumns();
         System.out.println("Salary Slip View.");
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
         this.controllerHireInfo = controllerHireInfo;
+    }
+
+    public void initTableViewAndColumns(){
+        uuidColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, UUID>, ObservableValue<UUID>>() {
+            @Override
+            public ObservableValue<UUID> call(TableColumn.CellDataFeatures<PaymentSlipModel, UUID> param) {
+                return new ObservableValueBase<UUID>() {
+                    @Override
+                    public UUID getValue() {
+                        return param.getValue().getUuid();
+                    }
+                };
+            }
+        });
+
+        nameColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<PaymentSlipModel, String> param) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return param.getValue().getName();
+                    }
+                };
+            }
+        });
+
+        surnameColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<PaymentSlipModel, String> param) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return param.getValue().getSurname();
+                    }
+                };
+            }
+        });
+
+        hireDateColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, LocalDate>, ObservableValue<LocalDate>>() {
+            @Override
+            public ObservableValue<LocalDate> call(TableColumn.CellDataFeatures<PaymentSlipModel, LocalDate> param) {
+                return new ObservableValueBase<LocalDate>() {
+                    @Override
+                    public LocalDate getValue() {
+                        return param.getValue().getHireDate();
+                    }
+                };
+            }
+        });
+
+        dateRangeColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, String>, ObservableValue<String>>() {
+            @Override
+            public ObservableValue<String> call(TableColumn.CellDataFeatures<PaymentSlipModel, String> param) {
+                return new ObservableValueBase<String>() {
+                    @Override
+                    public String getValue() {
+                        return param.getValue().getDateRange();
+                    }
+                };
+            }
+        });
+
+        monthColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, LocalDate>, ObservableValue<LocalDate>>() {
+            @Override
+            public ObservableValue<LocalDate> call(TableColumn.CellDataFeatures<PaymentSlipModel, LocalDate> param) {
+                return new ObservableValueBase<LocalDate>() {
+                    @Override
+                    public LocalDate getValue() {
+                        return param.getValue().getMonth();
+                    }
+                };
+            }
+        });
+
+        primeColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, Double>, ObservableValue<Double>>() {
+            @Override
+            public ObservableValue<Double> call(TableColumn.CellDataFeatures<PaymentSlipModel, Double> param) {
+                return new ObservableValueBase<Double>() {
+                    @Override
+                    public Double getValue() {
+                        return param.getValue().getPrime();
+                    }
+                };
+            }
+        });
+
+        salaryColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, Double>, ObservableValue<Double>>() {
+            @Override
+            public ObservableValue<Double> call(TableColumn.CellDataFeatures<PaymentSlipModel, Double> param) {
+                return new ObservableValueBase<Double>() {
+                    @Override
+                    public Double getValue() {
+                        return param.getValue().getSalary();
+                    }
+                };
+            }
+        });
+    }
+
+    public TableView<PaymentSlipModel> getTableView() {
+        return tableView;
+    }
+
+    public TableColumn<PaymentSlipModel, UUID> getUuidColumn() {
+        return uuidColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, String> getNameColumn() {
+        return nameColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, String> getSurnameColumn() {
+        return surnameColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, LocalDate> getHireDateColumn() {
+        return hireDateColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, LocalDate> getMonthColumn() {
+        return monthColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, Double> getSalaryColumn() {
+        return salaryColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, String> getDateRangeColumn() {
+        return dateRangeColumn;
+    }
+
+    public TableColumn<PaymentSlipModel, Double> getPrimeColumn() {
+        return primeColumn;
     }
 }

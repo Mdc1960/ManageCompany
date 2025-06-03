@@ -42,6 +42,8 @@ public class ViewHireInfo {
     private Label femaleRadioButtonLabel;
     private Label maleRadioButtonLabel;
     private Label birthDateLabel;
+    private Label checkLabel;
+    private CheckBox checkBox;
 
     private GridPane grid;
 
@@ -134,6 +136,8 @@ public class ViewHireInfo {
         femaleRadioButton = new RadioButton();
         weddingStatusChoiceBox = new ChoiceBox<>();
         nbChildrenTextField = new TextField();
+        checkLabel = new Label("Update : ");
+        checkBox = new CheckBox();
 
         hBoxForMale = new HBox();
         hBoxForFemale = new HBox();
@@ -225,14 +229,17 @@ public class ViewHireInfo {
         grid.setHgap(10);
         grid.setVgap(10);
 
-        grid.add(birthDateLabel,0,0);
-        grid.add(birthDatePicker,1,0);
-        grid.add(hBoxForMale,0,1);
-        grid.add(hBoxForFemale,1,1);
-        grid.add(weddingStatusLabel,0,2);
-        grid.add(weddingStatusChoiceBox,1,2);
-        grid.add(nbChildrenLabel,0,3);
-        grid.add(nbChildrenTextField,1,3);
+        grid.add(checkLabel,0,0);
+        grid.add(checkBox,1,0);
+
+        grid.add(birthDateLabel,0,1);
+        grid.add(birthDatePicker,1,1);
+        grid.add(hBoxForMale,0,2);
+        grid.add(hBoxForFemale,1,2);
+        grid.add(weddingStatusLabel,0,3);
+        grid.add(weddingStatusChoiceBox,1,3);
+        grid.add(nbChildrenLabel,0,4);
+        grid.add(nbChildrenTextField,1,4);
 
         gridPaneForInfo.add(hireDateLabel,0,0);
         gridPaneForInfo.add(hireDatePicker,1,0);
@@ -300,6 +307,7 @@ public class ViewHireInfo {
         hireDatePicker.setCursor(Cursor.HAND);
         birthDatePicker.setCursor(Cursor.HAND);
         weddingStatusChoiceBox.setCursor(Cursor.HAND);
+        checkBox.setCursor(Cursor.HAND);
     }
 
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
@@ -383,4 +391,11 @@ public class ViewHireInfo {
         return nbChildrenTextField;
     }
 
+    public Label getCheckLabel() {
+        return checkLabel;
+    }
+
+    public CheckBox getCheckBox() {
+        return checkBox;
+    }
 }
