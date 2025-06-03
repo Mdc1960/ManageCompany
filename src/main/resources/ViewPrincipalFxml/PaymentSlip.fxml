@@ -35,13 +35,13 @@
          <children>
             <TableView fx:id="tableView" prefHeight="200.0" prefWidth="200.0">
               <columns>
-                <TableColumn fx:id="uuidColumn" prefWidth="165.0" text="UUID" />
-                <TableColumn fx:id="nameColumn" prefWidth="129.0" text="NAME" />
-                  <TableColumn fx:id="surnameColumn" prefWidth="122.0" text="SURNAME" />
-                  <TableColumn fx:id="hireDateColumn" prefWidth="75.0" text="HIRE DATE" />
-                  <TableColumn fx:id="monthColumn" prefWidth="75.0" text="MONTH" />
-                  <TableColumn fx:id="salaryColumn" prefWidth="75.0" text="SALARY" />
-                  <TableColumn fx:id="dateRangeColumn" prefWidth="75.0" text="DATE RANGE" />
+                <TableColumn fx:id="uuidColumn" prefWidth="257.0" text="UUID" />
+                <TableColumn fx:id="nameColumn" prefWidth="88.0" text="NAME" />
+                  <TableColumn fx:id="surnameColumn" prefWidth="81.0" text="SURNAME" />
+                  <TableColumn fx:id="hireDateColumn" prefWidth="87.0" text="HIRE DATE" />
+                  <TableColumn fx:id="monthColumn" prefWidth="71.0" text="MONTH" />
+                  <TableColumn fx:id="salaryColumn" prefWidth="77.0" text="SALARY" />
+                  <TableColumn fx:id="dateRangeColumn" prefWidth="158.0" text="DATE RANGE" />
                   <TableColumn fx:id="primeColumn" prefWidth="75.0" text="PRIME" />
               </columns>
                <columnResizePolicy>
