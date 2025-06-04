@@ -173,6 +173,7 @@ public class ControllerPrincipal {
     }
 
     private void answerArchiveDeletedEmployee() {
+
     }
 
     private void answerArchiveDeleteDepartment() {

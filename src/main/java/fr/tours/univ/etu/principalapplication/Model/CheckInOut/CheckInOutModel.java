@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.Model.CheckInOut;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -155,6 +156,10 @@ public class CheckInOutModel implements Serializable {
 
         CheckInOutModel checkInOut = (CheckInOutModel) obj;
 
-        return employeeId.equals(checkInOut.employeeId) && employeeFullName.equals(checkInOut.employeeFullName);
+        return Objects.equals(employeeId,checkInOut.employeeId) &&
+                Objects.equals(employeeFullName,checkInOut.employeeFullName) &&
+                Objects.equals(dayPointing,checkInOut.dayPointing) &&
+                Objects.equals(checkIn,checkInOut.checkIn) &&
+                Objects.equals(checkOut,checkInOut.checkOut);
     }
 }
