@@ -58,6 +58,11 @@ public class PrincipalViewUtil {
     public static final String ICON_IMAGE_PATH = "/Images/iconPolytech.jpg";
 
     /**
+     * Path to find Icon for our Principal Application.
+     * */
+    public static final String ARCHIVES_ICON_IMAGE_PATH = "/Images/archive.png";
+
+    /**
      * Path to find Icon for payment slip button.
      * */
     public static final String PAYMENT_SLIP_ICON_IMAGE_PATH = "/Images/payment.png";

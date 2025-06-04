@@ -505,10 +505,7 @@ public class ControllerHireInfo {
                     }
 
                 }else{
-                    System.err.println("Period : " + Period.between(endMonth,startMonth).getMonths());
-                    if (Period.between(endMonth,startMonth).getMonths() >= 1){
-                        System.err.println("Period : " + Period.between(endMonth,startMonth).getMonths());
-                    }
+
                     if (startMonth.isAfter(endMonth)){
                         throwIssueIfMessageIsNull("Start month is after end month.");
                     }else{
