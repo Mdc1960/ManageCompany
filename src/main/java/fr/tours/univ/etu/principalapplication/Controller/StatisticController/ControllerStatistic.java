@@ -6,8 +6,8 @@ import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.Principa
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.ViewStatistic;
 import javafx.scene.chart.BarChart;
-import fr.tours.univ.etu.principalapplication.Model.Collections.Collection;
-import fr.tours.univ.etu.principalapplication.Model.Iterators.Iterator;
+import fr.tours.univ.etu.principalapplication.Controller.Collections.Collection;
+import fr.tours.univ.etu.principalapplication.Controller.Iterators.Iterator;
 import javafx.scene.control.Alert;
 
 import java.util.ArrayList;

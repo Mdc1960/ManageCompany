@@ -19,7 +19,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager;
     exports fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil;
     exports fr.tours.univ.etu.principalapplication.Model.Status;
-    exports fr.tours.univ.etu.principalapplication.Connexion;
+    exports fr.tours.univ.etu.principalapplication.View.AuthenticationView;
     exports fr.tours.univ.etu.principalapplication.Model.Employee;
     exports fr.tours.univ.etu.principalapplication.Model.Department;
     exports fr.tours.univ.etu.principalapplication.Model.Company;
@@ -28,8 +28,8 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Model.Export;
     exports fr.tours.univ.etu.principalapplication.Model.Exception;
     exports fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue;
-    exports fr.tours.univ.etu.principalapplication.Model.Iterators;
-    exports fr.tours.univ.etu.principalapplication.Model.Collections;
+    exports fr.tours.univ.etu.principalapplication.Controller.Iterators;
+    exports fr.tours.univ.etu.principalapplication.Controller.Collections;
     exports fr.tours.univ.etu.principalapplication.Model.Statistics;
     exports fr.tours.univ.etu.principalapplication.Model.CheckInOut;
     exports fr.tours.univ.etu.principalapplication.View.ExternalExportView;
@@ -38,6 +38,9 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController;
     exports fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView;
     exports fr.tours.univ.etu.principalapplication.Controller.ExportController;
+    exports fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
+    exports fr.tours.univ.etu.principalapplication.Model.HireInfo;
+    exports fr.tours.univ.etu.principalapplication.View.HireInfoView;
 
 
 
@@ -56,7 +59,7 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Controller.DataCenter.Decorator to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Status to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.Connexion to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.View.AuthenticationView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Employee to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Department to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Company to javafx.fxml;
@@ -64,8 +67,8 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Model.Issues to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Export to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Exception to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.Model.Iterators to javafx.fxml;
-    opens fr.tours.univ.etu.principalapplication.Model.Collections to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.Iterators to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.Collections to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Statistics to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.CheckInOut to javafx.fxml;
@@ -76,6 +79,9 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.View.EmployeeDetailView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.View.ExportView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.View.ExternalExportView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.View.HireInfoView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.HireInfoController to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Model.HireInfo to javafx.fxml;
 
 
 }

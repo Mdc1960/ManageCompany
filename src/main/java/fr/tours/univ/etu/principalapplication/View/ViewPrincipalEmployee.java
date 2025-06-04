@@ -90,6 +90,8 @@ public class ViewPrincipalEmployee {
 
     /** Filter by name **/
     TextField searchField;
+    private HBox hBoxForHireInfoButton;
+    private Button hireInfoButton;
 
     /** Layout principal **/
     VBox tableWithSearch;
@@ -173,21 +175,38 @@ public class ViewPrincipalEmployee {
         fillArrivalHBox();
         fillDepartureHBox();
         setOnActionAllButton();
+        fillEmployeeHBoxHireInfo();
 
     }
 
+    /**
+     * Add <code>hireInfoButton</code> to <code>hBoxForHireInfoButton</code>.
+     * */
+    private void fillEmployeeHBoxHireInfo(){
+        hBoxForHireInfoButton.getChildren().add(hireInfoButton);
+    }
+
+    /**
+     * Add a text to <code>totalEmployeeLabel</code>.
+     * */
     public void fillTotalEmployeesLabel(String title){
         if (totalEmployeeLabel != null){
             totalEmployeeLabel.setText(title);
         }
     }
 
+    /**
+     * Set total employees in a department to <code>totalEmployeeNumberLabel</code>.
+     * */
     public void fillTotalEmployeesNumberLabel(String number){
-        if (totalEmployeeLabel != null){
+        if (totalEmployeeNumberLabel != null){
             totalEmployeeNumberLabel.setText(number);
         }
     }
 
+    /**
+     * Method used to initialize employee by department view.
+     * */
     private void initTotalEmployees() {
         hBoxForTotalEmployees = new HBox();
         totalEmployeeLabel = new Label("Total Employees By Department : ");
@@ -255,6 +274,7 @@ public class ViewPrincipalEmployee {
         handleShowPointing();
         handleUpdateButtonAction();
         handleEmployeeDetail();
+        handleHireInfo();
     }
 
     /**
@@ -266,6 +286,7 @@ public class ViewPrincipalEmployee {
         mainLayout.setCenter(tableWithSearch);
         mainLayout.setLeft(grid);
         mainLayout.setTop(hBoxForTitle);
+        mainLayout.setRight(hBoxForHireInfoButton);
 
         BorderPane.setMargin(tableWithSearch,new Insets(25,0,0,0));
         BorderPane.setMargin(grid,new Insets(25,0,0,0));
@@ -369,6 +390,11 @@ public class ViewPrincipalEmployee {
 
         tableView = new TableView<>();
         searchField = new TextField();
+        hBoxForHireInfoButton = new HBox();
+        hireInfoButton = new Button("HireInfo",PrincipalViewUtil.getImageView(PrincipalViewUtil.HIRE_ICON_IMAGE_PATH));
+        hireInfoButton.setCursor(Cursor.HAND);
+        hireInfoButton.setContentDisplay(ContentDisplay.TOP);
+        hireInfoButton.setStyle("-fx-background-color: #AAd");
 
         mainLayout = new BorderPane();
 
@@ -617,6 +643,20 @@ public class ViewPrincipalEmployee {
 
             controllerEmployee.takeEmployeeRequest("Employee Detail Button");
 
+        });
+
+    }
+
+    /**
+     * Handles the action when the "HireInfo" button is clicked.
+     * <p>
+     * Triggers the controller to process the employee request related to the "HireInfo" action.
+     * </p>
+     */
+    public void handleHireInfo(){
+
+        hireInfoButton.setOnAction(e->{
+            controllerEmployee.takeEmployeeRequest("Hire Info");
         });
 
     }
@@ -1008,6 +1048,7 @@ public class ViewPrincipalEmployee {
         grid.setVisible(boll);
         searchField.setVisible(boll);
         mainLayout.setLeft(null);
+        mainLayout.setRight(null);
     }
 
     /**

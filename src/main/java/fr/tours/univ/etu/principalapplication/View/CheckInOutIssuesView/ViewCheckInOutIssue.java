@@ -16,7 +16,9 @@ import javafx.util.Callback;
 
 /***/
 public class ViewCheckInOutIssue {
+
     private ControllerCheckInOutIssue controllerCheckInOutIssue;
+
     private Label titleLabel ;
     private TableView<CheckInOutIssue> tableViewPointingIssue;
     private TableColumn<CheckInOutIssue,String> columnUUIDFullName;
@@ -29,16 +31,13 @@ public class ViewCheckInOutIssue {
     private HBox hBoxTitle;
     private HBox hBoxTableView;
     private HBox hBoxButtons;
-    public static final Stage stage = new Stage();
 
-    private static final int buttonsWidth = 85;
-    private static final int buttonsHeight = 25;
+    private static final Stage stage = new Stage();
 
     private static final int tableViewWidth = 800;
-    private static final int tableViewHeight = 300;
 
-    private static final int stageWidth = 600;
-    private static final int stageHeight = 450;
+    private static final int stageWidth = 900;
+    private static final int stageHeight = 500;
 
     private static final int vBoxSpacing = 10;
     private static final int hBoxButtonsSpacing = 50;
@@ -57,6 +56,7 @@ public class ViewCheckInOutIssue {
         initTableViewAndTableColumns();
         fillVBox();
         setOnActionButtons();
+        setHandCursorToButtons();
 
 
     }
@@ -66,10 +66,10 @@ public class ViewCheckInOutIssue {
         hBoxTitle = new HBox();
         hBoxTableView = new HBox();
         hBoxButtons = new HBox();
-        titleLabel = new Label("Managment Issue Check in Out ");
+        titleLabel = new Label("Manage Check In Out Issues");
         tableViewPointingIssue = new TableView<>();
-        columnUUIDFullName = new TableColumn<>("Full Name");
-        columnDate = new TableColumn<>("Date");
+        columnUUIDFullName = new TableColumn<>("UUID & Full Name");
+        columnDate = new TableColumn<>("Date & Time");
         columnDescription = new TableColumn<>("Description");
         resetButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
         deleteButton = new Button("Delete",PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
@@ -101,34 +101,14 @@ public class ViewCheckInOutIssue {
         hBoxButtons.setAlignment(Pos.CENTER);
         hBoxButtons.setSpacing(hBoxButtonsSpacing);
     }
-    private void setButtonsWidth(double width){
-        resetButton.setPrefWidth(width);
-        deleteButton.setPrefWidth(width);
-        closeButton.setPrefWidth(width);
-    }
-    private void setButtonsHeight(double height){
 
-        resetButton.setPrefHeight(height);
-        deleteButton.setPrefHeight(height);
-        closeButton.setPrefHeight(height);
-    }
     private void setHandCursorToButtons(){
 
         resetButton.setCursor(Cursor.HAND);
         deleteButton.setCursor(Cursor.HAND);
         closeButton.setCursor(Cursor.HAND);
     }
-    private void setButtonsAlignments(){
-        resetButton.setContentDisplay(ContentDisplay.LEFT);
-        deleteButton.setContentDisplay(ContentDisplay.LEFT);
-        closeButton.setContentDisplay(ContentDisplay.LEFT);
 
-    }
-    private void setContentsDisplay(){
-        resetButton.setAlignment(Pos.CENTER_LEFT);
-        deleteButton.setAlignment(Pos.CENTER_LEFT);
-        closeButton.setAlignment(Pos.CENTER_LEFT);
-    }
     private void fillVBox(){
 
         vbox.getChildren().addAll(
@@ -138,24 +118,25 @@ public class ViewCheckInOutIssue {
         );
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(vBoxSpacing);
-        vbox.setStyle("-fx-background-color: #E39495 #4D3D10 #582E35 #C7B480 #ffa");
+        vbox.setStyle("-fx-background-color: #530808 #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
 
     private void setOnActionButtons(){
         deleteButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Delete");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Delete");
         });
         resetButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Reset");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Reset");
         });
         closeButton.setOnAction(e -> {
-            controllerCheckInOutIssue.takeCheckInOutIssuesRequest("Close");
+            controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Close");
         });
 
     }
-    private void initTableViewAndTableColumns(){
 
+    @SuppressWarnings("unchecked")
+    private void initTableViewAndTableColumns(){
 
         tableViewPointingIssue.getColumns().addAll(
                 columnUUIDFullName,
@@ -164,8 +145,6 @@ public class ViewCheckInOutIssue {
         );
         tableViewPointingIssue.setPrefWidth(tableViewWidth);
         tableViewPointingIssue.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
-
-
 
         columnUUIDFullName.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<CheckInOutIssue, String>, ObservableValue<String>>() {
             @Override
@@ -203,13 +182,21 @@ public class ViewCheckInOutIssue {
             }
         });
 
+        PrincipalViewUtil.wrappingCheckInOutTableViewColumn(columnUUIDFullName);
+        PrincipalViewUtil.wrappingCheckInOutTableViewColumn(columnDate);
+        PrincipalViewUtil.wrappingCheckInOutTableViewColumn(columnDescription);
+
     }
+
+
     public void showViewCheckInOutIssue(){
+        stage.close();
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("Check In Out Issues");
-        stage.setWidth(900);
-        stage.setHeight(500);
+        stage.setWidth(stageWidth);
+        stage.setHeight(stageHeight);
+        PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         stage.show();
     }
 
@@ -217,8 +204,9 @@ public class ViewCheckInOutIssue {
         return tableViewPointingIssue;
     }
 
-
-
+    public void closeStage(){
+        stage.close();
+    }
 
 
 }

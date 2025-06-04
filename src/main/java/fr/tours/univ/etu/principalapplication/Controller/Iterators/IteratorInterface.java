@@ -1,4 +1,4 @@
-package fr.tours.univ.etu.principalapplication.Model.Iterators;
+package fr.tours.univ.etu.principalapplication.Controller.Iterators;
 
 /**
  * IteratorInterface class representing an <i>Interface</i> for an iterator.
