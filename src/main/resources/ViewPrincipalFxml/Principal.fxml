@@ -234,9 +234,25 @@
                         <Insets left="16.0" right="15.0" />
                      </padding>
                   </TitledPane>
+                  <MenuButton fx:id="archives" alignment="CENTER" mnemonicParsing="false" text="Archives">
+                    <items>
+                      <MenuItem fx:id="archiveDeletedEmployees" mnemonicParsing="false" onAction="#handleArchiveDeletedEEmployees" text="All deleted employees" />
+                        <MenuItem fx:id="archiveDeletedDepartment" mnemonicParsing="false" onAction="#handleArchiveDeletedDepartment" text="All deleted deparment" />
+                    </items>
+                     <graphic>
+                        <ImageView fitHeight="27.0" fitWidth="39.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Images/archive.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </MenuButton>
                </children>
             </VBox>
-            <VBox alignment="BOTTOM_LEFT" prefHeight="320.0" prefWidth="170.0">
+            <VBox alignment="BOTTOM_LEFT" prefHeight="122.0" prefWidth="170.0">
                <children>
                   <Label fx:id="timeLabel" alignment="CENTER" prefHeight="42.0" prefWidth="151.0">
                      <font>

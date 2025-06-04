@@ -158,10 +158,24 @@ public class ControllerPrincipal {
             case PrincipalViewUtil.PLUS_TIME_STATISTIC:
                 answerPlusTimeStatistic();
                 System.out.println("Principal PlusTimeStatistic");
+
+            case "ArchiveDeletedDepartment":
+                answerArchiveDeleteDepartment();
+                System.out.println("Principal Archive Department Deleted.");
+                break;
+            case "ArchiveDeletedEmployees":
+                answerArchiveDeletedEmployee();
+                System.out.println("Principal Archive Employee Deleted.");
                 break;
             default:
                 break;
         }
+    }
+
+    private void answerArchiveDeletedEmployee() {
+    }
+
+    private void answerArchiveDeleteDepartment() {
     }
 
     /**
