@@ -485,12 +485,25 @@ public class ControllerHireInfo {
                 throwIssueIfMessageIsNull("Start or end month is after current date.");
             }else{
 
-                if (startMonth.getYear() == endMonth.getYear() && startMonth.getMonth() == endMonth.getMonth()){
-                    if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= 28) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= 30)){
-                        System.out.println("Day ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear()));
+                if (startMonth.getYear() == endMonth.getYear()){
+                    if (startMonth.getMonth() == endMonth.getMonth()){
+                        if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= 28) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= 30)){
+                            System.out.println("Day ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear()));
+                        }else{
+                            throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
+                        }
                     }else{
-                        throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
+                        if (startMonth.isAfter(endMonth)){
+                            throwIssueIfMessageIsNull("Start month is after end month.");
+                        }else{
+                            if ((endMonth.getDayOfYear() - startMonth.getDayOfYear())/30 >= 1){
+                                System.out.println("Day Divide ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear())/30);
+                            }else {
+                                throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
+                            }
+                        }
                     }
+
                 }else{
                     System.err.println("Period : " + Period.between(endMonth,startMonth).getMonths());
                     if (Period.between(endMonth,startMonth).getMonths() >= 1){
