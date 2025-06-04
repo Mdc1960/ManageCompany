@@ -1,5 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
+import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
@@ -23,6 +25,7 @@ import fr.tours.univ.etu.principalapplication.Controller.StatisticController.Con
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
 import fr.tours.univ.etu.principalapplication.View.ViewStatistic;
 import fr.tours.univ.etu.principalapplication.View.*;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -220,6 +223,7 @@ public class ControllerPrincipal {
      * */
     private void answerIssuesCheckInOut(){
 
+
     }
 
     /**
@@ -238,8 +242,22 @@ public class ControllerPrincipal {
      * and the <i>Second Version</i> menu item in order to answer a related action.
      * */
     private void answerSecondVersionCheckInOut(){
+        viewCheckInOutIssue = new ViewCheckInOutIssue();
+        ControllerCheckInOutIssue controllerCheckInOutIssue = ControllerCheckInOutIssue.getInstance();
+        controllerCheckInOutIssue.setViewIssue(viewCheckInOutIssue);
+        viewCheckInOutIssue.setControllerCheckInOutIssue(controllerCheckInOutIssue);
+        Platform.runLater(controllerCheckInOutIssue::loadCheckInOutIssue);
+
+        viewCheckInOutIssue.initialize();
+        viewCheckInOutIssue.showViewCheckInOutIssue();
+
+
 
     }
+
+    /*-----------------------CHECK IN OUT ISSUES-------------------------*/
+    ViewCheckInOutIssue viewCheckInOutIssue;
+    /*-----------------------CHECK IN OUT ISSUES-------------------------*/
 
     /**
      * Method called when user click on <i>Add Pointing</i> button<br>
