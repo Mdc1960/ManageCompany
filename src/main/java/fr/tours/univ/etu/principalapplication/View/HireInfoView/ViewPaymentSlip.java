@@ -203,39 +203,23 @@ public class ViewPaymentSlip implements Initializable {
         });
     }
 
-    public TableView<PaymentSlipModel> getTableView() {
-        return tableView;
+    public DatePicker getEndMonth() {
+        return endMonth;
     }
 
-    /*public TableColumn<PaymentSlipModel, UUID> getUuidColumn() {
-        return uuidColumn;
+    public DatePicker getMonthToPay() {
+        return monthToPay;
     }
 
-    public TableColumn<PaymentSlipModel, String> getNameColumn() {
-        return nameColumn;
+    public TextField getPrimeTextField() {
+        return primeTextField;
     }
 
-    public TableColumn<PaymentSlipModel, String> getSurnameColumn() {
-        return surnameColumn;
+    public TextField getSalaryTextField() {
+        return salaryTextField;
     }
 
-    public TableColumn<PaymentSlipModel, LocalDate> getHireDateColumn() {
-        return hireDateColumn;
+    public DatePicker getStartMonth() {
+        return startMonth;
     }
-
-    public TableColumn<PaymentSlipModel, LocalDate> getMonthColumn() {
-        return monthColumn;
-    }
-
-    public TableColumn<PaymentSlipModel, Double> getSalaryColumn() {
-        return salaryColumn;
-    }
-
-    public TableColumn<PaymentSlipModel, String> getDateRangeColumn() {
-        return dateRangeColumn;
-    }
-
-    public TableColumn<PaymentSlipModel, Double> getPrimeColumn() {
-        return primeColumn;
-    }*/
 }

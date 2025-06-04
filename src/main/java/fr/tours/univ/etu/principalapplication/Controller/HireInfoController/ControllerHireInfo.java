@@ -18,7 +18,10 @@ import javafx.scene.control.TableColumn;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.Period;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
@@ -36,6 +39,8 @@ public class ControllerHireInfo {
     private HireInfoModel hireInfoModel = new HireInfoModel();
 
     public static final ObservableList<HireInfoModel> hireInfoModelObservableList = FXCollections.observableArrayList();
+
+    public static final ObservableList<PaymentSlipModel> paymentSlipModelObservableList = FXCollections.observableArrayList();
 
     private static ControllerHireInfo instance;
     private ControllerHireInfo() {}
@@ -352,8 +357,6 @@ public class ControllerHireInfo {
             hireInfoModelObservableList.add(hireInfoModel);
         }
 
-        //viewHireInfo.getListViewForInfo().getItems().addAll(hireInfoModelObservableList);
-
         DataUtil.loadAndSaveData(hireInfoModel,DataUtil.HIRE_INFO_PATH);
 
         clearTextFields();
@@ -408,6 +411,7 @@ public class ControllerHireInfo {
     }
 
     /*--------------------------------PAYMENT SLIP-------------------------------------*/
+    private PaymentSlipModel paymentSlipModel;
     public void setViewPaymentSlip(ViewPaymentSlip viewPaymentSlip) {
         this.viewPaymentSlip = viewPaymentSlip;
     }
@@ -428,7 +432,12 @@ public class ControllerHireInfo {
                 System.out.println("Export Payment Slip");
                 break;
             case "Save Payment Slip":
-                answerSavePaymentSlip();
+                try{
+                    answerSavePaymentSlip();
+                }catch (PrincipalException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Payment Slip Error",null,e.getMessage());
+                }
+
                 System.out.println("Save Payment Slip");
                 break;
             default:
@@ -444,6 +453,63 @@ public class ControllerHireInfo {
     }
 
     private void answerSavePaymentSlip() {
+        LocalDate month = viewPaymentSlip.getMonthToPay().getValue();
+        LocalDate startMonth = viewPaymentSlip.getStartMonth().getValue();
+        LocalDate endMonth = viewPaymentSlip.getEndMonth().getValue();
+        String salary = viewPaymentSlip.getSalaryTextField().getText();
+        String prime = viewPaymentSlip.getPrimeTextField().getText();
+
+        String StringStartMonth;
+        String StringEndMonth;
+
+        paymentSlipModel = new PaymentSlipModel();
+
+        if (hireInfoModelObservableList.isEmpty()){
+            throwIssueIfMessageIsNull("You cannot save the payment slip for this employee yet.\nPlease make sure you have configure this employee hire information.");
+        }
+
+        if (month == null){
+            throwIssueIfMessageIsNull("Month to pay is required.");
+        }else{
+            if (month.isAfter(LocalDate.now())){
+                throwIssueIfMessageIsNull("Month to pay is after current date.");
+            }else{
+                paymentSlipModel.setMonth(month);
+            }
+        }
+
+        if (startMonth == null || endMonth == null){
+            throwIssueIfMessageIsNull("Start or end month is required.");
+        }else{
+            if (startMonth.isAfter(LocalDate.now()) || endMonth.isAfter(LocalDate.now())){
+                throwIssueIfMessageIsNull("Start or end month is after current date.");
+            }else{
+
+                if (startMonth.getYear() == endMonth.getYear() && startMonth.getMonth() == endMonth.getMonth()){
+                    if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= 28) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= 30)){
+                        System.out.println("Day ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear()));
+                    }else{
+                        throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
+                    }
+                }else{
+                    System.err.println("Period : " + Period.between(endMonth,startMonth).getMonths());
+                    if (Period.between(endMonth,startMonth).getMonths() >= 1){
+                        System.err.println("Period : " + Period.between(endMonth,startMonth).getMonths());
+                    }
+                    if (startMonth.isAfter(endMonth)){
+                        throwIssueIfMessageIsNull("Start month is after end month.");
+                    }else{
+                        System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
+                        if (ChronoUnit.MONTHS.between(startMonth,endMonth) > 0){
+                            System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
+                        }else{
+                            throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
+                        }
+                    }
+                }
+
+            }
+        }
     }
 
 
