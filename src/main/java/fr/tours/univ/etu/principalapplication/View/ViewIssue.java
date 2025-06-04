@@ -30,7 +30,7 @@ public class ViewIssue {
     /**
      * Stage to show <i>ViewIssue</i> interface.
      * */
-    public static final Stage stage = new Stage();
+    private static final Stage stage = new Stage();
 
     /**
      * <i>VBox</i> element for the root layout.
@@ -105,6 +105,8 @@ public class ViewIssue {
     private static final int vBoxSpacing = 10;
     private static final int hBoxButtonsSpacing = 50;
 
+
+
     /**
      * Entry point of <i>ViewIssue</i>.
      * */
@@ -175,7 +177,7 @@ public class ViewIssue {
     /**
      * Method used to fill buttons HBox.
      * */
-    private void fillHBoxButtons(){
+    private void fillHBoxButtons() {
 
         setButtonsWidth(buttonsWidth);
 
@@ -195,7 +197,6 @@ public class ViewIssue {
                 "-fx-text-fill: black");
         cancelIssueButton.setStyle("-fx-background-color: #546E7A;" +
                 "-fx-text-fill: white");
-
 
 
         hBoxButtons.getChildren().addAll(
@@ -336,6 +337,7 @@ public class ViewIssue {
      * Method used to show the <i></i> interface.
      * */
     public void showIssueView(){
+        stage.close();
         Scene scene = new Scene(vbox);
         stage.setScene(scene);
         stage.setTitle("ISSUES");
@@ -344,6 +346,10 @@ public class ViewIssue {
         stage.setHeight(stageHeight);
         PrincipalViewUtil.addIcon(stage, PrincipalViewUtil.ICON_IMAGE_PATH_FOR_ISSUES);
         stage.show();
+    }
+
+    public void closeStage() {
+        stage.close();
     }
 
     /**

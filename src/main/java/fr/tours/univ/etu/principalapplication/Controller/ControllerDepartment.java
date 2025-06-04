@@ -120,7 +120,7 @@ public class ControllerDepartment {
     }
 
     /**
-     * Adds a new department based on data entered in the view
+     * Adds a new department based on data taken from the view
      **/
     private void answerAddDepartment() {
         String idText = viewDepartment.getDepartmentId();

@@ -10,7 +10,7 @@ import java.util.UUID;
  * @author SUPER CODEURS
  * @version 1.0
  * */
-public class CheckInOutFirstModel implements Serializable {
+public class CheckInOutModel implements Serializable {
 
     /**
      * Serial ID.
@@ -46,7 +46,7 @@ public class CheckInOutFirstModel implements Serializable {
     /**
      * Default constructor.
      * */
-    public CheckInOutFirstModel() {
+    public CheckInOutModel() {
         employeeId = null;
         employeeFullName = null;
         dayPointing = null;
@@ -153,7 +153,7 @@ public class CheckInOutFirstModel implements Serializable {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
 
-        CheckInOutFirstModel checkInOut = (CheckInOutFirstModel) obj;
+        CheckInOutModel checkInOut = (CheckInOutModel) obj;
 
         return employeeId.equals(checkInOut.employeeId) && employeeFullName.equals(checkInOut.employeeFullName);
     }

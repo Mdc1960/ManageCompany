@@ -10,6 +10,12 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/**
+ * Company class representing a model for our company data. This class<br>
+ * carry all data about a company.
+ *
+ * @author : SUPER CODEUR
+ * */
 public class Company implements Serializable {
 
     @Serial
@@ -20,7 +26,14 @@ public class Company implements Serializable {
     private String compName;
     private int numberDept;
 
+    /**
+     * List department.
+     * */
     private final ArrayList<Department> listDept = new ArrayList<>();
+
+    /**
+     * HashMap representing all employee in a particular department.
+     * */
     private final HashMap<Department, ArrayList<Employee>> listEmployeeByDept = new HashMap<>();
 
     public Company(){
@@ -56,11 +69,15 @@ public class Company implements Serializable {
         compName = name;
     }
 
+    /**
+     * Delete a specific department from company.
+     * @param department : Department
+     * */
     public void deleteDept(Department department){
         int indexToRemove = listDept.indexOf(department);
         if(indexToRemove !=(-PrincipalViewUtil.ONE)){
             listDept.remove(indexToRemove);
-            deleteEmployeeInDepartment(department);
+            deleteDepartment(department);
         }
     }
     public void addDept(Department department){
@@ -69,6 +86,10 @@ public class Company implements Serializable {
         addEmployeeInDepartment(department);
     }
 
+    /**
+     * Add a department to a company.
+     * @param department : Department
+     * */
     private void addEmployeeInDepartment(Department department){
         if (!isDepartmentExist(department.getName())){
             listEmployeeByDept.put(department, department.getEmployeeList());
@@ -78,15 +99,25 @@ public class Company implements Serializable {
 
     }
 
-    private void deleteEmployeeInDepartment(Department department){
+    /**
+     * Delete department inside a hashMap.
+     * @
+     * */
+    private void deleteDepartment(Department department){
         listEmployeeByDept.remove(department);
     }
 
+    /**
+     * Transform a company to a string.
+     * */
     @Override
     public String toString(){
         return compName + " : [ " + getAllDepartmentString().substring(PrincipalViewUtil.ZERO,getAllDepartmentString().length()- PrincipalViewUtil.TWO) + " ]\n";
     }
 
+    /**
+     * Transform all departments en employees to a string.
+     * */
     private String getAllDepartmentString(){
         StringBuilder result = new StringBuilder("[ ");
         for (Department department : listEmployeeByDept.keySet()){
@@ -101,6 +132,10 @@ public class Company implements Serializable {
         return result.toString();
     }
 
+    /**
+     * Add an employee to a department.
+     * @param employee : Employee
+     * */
     public void addEmployeeInDepartment(Employee employee){
         if (!employee.getDept().isEmpty()){
             if (isDepartmentExist(employee.getDept())){
@@ -121,6 +156,11 @@ public class Company implements Serializable {
 
     }
 
+    /**
+     * Check if department exist in the company.
+     * @param name : String
+     * @return <code>true</code> if department exist, <code>false</code> otherwise.
+     * */
     public boolean isDepartmentExist(String name){
         for (Department department : listEmployeeByDept.keySet()){
             if (department.getName().equals(name)){
@@ -130,6 +170,10 @@ public class Company implements Serializable {
         return false;
     }
 
+    /**
+     * Get all employee in a company.
+     * @return <code>result</code> : ArrayList<Employee>
+     * */
     public ArrayList<Employee> getAllEmployee(){
         ArrayList<Employee> result = new ArrayList<>();
         for (Department department : listEmployeeByDept.keySet()){

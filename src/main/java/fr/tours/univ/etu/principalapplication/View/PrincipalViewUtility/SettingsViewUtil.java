@@ -127,7 +127,7 @@ public class SettingsViewUtil {
      * @param stage : Stage
      * */
     public static void showSettingsView(Stage stage) {
-
+        stage.close();
         Scene scene = new Scene(anchorPane);
         stage.setScene(scene);
         stage.setTitle("Settings");
