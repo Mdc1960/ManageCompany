@@ -53,6 +53,9 @@ public class ViewPrincipalApp implements Initializable {
     @FXML private Button totalWorkStatistic;
     @FXML private Button dueTmeStatistic;
     @FXML private Button plusTimeStatistic;
+    @FXML private MenuItem archiveDeletedDepartment;
+    @FXML private MenuItem archiveDeletedEmployees;
+    @FXML private MenuButton archives;
 
     /**
      * Attribute for formating <code>time</code>.
@@ -174,6 +177,18 @@ public class ViewPrincipalApp implements Initializable {
         System.out.println("Plus Time Statistic");
     }
 
+    @FXML
+    void handleArchiveDeletedDepartment() {
+        controllerPrincipal.takePrincipalRequest("ArchiveDeletedDepartment");
+        System.out.println("Archive Deleted Department");
+    }
+
+    @FXML
+    void handleArchiveDeletedEEmployees() {
+        controllerPrincipal.takePrincipalRequest("ArchiveDeletedEmployees");
+        System.out.println("Archive Deleted Employees");
+    }
+
     /**
      * Method used to initialize all content of our <i>ViewPrincipal</i> interface.
      * */
@@ -221,6 +236,7 @@ public class ViewPrincipalApp implements Initializable {
         addPointingButton.setDisable(disable);
         issuesCheckInOut.setDisable(disable);
         statistics.setDisable(disable);
+        archives.setDisable(disable);
 
     }
 

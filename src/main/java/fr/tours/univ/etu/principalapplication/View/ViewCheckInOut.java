@@ -126,6 +126,11 @@ public class ViewCheckInOut {
     private Button importButton;
 
     /**
+     * Button used to delete an employee's pointing..
+     * */
+    private Button deleteButton;
+
+    /**
      * Static final stage to show <i>ViewCheckInOutVersionOne</i> the interface.
      * */
     private static final Stage stage = new Stage();
@@ -273,7 +278,8 @@ public class ViewCheckInOut {
         hBoxButtons.getChildren().addAll(
                 exportButton,
                 resetButton,
-                importButton
+                importButton,
+                deleteButton
         );
         hBoxButtons.setAlignment(Pos.CENTER);
         hBoxButtons.setSpacing(hBoxButtonSpacing);
@@ -303,6 +309,7 @@ public class ViewCheckInOut {
         exportButton = new Button("Export", PrincipalViewUtil.getImageView(PrincipalViewUtil.EXPORT_IMAGE_PATHS));
         resetButton = new Button("Reset", PrincipalViewUtil.getImageView(PrincipalViewUtil.RESET_IMAGE_PATHS));
         importButton = new Button("Import", PrincipalViewUtil.getImageView(PrincipalViewUtil.IMPORT_IMAGE_PATHS));
+        deleteButton = new Button("Delete", PrincipalViewUtil.getImageView(PrincipalViewUtil.DELETE_IMAGE_PATHS));
 
         filterButton = new Button("", PrincipalViewUtil.getImageView(PrincipalViewUtil.SEARCH_IMAGE_PATHS));
         filterButton.setStyle("-fx-background-color: transparent;");
@@ -316,14 +323,17 @@ public class ViewCheckInOut {
         exportButton.setCursor(Cursor.HAND);
         resetButton.setCursor(Cursor.HAND);
         importButton.setCursor(Cursor.HAND);
+        deleteButton.setCursor(Cursor.HAND);
 
         exportButton.setContentDisplay(ContentDisplay.LEFT);
         resetButton.setContentDisplay(ContentDisplay.LEFT);
         importButton.setContentDisplay(ContentDisplay.LEFT);
+        deleteButton.setContentDisplay(ContentDisplay.LEFT);
 
         exportButton.setPrefWidth(buttonsWidth);
         resetButton.setPrefWidth(buttonsWidth);
         importButton.setPrefWidth(buttonsWidth);
+        deleteButton.setPrefWidth(buttonsWidth);
     }
 
     public void changeButtonName(String name){
@@ -350,8 +360,22 @@ public class ViewCheckInOut {
         dayPointingButton.setOnAction(e -> {
             controllerPrincipal.takeCheckInOutRequest("Day Pointing");
         });
-
+        deleteButton.setOnAction(e -> {
+            controllerPrincipal.takeCheckInOutRequest("Delete Pointing");
+        });
     }
+
+    /**
+     * Method used to clear the tableview selection..
+     * */
+    public void clearSelectedPointing(){tableView.getSelectionModel().clearSelection();}
+
+    /**
+     * Method used to hide or set visible filterTextField.
+     * @return <code>tableView.getSelectionModel().getSelectedItem()</code> : <i>CheckInOutModel</i>
+     * */
+    public CheckInOutModel getSelectedPointing(){return tableView.getSelectionModel().getSelectedItem();}
+
 
     /**
      * Method used to hide or set visible filterTextField.

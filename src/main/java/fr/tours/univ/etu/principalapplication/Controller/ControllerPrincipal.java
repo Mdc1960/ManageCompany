@@ -158,10 +158,24 @@ public class ControllerPrincipal {
             case PrincipalViewUtil.PLUS_TIME_STATISTIC:
                 answerPlusTimeStatistic();
                 System.out.println("Principal PlusTimeStatistic");
+
+            case "ArchiveDeletedDepartment":
+                answerArchiveDeleteDepartment();
+                System.out.println("Principal Archive Department Deleted.");
+                break;
+            case "ArchiveDeletedEmployees":
+                answerArchiveDeletedEmployee();
+                System.out.println("Principal Archive Employee Deleted.");
                 break;
             default:
                 break;
         }
+    }
+
+    private void answerArchiveDeletedEmployee() {
+    }
+
+    private void answerArchiveDeleteDepartment() {
     }
 
     /**
@@ -629,11 +643,38 @@ public class ControllerPrincipal {
             case "Day Pointing":
                 answerCurrentDayPointing();
                 System.out.println("Current Day Pointing");
+            case "Delete Pointing":
+                answerDeleteButtonAction();
+                System.out.println("Delete Button");
+                break;
             default:
                 break;
         }
     }
+    private void answerDeleteButtonAction(){
+        CheckInOutModel SelectedCheckInOut=viewCheckInOut.getSelectedPointing();
+        if(SelectedCheckInOut==null){
+            viewCheckInOut.clearSelectedPointing();
+            AlertMessage.showError("Please choose the pointing you wish to delete");
+        }
+        else{
+            AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Make Your Choice", null, "Are you sure you want to delete this employee's pointing?");
+            if(AlertMessage.option.isPresent() && AlertMessage.option.get()==ButtonType.OK){
+                ControllerPrincipal.checkInOutObservableList.remove(SelectedCheckInOut);
+                deletePointing(SelectedCheckInOut);
 
+            }
+            viewCheckInOut.clearSelectedPointing();
+        }
+
+    }
+    private void deletePointing(CheckInOutModel SelectedParam){
+        ArrayList<CheckInOutModel> CheckInOutListDeserialized=DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
+        if(CheckInOutListDeserialized!=null && !CheckInOutListDeserialized.isEmpty()){
+            CheckInOutListDeserialized.remove(SelectedParam);
+        }
+        DataUtil.serialize(CheckInOutListDeserialized, DataUtil.CHECK_IN_OUT_PATH);
+    }
     private void answerCurrentDayPointing(){
 
         counterForDayPointing.incrementAndGet();
