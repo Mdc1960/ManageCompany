@@ -73,7 +73,7 @@ public class ControllerAllDeletedEmployee {
                 }else if (deletedEmployees.getDepartment().toLowerCase().contains(lowerCaseFilter)) {
                     return true;
                 }else{
-                    return deletedEmployees.getStatus() == null || deletedEmployees.getStatus().toString().toLowerCase().contains(lowerCaseFilter);
+                    return deletedEmployees.getStatus() != null && deletedEmployees.getStatus().toString().toLowerCase().contains(lowerCaseFilter);
                 }
 
 
