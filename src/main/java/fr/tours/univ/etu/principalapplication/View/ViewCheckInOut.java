@@ -139,7 +139,7 @@ public class ViewCheckInOut {
      * A static final <i>integer</i> representing HBoxButtons <br>
      * spacing. (<code>hBoxButtonSpacing</code>)
      * */
-    private static final int hBoxButtonSpacing = 200;
+    private static final int hBoxButtonSpacing = 150;
 
     /**
      * A static final <i>integer</i> representing HBoxTableView <br>
