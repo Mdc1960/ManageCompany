@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 
+import fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController.ControllerAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.FileManager;
@@ -14,6 +15,7 @@ import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDurati
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
+import fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView.ViewAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.View.EmployeeDetailView.ViewEmployeeDetail;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalApp;
@@ -914,6 +916,33 @@ public class PrincipalViewUtil {
         DataUtil.serialize(companyList,DataUtil.ALL_COMPANY_DATA);
 
     }
+    private static AnchorPane rootDeletedEmployee ;
+    private static ViewAllDeletedEmployee viewAllDeletedEmployee;
+    public static final Stage stageDeletedEmployee = new Stage();
+    public static void initializeAllDeletedEmployeeView(){
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(ViewPrincipalApp.class.getResource("/ViewPrincipalFxml/AllDeletedEmployee.fxml"));
+            rootDeletedEmployee = (AnchorPane) loader.load();
+            viewAllDeletedEmployee = loader.getController();
+            ControllerAllDeletedEmployee controller = ControllerAllDeletedEmployee.getInstance();
+            controller.setViewAllDeletedEmployee(viewAllDeletedEmployee);
+            viewAllDeletedEmployee.setControllerAllDeletedEmployee(controller);
+
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void showAllDeletedEmployee(){
+        stageDeletedEmployee.close();
+        Scene scene = new Scene(rootDeletedEmployee);
+        stageDeletedEmployee.setScene(scene);
+        stageDeletedEmployee.setTitle("All Deleted Employee");
+        stageDeletedEmployee.show();
+    }
+
 
 
 

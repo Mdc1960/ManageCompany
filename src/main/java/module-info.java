@@ -42,6 +42,9 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.Model.HireInfo;
     exports fr.tours.univ.etu.principalapplication.View.HireInfoView;
     exports fr.tours.univ.etu.principalapplication.View.AllDeletedDepartmentView;
+    exports fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView;
+    exports fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController;
+    exports fr.tours.univ.etu.principalapplication.Model.Archives;
 
 
 
@@ -84,6 +87,9 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.Controller.HireInfoController to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.HireInfo to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.View.AllDeletedDepartmentView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Model.Archives to javafx.fxml;
 
 
 }
