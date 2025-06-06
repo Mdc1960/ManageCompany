@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
+import fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController.ControllerAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.PointingIncident;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
@@ -173,6 +174,12 @@ public class ControllerPrincipal {
     }
 
     private void answerArchiveDeletedEmployee() {
+        PrincipalViewUtil.initializeAllDeletedEmployeeView();
+        PrincipalViewUtil.showAllDeletedEmployee();
+        Platform.runLater(()->{
+            ControllerAllDeletedEmployee.getInstance().filterAllDeletedEmployee();
+        });
+
     }
 
     private void answerArchiveDeleteDepartment() {
