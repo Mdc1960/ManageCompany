@@ -1,5 +1,6 @@
 package fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility;
 
+import fr.tours.univ.etu.principalapplication.Controller.AllDeletedDepartmentController.ControllerAllDeletedDepartment;
 import fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController.ControllerAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
@@ -15,6 +16,7 @@ import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDurati
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 import fr.tours.univ.etu.principalapplication.Model.Statistics.ModelStatistic;
+import fr.tours.univ.etu.principalapplication.View.AllDeletedDepartmentView.ViewAllDeletedDepartment;
 import fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView.ViewAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.View.EmployeeDetailView.ViewEmployeeDetail;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
@@ -381,6 +383,11 @@ public class PrincipalViewUtil {
 
     private static ViewPaymentSlip paymentSlipView;
     public static final Stage paymentSlipStage = new Stage();
+
+
+    private static AnchorPane rootDeletedEmployee ;
+    private static ViewAllDeletedEmployee viewAllDeletedEmployee;
+    public static final Stage stageDeletedEmployee = new Stage();
 
     /**
      * An instance of Company.
@@ -916,9 +923,7 @@ public class PrincipalViewUtil {
         DataUtil.serialize(companyList,DataUtil.ALL_COMPANY_DATA);
 
     }
-    private static AnchorPane rootDeletedEmployee ;
-    private static ViewAllDeletedEmployee viewAllDeletedEmployee;
-    public static final Stage stageDeletedEmployee = new Stage();
+
     public static void initializeAllDeletedEmployeeView(){
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -941,6 +946,34 @@ public class PrincipalViewUtil {
         stageDeletedEmployee.setScene(scene);
         stageDeletedEmployee.setTitle("All Deleted Employee");
         stageDeletedEmployee.show();
+    }
+
+    private static AnchorPane rootDeletedDepartment;
+    private static ViewAllDeletedDepartment viewAllDeletedDepartment;
+    public static final Stage stageDeletedDepartment = new Stage();
+
+    public static void initializeAllDeletedDepartmentView(){
+        try{
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(ViewPrincipalApp.class.getResource("/ViewPrincipalFxml/AllDeletedDepartment.fxml"));
+            rootDeletedDepartment = (AnchorPane) loader.load();
+            viewAllDeletedDepartment = loader.getController();
+            ControllerAllDeletedDepartment controller = ControllerAllDeletedDepartment.getInstance();
+            controller.setViewAllDeletedDepartment(viewAllDeletedDepartment);
+            viewAllDeletedDepartment.setControllerAllDeletedDepartment(controller);
+
+
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void showAllDeletedDepartment(){
+        stageDeletedDepartment.close();
+        Scene scene = new Scene(rootDeletedDepartment);
+        stageDeletedDepartment.setScene(scene);
+        stageDeletedDepartment.setTitle("All Deleted Department");
+        stageDeletedDepartment.show();
     }
 
 

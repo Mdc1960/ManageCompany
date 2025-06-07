@@ -58,21 +58,30 @@ public class ViewAllDeletedEmployee implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        System.out.println("View all deleted employee");
+
+        focusContents(false);
         initColumn();
         Platform.runLater(this::loadAllDeletedEmployee);
-
-
-
-
+        Platform.runLater(this::handleFilter);
+        System.out.println("View all deleted employee");
     }
+
+    private void focusContents(boolean b){
+        filter.setFocusTraversable(b);
+        tableVIew.setFocusTraversable(b);
+        close.setFocusTraversable(b);
+    }
+
     public void setControllerAllDeletedEmployee(ControllerAllDeletedEmployee newControllerAllDeletedEmployee){
         controllerAllDeletedEmployee = newControllerAllDeletedEmployee;
     }
+
     private void loadAllDeletedEmployee(){
         controllerAllDeletedEmployee.loadAllDeletedEmp();
     }
+
     public TableView<DeletedEmployees> getTableViewDeletedEmployee(){ return tableVIew;}
+
     private void initColumn(){
         department.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<DeletedEmployees, String>, ObservableValue<String>>() {
             @Override

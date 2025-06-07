@@ -82,7 +82,7 @@ public class ControllerAllDeletedEmployee {
                   sortedList.comparatorProperty().bind(viewAllDeletedEmployee.getTableViewDeletedEmployee().comparatorProperty());
                   viewAllDeletedEmployee.getTableViewDeletedEmployee().setItems(sortedList);
 
-        } );
+        });
 
 
     }

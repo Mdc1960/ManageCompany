@@ -45,6 +45,7 @@ module fr.tours.univ.etu.principalapplication {
     exports fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView;
     exports fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController;
     exports fr.tours.univ.etu.principalapplication.Model.Archives;
+    exports fr.tours.univ.etu.principalapplication.Controller.AllDeletedDepartmentController;
 
 
 
@@ -90,6 +91,7 @@ module fr.tours.univ.etu.principalapplication {
     opens fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController to javafx.fxml;
     opens fr.tours.univ.etu.principalapplication.Model.Archives to javafx.fxml;
+    opens fr.tours.univ.etu.principalapplication.Controller.AllDeletedDepartmentController to javafx.fxml;
 
 
 }
