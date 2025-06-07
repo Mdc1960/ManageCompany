@@ -55,6 +55,12 @@ public class DataUtil {
 
 
     /**
+     * Path to the payment slip info serialized file.
+     * */
+    public static final String PAYMENT_SLIP_INFO_PATH = "CompanyData" + File.separator + "HireInfo" + File.separator + "paymentSlip.ser";
+
+
+    /**
      * Path to the check In/Out serialized file.
      * */
     public static final String CHECK_IN_OUT_PATH = "CompanyData" + File.separator + "CheckInOutData" + File.separator + "checkInOut.ser";

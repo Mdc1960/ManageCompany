@@ -222,4 +222,8 @@ public class ViewPaymentSlip implements Initializable {
     public DatePicker getStartMonth() {
         return startMonth;
     }
+
+    public TableView<PaymentSlipModel> getTableView() {
+        return tableView;
+    }
 }

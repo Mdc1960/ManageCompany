@@ -61,6 +61,7 @@ public class ControllerHireInfo {
         fillHireInfoModelWithEmployeeInfo(employee);
         loadSpecificData(employee);
         fillTextArea(employee);
+        loadPaymentSlip(employee);
     }
 
     public void setDisableOrAbleHireInfoContents() {
@@ -112,6 +113,22 @@ public class ControllerHireInfo {
 
             }
         }
+    }
+
+    private void loadPaymentSlip(Employee employee){
+        ArrayList<PaymentSlipModel> list = DataUtil.deserialize(DataUtil.PAYMENT_SLIP_INFO_PATH);
+
+        if (list != null && !list.isEmpty()){
+            paymentSlipModelObservableList.clear();
+            for (PaymentSlipModel pay : list){
+                if (Objects.equals(employee.getID(),pay.getUuid())){
+                    if (!paymentSlipModelObservableList.contains(pay)){
+                        paymentSlipModelObservableList.add(pay);
+                    }
+                }
+            }
+        }
+
     }
 
     private void fillHireInfoModelWithEmployeeInfo(Employee employee) {
@@ -178,6 +195,11 @@ public class ControllerHireInfo {
     private void answerPaymentSlip() {
         PrincipalViewUtil.initSalarySlipView();
         PrincipalViewUtil.showSalarySlipView();
+        if (!hireInfoModelObservableList.isEmpty()){
+            viewPaymentSlip.getSalaryTextField().setText(String.valueOf(hireInfoModelObservableList.getLast().getSalary()));
+        }
+        viewPaymentSlip.getTableView().setItems(paymentSlipModelObservableList);
+
     }
 
     private void saveHireInfo() {
@@ -286,7 +308,7 @@ public class ControllerHireInfo {
                 }
 
                 if (phone.length() != 13){
-                    throwIssueIfMessageIsNull("Phone number should have ten digits and start with a + signe.");
+                    throwIssueIfMessageIsNull("Phone number should have twelve digits and start with a + signe.");
                 }
 
                 if (!String.valueOf(phone.toCharArray()[PrincipalViewUtil.ZERO]).matches("[+]")){
@@ -436,6 +458,8 @@ public class ControllerHireInfo {
                     answerSavePaymentSlip();
                 }catch (PrincipalException e){
                     AlertMessage.setAlert(Alert.AlertType.ERROR,"Payment Slip Error",null,e.getMessage());
+                }catch (NullPointerException | NumberFormatException e){
+                    AlertMessage.setAlert(Alert.AlertType.ERROR,"Prime Error",null,e.getMessage());
                 }
 
                 System.out.println("Save Payment Slip");
@@ -459,8 +483,8 @@ public class ControllerHireInfo {
         String salary = viewPaymentSlip.getSalaryTextField().getText();
         String prime = viewPaymentSlip.getPrimeTextField().getText();
 
-        String StringStartMonth;
-        String StringEndMonth;
+        String stringStartMonth;
+        String stringEndMonth;
 
         paymentSlipModel = new PaymentSlipModel();
 
@@ -471,6 +495,11 @@ public class ControllerHireInfo {
         if (month == null){
             throwIssueIfMessageIsNull("Month to pay is required.");
         }else{
+
+            if (month.isBefore(hireInfoModelObservableList.getLast().getHireDate())){
+                throwIssueIfMessageIsNull("Month to pay is before Hire date : " + hireInfoModelObservableList.getLast().getHireDate());
+            }
+
             if (month.isAfter(LocalDate.now())){
                 throwIssueIfMessageIsNull("Month to pay is after current date.");
             }else{
@@ -481,14 +510,22 @@ public class ControllerHireInfo {
         if (startMonth == null || endMonth == null){
             throwIssueIfMessageIsNull("Start or end month is required.");
         }else{
+
+            if (startMonth.isBefore(month)){
+                throwIssueIfMessageIsNull("Start date is before month date to pay.");
+            }
+
             if (startMonth.isAfter(LocalDate.now()) || endMonth.isAfter(LocalDate.now())){
-                throwIssueIfMessageIsNull("Start or end month is after current date.");
+                throwIssueIfMessageIsNull("Start or End date is after current date.");
             }else{
 
                 if (startMonth.getYear() == endMonth.getYear()){
                     if (startMonth.getMonth() == endMonth.getMonth()){
                         if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= 28) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= 30)){
                             System.out.println("Day ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear()));
+                            stringStartMonth = startMonth.toString();
+                            stringEndMonth = endMonth.toString();
+                            paymentSlipModel.setDateRange(stringStartMonth + " & " + stringEndMonth);
                         }else{
                             throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
                         }
@@ -498,6 +535,9 @@ public class ControllerHireInfo {
                         }else{
                             if ((endMonth.getDayOfYear() - startMonth.getDayOfYear())/30 >= 1){
                                 System.out.println("Day Divide ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear())/30);
+                                stringStartMonth = startMonth.toString();
+                                stringEndMonth = endMonth.toString();
+                                paymentSlipModel.setDateRange(stringStartMonth + " & " + stringEndMonth);
                             }else {
                                 throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
                             }
@@ -507,11 +547,14 @@ public class ControllerHireInfo {
                 }else{
 
                     if (startMonth.isAfter(endMonth)){
-                        throwIssueIfMessageIsNull("Start month is after end month.");
+                        throwIssueIfMessageIsNull("Start date is after end date.");
                     }else{
                         System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
                         if (ChronoUnit.MONTHS.between(startMonth,endMonth) > 0){
                             System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
+                            stringStartMonth = startMonth.toString();
+                            stringEndMonth = endMonth.toString();
+                            paymentSlipModel.setDateRange(stringStartMonth + " & " + stringEndMonth);
                         }else{
                             throwIssueIfMessageIsNull("Date range doesn't set. The duration between start and end month have to be greater than or equal to one month.");
                         }
@@ -520,6 +563,39 @@ public class ControllerHireInfo {
 
             }
         }
+        if (prime.matches("[0-9.]+")){
+            String s = String.valueOf(prime.toCharArray()[PrincipalViewUtil.ZERO]);
+
+            if (s.equals("0") || s.equals(".") || String.valueOf(prime.toCharArray()[prime.length()-1]).equals(".")){
+                throwIssueIfMessageIsNull("Prime value is not correct. You have to set a double format (i.e : 150.25).");
+            }else{
+                if (countItem(prime,".") <= PrincipalViewUtil.ONE){
+                    double realPrime = Double.parseDouble(prime);
+                    paymentSlipModel.setPrime(realPrime);
+                }else{
+                    throwIssueIfMessageIsNull("Prime value is not correct. You have to set a double format (i.e : 150.25).");
+                }
+            }
+        }else{
+            throwIssueIfMessageIsNull("Prime value is not correct. You have to set a double format (i.e : 150.25).");
+        }
+
+        paymentSlipModel.setSalary(Double.parseDouble(salary) + paymentSlipModel.getPrime());
+
+        if (!hireInfoModelObservableList.isEmpty()){
+            paymentSlipModel.setUuid(hireInfoModelObservableList.getLast().getEmployeeId());
+            paymentSlipModel.setHireDate(hireInfoModelObservableList.getLast().getHireDate());
+            paymentSlipModel.setName(hireInfoModelObservableList.getLast().getFirstName());
+            paymentSlipModel.setSurname(hireInfoModelObservableList.getLast().getLastName());
+
+            paymentSlipModelObservableList.add(paymentSlipModel);
+
+            viewPaymentSlip.getTableView().setItems(paymentSlipModelObservableList);
+
+            DataUtil.loadAndSaveData(paymentSlipModel,DataUtil.PAYMENT_SLIP_INFO_PATH);
+        }
+
+
     }
 
 

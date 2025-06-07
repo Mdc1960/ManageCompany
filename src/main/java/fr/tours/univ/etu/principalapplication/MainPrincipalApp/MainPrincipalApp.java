@@ -25,7 +25,6 @@ public class MainPrincipalApp extends Application {
      * */
     @Override
     public void start(Stage primaryStage) {
-
         ControllerPrincipal controllerPrincipal = ControllerPrincipal.getInstance();
         controllerPrincipal.initAndShowPrincipalView(primaryStage);
         PrincipalViewUtil.addIcon(primaryStage, PrincipalViewUtil.POLY_COMPANY_IMAGE_PATHS);
