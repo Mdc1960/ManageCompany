@@ -1,10 +1,14 @@
 package fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
 
+import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
+import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.PaymentSlipModel;
+import fr.tours.univ.etu.principalapplication.View.ExportView.ViewExport;
+import fr.tours.univ.etu.principalapplication.View.ExternalExportView.ViewExternalExport;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
@@ -15,9 +19,11 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
+import java.io.File;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.Period;
@@ -474,6 +480,33 @@ public class ControllerHireInfo {
     }
 
     private void answerExportPaymentSlip() {
+        ViewExternalExport viewExternalExport = new ViewExternalExport("Export Payment Slip");
+
+        Stage stage = new Stage();
+
+        File externalFile = viewExternalExport.getFileChooser().showSaveDialog(stage);
+
+        if (externalFile != null) {
+            System.out.println("External Export File : " + externalFile.getAbsolutePath());
+            System.out.println("External Export File Path : " + externalFile.getPath());
+
+            savePaymentSlipInCsvFormat(externalFile.getAbsolutePath());
+
+        }
+
+    }
+
+    private void savePaymentSlipInCsvFormat(String path){
+        System.out.println("Saved : " + path);
+
+
+        TableView<PaymentSlipModel> tableView = viewPaymentSlip.getTableView();
+
+        if (!tableView.getItems().isEmpty()){
+            DataUtil.exportDataInCsvFormat(path,tableView);
+        }else{
+            AlertMessage.setAlert(Alert.AlertType.ERROR,"Export Issue",null,"You cannot export an empty checkInOutTableView");
+        }
     }
 
     private void answerSavePaymentSlip() {

@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager
 
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataInterface.DataInterface;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.PaymentSlipModel;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -205,6 +206,18 @@ public class FileManager implements DataInterface {
                     bufferedWriter.write(check.getDayPointing() + ",");
                     bufferedWriter.write(check.getCheckIn() + ",");
                     bufferedWriter.write(check.getCheckOut());
+                    bufferedWriter.newLine();
+                }
+
+                if (object instanceof PaymentSlipModel pay){
+                    bufferedWriter.write(pay.getUuid() + ",");
+                    bufferedWriter.write(pay.getName() + ",");
+                    bufferedWriter.write(pay.getSurname() + ",");
+                    bufferedWriter.write(pay.getHireDate().toString() + ",");
+                    bufferedWriter.write(pay.getMonth().toString() + ",");
+                    bufferedWriter.write(pay.getSalary() + ",");
+                    bufferedWriter.write(pay.getDateRange() + ",");
+                    bufferedWriter.write(String.valueOf(pay.getPrime()));
                     bufferedWriter.newLine();
                 }
 
