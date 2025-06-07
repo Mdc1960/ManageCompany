@@ -10,7 +10,7 @@ Authors Name : - Mamadou Djiguissemin COULIBALY
                - Atouf Yahya
                -
 
-    The project we developped consists of two different applications. The first one is our Principal Application which
+    The project we developed consists of two different applications. The first one is our Principal Application which
 will manage our company, its department, its employees and employees attendances (Pointing). The second one is our
 Pointing Application which will allows all employees to notify their check in/out to Principal Application.
 To use our Principal Application, you have to first authenticate yourself by providing the following login information :
