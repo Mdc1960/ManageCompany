@@ -7,19 +7,19 @@ Author : SUPER CODEURS.
 Authors Name : - Mamadou Djiguissemin COULIBALY
                - El hatri Ayoub
                - Hachelef Mohamed
-               -
+               - Atouf Yahya
                -
 
-    The project we develop consist on two different applications. The first one is our Principal Application which
+    The project we developped consists of two different applications. The first one is our Principal Application which
 will manage our company, its department, its employees and employees attendances (Pointing). The second one is our
 Pointing Application which will allows all employees to notify their check in/out to Principal Application.
-To use our Principal Application, we have to first authenticate yourself by providing the following login information :
+To use our Principal Application, you have to first authenticate yourself by providing the following login information :
 - login :    admin
 - password : admin
-After a successful authentication, you can accede the Principal Application interface and manage company data. On this
+After a successful authentication, you can access the Principal Application interface and manage company data. On this
 interface, you can create, delete and update a department or employee. You can also see all employees pointing (check in/out)
-and manage them. In order to receive employees pointing from Pointing Application, you have to establish the connexion
-between Principal Application and Pointing Application by providing valid IP address and port number for
+and manage them. In order to receive employees pointing from the Pointing Application, you have to establish the connexion
+between the Principal Application and the Pointing Application by providing a valid IP address and port number for
 both applications. For this purpose, you have to click on Settings in both application and configure connexion information.
 Example for settings configuration :
 if you run our two application on the same computer you can provide the following information to establish the connexion :
