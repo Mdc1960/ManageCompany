@@ -945,6 +945,7 @@ public class PrincipalViewUtil {
         Scene scene = new Scene(rootDeletedEmployee);
         stageDeletedEmployee.setScene(scene);
         stageDeletedEmployee.setTitle("All Deleted Employee");
+        addIcon(stageDeletedEmployee, PrincipalViewUtil.ICON_IMAGE_PATH);
         stageDeletedEmployee.show();
     }
 
@@ -973,6 +974,7 @@ public class PrincipalViewUtil {
         Scene scene = new Scene(rootDeletedDepartment);
         stageDeletedDepartment.setScene(scene);
         stageDeletedDepartment.setTitle("All Deleted Department");
+        addIcon(stageDeletedDepartment, PrincipalViewUtil.ICON_IMAGE_PATH);
         stageDeletedDepartment.show();
     }
 
