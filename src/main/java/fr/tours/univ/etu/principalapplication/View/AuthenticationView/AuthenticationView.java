@@ -36,7 +36,7 @@ public class AuthenticationView implements Initializable {
             ControllerPrincipal.getInstance().disableAllButtons(false);
             PrincipalViewUtil.clearCenterItem();
         }else{
-            AlertMessage.showAlert("Authentication error !","The password entered is incorrect.");
+            AlertMessage.showAlert("Authentication error !","The username or password entered is incorrect.");
             
         }
 

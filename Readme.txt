@@ -14,7 +14,7 @@ Authors Name : - Mamadou Djiguissemin COULIBALY
 will manage our company, its department, its employees and employees attendances (Pointing). The second one is our
 Pointing Application which will allows all employees to notify their check in/out to Principal Application.
 To use our Principal Application, you have to first authenticate yourself by providing the following login information :
-- login :    admin
+- username : admin
 - password : admin
 After a successful authentication, you can access the Principal Application interface and manage company data. On this
 interface, you can create, delete and update a department or employee. You can also see all employees pointing (check in/out)
