@@ -126,7 +126,7 @@ public class ViewCheckInOut {
     private Button importButton;
 
     /**
-     * Button used to delete an employee's pointing..
+     * Button used to delete an employee's pointing.
      * */
     private Button deleteButton;
 
@@ -565,6 +565,7 @@ public class ViewCheckInOut {
         exportButton.setVisible(boll);
         resetButton.setVisible(boll);
         importButton.setVisible(boll);
+        deleteButton.setVisible(boll);
     }
 
     /**

@@ -377,10 +377,10 @@ public class ControllerEmployee {
 
         Employee selected = view.getSelectedItem();
         if (selected != null) {
-            ViewCheckInOut viewCheckInOutVersionOne = new ViewCheckInOut();
-            viewCheckInOutVersionOne.setControllerPrincipal(ControllerPrincipal.getInstance());
-            viewCheckInOutVersionOne.initializeFilterByEmployeeUUID();
-            viewCheckInOutVersionOne.filteredByEmployeeUUID(selected.getID());
+            ViewCheckInOut viewCheckInOut = new ViewCheckInOut();
+            viewCheckInOut.setControllerPrincipal(ControllerPrincipal.getInstance());
+            viewCheckInOut.initializeFilterByEmployeeUUID();
+            viewCheckInOut.filteredByEmployeeUUID(selected.getID());
             view.clearSelectionTableView();
         }else{
             AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Pointing Issue",null,"You have to select an employee first !!!");
