@@ -8,7 +8,7 @@ Authors Name : - Mamadou Djiguissemin COULIBALY
                - El hatri Ayoub
                - Hachelef Mohamed
                - Atouf Yahya
-               -
+               - Guenang Nkinndi Yvan Junior
 
     The project we developed consists of two different applications. The first one is our Principal Application which
 will manage our company, its department, its employees and employees attendances (Pointing). The second one is our
