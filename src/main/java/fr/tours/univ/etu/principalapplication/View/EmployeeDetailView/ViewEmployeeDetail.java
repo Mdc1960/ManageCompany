@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.View.EmployeeDetailView;
 
 import fr.tours.univ.etu.principalapplication.Model.Durations.EmployeeWorkDuration;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import fr.tours.univ.etu.principalapplication.View.ViewPrincipalEmployee;
 import javafx.fxml.FXML;
@@ -174,6 +175,43 @@ public class ViewEmployeeDetail implements Initializable {
     private TextField surnameTextField;
 
     /**
+     * TextFields for Hire Information.
+     * */
+    @FXML
+    private TextField addressTextField;
+
+    @FXML
+    private TextField birthDateTextField;
+
+    @FXML
+    private TextField cityTextField;
+
+    @FXML
+    private TextField emailTextField;
+
+    @FXML
+    private TextField genderTextField;
+
+    @FXML
+    private TextField hireDateTextField;
+
+    @FXML
+    private TextField nbChildrenTextField;
+
+    @FXML
+    private TextField phoneTextField;
+
+    @FXML
+    private TextField salaryTextField;
+
+    @FXML
+    private TextField stateTextField;
+
+    @FXML
+    private TextField weddingStatusTextField;
+
+
+    /**
      * String representing <i>min</i>.
      * */
     private static final String MINUTE = " min";
@@ -212,6 +250,33 @@ public class ViewEmployeeDetail implements Initializable {
         surnameTextField.setEditable(bool);
         plusTimeTextField.setEditable(bool);
         nameTextField.setEditable(bool);
+
+        addressTextField.setEditable(bool);
+        birthDateTextField.setEditable(bool);
+        cityTextField.setEditable(bool);
+        emailTextField.setEditable(bool);
+        genderTextField.setEditable(bool);
+        hireDateTextField.setEditable(bool);
+        nbChildrenTextField.setEditable(bool);
+        phoneTextField.setEditable(bool);
+        salaryTextField.setEditable(bool);
+        stateTextField.setEditable(bool);
+        weddingStatusTextField.setEditable(bool);
+
+    }
+
+    public void fillHireTextFields(HireInfoModel hireInfoModel){
+        birthDateTextField.setText("Birth Date : " + hireInfoModel.getBirthDate().toString());
+        cityTextField.setText("City : " + hireInfoModel.getCity());
+        addressTextField.setText("Address : " + hireInfoModel.getAddress());
+        emailTextField.setText("Email : " + hireInfoModel.getEmail());
+        genderTextField.setText("Gender : " + hireInfoModel.getGender());
+        hireDateTextField.setText("Hire Date : " + hireInfoModel.getHireDate().toString());
+        nbChildrenTextField.setText("Number Of Children : " + hireInfoModel.getNbChildren());
+        phoneTextField.setText("Phone : " + hireInfoModel.getPhone());
+        salaryTextField.setText("Salary : " + hireInfoModel.getSalary());
+        stateTextField.setText("State : " + hireInfoModel.getState());
+        weddingStatusTextField.setText("Wedding Status : " + hireInfoModel.getWeddingStatus());
     }
 
     /**
@@ -219,13 +284,14 @@ public class ViewEmployeeDetail implements Initializable {
      * @param employee : Employee
      * */
     public void fillTextsFieldAndLabels(Employee employee) {
-        empIDTextField.setText(employee.getID().toString());
-        nameTextField.setText(employee.getName());
-        surnameTextField.setText(employee.getSurname());
-        deptmentTextField.setText(employee.getDept());
-        statusTextField.setText(employee.getStatus() != null ? employee.getStatus().toString() : "");
-        arrivalTimeTextField.setText(employee.getArrivalTime());
-        departureTextField.setText(employee.getDepartureTime());
+        empIDTextField.setText("UUID : " + employee.getID().toString());
+        nameTextField.setText("Name : " + employee.getName());
+        surnameTextField.setText("Surname : " + employee.getSurname());
+        deptmentTextField.setText("Department : " + employee.getDept());
+        String status = employee.getStatus() != null ? employee.getStatus().toString() : "";
+        statusTextField.setText("Status : " + status);
+        arrivalTimeTextField.setText("Arrival Time : " + employee.getArrivalTime());
+        departureTextField.setText("Departure Time : " + employee.getDepartureTime());
         fillAllLabel(employee.getArrivalTime(),employee.getDepartureTime());
     }
 
@@ -269,5 +335,9 @@ public class ViewEmployeeDetail implements Initializable {
 
         durationTextField.setText(employeeWorkDuration.getActualWorkDuration() + MINUTE);
 
+    }
+
+    public void fillHireTextsFields(HireInfoModel hireInfoModel) {
+        fillHireTextFields(hireInfoModel);
     }
 }

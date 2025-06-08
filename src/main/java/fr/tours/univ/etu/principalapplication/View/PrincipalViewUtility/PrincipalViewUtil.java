@@ -8,6 +8,7 @@ import fr.tours.univ.etu.principalapplication.Controller.DataCenter.FileManager.
 import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.Model.Issues.ModelIssue;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.Company.Company;
@@ -384,7 +385,7 @@ public class PrincipalViewUtil {
      * An instance of EmployeeDetailController.
      * <see>{@link ViewEmployeeDetail}</see>
      * */
-    private static ViewEmployeeDetail employeeDetailController;
+    private static ViewEmployeeDetail employeeDetailView;
 
     private static ViewPaymentSlip paymentSlipView;
     public static final Stage paymentSlipStage = new Stage();
@@ -477,7 +478,7 @@ public class PrincipalViewUtil {
             loader.setLocation(PrincipalViewUtil.class.getResource("/ViewPrincipalFxml/EmployeeDetail.fxml"));
             detailAnchorPane = (AnchorPane) loader.load();
 
-            employeeDetailController = loader.getController();
+            employeeDetailView = loader.getController();
 
         }catch(IOException e){
             e.printStackTrace();
@@ -530,7 +531,7 @@ public class PrincipalViewUtil {
      * */
     public static void fillTextsField(Employee employee) {
 
-        employeeDetailController.fillTextsFieldAndLabels(employee);
+        employeeDetailView.fillTextsFieldAndLabels(employee);
 
         LocalDate startDate;
         LocalDate endDate;
@@ -561,7 +562,7 @@ public class PrincipalViewUtil {
 
             employeeWorkDuration.setActualWorkDuration(getPointingTime(listAllPointing));
 
-            employeeDetailController.fillTimeBalance(employeeWorkDuration);
+            employeeDetailView.fillTimeBalance(employeeWorkDuration);
 
         }
 
@@ -984,6 +985,7 @@ public class PrincipalViewUtil {
     }
 
 
-
-
+    public static void fillHireTextsField(HireInfoModel hireInfoModel) {
+        employeeDetailView.fillHireTextsFields(hireInfoModel);
+    }
 }

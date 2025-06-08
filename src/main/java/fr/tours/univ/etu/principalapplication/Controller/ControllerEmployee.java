@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.Controller;
 
 
 import fr.tours.univ.etu.principalapplication.Controller.HireInfoController.ControllerHireInfo;
+import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
@@ -19,6 +20,8 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.Objects;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
@@ -354,10 +357,20 @@ public class ControllerEmployee {
     private void answerShowEmployeeDetail() {
         Employee employee = view.getSelectedItem();
 
+
+
         if (employee != null){
+
+            HireInfoModel hireInfoModel = findHireInformationByEmployeeUuid(employee.getID());
+
             PrincipalViewUtil.initEmployeeDetailView();
             PrincipalViewUtil.showEmployeeDetailView(new Stage());
             PrincipalViewUtil.fillTextsField(employee);
+
+            if (hireInfoModel != null){
+                PrincipalViewUtil.fillHireTextsField(hireInfoModel);
+            }
+
             System.out.println("Show Employee Details By ControllerEmployee");
             view.setEmployeeDetailButtonDisable(true);
             view.clearSelectionTableView();
@@ -365,6 +378,29 @@ public class ControllerEmployee {
         }else{
             AlertMessage.setAlert(Alert.AlertType.WARNING,"Employee Detail Issue",null,"You have to select an employee first !!!");
         }
+
+    }
+
+    /**
+     * Find a specific employee hire information.
+     * */
+    private HireInfoModel findHireInformationByEmployeeUuid(UUID uuid){
+
+        ArrayList<HireInfoModel> list = DataUtil.deserialize(DataUtil.HIRE_INFO_PATH);
+
+        ArrayList<HireInfoModel> currentList = new ArrayList<>();
+
+        if (list != null && !list.isEmpty()){
+            for (HireInfoModel hireInfoModel : list){
+                if (Objects.equals(uuid,hireInfoModel.getEmployeeId())){
+                    currentList.add(hireInfoModel);
+                }
+            }
+        }
+        if (!currentList.isEmpty()){
+            return currentList.getLast();
+        }
+        return null;
 
     }
 

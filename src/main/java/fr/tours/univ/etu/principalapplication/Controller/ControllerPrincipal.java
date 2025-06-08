@@ -186,6 +186,17 @@ public class ControllerPrincipal {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Log Out",null,"Are you sure you want to exit ?");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
+
+            if (!ControllerPrincipal.getInstance().isConnexionOpen()){
+                ControllerPrincipal.getInstance().closeConnexion();
+
+            }
+
+            DataUtil.closeInputStream();
+            DataUtil.closeOutputStream();
+
+            PrincipalViewUtil.saveAllCompanyData();
+
             Platform.exit();
         }
 
