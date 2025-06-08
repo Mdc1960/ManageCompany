@@ -69,4 +69,18 @@ public class ModelSettings implements Serializable {
     public String toString() {
         return "Settings [ipAddress=" + ipAddress + ", port=" + port + "]\n";
     }
+
+    /**
+     * Method use to compare two SettingsModel.
+     * @return <code>true</code> if there are same, <code>false</code> otherwise
+     * */
+    @Override
+    public boolean equals(Object obj){
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        ModelSettings settings = (ModelSettings) obj;
+
+        return ipAddress.equals(settings.ipAddress) && port == settings.port;
+    }
 }
