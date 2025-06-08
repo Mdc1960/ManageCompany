@@ -67,6 +67,11 @@ public class PrincipalViewUtil {
     public static final String ARCHIVES_ICON_IMAGE_PATH = "/Images/archive.png";
 
     /**
+     * Path to find Icon for log out button.
+     * */
+    public static final String LOG_OUT_ICON_IMAGE_PATH = "/Images/logout.png";
+
+    /**
      * Path to find Icon for payment slip button.
      * */
     public static final String PAYMENT_SLIP_ICON_IMAGE_PATH = "/Images/payment.png";
@@ -355,7 +360,7 @@ public class PrincipalViewUtil {
     /**
      * Principal Application root layout.
      * */
-    private static BorderPane borderPane;
+    public static BorderPane borderPane;
 
     /**
      * An instance of ViewPrincipalApp.

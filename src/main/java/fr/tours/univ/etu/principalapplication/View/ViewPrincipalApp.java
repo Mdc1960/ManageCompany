@@ -56,6 +56,7 @@ public class ViewPrincipalApp implements Initializable {
     @FXML private MenuItem archiveDeletedDepartment;
     @FXML private MenuItem archiveDeletedEmployees;
     @FXML private MenuButton archives;
+    @FXML private Button logOut;
 
     /**
      * Attribute for formating <code>time</code>.
@@ -189,6 +190,13 @@ public class ViewPrincipalApp implements Initializable {
         System.out.println("Archive Deleted Employees");
     }
 
+    @FXML
+    void handleLogOut() {
+        controllerPrincipal.takePrincipalRequest("LogOut");
+        System.out.println("LogOut");
+    }
+
+
     /**
      * Method used to initialize all content of our <i>ViewPrincipal</i> interface.
      * */
@@ -237,6 +245,7 @@ public class ViewPrincipalApp implements Initializable {
         issuesCheckInOut.setDisable(disable);
         statistics.setDisable(disable);
         archives.setDisable(disable);
+        logOut.setDisable(disable);
 
     }
 

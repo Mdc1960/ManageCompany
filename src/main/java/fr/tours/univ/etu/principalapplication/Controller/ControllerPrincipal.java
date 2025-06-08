@@ -2,6 +2,7 @@ package fr.tours.univ.etu.principalapplication.Controller;
 
 import fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController.ControllerAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
+import fr.tours.univ.etu.principalapplication.MainPrincipalApp.MainPrincipalApp;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.PointingIncident;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
@@ -32,6 +33,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableView;
@@ -168,9 +170,25 @@ public class ControllerPrincipal {
                 answerArchiveDeletedEmployee();
                 System.out.println("Principal Archive Employee Deleted.");
                 break;
+            case "LogOut":
+                answerLogOut();
+                System.out.println("Principal LogOut");
+                break;
             default:
                 break;
         }
+    }
+
+
+
+
+    private void answerLogOut() {
+        AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Log Out",null,"Are you sure you want to exit ?");
+
+        if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK) {
+            Platform.exit();
+        }
+
     }
 
     private void answerArchiveDeletedEmployee() {
