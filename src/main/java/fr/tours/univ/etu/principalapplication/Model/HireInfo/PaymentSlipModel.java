@@ -6,20 +6,60 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * PaymentSlipModel class representing a model for employee payment slip.<br>
+ * This class implements the interface <i>Serializable</i>.
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class PaymentSlipModel implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Employee UUID.
+     * */
     private UUID uuid;
+
+    /**
+     * Employee name.
+     * */
     private String name;
+
+    /**
+     * Employee surname.
+     * */
     private String surname;
+
+    /**
+     * Month to pay.
+     * */
     private LocalDate month;
+
+    /**
+     * Employee hire date.
+     * */
     private LocalDate hireDate;
+
+    /**
+     * Employee salary.
+     * */
     private double salary;
+
+    /**
+     * The interval of payment.
+     * */
     private String dateRange;
+
+    /**
+     * Prime for the employee.
+     * */
     private double prime;
 
+    /**
+     * Getters and setters.
+     * */
     public LocalDate getHireDate() {
         return hireDate;
     }
@@ -84,11 +124,20 @@ public class PaymentSlipModel implements Serializable {
         this.prime = prime;
     }
 
+    /**
+     * Transform an instance of <i><b>PaymentSlipModel</b></i> into a string.
+     * @return {@code PaymentSlipModel.toString()} : String
+     * */
     @Override
     public String toString() {
         return uuid + ", " + name + ", " + surname + ", " + month + ", " + salary + ", " + dateRange + ", " + prime;
     }
 
+    /**
+     * Compare two instances of <i><b>PaymentSlipModel</b></i>.
+     * @param obj : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

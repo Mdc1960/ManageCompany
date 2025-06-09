@@ -6,30 +6,96 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * HireInfoModel class representing a model for employee hire information.<br>
+ * This class implements the interface <i>Serializable</i>.
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class HireInfoModel implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Employee UUID.
+     * */
     private UUID employeeId;
+
+    /**
+     * Employee first name.
+     * */
     private String firstName;
+
+    /**
+     * Employee lastname.
+     * */
     private String lastName;
+
+    /**
+     * Employee email.
+     * */
     private String email;
+
+    /**
+     * Employee phone number.
+     * */
     private String phone;
+
+    /**
+     * Employee address.
+     * */
     private String address;
+
+    /**
+     * Employee city.
+     * */
     private String city;
+
+    /**
+     * Employee state.
+     * */
     private String state;
+
+    /**
+     * Employee hire date
+     * */
     private LocalDate hireDate;
+
+    /**
+     * Employee salary.
+     * */
     private double salary;
 
+    /**
+     * Employee birthdate
+     * */
     private LocalDate birthDate;
+
+    /**
+     * Employee gender.
+     * */
     private String gender;
+
+    /**
+     * Employee wedding status.
+     * */
     private String weddingStatus;
+
+    /**
+     * Number of employee children.
+     * */
     private int nbChildren;
 
 
+    /**
+     * Default constructor.
+     * */
     public HireInfoModel() {}
 
+    /**
+     * All getters and setters.
+     * */
     public UUID getEmployeeId() {
         return employeeId;
     }
@@ -142,6 +208,10 @@ public class HireInfoModel implements Serializable {
         this.nbChildren = nbChildren;
     }
 
+    /**
+     * Transform an instance of <i><b>HireInfoModel</b></i> into a string.
+     * @return {@code HireInfoModel.toString()} : String
+     * */
     @Override
     public String toString(){
         return "New HireInfo :\n"+
@@ -162,6 +232,11 @@ public class HireInfoModel implements Serializable {
 
     }
 
+    /**
+     * Compare two instances of <i><b>HireInfoModel</b></i>.
+     * @param obj : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

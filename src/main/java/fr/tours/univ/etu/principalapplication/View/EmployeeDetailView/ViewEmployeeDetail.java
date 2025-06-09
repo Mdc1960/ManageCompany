@@ -226,8 +226,11 @@ public class ViewEmployeeDetail implements Initializable {
         ViewPrincipalEmployee.setDetailAble();
     }
 
+
     /**
      * Method called to initialize <i>Employee detail</i> view interface.
+     * @param location : URL to find ViewEmployeeDetail fxml file
+     * @param resources : ResourceBundle
      * */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -265,6 +268,10 @@ public class ViewEmployeeDetail implements Initializable {
 
     }
 
+    /**
+     * Method used to fill all the textField with an employee hire information instance.
+     * @param hireInfoModel : HireInfoModel
+     * */
     public void fillHireTextFields(HireInfoModel hireInfoModel){
         birthDateTextField.setText("Birth Date : " + hireInfoModel.getBirthDate().toString());
         cityTextField.setText("City : " + hireInfoModel.getCity());
@@ -337,6 +344,10 @@ public class ViewEmployeeDetail implements Initializable {
 
     }
 
+    /**
+     * Method used to fill all the textField with an employee hire information instance.
+     * @param hireInfoModel : HireInfoModel
+     * */
     public void fillHireTextsFields(HireInfoModel hireInfoModel) {
         fillHireTextFields(hireInfoModel);
     }

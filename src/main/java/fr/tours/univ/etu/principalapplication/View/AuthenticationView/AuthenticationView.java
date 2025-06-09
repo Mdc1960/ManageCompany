@@ -12,8 +12,18 @@ import javafx.scene.control.TextField;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+/**
+ * AuthenticationView class representing a view for administrators authentications.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class AuthenticationView implements Initializable {
 
+    /**
+     * All Contents of AuthenticationView.
+     * */
     @FXML
     private TextField usernameController;
 
@@ -42,6 +52,11 @@ public class AuthenticationView implements Initializable {
 
     }
 
+    /**
+     * Method called when <i>AuthenticationView</i> start to initialize the view.
+     * @param url : URL to find AuthenticationView fxml file
+     * @param resourceBundle : ResourceBundle
+     * */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initializing Authentication View");

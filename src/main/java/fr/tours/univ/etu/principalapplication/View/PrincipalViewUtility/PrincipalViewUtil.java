@@ -277,22 +277,58 @@ public class PrincipalViewUtil {
     public static final String TOTAL_WORK_TIME_STATISTIC = "TotalWorkStatistic";
 
     /**
-     * A static final <i>String</i> representing Export <br>
-     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_EXPORT</code>)
+     * A static final <i>String</i> representing all deleted department <br>
+     * request. (<code>ARCHIVE_DELETED_DEPARTMENT</code>)
      * */
-    public static final String FIRST_VERSION_CHECK_IN_OUT_EXPORT = "Export";
+    public static final String ARCHIVE_DELETED_DEPARTMENT = "ArchiveDeletedDepartment";
+
+    /**
+     * A static final <i>String</i> representing all deleted employee <br>
+     * request. (<code>ARCHIVE_DELETED_EMPLOYEE</code>)
+     * */
+    public static final String ARCHIVE_DELETED_EMPLOYEE = "ArchiveDeletedEmployees";
+
+    /**
+     * A static final <i>String</i> representing LogOut <br>
+     * request. (<code>LOG_OUT</code>)
+     * */
+    public static final String LOG_OUT = "LogOut";
+
+    /**
+     * A static final <i>String</i> representing Export <br>
+     * request. (<code>CHECK_IN_OUT_EXPORT</code>)
+     * */
+    public static final String CHECK_IN_OUT_EXPORT = "Export";
 
     /**
      * A static final <i>String</i> representing Reset <br>
-     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_RESET</code>)
+     * request. (<code>CHECK_IN_OUT_RESET</code>)
      * */
-    public static final String FIRST_VERSION_CHECK_IN_OUT_RESET = "Reset";
+    public static final String CHECK_IN_OUT_RESET = "Reset";
 
     /**
      * A static final <i>String</i> representing Import <br>
-     * request. (<code>FIRST_VERSION_CHECK_IN_OUT_IMPORT</code>)
+     * request. (<code>CHECK_IN_OUT_IMPORT</code>)
      * */
-    public static final String FIRST_VERSION_CHECK_IN_OUT_IMPORT = "Import";
+    public static final String CHECK_IN_OUT_IMPORT = "Import";
+
+    /**
+     * A static final <i>String</i> representing Filter <br>
+     * request. (<code>FILTER_BUTTON</code>)
+     * */
+    public static final String FILTER_BUTTON = "Filter Button";
+
+    /**
+     * A static final <i>String</i> representing Day Pointing <br>
+     * request. (<code>DAY_POINTING</code>)
+     * */
+    public static final String DAY_POINTING = "Day Pointing";
+
+    /**
+     * A static final <i>String</i> representing Delete Pointing <br>
+     * request. (<code>DELETE_POINTING</code>)
+     * */
+    public static final String DELETE_POINTING = "Delete Pointing";
 
     /**
      * A static final <i>integer</i> representing zero <br>
@@ -394,6 +430,10 @@ public class PrincipalViewUtil {
     private static AnchorPane rootDeletedEmployee ;
     private static ViewAllDeletedEmployee viewAllDeletedEmployee;
     public static final Stage stageDeletedEmployee = new Stage();
+
+    private static AnchorPane rootDeletedDepartment;
+    private static ViewAllDeletedDepartment viewAllDeletedDepartment;
+    public static final Stage stageDeletedDepartment = new Stage();
 
     /**
      * An instance of Company.
@@ -498,6 +538,9 @@ public class PrincipalViewUtil {
         detailStage.show();
     }
 
+    /**
+     * Method used to initialize employee PaymentSlip view.
+     * */
     public static void initSalarySlipView(){
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -515,6 +558,9 @@ public class PrincipalViewUtil {
         }
     }
 
+    /**
+     * Method used to display employee PaymentSlip.
+     * */
     public static void showSalarySlipView(){
         paymentSlipStage.close();
         Scene scene = new Scene(salarySlipBorderPane);
@@ -779,6 +825,9 @@ public class PrincipalViewUtil {
         });
     }
 
+    /**
+     * Method used to determine the total number of departments and employee in our company.
+     * */
     public static void fillDepartmentsAndEmployeesTotal(){
 
         Platform.runLater(()->{
@@ -930,6 +979,9 @@ public class PrincipalViewUtil {
 
     }
 
+    /**
+     * Method used to initialize AllDeletedEmployeeView.
+     * */
     public static void initializeAllDeletedEmployeeView(){
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -946,6 +998,9 @@ public class PrincipalViewUtil {
         }
     }
 
+    /**
+     * Method used to display AllDeletedEmployeeView interface.
+     * */
     public static void showAllDeletedEmployee(){
         stageDeletedEmployee.close();
         Scene scene = new Scene(rootDeletedEmployee);
@@ -955,10 +1010,9 @@ public class PrincipalViewUtil {
         stageDeletedEmployee.show();
     }
 
-    private static AnchorPane rootDeletedDepartment;
-    private static ViewAllDeletedDepartment viewAllDeletedDepartment;
-    public static final Stage stageDeletedDepartment = new Stage();
-
+    /**
+     * Method used to initialize AllDeletedDepartmentView.
+     * */
     public static void initializeAllDeletedDepartmentView(){
         try{
             FXMLLoader loader = new FXMLLoader();
@@ -975,6 +1029,9 @@ public class PrincipalViewUtil {
         }
     }
 
+    /**
+     * Method used to display AllDeletedDepartmentView interface.
+     * */
     public static void showAllDeletedDepartment(){
         stageDeletedDepartment.close();
         Scene scene = new Scene(rootDeletedDepartment);
@@ -984,7 +1041,11 @@ public class PrincipalViewUtil {
         stageDeletedDepartment.show();
     }
 
-
+    /**
+     * Method used to fill employee hire information in <code>employeeDetailView</code>.
+     * @param hireInfoModel : HireInfoModel
+     * <see>{@link HireInfoModel}</see>
+     * */
     public static void fillHireTextsField(HireInfoModel hireInfoModel) {
         employeeDetailView.fillHireTextsFields(hireInfoModel);
     }

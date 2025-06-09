@@ -1,8 +1,6 @@
 package fr.tours.univ.etu.principalapplication.Controller;
 
-import fr.tours.univ.etu.principalapplication.Controller.AllDeletedEmployeeController.ControllerAllDeletedEmployee;
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
-import fr.tours.univ.etu.principalapplication.MainPrincipalApp.MainPrincipalApp;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.PointingIncident;
 import fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView.ViewCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
@@ -33,7 +31,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
-import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableView;
@@ -162,15 +159,15 @@ public class ControllerPrincipal {
                 answerPlusTimeStatistic();
                 System.out.println("Principal PlusTimeStatistic");
                 break;
-            case "ArchiveDeletedDepartment":
+            case PrincipalViewUtil.ARCHIVE_DELETED_DEPARTMENT:
                 answerArchiveDeleteDepartment();
                 System.out.println("Principal Archive Department Deleted.");
                 break;
-            case "ArchiveDeletedEmployees":
+            case PrincipalViewUtil.ARCHIVE_DELETED_EMPLOYEE:
                 answerArchiveDeletedEmployee();
                 System.out.println("Principal Archive Employee Deleted.");
                 break;
-            case "LogOut":
+            case PrincipalViewUtil.LOG_OUT:
                 answerLogOut();
                 System.out.println("Principal LogOut");
                 break;
@@ -179,9 +176,9 @@ public class ControllerPrincipal {
         }
     }
 
-
-
-
+    /**
+     * Method used to manage logout request. This method will close the entire Principal Application.
+     * */
     private void answerLogOut() {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Log Out",null,"Are you sure you want to exit ?");
 
@@ -202,11 +199,17 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to show all deleted employees from the company.
+     * */
     private void answerArchiveDeletedEmployee() {
         PrincipalViewUtil.initializeAllDeletedEmployeeView();
         PrincipalViewUtil.showAllDeletedEmployee();
     }
 
+    /**
+     * Method used to show all deleted department from the company.
+     * */
     private void answerArchiveDeleteDepartment() {
         PrincipalViewUtil.initializeAllDeletedDepartmentView();
         PrincipalViewUtil.showAllDeletedDepartment();
@@ -341,6 +344,9 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Method used to send initial company employees to Pointing Application.
+     * */
     private void sendInitialEmployeeToPointingApplication(ArrayList<Employee> list){
         for (Employee employee : list) {
             String employeeUuid = employee.getID() + " : " + employee.getName() + " " + employee.getSurname();
@@ -401,6 +407,9 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to send initial deleted employees from company to Pointing Application.
+     * */
     private void sendInitialDeleteEmployeeToPointingApplication(ArrayList<Employee> list){
         ArrayList<String> listToSend = new ArrayList<>();
         for (Employee employee : list) {
@@ -496,7 +505,9 @@ public class ControllerPrincipal {
      * */
     public static final ObservableList<CheckInOutModel> checkInOutObservableList = FXCollections.observableArrayList();
 
-
+    /**
+     * AtomicInteger use to count the amount we click on filter button.
+     * */
     private final AtomicInteger atomicIntegerForFilter = new AtomicInteger(PrincipalViewUtil.ONE);
 
     /**
@@ -658,26 +669,27 @@ public class ControllerPrincipal {
      * */
     private void manageCheckInOutRequest(){
         switch(checkInOutRequest){
-            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_EXPORT:
+            case PrincipalViewUtil.CHECK_IN_OUT_EXPORT:
                 answerExportCheckInOut();
                 System.out.println("Export");
                 break;
-            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_RESET:
+            case PrincipalViewUtil.CHECK_IN_OUT_RESET:
                 answerResetCheckInOut();
                 System.out.println("Reset");
                 break;
-            case PrincipalViewUtil.FIRST_VERSION_CHECK_IN_OUT_IMPORT:
+            case PrincipalViewUtil.CHECK_IN_OUT_IMPORT:
                 answerImportCheckInOut();
                 System.out.println("Import");
                 break;
-            case "Filter Button":
+            case PrincipalViewUtil.FILTER_BUTTON:
                 answerFilterButtonAction();
                 System.out.println("Filter Button");
                 break;
-            case "Day Pointing":
+            case PrincipalViewUtil.DAY_POINTING:
                 answerCurrentDayPointing();
                 System.out.println("Current Day Pointing");
-            case "Delete Pointing":
+                break;
+            case PrincipalViewUtil.DELETE_POINTING:
                 answerDeleteButtonAction();
                 System.out.println("Delete Button");
                 break;
@@ -685,6 +697,10 @@ public class ControllerPrincipal {
                 break;
         }
     }
+
+    /**
+     * Method used to delete an employee check in/out.
+     * */
     private void answerDeleteButtonAction(){
         CheckInOutModel SelectedCheckInOut=viewCheckInOut.getSelectedPointing();
         if(SelectedCheckInOut==null){
@@ -702,6 +718,10 @@ public class ControllerPrincipal {
         }
 
     }
+
+    /**
+     * Remove an employee check in/out from serialized file.
+     * */
     private void deletePointing(CheckInOutModel SelectedParam){
         ArrayList<CheckInOutModel> CheckInOutListDeserialized=DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
         if(CheckInOutListDeserialized!=null && !CheckInOutListDeserialized.isEmpty()){
@@ -709,6 +729,11 @@ public class ControllerPrincipal {
         }
         DataUtil.serialize(CheckInOutListDeserialized, DataUtil.CHECK_IN_OUT_PATH);
     }
+
+    /**
+     * Method used to show current date pointing or all pointing depending on the number of time we<br>
+     * on day/all pointing button.
+     * */
     private void answerCurrentDayPointing(){
 
         counterForDayPointing.incrementAndGet();
@@ -1436,6 +1461,10 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Get all employee pointing for a given date.
+     * @param date : LocalDate
+     * */
     private static ArrayList<CheckInOutModel> getAllPointingByDate(LocalDate date){
 
         ArrayList<CheckInOutModel> datePointingList = new ArrayList<>();

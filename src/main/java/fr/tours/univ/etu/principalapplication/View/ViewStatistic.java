@@ -14,11 +14,30 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * ViewStatistic class representing a view to display employee check in/out<br>
+ * barChart.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewStatistic {
 
+    /**
+     * An instance of ControllerPrincipal.
+     * <see>{@link ControllerPrincipal}</see>
+     * */
     ControllerPrincipal controllerPrincipal;
+
+    /**
+     * An instance of ControllerStatistic.
+     * <see>{@link ControllerStatistic}</see>
+     * */
     ControllerStatistic controllerStatistic;
 
+    /**
+     * View contents.
+     * */
     private VBox vboxRoot;
     private HBox hBoxForTitle;
     private VBox vBoxForGraph;
@@ -31,6 +50,9 @@ public class ViewStatistic {
 
     private static final Stage stage = new Stage();
 
+    /**
+     * Values used to configure view contents.
+     * */
     private static final int vBoxForGraphHeight = 400;
 
     private static final int hBoxForButtonsSpacing = 700;
@@ -40,11 +62,17 @@ public class ViewStatistic {
     private static final int stageWidth = 900;
     private static final int stageHeight = 550;
 
+    /**
+     * Method used to initialize ViewStatic.
+     * */
     public void initialize(){
         initAllContents();
         setButtonsOnActions();
     }
 
+    /**
+     * Method used to initialize all content in ViewStatic.
+     * */
     private void initAllContents(){
         vboxRoot = new VBox();
         hBoxForTitle = new HBox();
@@ -95,6 +123,9 @@ public class ViewStatistic {
         vboxRoot.setStyle("-fx-background-color: #E0A088 #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
+    /**
+     * Method used to display ViewStatic interface.
+     * */
     public void showStatistics(){
         stage.close();
         Scene scene = new Scene(vboxRoot);
@@ -106,6 +137,9 @@ public class ViewStatistic {
         stage.show();
     }
 
+    /**
+     * Method used to setOnAction all buttons. This method delegate the tasks to <code>controllerStatistic</code>.
+     * */
     private void setButtonsOnActions(){
         next.setOnAction(e -> {
             controllerStatistic.takeStatisticRequest("Next");
@@ -116,14 +150,26 @@ public class ViewStatistic {
         });
     }
 
+    /**
+     * Setter for controllerStatistic.
+     * @param controllerPrincipal : ControllerPrincipal
+     * */
     public void setControllerPrincipal(ControllerPrincipal controllerPrincipal) {
         this.controllerPrincipal = controllerPrincipal;
     }
 
+    /**
+     * Setter for controllerStatistic.
+     * @param controllerStatistic : ControllerStatistic
+     * */
     public void setControllerStatistic(ControllerStatistic controllerStatistic) {
         this.controllerStatistic = controllerStatistic;
     }
 
+    /**
+     * Setter for barChart.
+     * @param barChart : BarChart<String,Number>
+     * */
     public void setBarChart(BarChart<String,Number> barChart){
 
         if (barChart != null){
@@ -135,6 +181,10 @@ public class ViewStatistic {
 
     }
 
+    /**
+     * Add title to titleLabel.
+     * @param titleText : String
+     * */
     public void setLabelTitleText(String titleText){
         labelTitle.setText(titleText);
     }

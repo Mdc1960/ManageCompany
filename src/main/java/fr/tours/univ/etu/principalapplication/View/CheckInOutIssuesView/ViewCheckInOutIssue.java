@@ -14,11 +14,23 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
-/***/
+/**
+ * ViewCheckInOutIssue class representing a view for employee check in/out issue.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewCheckInOutIssue {
 
+    /**
+     * An instance of ControllerCheckInOutIssue.
+     * <see>{@link ControllerCheckInOutIssue}</see>
+     * */
     private ControllerCheckInOutIssue controllerCheckInOutIssue;
 
+    /**
+     * All contents of ViewCheckInOutIssue.
+     * */
     private Label titleLabel ;
     private TableView<CheckInOutIssue> tableViewPointingIssue;
     private TableColumn<CheckInOutIssue,String> columnUUIDFullName;
@@ -43,10 +55,17 @@ public class ViewCheckInOutIssue {
     private static final int hBoxButtonsSpacing = 50;
     private static final int hBoxTableViewSpacing = 10;
 
+    /**
+     * Setter for controllerCheckInOutIssue.
+     * @param controllerCheckInOutIssue : ControllerCheckInOutIssue
+     * */
     public void setControllerCheckInOutIssue(ControllerCheckInOutIssue controllerCheckInOutIssue){
         this.controllerCheckInOutIssue = controllerCheckInOutIssue;
     }
 
+    /**
+     * Method used to initialize ViewCheckInOutIssue.
+     * */
     public void initialize(){
         initContent();
         fillHBoxTitle();
@@ -61,6 +80,9 @@ public class ViewCheckInOutIssue {
 
     }
 
+    /**
+     * Initialize all contents of ViewCheckInOutIssue.
+     * */
     private void initContent(){
         vbox = new VBox();
         hBoxTitle = new HBox();
@@ -77,6 +99,9 @@ public class ViewCheckInOutIssue {
 
     }
 
+    /**
+     * Fill hBox for titleLabel.
+     * */
     private void fillHBoxTitle(){
         titleLabel.setStyle("-fx-text-fill: white;" +
                 "-fx-font-family: Consolas;" +
@@ -85,6 +110,9 @@ public class ViewCheckInOutIssue {
         hBoxTitle.setAlignment(Pos.CENTER);
     }
 
+    /**
+     * Fill hBox for tableView.
+     * */
     private void fillHBoxTableView(){
 
         hBoxTableView.getChildren().add(tableViewPointingIssue);
@@ -92,6 +120,9 @@ public class ViewCheckInOutIssue {
         hBoxTableView.setSpacing(hBoxTableViewSpacing);
     }
 
+    /**
+     * Fill hBox for buttons.
+     * */
     private void fillHBoxButtons(){
         hBoxButtons.getChildren().addAll(
                 deleteButton,
@@ -102,6 +133,9 @@ public class ViewCheckInOutIssue {
         hBoxButtons.setSpacing(hBoxButtonsSpacing);
     }
 
+    /**
+     * Set hand cursor to buttons.
+     * */
     private void setHandCursorToButtons(){
 
         resetButton.setCursor(Cursor.HAND);
@@ -109,6 +143,9 @@ public class ViewCheckInOutIssue {
         closeButton.setCursor(Cursor.HAND);
     }
 
+    /**
+     * Fill vBox representing the root layout.
+     * */
     private void fillVBox(){
 
         vbox.getChildren().addAll(
@@ -121,7 +158,9 @@ public class ViewCheckInOutIssue {
         vbox.setStyle("-fx-background-color: #530808 #E39495 #4D3D10 #582E35 #C7B480 #ffa");
     }
 
-
+    /**
+     * Set on action all buttons. This method delegates tasks to <code>controllerCheckInOutIssue</code>.
+     * */
     private void setOnActionButtons(){
         deleteButton.setOnAction(e -> {
             controllerCheckInOutIssue.takeCheckInOutIssuesManageRequest("Delete");
@@ -135,6 +174,9 @@ public class ViewCheckInOutIssue {
 
     }
 
+    /**
+     * Configure all tableView columns.
+     * */
     @SuppressWarnings("unchecked")
     private void initTableViewAndTableColumns(){
 
@@ -188,7 +230,9 @@ public class ViewCheckInOutIssue {
 
     }
 
-
+    /**
+     * Method used to display ViewCheckInOutIssue.
+     * */
     public void showViewCheckInOutIssue(){
         stage.close();
         Scene scene = new Scene(vbox);
@@ -200,10 +244,17 @@ public class ViewCheckInOutIssue {
         stage.show();
     }
 
+    /**
+     * Getter for tableView.
+     * @return <code>tableViewPointingIssue</code> : TableView<CheckInOutIssue>
+     * */
     public TableView<CheckInOutIssue> getTableViewPointingIssue(){
         return tableViewPointingIssue;
     }
 
+    /**
+     * Close stage on which ViewCheckInOutIssue is shown.
+     * */
     public void closeStage(){
         stage.close();
     }

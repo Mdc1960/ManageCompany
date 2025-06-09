@@ -84,8 +84,11 @@ public class ViewSettings implements Initializable {
         this.controller = controller;
     }
 
+
     /**
-     * Method called when <i>SettingView</i> start to initialize the vew.
+     * Method called when <i>ViewSettings</i> start to initialize the view.
+     * @param location : URL to find ViewSettings fxml file
+     * @param resources : ResourceBundle
      * */
     @Override
     public void initialize(URL location, ResourceBundle resources) {

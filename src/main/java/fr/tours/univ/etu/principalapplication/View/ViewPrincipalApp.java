@@ -199,6 +199,8 @@ public class ViewPrincipalApp implements Initializable {
 
     /**
      * Method used to initialize all content of our <i>ViewPrincipal</i> interface.
+     * @param url : URL to find ViewPrincipal fxml file
+     * @param resourceBundle : ResourceBundle
      * */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

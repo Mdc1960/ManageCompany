@@ -5,7 +5,12 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalTime;
 
-/***/
+/**
+ * PointingIncident class representing a model for employee check in/out incident.<br>
+ * This class extents <i>TypeIssue</i> and implements the interface<i>Serializable</i>.
+ * @author SUPER CODEURS.
+ * @version 1.0
+ * */
 public class PointingIncident extends TypeIssue implements Serializable {
 
     @Serial
@@ -19,29 +24,4 @@ public class PointingIncident extends TypeIssue implements Serializable {
     public PointingIncident(int id) {
         super(id);
     }
-
-
-
-    /*private final LocalTime expectedStartTime;
-    private final LocalTime expectedEndTime;
-    private final int lateToleranceMinute;
-    private final int earlyLeaveToleranceMinutes;
-
-    public PointingIncident(LocalTime expectedStartTime, LocalTime expectedEndTime, int lateToleranceMinute, int earlyLeaveToleranceMinutes){
-        this.expectedStartTime = expectedStartTime;
-        this.expectedEndTime = expectedEndTime;
-        this.lateToleranceMinute = lateToleranceMinute;
-        this.earlyLeaveToleranceMinutes = earlyLeaveToleranceMinutes;
-    }
-
-    public boolean isLate(LocalTime arrivalTime){
-        LocalTime latestAllowed = expectedStartTime.plusMinutes(lateToleranceMinute);
-        return arrivalTime.isAfter(latestAllowed);
-    }
-
-    public boolean isEarlyLeave(LocalTime leaveTime){
-        LocalTime earliestAllowed = expectedEndTime.minusMinutes(earlyLeaveToleranceMinutes);
-        return leaveTime.isBefore(earliestAllowed);
-    }*/
-
 }

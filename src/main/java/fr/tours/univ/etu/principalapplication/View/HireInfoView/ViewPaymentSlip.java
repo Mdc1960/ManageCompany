@@ -15,12 +15,25 @@ import java.time.LocalDate;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
+/**
+ * ViewPaymentSlip class representing a view for employee payment slip.<br>
+ * This class implements the <code>Initializable</code> interface.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewPaymentSlip implements Initializable {
 
 
-
+    /**
+     * An instance of ControllerHireInfo.
+     * <see>{@link ControllerHireInfo}</see>
+     * */
     private ControllerHireInfo controllerHireInfo;
 
+    /**
+     * All components of <i>ViewPaymentSlip</i>.
+     * */
     @FXML
     private Button close;
 
@@ -65,21 +78,35 @@ public class ViewPaymentSlip implements Initializable {
     @FXML
     private TableColumn<PaymentSlipModel, Double> primeColumn;
 
+    /**
+     * Method used to handle <i>Close</i> action when user click on <code>close</code> button.
+     * */
     @FXML
     void handleClose() {
         controllerHireInfo.takePaymentSlipRequest("Close Payment Slip");
     }
 
+    /**
+     * Method used to handle <i>Export</i> action when user click on <code>export</code> button.
+     * */
     @FXML
     void handleExport() {
         controllerHireInfo.takePaymentSlipRequest("Export Payment Slip");
     }
 
+    /**
+     * Method used to handle <i>Save</i> action when user click on <code>save</code> button.
+     * */
     @FXML
     void handleSave() {
         controllerHireInfo.takePaymentSlipRequest("Save Payment Slip");
     }
 
+    /**
+     * Method called when <i>ViewPaymentSlip</i> start to initialize the view.
+     * @param location : URL to find ViewPaymentSlip fxml file
+     * @param resources : ResourceBundle
+     * */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         initTableViewAndColumns();
@@ -88,6 +115,10 @@ public class ViewPaymentSlip implements Initializable {
         System.out.println("Salary Slip View.");
     }
 
+    /**
+     * Method used to set some contents disable or able.
+     * @param editable : boolean
+     * */
     private void setEditable(boolean editable) {
         endMonth.setEditable(editable);
         monthToPay.setEditable(editable);
@@ -95,16 +126,26 @@ public class ViewPaymentSlip implements Initializable {
         startMonth.setEditable(editable);
     }
 
+    /**
+     * Set hand cursor to some contents.
+     * */
     private void setCursor(){
         endMonth.setCursor(Cursor.HAND);
         monthToPay.setCursor(Cursor.HAND);
         startMonth.setCursor(Cursor.HAND);
     }
 
+    /**
+     * Setter for controllerHireInfo.
+     * @param controllerHireInfo : ControllerHireInfo
+     * */
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
         this.controllerHireInfo = controllerHireInfo;
     }
 
+    /**
+     * Method used to configure all tableView column.
+     * */
     public void initTableViewAndColumns(){
         uuidColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<PaymentSlipModel, UUID>, ObservableValue<UUID>>() {
             @Override
@@ -203,6 +244,9 @@ public class ViewPaymentSlip implements Initializable {
         });
     }
 
+    /**
+     * Getters.
+     * */
     public DatePicker getEndMonth() {
         return endMonth;
     }

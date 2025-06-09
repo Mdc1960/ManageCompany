@@ -6,13 +6,43 @@ import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * DeletedEmployees class representing a model for deleted employees.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class DeletedEmployees {
+
+    /**
+     * Employee UUID.
+     * */
     private UUID employeeID;
+
+    /**
+     * Employee name.
+     * */
     private String nameEmp;
+
+    /**
+     * Employee surname.
+     * */
     private String surnameEmp;
+
+    /**
+     * Employee department.
+     * */
     private String department;
+
+    /**
+     * Employee status.
+     * */
     private Status status;
 
+    /**
+     * Comfort constructor.
+     * @param employee : Employee
+     * */
     public DeletedEmployees(Employee employee){
         employeeID = employee.getID();
         nameEmp = employee.getName();
@@ -21,6 +51,9 @@ public class DeletedEmployees {
         status = employee.getStatus();
     }
 
+    /**
+     * Getters and setters.
+     * */
     public UUID getEmployeeID() {
         return employeeID;
     }
@@ -41,11 +74,20 @@ public class DeletedEmployees {
         return status;
     }
 
+    /**
+     * Transform an instance of <i><b>DeletedEmployees</b></i> into a string.
+     * @return {@code DeletedEmployees.toString()} : String
+     * */
     @Override
     public String toString(){
         return employeeID + ", "+ nameEmp + ", " + surnameEmp + ", " + department + ", " + status + "\n";
     }
 
+    /**
+     * Compare two instances of <i><b>DeletedEmployees</b></i>.
+     * @param object : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object object){
         if(this == object)

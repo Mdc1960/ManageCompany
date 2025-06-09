@@ -7,25 +7,45 @@ import java.io.Serializable;
 import java.util.UUID;
 
 /**
-* CheckInOutIssue.
-**/
+ * CheckInOutIssue class representing a model for employee check in/out issue.<br>
+ * This class implements the interface<i>Serializable</i>.
+ * @author SUPER CODEURS.
+ * @version 1.0
+ * */
 public class CheckInOutIssue implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Employee full name.
+     * */
     private String uuidFullName;
 
+    /**
+     * Check in/out date.
+     * */
     private String date;
 
+    /**
+     * Description about check in/out issue.
+     * */
     private String description;
 
+    /**
+     * An instance of CheckInOutModel.
+     * <see>{@link CheckInOutModel}</see>
+     * */
     private transient CheckInOutModel checkInOutModel;
 
     public CheckInOutModel getCheckInOutModel() {
         return checkInOutModel;
     }
 
+    /**
+     * Setter for checkInOutModel.
+     * @param checkInOutModel : CheckInOutModel
+     * */
     public void setCheckInOutModel(CheckInOutModel checkInOutModel) {
         this.checkInOutModel = checkInOutModel;
         UUID uuid = this.checkInOutModel.getEmployeeId();
@@ -33,6 +53,9 @@ public class CheckInOutIssue implements Serializable {
         this.uuidFullName = uuid.toString() + "\n\t\t\t\t" + name;
     }
 
+    /**
+     * Setters and getters.
+     * */
     public String getUuidFullName(){ return uuidFullName;}
 
     public String getDate(){return date;}
@@ -48,9 +71,18 @@ public class CheckInOutIssue implements Serializable {
     public void setDescription(String message){description = message;}
 
 
+    /**
+     * Transform an instance of <i><b>CheckInOutIssue</b></i> into a string.
+     * @return {@code CheckInOutIssue.toString()} : String
+     * */
     @Override
     public String toString(){return uuidFullName;}
 
+    /**
+     * Compare two instances of <i><b>CheckInOutIssue</b></i>.
+     * @param obj : Object
+     * @return {@code true} if there are equals {@code false} otherwise.
+     * */
     @Override
     public boolean equals(Object obj){
         if (this == obj) return true;

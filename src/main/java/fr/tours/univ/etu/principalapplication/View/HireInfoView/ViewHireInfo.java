@@ -16,11 +16,24 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * ViewHireInfo class representing a view for employee hire information.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewHireInfo {
 
+    /**
+     * An instance of ControllerHireInfo.
+     * <see>{@link ControllerHireInfo}</see>
+     * */
     ControllerHireInfo controllerHireInfo;
 
 
+    /**
+     * All contents of ViewHireInfo
+     * */
     private SplitPane splitPane;
     private VBox vBoxForInfo;
     private VBox vBoxForVisualInfo;
@@ -80,6 +93,9 @@ public class ViewHireInfo {
 
     private static final Stage stage = new Stage();;
 
+    /**
+     * Method used to initialize ViewHireInfo interface.
+     * */
     public void initialize() {
         initAllContents();
         fillHBoxTitle();
@@ -96,6 +112,9 @@ public class ViewHireInfo {
         setCursorToButtons();
     }
 
+    /**
+     * Method used to initialize all contents of ViewHireInfo.
+     * */
     private void initAllContents(){
         splitPane = new SplitPane();
         splitPane.setDividerPositions(0.5);
@@ -159,6 +178,9 @@ public class ViewHireInfo {
         close = new Button("Close", PrincipalViewUtil.getImageView(PrincipalViewUtil.LOCK_IMAGE_PATHS));
     }
 
+    /**
+     * Set promptText to some contents.
+     * */
     private void setPromptTextToTextFields(){
 
         salaryTextField.setPromptText("Salary");
@@ -170,6 +192,9 @@ public class ViewHireInfo {
         nbChildrenTextField.setPromptText("Number Of Children");
     }
 
+    /**
+     * Fill hBoxTile.
+     * */
     private void fillHBoxTitle() {
         titleLabel.setAlignment(Pos.CENTER);
 
@@ -182,6 +207,9 @@ public class ViewHireInfo {
 
     }
 
+    /**
+     * Fill hBoxGender.
+     * */
     private void fillHBoxMF(){
         hBoxForMale.setAlignment(Pos.CENTER);
         hBoxForFemale.setAlignment(Pos.CENTER);
@@ -193,6 +221,9 @@ public class ViewHireInfo {
         hBoxForFemale.setSpacing(10);
     }
 
+    /**
+     * Fill hBox for payment slip button.
+     * */
     private void fillHBoxPaymentSlip(){
 
         paymentSlipButton.setContentDisplay(ContentDisplay.TOP);
@@ -202,6 +233,9 @@ public class ViewHireInfo {
         hBoxPaymentSlip.getChildren().add(paymentSlipButton);
     }
 
+    /**
+     * Fill vBox for visualize Hire information.
+     * */
     private void fillVBoxForVisualInfo() {
         vBoxForVisualInfo.setAlignment(Pos.CENTER);
         vBoxForVisualInfo.setSpacing(10);
@@ -210,6 +244,9 @@ public class ViewHireInfo {
 
     }
 
+    /**
+     * Fill choiceBox for wedding status.
+     * */
     private void fillWeddingStatusChoiceBox(){
         ObservableList<String> observableList = FXCollections.observableArrayList();
         observableList.addAll(
@@ -219,6 +256,9 @@ public class ViewHireInfo {
         weddingStatusChoiceBox.setItems(observableList);
     }
 
+    /**
+     * Add some contents to gridPane.
+     * */
     private void fillGridPane(){
 
         gridPaneForInfo.setHgap(10);
@@ -258,12 +298,18 @@ public class ViewHireInfo {
 
     }
 
+    /**
+     * Add buttons to hBoxForButtons.
+     * */
     private void fillHBoxForButtons() {
         hBoxForButtons.setAlignment(Pos.CENTER);
         hBoxForButtons.setSpacing(50);
         hBoxForButtons.getChildren().addAll(close,save);
     }
 
+    /**
+     * Fill vBox for an employee hire information.
+     * */
     private void fillVBoxForInfo(){
         vBoxForInfo.setAlignment(Pos.CENTER);
         vBoxForInfo.setSpacing(30);
@@ -274,11 +320,17 @@ public class ViewHireInfo {
 
     }
 
+    /**
+     * Fill splitPane with content.
+     * */
     private void fillSplitPane(){
         splitPane.setStyle("-fx-background-color: #BDF #E39495 #4D3D10 #582E35 #C7B480 #ffa");
         splitPane.getItems().addAll(vBoxForInfo,vBoxForVisualInfo);
     }
 
+    /**
+     * Set on action all buttons. This method delegates tasks to <code>controllerHireInfo</code>.
+     * */
     private void setButtonsOnActions() {
         save.setOnAction(e -> {
             controllerHireInfo.takeHireRequest("Save");
@@ -298,6 +350,9 @@ public class ViewHireInfo {
         });
     }
 
+    /**
+     * Set hand cursor to some contents.
+     * */
     private void setCursorToButtons(){
         save.setCursor(Cursor.HAND);
         close.setCursor(Cursor.HAND);
@@ -310,12 +365,18 @@ public class ViewHireInfo {
         checkBox.setCursor(Cursor.HAND);
     }
 
+    /**
+     * Setter for controllerHireInfo.
+     * @param controllerHireInfo : ControllerHireInfo
+     * */
     public void setControllerHireInfo(ControllerHireInfo controllerHireInfo) {
         this.controllerHireInfo = controllerHireInfo;
     }
 
 
-
+    /**
+     * Method used to show employee hire information view interface.
+     * */
     public void showHireInfo(){
         stage.close();
         Scene scene = new Scene(splitPane);
@@ -327,15 +388,23 @@ public class ViewHireInfo {
         stage.show();
     }
 
+    /**
+     * Load an existent hire information about an employee.
+     * */
     private void loadInitialValues(){
         listViewForInfo.setItems(ControllerHireInfo.hireInfoModelObservableList);
     }
 
-
+    /**
+     * Close the stage on which ViewHireInfo is shown.
+     * */
     public void closeStage() {
         stage.close();
     }
 
+    /**
+     * Getters.
+     * */
     public ListView<HireInfoModel> getListViewForInfo() {
         return listViewForInfo;
     }

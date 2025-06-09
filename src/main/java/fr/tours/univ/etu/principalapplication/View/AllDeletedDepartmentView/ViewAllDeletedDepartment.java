@@ -8,17 +8,28 @@ import javafx.beans.value.ObservableValueBase;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.event.ActionEvent;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Callback;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * ViewAllDeletedDepartment class representing an archive view for all deleted department in our company.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ViewAllDeletedDepartment implements Initializable{
 
+    /**
+     * An instance of ControllerAllDeletedDepartment.
+     * <see>{@link ControllerAllDeletedDepartment}</see>
+     * */
     private ControllerAllDeletedDepartment controllerAllDeletedDepartment;
 
+    /**
+     * All contents of ViewAllDeletedDepartment.
+     * */
     @FXML
     private Button close;
 
@@ -37,11 +48,19 @@ public class ViewAllDeletedDepartment implements Initializable{
     @FXML
     private TableView<Department> tableView;
 
+    /**
+     * Method used to close ViewAllDeletedDepartment interface.
+     * */
     @FXML
     void handleClose(){
         controllerAllDeletedDepartment.takeAllDeletedDepartmentRequest("Close");
     }
 
+    /**
+     * Method called when <i>ViewAllDeletedDepartment</i> start to initialize the view.
+     * @param url : URL to find ViewAllDeletedDepartment fxml file
+     * @param resourceBundle : ResourceBundle
+     * */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
@@ -52,24 +71,41 @@ public class ViewAllDeletedDepartment implements Initializable{
         System.out.println("Initialize All Deleted Department!!!");
     }
 
+    /**
+     * Set focusTraversable to some contents.
+     * @param b : boolean
+     * */
     private void focusContents(boolean b){
         filter.setFocusTraversable(b);
         tableView.setFocusTraversable(b);
         close.setFocusTraversable(b);
     }
 
+    /**
+     * Setter for controllerAllDeletedDepartment.
+     * @param controllerAllDeletedDepartment : ControllerAllDeletedDepartment
+     * */
     public void setControllerAllDeletedDepartment(ControllerAllDeletedDepartment controllerAllDeletedDepartment) {
         this.controllerAllDeletedDepartment = controllerAllDeletedDepartment;
     }
 
+    /**
+     * Load all deleted departments.
+     * */
     private void loadAllDeletedDepartment(){
         controllerAllDeletedDepartment.loadAllDeletedDept();
     }
 
+    /**
+     * Method used to handle filter action.
+     * */
     private void handleFilter(){
         controllerAllDeletedDepartment.filterAllDeletedDept();
     }
 
+    /**
+     * Configure all tableView column.
+     * */
     private void initColumn(){
         idDeptColumn.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Department, Integer>, ObservableValue<Integer>>() {
             @Override

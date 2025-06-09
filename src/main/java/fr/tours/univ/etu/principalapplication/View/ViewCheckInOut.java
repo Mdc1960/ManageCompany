@@ -320,6 +320,7 @@ public class ViewCheckInOut {
 
 
 
+        dayPointingButton.setCursor(Cursor.HAND);
         exportButton.setCursor(Cursor.HAND);
         resetButton.setCursor(Cursor.HAND);
         importButton.setCursor(Cursor.HAND);
@@ -566,6 +567,7 @@ public class ViewCheckInOut {
         resetButton.setVisible(boll);
         importButton.setVisible(boll);
         deleteButton.setVisible(boll);
+        dayPointingButton.setVisible(boll);
     }
 
     /**
