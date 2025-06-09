@@ -1,9 +1,7 @@
 package fr.tours.univ.etu.principalapplication.Controller.AllDeletedDepartmentController;
 
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.Model.Archives.DeletedEmployees;
 import fr.tours.univ.etu.principalapplication.Model.Department.Department;
-import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.View.AllDeletedDepartmentView.ViewAllDeletedDepartment;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
 import javafx.collections.FXCollections;
@@ -13,18 +11,42 @@ import javafx.collections.transformation.SortedList;
 
 import java.util.ArrayList;
 
+/**
+ * ControllerAllDeletedDepartment class representing a controller for <i>ViewAllDeletedDepartment</i>.<br>
+ * This class is a <i>Singleton</i> one.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ControllerAllDeletedDepartment {
 
+    /**
+     * An instance of ControllerAllDeletedDepartment.
+     * <see>{@link ControllerAllDeletedDepartment}</see>
+     * */
     private static ControllerAllDeletedDepartment instance;
 
+    /**
+     * Request from viewAllDeletedDepartment.
+     * */
     private String requestAllDeletedDepartment;
 
+    /**
+     * An instance of ViewAllDeletedDepartment.
+     * <see>{@link ViewAllDeletedDepartment}</see>
+     * */
     private ViewAllDeletedDepartment viewAllDeletedDepartment;
 
+    /**
+     * ObservableList for Department.
+     * */
     public static final ObservableList<Department> observableList = FXCollections.observableArrayList();
 
     private ControllerAllDeletedDepartment() {}
 
+    /**
+     * Getter for instance.
+     * */
     public static ControllerAllDeletedDepartment getInstance() {
         if (instance == null) {
             instance = new ControllerAllDeletedDepartment();
@@ -32,12 +54,18 @@ public class ControllerAllDeletedDepartment {
         return instance;
     }
 
-
+    /**
+     * Take request form viewAllDeletedDepartment.
+     * @param requestAllDeletedDepartment : String
+     * */
     public void takeAllDeletedDepartmentRequest(String requestAllDeletedDepartment) {
         this.requestAllDeletedDepartment = requestAllDeletedDepartment;
         manageAllDeletedDepartmentRequest();
     }
 
+    /**
+     * Manage request from viewAllDeletedDepartment.
+     * */
     private void manageAllDeletedDepartmentRequest() {
         if (requestAllDeletedDepartment.equals("Close")){
             PrincipalViewUtil.stageDeletedDepartment.close();
@@ -48,6 +76,9 @@ public class ControllerAllDeletedDepartment {
         this.viewAllDeletedDepartment = viewAllDeletedDepartment;
     }
 
+    /**
+     * Load all deleted department.
+     * */
     public void loadAllDeletedDept() {
         ArrayList<Department> listDeletedDept = DataUtil.deserialize(DataUtil.COMPANY_DELETE_DEPARTMENT);
         if(listDeletedDept != null && !listDeletedDept.isEmpty()){
@@ -56,6 +87,9 @@ public class ControllerAllDeletedDepartment {
         }
     }
 
+    /**
+     * Filter all deleted department.
+     * */
     public void filterAllDeletedDept() {
         FilteredList<Department> filteredList = new FilteredList<>(viewAllDeletedDepartment.getTableView().getItems());
         viewAllDeletedDepartment.getFilter().textProperty().addListener((observable , oldValue , newValue)->{

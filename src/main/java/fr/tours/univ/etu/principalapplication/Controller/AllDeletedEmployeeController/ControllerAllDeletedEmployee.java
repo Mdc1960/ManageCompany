@@ -15,29 +15,69 @@ import javafx.collections.transformation.SortedList;
 import java.util.ArrayList;
 import java.util.Objects;
 
+
+/**
+ * ControllerAllDeletedEmployee class representing a controller for <i>ViewAllDeletedEmployee</i>.<br>
+ * This class is a <i>Singleton</i> one.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ControllerAllDeletedEmployee {
+
+    /**
+     * Request from viewAllDeletedEmployee.
+     * */
     private String request ;
+
+    /**
+     * An instance of ViewAllDeletedEmployee.
+     * <see>{@link ViewAllDeletedEmployee}</see>
+     * */
     private ViewAllDeletedEmployee viewAllDeletedEmployee;
+
+    /**
+     * ObservableList for DeletedEmployees.
+     * */
     public static final ObservableList<DeletedEmployees> observableList = FXCollections.observableArrayList();
-    public static FilteredList<DeletedEmployees> filteredList ;
+
+
     public void setViewAllDeletedEmployee(ViewAllDeletedEmployee newViewAllDeletedEmployee){
         viewAllDeletedEmployee = newViewAllDeletedEmployee;
     }
+
+    /**
+     * An instance of ControllerAllDeletedEmployee.
+     * <see>{@link ControllerAllDeletedEmployee}</see>
+     * */
     private static ControllerAllDeletedEmployee instance ;
+
     private ControllerAllDeletedEmployee(){
 
     }
+
+    /**
+     * Getter for the instance.
+     * */
     public static ControllerAllDeletedEmployee getInstance(){
         if(instance == null){
             instance = new ControllerAllDeletedEmployee();
         }
         return instance;
     }
+
+    /**
+     * Take request from ViewAllDeletedEmployee.
+     * @param request : String
+     * */
     public void takeAllDeletedEmployeeRequest(String request){
         this.request = request;
         manageRequest();
     }
 
+    /**
+     * Manage request from ViewAllDeletedEmployee.
+     * */
     private void manageRequest() {
         if(Objects.equals(request, "Close")){
             PrincipalViewUtil.stageDeletedEmployee.close();
@@ -46,6 +86,9 @@ public class ControllerAllDeletedEmployee {
 
     }
 
+    /**
+     * Load all deleted employee.
+     * */
     public void loadAllDeletedEmp() {
         ArrayList<Employee> listDeletedEmp = DataUtil.deserialize(DataUtil.COMPANY_DELETE_EMPLOYEE);
         if(listDeletedEmp != null && !listDeletedEmp.isEmpty()){
@@ -58,6 +101,9 @@ public class ControllerAllDeletedEmployee {
 
     }
 
+    /**
+     * Filter all deleted employee.
+     * */
     public void filterAllDeletedEmployee() {
         FilteredList<DeletedEmployees> filteredList = new FilteredList<>(viewAllDeletedEmployee.getTableViewDeletedEmployee().getItems());
         viewAllDeletedEmployee.getFilter().textProperty().addListener((observable , oldValue , newValue)->{
