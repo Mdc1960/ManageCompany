@@ -118,27 +118,27 @@ public class ControllerEmployee {
      * */
     private void manageEmployeeRequest() {
         switch(employeeRequest){
-            case "Add Employee Button":
+            case PrincipalViewUtil.ADD_EMPLOYEE_BUTTON:
                 answerAddEmployee();
                 System.out.println("Add Employee Button");
                 break;
-            case "Delete Employee Button":
+            case PrincipalViewUtil.DELETE_EMPLOYEE_BUTTON:
                 answerDeleteEmployee();
                 System.out.println("Delete Employee Button");
                 break;
-            case "Update Employee Button":
+            case PrincipalViewUtil.UPDATE_EMPLOYEE_BUTTON:
                 answerUpdateEmployee();
                 System.out.println("Update Employee Button");
                 break;
-            case "Show Pointing Button":
+            case PrincipalViewUtil.SHOW_POINTING_BUTTON:
                 answerShowEmployeePointing();
                 System.out.println("Show Pointing Button");
                 break;
-            case "Employee Detail Button":
+            case PrincipalViewUtil.EMPLOYEE_DETAIL_BUTTON:
                 answerShowEmployeeDetail();
                 System.out.println("Employee Detail Button");
                 break;
-            case "Hire Info":
+            case PrincipalViewUtil.HIRE_INFORMATION:
                 answerHireInfo();
                 System.out.println("Hire Info Button");
                 break;
@@ -184,6 +184,10 @@ public class ControllerEmployee {
     }
 
     /*-------------------------------HIRE INFO----------------------------------*/
+    /**
+     * An instance of ViewHireInfo.
+     * <see>{@link ViewHireInfo}</see>
+     * */
     ViewHireInfo viewHireInfo;
     /*-------------------------------HIRE INFO----------------------------------*/
 

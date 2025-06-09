@@ -278,8 +278,6 @@ public class ControllerPrincipal {
 
         viewCheckInOutIssue.initialize();
         viewCheckInOutIssue.showViewCheckInOutIssue();
-
-        Platform.runLater(controllerCheckInOutIssue::loadCheckInOutIssue);
     }
 
     /*-----------------------CHECK IN OUT ISSUES-----------------------------------*/
@@ -767,12 +765,12 @@ public class ControllerPrincipal {
         AlertMessage.setAlert(Alert.AlertType.CONFIRMATION,"Reset CheckInOut",null,"Are you sure you want to reset check in/out tableView items ?");
 
         if (AlertMessage.option.isPresent() && AlertMessage.option.get() == ButtonType.OK){
-            TableView<CheckInOutModel> tableView = getCheckInOutVersionOneTableView();
+            TableView<CheckInOutModel> tableView = getCheckInOutTableView();
 
             if (!tableView.getItems().isEmpty()){
                 DataUtil.exportDataInCsvFormat(DataUtil.PATH_TO_RESET,tableView);
 
-                clearCheckInOutVersionOneTableView();
+                clearCheckInOutTableView();
             }else{
                 AlertMessage.setAlert(Alert.AlertType.ERROR,"Reset Issue",null,"You cannot reset an empty checkInOutTableView");
             }
@@ -828,14 +826,14 @@ public class ControllerPrincipal {
      * Method used to get <i>ViewCheckInOutVersionOne</i> tableView.
      * @return <code>viewCheckInOut.getTableView()</code> : <i>TableView<CheckInOutFirstModel></i>
      * */
-    public TableView<CheckInOutModel> getCheckInOutVersionOneTableView() {
+    public TableView<CheckInOutModel> getCheckInOutTableView() {
         return viewCheckInOut.getTableView();
     }
 
     /**
      * Method used to clear all items inside <i>ViewCheckInOutVersionOne</i> tableView.
      * */
-    public void clearCheckInOutVersionOneTableView() {
+    public void clearCheckInOutTableView() {
         checkInOutObservableList.clear();
         FileManager.clearFile(DataUtil.CHECK_IN_OUT_PATH);
     }
@@ -1486,6 +1484,11 @@ public class ControllerPrincipal {
         return datePointingList;
     }
 
+    /**
+     * Get a specific employee pointing by using its UUID and the date of pointing.
+     * @param uuid : UUID
+     * @param date : LocalDate
+     * */
     public static ArrayList<CheckInOutModel> getAnEmployeePointingByDate(UUID uuid,LocalDate date){
 
         ArrayList<CheckInOutModel> listEmployeePointing = new ArrayList<>();
@@ -1504,6 +1507,12 @@ public class ControllerPrincipal {
 
     }
 
+    /**
+     * Method used to check if the manual pointing for a specific employee is correct.
+     * @param inOutValue : String
+     * @param list : ArrayList<CheckInOutModel>
+     * @return {@code true} if check in/out is correct; {@code false} otherwise.
+     * */
     private boolean isManualPointingValidForEmployee(String inOutValue, ArrayList<CheckInOutModel> list){
         return switch (inOutValue) {
             case "IN" -> list.getLast().getCheckIn().equals("-") && !list.getLast().getCheckOut().equals("-");
@@ -1512,6 +1521,9 @@ public class ControllerPrincipal {
         };
     }
 
+    /**
+     * Initialize manual pointing value.
+     * */
     private void initAddPointingValues(){
         viewAddPointing.fillTimeSpinner();
         viewAddPointing.setComboBoxInOutInitValue();
@@ -1533,6 +1545,9 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Fill add manual pointing comboBox with employee information.
+     * */
     private void fillObservableListForAddPointingFilter(){
         ArrayList<Employee> list = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
 
@@ -1607,19 +1622,19 @@ public class ControllerPrincipal {
      * */
     private void manageActionIssuesRequest(){
         switch (actionIssuesRequest){
-            case "Settle":
+            case PrincipalViewUtil.SETTLE_ISSUE:
                 settleAnIssue();
                 System.out.println("Settle");
                 break;
-            case "Reset":
+            case PrincipalViewUtil.RESET_ISSUE:
                 resetAllIssue();
                 System.out.println("Reset");
                 break;
-            case "Delete":
+            case PrincipalViewUtil.DELETE_ISSUE:
                 deleteAnIssue();
                 System.out.println("Delete");
                 break;
-            case "Cancel":
+            case PrincipalViewUtil.CANCEL_ISSUE:
                 viewIssue.closeStage();
                 System.out.println("Cancel");
                 break;
@@ -1704,6 +1719,11 @@ public class ControllerPrincipal {
         }
     }
 
+    /**
+     * Find a department in all department list.
+     * @param department : Department
+     * @return <code>dept</code> : Department if found; <code>null</code> otherwise.
+     * */
     private Department findDepartment(Department department){
         ArrayList<Department> listDepartment = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
         for (Department dept : listDepartment){

@@ -265,7 +265,7 @@ public class ExportController {
         System.out.println("Saved : " + path);
 
 
-        TableView<CheckInOutModel> tableView = ControllerPrincipal.getInstance().getCheckInOutVersionOneTableView();
+        TableView<CheckInOutModel> tableView = ControllerPrincipal.getInstance().getCheckInOutTableView();
 
         if (!tableView.getItems().isEmpty()){
             DataUtil.exportDataInCsvFormat(path,tableView);

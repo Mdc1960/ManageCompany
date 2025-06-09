@@ -4,6 +4,7 @@ import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -76,7 +77,9 @@ public class CheckInOutIssue implements Serializable {
      * @return {@code CheckInOutIssue.toString()} : String
      * */
     @Override
-    public String toString(){return uuidFullName;}
+    public String toString(){
+        return uuidFullName;
+    }
 
     /**
      * Compare two instances of <i><b>CheckInOutIssue</b></i>.
@@ -90,7 +93,9 @@ public class CheckInOutIssue implements Serializable {
 
         CheckInOutIssue checkInOutIssue = (CheckInOutIssue) obj;
 
-        return uuidFullName.equals(checkInOutIssue.uuidFullName) && date.equals(checkInOutIssue.date) && description.equals(checkInOutIssue.description);
+        return Objects.equals(uuidFullName,checkInOutIssue.uuidFullName) &&
+                Objects.equals(date,checkInOutIssue.date) &&
+                Objects.equals(description,checkInOutIssue.description);
     }
 
 

@@ -1,56 +1,93 @@
 package fr.tours.univ.etu.principalapplication.Controller.HireInfoController;
 
-import fr.tours.univ.etu.principalapplication.Controller.ControllerPrincipal;
 import fr.tours.univ.etu.principalapplication.Controller.DataCenter.DataUtil.DataUtil;
-import fr.tours.univ.etu.principalapplication.Model.CheckInOut.CheckInOutModel;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Exception.PrincipalException;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.HireInfoModel;
 import fr.tours.univ.etu.principalapplication.Model.HireInfo.PaymentSlipModel;
-import fr.tours.univ.etu.principalapplication.View.ExportView.ViewExport;
 import fr.tours.univ.etu.principalapplication.View.ExternalExportView.ViewExternalExport;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewHireInfo;
 import fr.tours.univ.etu.principalapplication.View.HireInfoView.ViewPaymentSlip;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.AlertMessage.AlertMessage;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
-import javafx.beans.value.ObservableValue;
-import javafx.beans.value.ObservableValueBase;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 
 import java.io.File;
-import java.time.Duration;
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Objects;
-import java.util.UUID;
 
+
+/**
+ * ControllerHireInfo class representing a controller for <i>ViewHireInfo</i><br>
+ * and <i>ViewPaymentSlip</i>. This class is a <i>Singleton</i> one.
+ *
+ * @author SUPER CODEURS
+ * @version 1.0
+ * */
 public class ControllerHireInfo {
 
+    /**
+     * An instance of ViewHireInfo.
+     * <see>{@link ViewHireInfo}</see>
+     * */
     private ViewHireInfo viewHireInfo;
 
+    /**
+     * An instance of ViewPaymentSlip.
+     * <see>{@link ViewPaymentSlip}</see>
+     * */
     private ViewPaymentSlip viewPaymentSlip;
+
+    /**
+     * String representing a request from <i>viewPaymentSlip</i>.
+     * */
     private String paymentSlipRequest;
 
+    /**
+     * String representing a request from <i>viewHireInfo</i>.
+     * */
     private String hireRequest;
+
+    /**
+     * An instance of an Employee.
+     * <see>{@link Employee}</see>
+     * */
     private Employee employee;
 
+    /**
+     * An instance of an HireInfoModel.
+     * <see>{@link HireInfoModel}</see>
+     * */
     private HireInfoModel hireInfoModel = new HireInfoModel();
 
+    /**
+     * ObservableList for HireInfoModel.
+     * */
     public static final ObservableList<HireInfoModel> hireInfoModelObservableList = FXCollections.observableArrayList();
 
+    /**
+     * ObservableList for PaymentSlipModel.
+     * */
     public static final ObservableList<PaymentSlipModel> paymentSlipModelObservableList = FXCollections.observableArrayList();
 
+    /**
+     * An instance of ControllerHireInfo.
+     * <see>{@link ControllerHireInfo}</see>
+     * */
     private static ControllerHireInfo instance;
+
+
     private ControllerHireInfo() {}
 
+    /**
+     * Getter for instance.
+     * */
     public static ControllerHireInfo getInstance() {
         if (instance == null) {
             instance = new ControllerHireInfo();
@@ -58,10 +95,18 @@ public class ControllerHireInfo {
         return instance;
     }
 
+    /**
+     * Getter for employee.
+     * @return <code>employee</code> : Employee
+     * */
     public Employee getEmployee() {
         return employee;
     }
 
+    /**
+     * Setter for employee.
+     * @param employee : Employee
+     * */
     public void setEmployee(Employee employee) {
         this.employee = employee;
         fillHireInfoModelWithEmployeeInfo(employee);
@@ -70,6 +115,9 @@ public class ControllerHireInfo {
         loadPaymentSlip(employee);
     }
 
+    /**
+     * Set disable or able some contents in ViewHireInfo.
+     * */
     public void setDisableOrAbleHireInfoContents() {
         if (hireInfoModelObservableList.isEmpty()) {
             viewHireInfo.getCheckBox().setVisible(false);
@@ -82,6 +130,9 @@ public class ControllerHireInfo {
         }
     }
 
+    /**
+     * Set on action checkBox in hireInfo view.
+     * */
     public void setOnActionCheckBox() {
         viewHireInfo.getCheckBox().setOnAction(e -> {
             setDisableContents(!viewHireInfo.getCheckBox().isSelected());
@@ -89,7 +140,10 @@ public class ControllerHireInfo {
     }
 
 
-
+    /**
+     * Fill textArea with an employee information.
+     * @param employee : Employee
+     * */
     private void fillTextArea(Employee employee) {
         String uuid =       "UUID       : " + employee.getID().toString();
         String name =       "Name       : " + employee.getName();
@@ -105,6 +159,10 @@ public class ControllerHireInfo {
 
     }
 
+    /**
+     * Load a specific hire info data about a specific employee.
+     * @param employee : Employee
+     * */
     private void loadSpecificData(Employee employee) {
         ArrayList<HireInfoModel> list = DataUtil.deserialize(DataUtil.HIRE_INFO_PATH);
 
@@ -121,6 +179,10 @@ public class ControllerHireInfo {
         }
     }
 
+    /**
+     * Load payment slip for a specific employee.
+     * @param employee : Employee
+     * */
     private void loadPaymentSlip(Employee employee){
         ArrayList<PaymentSlipModel> list = DataUtil.deserialize(DataUtil.PAYMENT_SLIP_INFO_PATH);
 
@@ -137,6 +199,10 @@ public class ControllerHireInfo {
 
     }
 
+    /**
+     * Fill hireInfoModel with employee information.
+     * @param employee : Employee
+     * */
     private void fillHireInfoModelWithEmployeeInfo(Employee employee) {
         hireInfoModel.setEmployeeId(employee.getID());
         hireInfoModel.setFirstName(employee.getName());
@@ -151,14 +217,21 @@ public class ControllerHireInfo {
         this.viewHireInfo = viewHireInfo;
     }
 
+    /**
+     * Take request from ViewHireInfo.
+     * @param hireRequest : String
+     * */
     public void takeHireRequest(String hireRequest) {
         setHireRequest(hireRequest);
         manageHireRequest();
     }
 
+    /**
+     * Method used to manage viewHireInfo request.
+     * */
     private void manageHireRequest() {
         switch (hireRequest){
-            case "Save":
+            case PrincipalViewUtil.SAVE_HIRE_INFORMATION:
                 try{
                     saveHireInfo();
                 }catch(PrincipalException e){
@@ -169,19 +242,19 @@ public class ControllerHireInfo {
 
                 System.out.println("Hire Info saved");
                 break;
-            case "Close":
+            case PrincipalViewUtil.CLOSE_HIRE_INFORMATION:
                 viewHireInfo.closeStage();
                 System.out.println("Hire Info closed");
                 break;
-            case "Payment Slip":
+            case PrincipalViewUtil.HIRE_INFORMATION_FOR_PAYMENT_SLIP:
                 answerPaymentSlip();
                 System.out.println("Hire Info Payment Slip");
                 break;
-            case "Male":
+            case PrincipalViewUtil.MALE_HIRE_INFORMATION:
                 answerMale();
                 System.out.println("Hire Male");
                 break;
-            case "Female":
+            case PrincipalViewUtil.FEMALE_HIRE_INFORMATION:
                 answerFemale();
                 System.out.println("Hire Female");
                 break;
@@ -190,14 +263,23 @@ public class ControllerHireInfo {
         }
     }
 
+    /**
+     * Handle female radioButton click. If user click on it select/deselect it and deselect male radioButton.
+     * */
     private void answerFemale() {
         viewHireInfo.getMaleRadioButton().setSelected(false);
     }
 
+    /**
+     * Handle male radioButton click. If user click on it select/deselect it and deselect female radioButton.
+     * */
     private void answerMale() {
         viewHireInfo.getFemaleRadioButton().setSelected(false);
     }
 
+    /**
+     * Method executed when user click on payment slip button.
+     * */
     private void answerPaymentSlip() {
         PrincipalViewUtil.initSalarySlipView();
         PrincipalViewUtil.showSalarySlipView();
@@ -208,6 +290,11 @@ public class ControllerHireInfo {
 
     }
 
+    /**
+     * Method used to save an employee hire information.<br>
+     * This method throw some exceptions when provided information are not correct.
+     * @throws PrincipalException(Error)
+     * */
     private void saveHireInfo() {
 
         LocalDate hireDate = viewHireInfo.getHireDatePicker().getValue();
@@ -391,6 +478,12 @@ public class ControllerHireInfo {
 
     }
 
+    /**
+     * Count a number of time an item is in a base String.
+     * @param base : String
+     * @param item : String
+     * @return <code>count</code> : int
+     * */
     private int countItem(String base, String item){
         int count = 0;
         char[] values = base.toCharArray();
@@ -403,10 +496,18 @@ public class ControllerHireInfo {
         return count;
     }
 
+    /**
+     * Method used to throw an exception.
+     * @param message : String
+     * @throws PrincipalException(Error)
+     * */
     private void throwIssueIfMessageIsNull(String message){
         throw new PrincipalException("Error, " + message);
     }
 
+    /**
+     * Clear all textFields.
+     * */
     private void clearTextFields(){
         viewHireInfo.getHireDatePicker().setValue(null);
         viewHireInfo.getSalaryTextField().clear();
@@ -423,6 +524,10 @@ public class ControllerHireInfo {
         viewHireInfo.getFemaleRadioButton().setSelected(false);
     }
 
+    /**
+     * Set disable some contents in viewHireInfo.
+     * @param disable : boolean
+     * */
     private void setDisableContents(boolean disable) {
         viewHireInfo.getHireDatePicker().setDisable(disable);
         viewHireInfo.getSalaryTextField().setDisable(disable);
@@ -439,27 +544,41 @@ public class ControllerHireInfo {
     }
 
     /*--------------------------------PAYMENT SLIP-------------------------------------*/
+
+    /**
+     * An instance of PaymentSlipModel.
+     * <see>{@link PaymentSlipModel}</see>
+     * */
     private PaymentSlipModel paymentSlipModel;
+
+
     public void setViewPaymentSlip(ViewPaymentSlip viewPaymentSlip) {
         this.viewPaymentSlip = viewPaymentSlip;
     }
 
+    /**
+     * Take request from payment slip view.
+     * @param request : String
+     * */
     public void takePaymentSlipRequest(String request){
         paymentSlipRequest = request;
         managePaymentSlipRequest();
     }
 
+    /**
+     * Manage request from ViewPaymentSlip.
+     * */
     private void managePaymentSlipRequest() {
         switch (paymentSlipRequest){
-            case "Close Payment Slip":
+            case PrincipalViewUtil.CLOSE_PAYMENT_SLIP:
                 answerClosePaymentSlip();
                 System.out.println("Close Payment Slip");
                 break;
-            case "Export Payment Slip":
+            case PrincipalViewUtil.EXPORT_PAYMENT_SLIP:
                 answerExportPaymentSlip();
                 System.out.println("Export Payment Slip");
                 break;
-            case "Save Payment Slip":
+            case PrincipalViewUtil.SAVE_PAYMENT_SLIP:
                 try{
                     answerSavePaymentSlip();
                 }catch (PrincipalException e){
@@ -475,10 +594,16 @@ public class ControllerHireInfo {
         }
     }
 
+    /**
+     * Method used to close viewPaymentSlip.
+     * */
     private void answerClosePaymentSlip() {
         PrincipalViewUtil.paymentSlipStage.close();
     }
 
+    /**
+     * Method used to export employee payment slip into <code>.csv</code> format.
+     * */
     private void answerExportPaymentSlip() {
         ViewExternalExport viewExternalExport = new ViewExternalExport("Export Payment Slip");
 
@@ -496,6 +621,10 @@ public class ControllerHireInfo {
 
     }
 
+    /**
+     * Save payment slip in <code>.csv</code> format.
+     * @param path : String
+     * */
     private void savePaymentSlipInCsvFormat(String path){
         System.out.println("Saved : " + path);
 
@@ -509,6 +638,11 @@ public class ControllerHireInfo {
         }
     }
 
+    /**
+     * Method used to save employee payment slip.<br>
+     * This method throw some exceptions when provided information are not correct.
+     * @throws PrincipalException(Error)
+     * */
     private void answerSavePaymentSlip() {
         LocalDate month = viewPaymentSlip.getMonthToPay().getValue();
         LocalDate startMonth = viewPaymentSlip.getStartMonth().getValue();

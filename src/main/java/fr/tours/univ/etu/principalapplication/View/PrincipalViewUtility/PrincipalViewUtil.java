@@ -325,6 +325,132 @@ public class PrincipalViewUtil {
     public static final String DAY_POINTING = "Day Pointing";
 
     /**
+     * A static final <i>String</i> representing Settle <br>
+     * request. (<code>SETTLE_ISSUE</code>)
+     * */
+    public static final String SETTLE_ISSUE = "Settle";
+
+    /**
+     * A static final <i>String</i> representing Reset <br>
+     * request. (<code>RESET_ISSUE</code>)
+     * */
+    public static final String RESET_ISSUE = "Reset";
+
+    /**
+     * A static final <i>String</i> representing Delete <br>
+     * request. (<code>DELETE_ISSUE</code>)
+     * */
+    public static final String DELETE_ISSUE = "Delete";
+
+    /**
+     * A static final <i>String</i> representing Cancel <br>
+     * request. (<code>CANCEL_ISSUE</code>)
+     * */
+    public static final String CANCEL_ISSUE = "Cancel";
+
+    /**
+     * A static final <i>String</i> representing Add Employee Button <br>
+     * request. (<code>ADD_EMPLOYEE_BUTTON</code>)
+     * */
+    public static final String ADD_EMPLOYEE_BUTTON = "Add Employee Button";
+
+    /**
+     * A static final <i>String</i> representing Delete Employee Button <br>
+     * request. (<code>DELETE_EMPLOYEE_BUTTON</code>)
+     * */
+    public static final String DELETE_EMPLOYEE_BUTTON = "Delete Employee Button";
+
+    /**
+     * A static final <i>String</i> representing Update Employee Button <br>
+     * request. (<code>UPDATE_EMPLOYEE_BUTTON</code>)
+     * */
+    public static final String UPDATE_EMPLOYEE_BUTTON = "Update Employee Button";
+
+    /**
+     * A static final <i>String</i> representing Show Pointing Button <br>
+     * request. (<code>SHOW_POINTING_BUTTON</code>)
+     * */
+    public static final String SHOW_POINTING_BUTTON = "Show Pointing Button";
+
+    /**
+     * A static final <i>String</i> representing Employee Detail Button <br>
+     * request. (<code>EMPLOYEE_DETAIL_BUTTON</code>)
+     * */
+    public static final String EMPLOYEE_DETAIL_BUTTON = "Employee Detail Button";
+
+    /**
+     * A static final <i>String</i> representing Hire Info <br>
+     * request. (<code>HIRE_INFORMATION</code>)
+     * */
+    public static final String HIRE_INFORMATION = "Hire Info";
+
+    /**
+     * A static final <i>String</i> representing Save <br>
+     * request. (<code>SAVE_HIRE_INFORMATION</code>)
+     * */
+    public static final String SAVE_HIRE_INFORMATION = "Save";
+
+    /**
+     * A static final <i>String</i> representing Close <br>
+     * request. (<code>CLOSE_HIRE_INFORMATION</code>)
+     * */
+    public static final String CLOSE_HIRE_INFORMATION = "Close";
+
+    /**
+     * A static final <i>String</i> representing Male <br>
+     * request. (<code>MALE_HIRE_INFORMATION</code>)
+     * */
+    public static final String MALE_HIRE_INFORMATION = "Male";
+
+    /**
+     * A static final <i>String</i> representing Female <br>
+     * request. (<code>FEMALE_HIRE_INFORMATION</code>)
+     * */
+    public static final String FEMALE_HIRE_INFORMATION = "Female";
+
+    /**
+     * A static final <i>String</i> representing Payment Slip <br>
+     * request. (<code>HIRE_INFORMATION_FOR_PAYMENT_SLIP</code>)
+     * */
+    public static final String HIRE_INFORMATION_FOR_PAYMENT_SLIP = "Payment Slip";
+
+    /**
+     * A static final <i>String</i> representing Close Payment Slip <br>
+     * request. (<code>CLOSE_PAYMENT_SLIP</code>)
+     * */
+    public static final String CLOSE_PAYMENT_SLIP = "Close Payment Slip";
+
+    /**
+     * A static final <i>String</i> representing Export Payment Slip <br>
+     * request. (<code>EXPORT_PAYMENT_SLIP</code>)
+     * */
+    public static final String EXPORT_PAYMENT_SLIP = "Export Payment Slip";
+
+    /**
+     * A static final <i>String</i> representing Save Payment Slip <br>
+     * request. (<code>SAVE_PAYMENT_SLIP</code>)
+     * */
+    public static final String SAVE_PAYMENT_SLIP = "Save Payment Slip";
+
+    /**
+     * A static final <i>String</i> representing Delete<br>
+     * request. (<code>DELETE_CHECK_IN_OUT_ISSUE</code>)
+     * */
+    public static final String DELETE_CHECK_IN_OUT_ISSUE = "Delete";
+
+    /**
+     * A static final <i>String</i> representing Reset<br>
+     * request. (<code>RESET_CHECK_IN_OUT_ISSUE</code>)
+     * */
+    public static final String RESET_CHECK_IN_OUT_ISSUE = "Reset";
+
+    /**
+     * A static final <i>String</i> representing Close<br>
+     * request. (<code>CLOSE_CHECK_IN_OUT_ISSUE</code>)
+     * */
+    public static final String CLOSE_CHECK_IN_OUT_ISSUE = "Close";
+
+    /**
      * A static final <i>String</i> representing Delete Pointing <br>
      * request. (<code>DELETE_POINTING</code>)
      * */

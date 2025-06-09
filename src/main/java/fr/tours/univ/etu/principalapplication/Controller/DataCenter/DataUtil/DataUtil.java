@@ -85,6 +85,11 @@ public class DataUtil {
     public static final String PATH_TO_RESET = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOut.csv";
 
     /**
+     * Path to the reset checkInOutIssue serialized file.
+     * */
+    public static final String PATH_TO_RESET_CHECK_IN_OUT_ISSUE = "CompanyData" + File.separator + "ResetData" + File.separator + "resetCheckInOutIssue.csv";
+
+    /**
      * Path to the delete employee serialized file.
      * */
     public static final String DELETE_EMPLOYEE = "CompanyData"+ File.separator + "DeleteEmployee" + File.separator + "deleteEmployee.ser";

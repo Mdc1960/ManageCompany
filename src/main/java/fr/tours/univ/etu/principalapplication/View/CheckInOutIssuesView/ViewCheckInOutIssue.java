@@ -3,6 +3,7 @@ package fr.tours.univ.etu.principalapplication.View.CheckInOutIssuesView;
 import fr.tours.univ.etu.principalapplication.Controller.CheckInOutIssuesController.ControllerCheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.Model.CheckInOutIssue.CheckInOutIssue;
 import fr.tours.univ.etu.principalapplication.View.PrincipalViewUtility.PrincipalViewUtil;
+import javafx.application.Platform;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ObservableValueBase;
 import javafx.geometry.Pos;
@@ -77,7 +78,12 @@ public class ViewCheckInOutIssue {
         setOnActionButtons();
         setHandCursorToButtons();
 
+        Platform.runLater(this::loadData);
 
+    }
+
+    private void loadData(){
+        controllerCheckInOutIssue.loadCheckInOutIssue();
     }
 
     /**
