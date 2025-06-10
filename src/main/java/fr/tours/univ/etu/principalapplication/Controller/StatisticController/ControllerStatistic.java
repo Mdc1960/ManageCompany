@@ -23,7 +23,6 @@ public class ControllerStatistic {
 
     /**
      * An instance of ControllerStatistic.
-     * <see>{@link ControllerStatistic}</see>
      * */
     private static ControllerStatistic instance;
 
@@ -42,7 +41,6 @@ public class ControllerStatistic {
 
     /**
      * An instance of ViewStatistic.
-     * <see>viewStatistic</see> : ViewStatistic
      * */
     ViewStatistic viewStatistic;
 
@@ -59,13 +57,11 @@ public class ControllerStatistic {
 
     /**
      * An instance of Collection.
-     * <see>{@link Collection}</see>
      * */
     private Collection collection;
 
     /**
      * An instance of Iterator.
-     * <see>{@link Iterator}</see>
      * */
     private Iterator iterator;
 

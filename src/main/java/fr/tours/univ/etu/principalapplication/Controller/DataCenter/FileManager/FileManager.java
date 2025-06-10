@@ -101,7 +101,7 @@ public class FileManager implements DataInterface {
      * Method used to <i>deserialize</i> data in a specific file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     @SuppressWarnings("unchecked")
     @Override
@@ -138,6 +138,7 @@ public class FileManager implements DataInterface {
 
     /**
      * Delete all contents inside a file.
+     * @param path : String
      * */
     public static void clearFile(String path){
         File file = new File(path);
@@ -165,7 +166,7 @@ public class FileManager implements DataInterface {
      * Check if file exists before reading from it.
      * @param <T> : Generic type
      * @param path : String
-     * @param tableView : TableView<T>
+     * @param tableView : TableView
      * */
     public <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         boolean isFileCreated;
@@ -245,7 +246,7 @@ public class FileManager implements DataInterface {
      * Check if file exists before reading from it.
      * @param <T> : Generic type
      * @param path : String
-     * @return loadData : ArrayList<T>
+     * @return loadData : ArrayList
      * */
     @SuppressWarnings("unchecked")
     public <T> ArrayList<T> readImportData(String path) {

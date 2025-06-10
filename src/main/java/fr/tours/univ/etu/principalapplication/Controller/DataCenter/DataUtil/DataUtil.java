@@ -158,7 +158,7 @@ public class DataUtil {
      * Method used to <i>deserialize</i> data in a specific file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     public static <T> ArrayList<T> deserialize(String path){
         return dataManager.deserialize(path);
@@ -188,7 +188,7 @@ public class DataUtil {
     /**
      * Method used to <i>deserialize and serialize</i> collection data in a specific file.
      * @param <T> : Generic type.
-     * @param data : ArrayList<T>.
+     * @param data : ArrayList
      * @param path : String representing the path.
      * */
     public static <T> void loadAndSaveDataCollection(ArrayList<T> data,String path){
@@ -209,7 +209,7 @@ public class DataUtil {
      * Method used to <i>export</i> data in a specific <code>csv</code> file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @param tableView : TableView<T>
+     * @param tableView : TableView
      * */
     public static <T> void exportDataInCsvFormat(String path, TableView<T> tableView){
         dataManager.exportInCsvFormat(path,tableView);
@@ -219,7 +219,7 @@ public class DataUtil {
      * Method used to <i>import</i> data from a specific <code>csv</code> file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     public static <T> ArrayList<T> readImportData(String path){
         return dataManager.readImportData(path);

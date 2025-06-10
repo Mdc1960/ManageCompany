@@ -63,7 +63,7 @@ public class Department implements Serializable {
 
     /**
      * Returns the list of employees in the department
-     * @return ArrayList<Employee>
+     * @return ArrayList
      **/
         public ArrayList<Employee> getEmployeeList(){
             return employeeList;
@@ -173,7 +173,7 @@ public class Department implements Serializable {
 
     /**
      * Returns a property wrapper for deptIdentifier (for JavaFX bindings)
-     * @return IntegerProperty
+     * @return <code>deptIdentifier</code> : IntegerProperty
      **/
     public IntegerProperty deptIdentifierProperty() {
         return new SimpleIntegerProperty(deptIdentifier);
@@ -181,7 +181,7 @@ public class Department implements Serializable {
 
     /**
      * Returns a property wrapper for deptName (for JavaFX bindings)
-     * @return StringProperty
+     * @return <code>deptName</code> : StringProperty
      **/
     public StringProperty deptNameProperty() {
         return new SimpleStringProperty(deptName);
@@ -189,7 +189,7 @@ public class Department implements Serializable {
 
     /**
      * Returns a property wrapper for nameResponsible (for JavaFX bindings)
-     * @return StringProperty
+     * @return <code>nameResponsible</code> : StringProperty
      **/
     public StringProperty nameResponsibleProperty() {
         return new SimpleStringProperty(nameResponsible);

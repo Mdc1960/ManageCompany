@@ -186,7 +186,6 @@ public class ControllerEmployee {
     /*-------------------------------HIRE INFO----------------------------------*/
     /**
      * An instance of ViewHireInfo.
-     * <see>{@link ViewHireInfo}</see>
      * */
     ViewHireInfo viewHireInfo;
     /*-------------------------------HIRE INFO----------------------------------*/
@@ -387,6 +386,8 @@ public class ControllerEmployee {
 
     /**
      * Find a specific employee hire information.
+     * @param uuid : UUID
+     * @return list : ArrayList
      * */
     private HireInfoModel findHireInformationByEmployeeUuid(UUID uuid){
 

@@ -36,6 +36,7 @@ public class ModelIssue implements Serializable {
 
     /**
      * Getter for <i>Object</i> in which an issue occurred.
+     * @return <code>issues</code> : Object
      * */
     public Object getIssues() {
         return issues;
@@ -43,6 +44,7 @@ public class ModelIssue implements Serializable {
 
     /**
      * Setter for <i>Object</i> in which an issue occurred.
+     * @param issues : Object
      * */
     public void setIssues(Object issues) {
         this.issues = issues;
@@ -50,6 +52,7 @@ public class ModelIssue implements Serializable {
 
     /**
      * Getter for issue type.
+     * @return <code>typeIssue</code> : TypeIssue
      * */
     public TypeIssue getTypeIssue() {
         return typeIssue;
@@ -57,6 +60,7 @@ public class ModelIssue implements Serializable {
 
     /**
      * Setter for issue type.
+     * @param typeIssue : TypeIssue
      * */
     public void setTypeIssue(TypeIssue typeIssue) {
         this.typeIssue = typeIssue;

@@ -29,14 +29,12 @@ import java.util.ArrayList;
 public class ViewDepartment {
 
     /**
-     * Attribute representing an instance of <b><i>ControllerDepartment/i></b>.
-     * <see>{@link ControllerDepartment}</see>
+     * Attribute representing an instance of <b><i>ControllerDepartment</i></b>.
      * */
     private ControllerDepartment controllerDepartment;
 
     /**
      * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
-     * <see>{@link ControllerPrincipal}</see>
      * */
     private ControllerPrincipal controllerPrincipal;
 
@@ -450,7 +448,7 @@ public class ViewDepartment {
 
     /**
      * Method used to set filtered list to tableView.
-     * @param filteredList : FilteredList<Department>
+     * @param filteredList : FilteredList
      * */
     public void setFilteredList(FilteredList<Department> filteredList) {
         tableDisplay.setItems(filteredList);

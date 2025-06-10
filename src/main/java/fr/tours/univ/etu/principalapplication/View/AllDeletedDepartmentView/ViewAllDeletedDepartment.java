@@ -23,7 +23,6 @@ public class ViewAllDeletedDepartment implements Initializable{
 
     /**
      * An instance of ControllerAllDeletedDepartment.
-     * <see>{@link ControllerAllDeletedDepartment}</see>
      * */
     private ControllerAllDeletedDepartment controllerAllDeletedDepartment;
 

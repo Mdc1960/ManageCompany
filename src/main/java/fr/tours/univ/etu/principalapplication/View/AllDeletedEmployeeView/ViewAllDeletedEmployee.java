@@ -26,7 +26,6 @@ public class ViewAllDeletedEmployee implements Initializable {
 
     /**
      * An instance of ControllerAllDeletedEmployee.
-     * <see>{@link ControllerAllDeletedEmployee}</see>
      * */
     private ControllerAllDeletedEmployee controllerAllDeletedEmployee;
 
@@ -41,7 +40,7 @@ public class ViewAllDeletedEmployee implements Initializable {
     private TextField filter;
 
     @FXML
-    private TableView<DeletedEmployees> tableVIew;
+    private TableView<DeletedEmployees> tableView;
 
     @FXML
     private TableColumn<DeletedEmployees, String> department;
@@ -93,7 +92,7 @@ public class ViewAllDeletedEmployee implements Initializable {
      * */
     private void focusContents(boolean b){
         filter.setFocusTraversable(b);
-        tableVIew.setFocusTraversable(b);
+        tableView.setFocusTraversable(b);
         close.setFocusTraversable(b);
     }
 
@@ -112,7 +111,7 @@ public class ViewAllDeletedEmployee implements Initializable {
         controllerAllDeletedEmployee.loadAllDeletedEmp();
     }
 
-    public TableView<DeletedEmployees> getTableViewDeletedEmployee(){ return tableVIew;}
+    public TableView<DeletedEmployees> getTableViewDeletedEmployee(){ return tableView;}
 
     /**
      * Configure all tableView column.

@@ -31,7 +31,6 @@ public class ViewCheckInOut {
 
     /**
      * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
-     * <see>{@link ControllerPrincipal}</see>
      * */
     private ControllerPrincipal controllerPrincipal;
 
@@ -406,7 +405,7 @@ public class ViewCheckInOut {
 
     /**
      * Method used get all pointing tableView items.
-     * @return <code>tableView.getItems()</code> : <i>ObservableList<CheckInOutFirstModel></i>
+     * @return <code>tableView.getItems()</code> : <i>ObservableList</i>
      * */
     public ObservableList<CheckInOutModel> getTableViewItem(){
         return tableView.getItems();
@@ -572,7 +571,7 @@ public class ViewCheckInOut {
 
     /**
      * Method used to fill tableView with a filtered employee pointing.
-     * @param checkInOutFirstModelSortedList : <i>SortedList<CheckInOutFirstModel></i>
+     * @param checkInOutFirstModelSortedList : <i>SortedList</i>
      * */
     public void bindSortedListWhitTableView(SortedList<CheckInOutModel> checkInOutFirstModelSortedList) {
         checkInOutFirstModelSortedList.comparatorProperty().bind(tableView.comparatorProperty());
@@ -588,7 +587,7 @@ public class ViewCheckInOut {
 
     /**
      * Getter for tableView.
-     * @return <code>tableView</code> : <b><i>TableView<CheckInOutFirstModel></i></b>
+     * @return <code>tableView</code> : <b><i>TableView</i></b>
      * */
     public TableView<CheckInOutModel> getTableView() {
         return tableView;

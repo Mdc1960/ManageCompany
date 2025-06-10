@@ -97,7 +97,6 @@ public class SettingsViewUtil {
 
     /**
      * An instance of SettingsView.
-     * <see>{@link ViewSettings}</see>
      * */
     private static ViewSettings settingsView;
 
@@ -140,7 +139,7 @@ public class SettingsViewUtil {
     /**
      * Method used to parse employee pointing from Pointing Application.
      * @param stringPointing : String
-     * @return {@code ArrayList<String>} : ArrayList<String>
+     * @return {@code ArrayList<String>} : ArrayList
      * */
     public static ArrayList<String> parseEmployeePointing(String stringPointing){
         ArrayList<String> currentList = new ArrayList<>();

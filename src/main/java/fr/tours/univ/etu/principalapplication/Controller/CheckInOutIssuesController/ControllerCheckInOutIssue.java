@@ -47,7 +47,6 @@ public class ControllerCheckInOutIssue {
 
     /**
      * An instance of ControllerCheckInOutIssue.
-     * <see>{@link ControllerCheckInOutIssue}</see>
      * */
     private static ControllerCheckInOutIssue instance;
 
@@ -57,25 +56,21 @@ public class ControllerCheckInOutIssue {
 
     /**
      * An instance of ViewCheckInOutIssue.
-     * <see>{@link ViewCheckInOutIssue}</see>
      * */
     private ViewCheckInOutIssue viewIssue;
 
     /**
      * An instance of CheckInOutIssue.
-     * <see>{@link CheckInOutIssue}</see>
      * */
     private static CheckInOutIssue checkInOutIssue;
 
     /**
      * An instance of PointingIncident.
-     * <see>{@link PointingIncident}</see>
      * */
     private static PointingIncident pointingIncident;
 
     /**
      * An instance of CheckInOutModel.
-     * <see>{@link CheckInOutModel}</see>
      * */
     private static CheckInOutModel checkInOut;
 

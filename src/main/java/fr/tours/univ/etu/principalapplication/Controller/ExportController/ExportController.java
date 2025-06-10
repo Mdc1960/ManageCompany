@@ -29,19 +29,16 @@ public class ExportController {
 
     /**
      * An instance of <i>ExportModel</i>.
-     * <see>{@link ExportModel}</see>
      * */
     private ExportModel model;
 
     /**
      * An instance of <i>ExportView</i>.
-     * <see>{@link ViewExport}</see>
      * */
     private ViewExport view;
 
     /**
      * An instance of <i>ExternalExportView</i>.
-     * <see>{@link ViewExternalExport}</see>
      * */
     private ViewExternalExport externalExportView;
 
@@ -132,7 +129,7 @@ public class ExportController {
     }
 
     /**
-     *
+     * Method used to import data from a file.
      * */
     private void answerImportAction(){
         String internalOrExternal = view.getComboBoxValue();

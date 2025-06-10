@@ -43,7 +43,7 @@ public abstract class Decorator implements DataInterface {
      * Read data inside a specific file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     @Override
     public <T> ArrayList<T> read(String path){
@@ -53,6 +53,7 @@ public abstract class Decorator implements DataInterface {
 
     /**
      * Setter for dataInterface (<i>DataInterface</i>).
+     * @param dataInterface : DataInterface
      * */
     private void setDataInterface(DataInterface dataInterface){
         this.dataInterface = dataInterface;

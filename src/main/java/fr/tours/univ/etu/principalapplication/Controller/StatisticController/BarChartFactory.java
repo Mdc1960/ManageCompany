@@ -34,7 +34,6 @@ public class BarChartFactory {
 
     /**
      * An instance of ModelStatistic.
-     * <see>{@link ModelStatistic}</see>
      * */
     private ModelStatistic modelStatistic;
 
@@ -45,7 +44,6 @@ public class BarChartFactory {
 
     /**
      * An instance of BarChartFactory.
-     * <see>{@link BarChartFactory}</see>
      * */
     private static BarChartFactory instance;
 
@@ -85,7 +83,7 @@ public class BarChartFactory {
     /**
      * Creation of a barChart.
      * @param fillBarStyle : String
-     * @return <code>barChart</code> : BarChart<String,Number>
+     * @return <code>barChart</code> : BarChart
      * */
     public BarChart<String,Number> createBarChart(String fillBarStyle) {
         barChart = new BarChart<>(abs,ord);

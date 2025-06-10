@@ -53,6 +53,7 @@ public class DeletedEmployees {
 
     /**
      * Getters and setters.
+     * @return <code>employeeID</code> : UUID
      * */
     public UUID getEmployeeID() {
         return employeeID;

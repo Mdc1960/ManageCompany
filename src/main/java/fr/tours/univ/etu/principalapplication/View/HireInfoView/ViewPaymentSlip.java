@@ -27,7 +27,6 @@ public class ViewPaymentSlip implements Initializable {
 
     /**
      * An instance of ControllerHireInfo.
-     * <see>{@link ControllerHireInfo}</see>
      * */
     private ControllerHireInfo controllerHireInfo;
 

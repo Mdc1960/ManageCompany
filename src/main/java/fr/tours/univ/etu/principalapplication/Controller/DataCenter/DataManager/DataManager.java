@@ -41,7 +41,7 @@ public class DataManager extends Decorator {
      * Method used to <i>deserialize</i> data in a specific file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     public <T> ArrayList<T> deserialize(String path){
         return this.read(path);
@@ -51,7 +51,7 @@ public class DataManager extends Decorator {
      * Method used to <i>export</i> data in a specific <code>csv</code> file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @param tableView : TableView<T>
+     * @param tableView : TableView
      * */
     public <T> void exportInCsvFormat(String path, TableView<T> tableView){
         if (this.dataInterface instanceof FileManager fileManager){
@@ -63,7 +63,7 @@ public class DataManager extends Decorator {
      * Method used to <i>import</i> data from a specific <code>csv</code> file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     public <T> ArrayList<T> readImportData(String path){
         if (this.dataInterface instanceof FileManager fileManager){

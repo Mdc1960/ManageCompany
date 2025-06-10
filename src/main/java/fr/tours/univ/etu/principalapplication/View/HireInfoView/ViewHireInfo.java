@@ -26,7 +26,6 @@ public class ViewHireInfo {
 
     /**
      * An instance of ControllerHireInfo.
-     * <see>{@link ControllerHireInfo}</see>
      * */
     ControllerHireInfo controllerHireInfo;
 

@@ -29,7 +29,6 @@ public class ViewPrincipalApp implements Initializable {
 
     /**
      * An instance of ControllerPrincipal.<br>
-     * <see>{@link ControllerPrincipal}</see>
      * */
     private ControllerPrincipal controllerPrincipal;
     private Stage stage;

@@ -95,6 +95,7 @@ public class HireInfoModel implements Serializable {
 
     /**
      * All getters and setters.
+     * @return <code>employee UUID</code>
      * */
     public UUID getEmployeeId() {
         return employeeId;

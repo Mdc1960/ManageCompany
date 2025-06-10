@@ -25,7 +25,6 @@ public class ViewCheckInOutIssue {
 
     /**
      * An instance of ControllerCheckInOutIssue.
-     * <see>{@link ControllerCheckInOutIssue}</see>
      * */
     private ControllerCheckInOutIssue controllerCheckInOutIssue;
 
@@ -252,7 +251,7 @@ public class ViewCheckInOutIssue {
 
     /**
      * Getter for tableView.
-     * @return <code>tableViewPointingIssue</code> : TableView<CheckInOutIssue>
+     * @return <code>tableViewPointingIssue</code> : TableView
      * */
     public TableView<CheckInOutIssue> getTableViewPointingIssue(){
         return tableViewPointingIssue;

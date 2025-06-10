@@ -34,13 +34,11 @@ public class ControllerHireInfo {
 
     /**
      * An instance of ViewHireInfo.
-     * <see>{@link ViewHireInfo}</see>
      * */
     private ViewHireInfo viewHireInfo;
 
     /**
      * An instance of ViewPaymentSlip.
-     * <see>{@link ViewPaymentSlip}</see>
      * */
     private ViewPaymentSlip viewPaymentSlip;
 
@@ -56,13 +54,11 @@ public class ControllerHireInfo {
 
     /**
      * An instance of an Employee.
-     * <see>{@link Employee}</see>
      * */
     private Employee employee;
 
     /**
      * An instance of an HireInfoModel.
-     * <see>{@link HireInfoModel}</see>
      * */
     private HireInfoModel hireInfoModel = new HireInfoModel();
 
@@ -83,7 +79,6 @@ public class ControllerHireInfo {
 
     /**
      * An instance of ControllerHireInfo.
-     * <see>{@link ControllerHireInfo}</see>
      * */
     private static ControllerHireInfo instance;
 
@@ -92,7 +87,7 @@ public class ControllerHireInfo {
 
     /**
      * Getter for instance.
-     * return {@code instance} : ControllerHireInfo
+     * @return {@code instance} : ControllerHireInfo
      * */
     public static ControllerHireInfo getInstance() {
         if (instance == null) {
@@ -299,7 +294,7 @@ public class ControllerHireInfo {
     /**
      * Method used to save an employee hire information.<br>
      * This method throw some exceptions when provided information are not correct.
-     * @throws PrincipalException(Error)
+     * @throws PrincipalException : Throw exception
      * */
     private void saveHireInfo() {
 
@@ -505,7 +500,7 @@ public class ControllerHireInfo {
     /**
      * Method used to throw an exception.
      * @param message : String
-     * @throws PrincipalException(Error)
+     * @throws PrincipalException : Throw exception
      * */
     private void throwIssueIfMessageIsNull(String message){
         throw new PrincipalException("Error, " + message);
@@ -553,7 +548,6 @@ public class ControllerHireInfo {
 
     /**
      * An instance of PaymentSlipModel.
-     * <see>{@link PaymentSlipModel}</see>
      * */
     private PaymentSlipModel paymentSlipModel;
 
@@ -647,7 +641,7 @@ public class ControllerHireInfo {
     /**
      * Method used to save employee payment slip.<br>
      * This method throw some exceptions when provided information are not correct.
-     * @throws PrincipalException(Error)
+     * @throws PrincipalException : Throw exception
      * */
     private void answerSavePaymentSlip() {
         LocalDate month = viewPaymentSlip.getMonthToPay().getValue();

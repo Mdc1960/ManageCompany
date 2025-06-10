@@ -17,7 +17,6 @@ public class EmployeeWorkDuration {
 
     /**
      * An instance of <i>Employee</i>.
-     * <see>{@link Employee}</see>
      * */
     private Employee employee;
 

@@ -27,7 +27,6 @@ public class ControllerDepartment {
 
     /**
      * An instance of ViewDepartment.
-     * <see>{@link ViewDepartment}</see>
      * */
     private ViewDepartment viewDepartment;
 
@@ -52,6 +51,7 @@ public class ControllerDepartment {
 
     /**
      * Getter for the instance.
+     * @return <code>instance</code> : ControllerDepartment
      * */
     public static ControllerDepartment getInstance() {
         if (instance == null) {

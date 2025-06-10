@@ -34,13 +34,11 @@ public class ViewPrincipalEmployee {
 
     /**
      * Attribute representing an instance of <b><i>ControllerPrincipal</i></b>.
-     * <see>{@link ControllerPrincipal}</see>
      * */
     ControllerPrincipal controllerPrincipal;
 
     /**
      * Attribute representing an instance of <b><i>ControllerEmployee</i></b>.
-     * <see>{@link ControllerEmployee}</see>
      * */
     private ControllerEmployee controllerEmployee;
 
@@ -1093,7 +1091,7 @@ public class ViewPrincipalEmployee {
 
     /**
      * Fill tableView with filtered list.
-     * @param filteredData : FilteredList<Employee>
+     * @param filteredData : FilteredList
      * */
     public void setFilteredListToTableView(FilteredList<Employee> filteredData) {
         tableView.setItems(filteredData);
@@ -1101,7 +1099,7 @@ public class ViewPrincipalEmployee {
 
     /**
      * Fill tableView with observableList.
-     * @param observableList : ObservableList<Employee>
+     * @param observableList : ObservableList
      * */
     public void setObservableListToTableView(ObservableList<Employee> observableList) {
         tableView.setItems(observableList);

@@ -32,7 +32,6 @@ public class ControllerAllDeletedEmployee {
 
     /**
      * An instance of ViewAllDeletedEmployee.
-     * <see>{@link ViewAllDeletedEmployee}</see>
      * */
     private ViewAllDeletedEmployee viewAllDeletedEmployee;
 
@@ -48,7 +47,6 @@ public class ControllerAllDeletedEmployee {
 
     /**
      * An instance of ControllerAllDeletedEmployee.
-     * <see>{@link ControllerAllDeletedEmployee}</see>
      * */
     private static ControllerAllDeletedEmployee instance ;
 

@@ -101,7 +101,7 @@ public class Company implements Serializable {
 
     /**
      * Delete department inside a hashMap.
-     * @
+     * @param department : Department
      * */
     private void deleteDepartment(Department department){
         listEmployeeByDept.remove(department);
@@ -117,6 +117,7 @@ public class Company implements Serializable {
 
     /**
      * Transform all departments en employees to a string.
+     * @return <code>string</code> : String
      * */
     private String getAllDepartmentString(){
         StringBuilder result = new StringBuilder("[ ");
@@ -172,7 +173,7 @@ public class Company implements Serializable {
 
     /**
      * Get all employee in a company.
-     * @return <code>result</code> : ArrayList<Employee>
+     * @return <code>result</code> : ArrayList
      * */
     public ArrayList<Employee> getAllEmployee(){
         ArrayList<Employee> result = new ArrayList<>();

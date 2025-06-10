@@ -22,7 +22,7 @@ public interface DataInterface {
      * Read data inside a specific file.
      * @param <T> : Generic type.
      * @param path : String representing the path.
-     * @return ArrayList<T>.
+     * @return ArrayList
      * */
     <T> ArrayList<T> read(String path);
 }

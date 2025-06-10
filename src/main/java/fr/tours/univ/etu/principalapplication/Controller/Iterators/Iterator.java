@@ -16,7 +16,6 @@ public class Iterator implements IteratorInterface{
 
     /**
      * An instance of <i>CollectionInterface</i>.<br>
-     * <see>{@link CollectionInterface}</see>
      * */
     CollectionInterface collection;
 
@@ -27,7 +26,7 @@ public class Iterator implements IteratorInterface{
 
     /**
      * Method used to check if there is a next item inside a collection.
-     * @return <code>true</code> if there is a next item (<code>index < collection.size()</code>); <code>false</code> otherwise
+     * @return <code>true</code> if there is a next item (<code>index collection.size()</code>); <code>false</code> otherwise
      * */
     @Override
     public boolean hasNext() {

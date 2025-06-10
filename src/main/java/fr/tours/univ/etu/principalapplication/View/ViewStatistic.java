@@ -25,13 +25,11 @@ public class ViewStatistic {
 
     /**
      * An instance of ControllerPrincipal.
-     * <see>{@link ControllerPrincipal}</see>
      * */
     ControllerPrincipal controllerPrincipal;
 
     /**
      * An instance of ControllerStatistic.
-     * <see>{@link ControllerStatistic}</see>
      * */
     ControllerStatistic controllerStatistic;
 
@@ -168,7 +166,7 @@ public class ViewStatistic {
 
     /**
      * Setter for barChart.
-     * @param barChart : BarChart<String,Number>
+     * @param barChart : BarChart
      * */
     public void setBarChart(BarChart<String,Number> barChart){
 

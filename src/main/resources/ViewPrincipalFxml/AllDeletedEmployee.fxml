@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="566.0" prefWidth="949.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView.ViewAllDeletedEmployee">
+<AnchorPane prefHeight="566.0" prefWidth="949.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.tours.univ.etu.principalapplication.View.AllDeletedEmployeeView.ViewAllDeletedEmployee">
    <children>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -18,7 +18,7 @@
                   <Insets left="150.0" right="150.0" />
                </VBox.margin>
             </TextField>
-            <TableView fx:id="tableVIew" prefHeight="481.0" prefWidth="949.0">
+            <TableView fx:id="tableView" prefHeight="481.0" prefWidth="949.0">
               <columns>
                 <TableColumn fx:id="uuid" prefWidth="74.0" text="Employee UUID" />
                 <TableColumn fx:id="name" minWidth="0.0" prefWidth="76.0" text="Name" />
@@ -31,7 +31,7 @@
                </columnResizePolicy>
             </TableView>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" />
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="949.0">
                <children>
                   <Button fx:id="close" alignment="CENTER" mnemonicParsing="false" onAction="#handleClose" text="Close" />
                </children>

@@ -22,7 +22,6 @@ public class ControllerAllDeletedDepartment {
 
     /**
      * An instance of ControllerAllDeletedDepartment.
-     * <see>{@link ControllerAllDeletedDepartment}</see>
      * */
     private static ControllerAllDeletedDepartment instance;
 
@@ -33,7 +32,6 @@ public class ControllerAllDeletedDepartment {
 
     /**
      * An instance of ViewAllDeletedDepartment.
-     * <see>{@link ViewAllDeletedDepartment}</see>
      * */
     private ViewAllDeletedDepartment viewAllDeletedDepartment;
 

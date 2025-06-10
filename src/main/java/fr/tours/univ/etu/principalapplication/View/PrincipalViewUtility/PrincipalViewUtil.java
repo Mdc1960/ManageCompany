@@ -587,7 +587,6 @@ public class PrincipalViewUtil {
 
     /**
      * An instance of ViewPrincipalApp.
-     * <see>{@link ViewPrincipalApp}</see>
      * */
     private static ViewPrincipalApp viewPrincipalApp;
 
@@ -605,7 +604,6 @@ public class PrincipalViewUtil {
 
     /**
      * An instance of EmployeeDetailController.
-     * <see>{@link ViewEmployeeDetail}</see>
      * */
     private static ViewEmployeeDetail employeeDetailView;
 
@@ -623,7 +621,6 @@ public class PrincipalViewUtil {
 
     /**
      * An instance of Company.
-     * <see>{@link Company}</see>
      * */
     public static final Company company = new Company("PolyCompany");
 
@@ -863,7 +860,7 @@ public class PrincipalViewUtil {
 
     /**
      * Determine employees due and plus work time.
-     * @return {@code modelStatistics} : ArrayList<ModelStatistic>
+     * @return {@code modelStatistics} : ArrayList
      * */
     public static ArrayList<ModelStatistic> getDueAndPlusTimeForBarChart(){
 
@@ -895,7 +892,7 @@ public class PrincipalViewUtil {
 
     /**
      * Method used to calculate employee work duration using its check in/out data.
-     * @param listCheckInOut : ArrayList<CheckInOutFirstModel>
+     * @param listCheckInOut : ArrayList
      * */
     private static long getPointingTime(ArrayList<CheckInOutModel> listCheckInOut) {
 
@@ -956,7 +953,7 @@ public class PrincipalViewUtil {
 
     /**
      * Method used to wrap tableColumn text.
-     * @param tableColumn : TableColumn<ModelIssue,String>
+     * @param tableColumn : TableColumn
      * */
     public static void wrappingTableViewColumn(TableColumn<ModelIssue,String> tableColumn){
         tableColumn.setCellFactory(new Callback<TableColumn<ModelIssue, String>, TableCell<ModelIssue, String>>() {
@@ -984,7 +981,7 @@ public class PrincipalViewUtil {
 
     /**
      * Method used to wrap tableColumn text.
-     * @param tableColumn : TableColumn<CheckInOutIssue,String>
+     * @param tableColumn : TableColumn
      * */
     public static void wrappingCheckInOutTableViewColumn(TableColumn<CheckInOutIssue,String> tableColumn){
         tableColumn.setCellFactory(new Callback<TableColumn<CheckInOutIssue, String>, TableCell<CheckInOutIssue, String>>() {
@@ -1230,7 +1227,6 @@ public class PrincipalViewUtil {
     /**
      * Method used to fill employee hire information in <code>employeeDetailView</code>.
      * @param hireInfoModel : HireInfoModel
-     * <see>{@link HireInfoModel}</see>
      * */
     public static void fillHireTextsField(HireInfoModel hireInfoModel) {
         employeeDetailView.fillHireTextsFields(hireInfoModel);

@@ -94,6 +94,7 @@ public class ControllerPrincipal {
 
     /**
      * Setter for principalRequest (String).
+     * @param principalRequest : String
      * */
     private void setPrincipalRequest(String principalRequest) {
         this.principalRequest = principalRequest;
@@ -344,6 +345,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to send initial company employees to Pointing Application.
+     * @param list : ArrayList
      * */
     private void sendInitialEmployeeToPointingApplication(ArrayList<Employee> list){
         for (Employee employee : list) {
@@ -370,7 +372,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to clear department data and add some default departments.
-     * @param listDept : ArrayList<Department>
+     * @param listDept : ArrayList
      * */
     private void clearAllDepartmentAndSaveDefaultDepartments(ArrayList<Department> listDept) {
 
@@ -388,7 +390,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to clear employee data and add some default employees.
-     * @param allEmployee : ArrayList<Employee>
+     * @param allEmployee : ArrayList
      * */
     private void clearAllEmployeesAndSaveDefaultEmployees(ArrayList<Employee> allEmployee) {
 
@@ -407,6 +409,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to send initial deleted employees from company to Pointing Application.
+     * @param list : ArrayList
      * */
     private void sendInitialDeleteEmployeeToPointingApplication(ArrayList<Employee> list){
         ArrayList<String> listToSend = new ArrayList<>();
@@ -518,7 +521,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to fill check in/out <i>tableView</i> with items.
-     * @param list : ArrayList<String> containing pointing information
+     * @param list : ArrayList containing pointing information
      * */
     public static void fillCheckInOutTableView(ArrayList<String> list){
 
@@ -610,6 +613,7 @@ public class ControllerPrincipal {
     /**
      * Method used to filter employee <i>CheckInOut</i> using his UUID.
      * @param uuid : UUID
+     * @return <code>observableList</code> : ObservableList
      * */
     public ObservableList<CheckInOutModel> filterFirstVersionCheckInOutTableViewByUUID(UUID uuid){
         ObservableList<CheckInOutModel> observableList = FXCollections.observableArrayList();
@@ -719,6 +723,7 @@ public class ControllerPrincipal {
 
     /**
      * Remove an employee check in/out from serialized file.
+     * @param SelectedParam : CheckInOutModel
      * */
     private void deletePointing(CheckInOutModel SelectedParam){
         ArrayList<CheckInOutModel> CheckInOutListDeserialized=DataUtil.deserialize(DataUtil.CHECK_IN_OUT_PATH);
@@ -824,7 +829,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used to get <i>ViewCheckInOutVersionOne</i> tableView.
-     * @return <code>viewCheckInOut.getTableView()</code> : <i>TableView<CheckInOutFirstModel></i>
+     * @return <code>viewCheckInOut.getTableView()</code> : TableView
      * */
     public TableView<CheckInOutModel> getCheckInOutTableView() {
         return viewCheckInOut.getTableView();
@@ -937,7 +942,7 @@ public class ControllerPrincipal {
      * when connexion is established with <i>Pointing Application</i>; otherwise the <br>
      * employee is <i>Serialized</i> in a file and as soon as connexion is established<br>
      * the contents of the file are sent to <i>Pointing Application</i>.
-     * @param listToSerialize : ArrayList<String>
+     * @param listToSerialize : ArrayList
      * */
     public void sendUpdateUuidToPointingApplication(ArrayList<String> listToSerialize) {
         if (server != null){
@@ -1462,6 +1467,7 @@ public class ControllerPrincipal {
     /**
      * Get all employee pointing for a given date.
      * @param date : LocalDate
+     * @return <code>datePointingList</code> : ArrayList
      * */
     private static ArrayList<CheckInOutModel> getAllPointingByDate(LocalDate date){
 
@@ -1488,6 +1494,7 @@ public class ControllerPrincipal {
      * Get a specific employee pointing by using its UUID and the date of pointing.
      * @param uuid : UUID
      * @param date : LocalDate
+     * @return <code>listEmployeePointing</code> : ArrayList
      * */
     public static ArrayList<CheckInOutModel> getAnEmployeePointingByDate(UUID uuid,LocalDate date){
 
@@ -1510,7 +1517,7 @@ public class ControllerPrincipal {
     /**
      * Method used to check if the manual pointing for a specific employee is correct.
      * @param inOutValue : String
-     * @param list : ArrayList<CheckInOutModel>
+     * @param list : ArrayList
      * @return {@code true} if check in/out is correct; {@code false} otherwise.
      * */
     private boolean isManualPointingValidForEmployee(String inOutValue, ArrayList<CheckInOutModel> list){
@@ -1880,6 +1887,7 @@ public class ControllerPrincipal {
 
     /**
      * Method used set disable all buttons in <i>ViewPrincipalApp</i>.
+     * @param disable : boolean
      * */
     public void disableAllButtons(boolean disable){
         viewPrincipalApp.disableALLButtons(disable);

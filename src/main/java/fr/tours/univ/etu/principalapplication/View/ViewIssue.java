@@ -58,17 +58,17 @@ public class ViewIssue {
     private Label titleLabel;
 
     /**
-     * Attribute for tableView : <i>TableView<ModelIssue></i>
+     * Attribute for tableView : <i>TableView</i>
      * */
     private TableView<ModelIssue> tableView;
 
     /**
-     * Attribute for titleColumn : <i>TableColumn<ModelIssue, String></i>
+     * Attribute for titleColumn : <i>TableColumn</i>
      * */
     private TableColumn<ModelIssue, String> titleColumn;
 
     /**
-     * Attribute for descriptionColumn : <i>TableColumn<ModelIssue, String></i>
+     * Attribute for descriptionColumn : <i>TableColumn</i>
      * */
     private TableColumn<ModelIssue, String> descriptionColumn;
 

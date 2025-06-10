@@ -35,7 +35,6 @@ public class CheckInOutIssue implements Serializable {
 
     /**
      * An instance of CheckInOutModel.
-     * <see>{@link CheckInOutModel}</see>
      * */
     private transient CheckInOutModel checkInOutModel;
 
@@ -56,6 +55,7 @@ public class CheckInOutIssue implements Serializable {
 
     /**
      * Setters and getters.
+     * @return uuidFullName : String
      * */
     public String getUuidFullName(){ return uuidFullName;}
 

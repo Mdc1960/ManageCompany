@@ -21,7 +21,6 @@ public class ViewExport {
 
     /**
      * Attribute representing an instance of <i>ExportController</i>.
-     * <see>{@link ExportController}</see>
      * */
     private ExportController exportController;
 
@@ -425,7 +424,7 @@ public class ViewExport {
 
     /**
      * Getter for comboBoxForInternalOrExternal.
-     * @return {@code comboBoxForInternalOrExternal} : ComboBox<String>
+     * @return {@code comboBoxForInternalOrExternal} : ComboBox
      * */
     public ComboBox<String> getComboBoxForInternalOrExternal(){
         return comboBoxForInternalOrExternal;
