@@ -505,6 +505,18 @@ public class PrincipalViewUtil {
     public static final String CSV_FORMAT_DATA = ".csv";
 
     /**
+     * A static final <i>String</i> representing Next <br>
+     * request. (<code>ITERATOR_NEXT</code>)
+     * */
+    public static final String ITERATOR_NEXT = "Next";
+
+    /**
+     * A static final <i>String</i> representing Back <br>
+     * request. (<code>ITERATOR_BACK</code>)
+     * */
+    public static final String ITERATOR_BACK = "Back";
+
+    /**
      * A static final <i>integer</i> representing zero <br>
      * digit. (<code>ZERO</code>)
      * */
