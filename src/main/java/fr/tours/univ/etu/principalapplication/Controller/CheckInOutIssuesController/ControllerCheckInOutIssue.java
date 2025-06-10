@@ -175,6 +175,7 @@ public class ControllerCheckInOutIssue {
 
     /**
      * Getter for instance.
+     * @return <code>instance</code> : ControllerCheckInOutIssue
      * */
     public static ControllerCheckInOutIssue getInstance(){
         if(instance == null){

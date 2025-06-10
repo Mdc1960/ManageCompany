@@ -46,6 +46,7 @@ public class ControllerAllDeletedDepartment {
 
     /**
      * Getter for instance.
+     * @return <code>instance</code> : ControllerAllDeletedDepartment
      * */
     public static ControllerAllDeletedDepartment getInstance() {
         if (instance == null) {

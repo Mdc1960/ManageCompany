@@ -457,6 +457,54 @@ public class PrincipalViewUtil {
     public static final String DELETE_POINTING = "Delete Pointing";
 
     /**
+     * A static final <i>String</i> representing Save <br>
+     * request. (<code>SAVE_EXPORT_DATA</code>)
+     * */
+    public static final String SAVE_EXPORT_DATA = "Save";
+
+    /**
+     * A static final <i>String</i> representing Cancel <br>
+     * request. (<code>CANCEL_EXPORT_DATA</code>)
+     * */
+    public static final String CANCEL_EXPORT_DATA = "Cancel";
+
+    /**
+     * A static final <i>String</i> representing Import <br>
+     * request. (<code>IMPORT_DATA</code>)
+     * */
+    public static final String IMPORT_DATA = "Import";
+
+    /**
+     * A static final <i>String</i> representing Cancel Import <br>
+     * request. (<code>CANCEL_IMPORT_DATA</code>)
+     * */
+    public static final String CANCEL_IMPORT_DATA = "Cancel Import";
+
+    /**
+     * A static final <i>String</i> representing Internal Export <br>
+     * request. (<code>INTERNAL_EXPORT_DATA</code>)
+     * */
+    public static final String INTERNAL_EXPORT_DATA = "Internal Export";
+
+    /**
+     * A static final <i>String</i> representing External Export <br>
+     * request. (<code>EXTERNAL_EXPORT_DATA</code>)
+     * */
+    public static final String EXTERNAL_EXPORT_DATA = "External Export";
+
+    /**
+     * A static final <i>String</i> representing .ser <br>
+     * request. (<code>SER_FORMAT_DATA</code>)
+     * */
+    public static final String SER_FORMAT_DATA = ".ser";
+
+    /**
+     * A static final <i>String</i> representing .csv <br>
+     * request. (<code>CSV_FORMAT_DATA</code>)
+     * */
+    public static final String CSV_FORMAT_DATA = ".csv";
+
+    /**
      * A static final <i>integer</i> representing zero <br>
      * digit. (<code>ZERO</code>)
      * */

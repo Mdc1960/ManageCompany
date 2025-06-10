@@ -58,6 +58,7 @@ public class ControllerAllDeletedEmployee {
 
     /**
      * Getter for the instance.
+     * @return <code>instance</code> : ControllerAllDeletedEmployee
      * */
     public static ControllerAllDeletedEmployee getInstance(){
         if(instance == null){

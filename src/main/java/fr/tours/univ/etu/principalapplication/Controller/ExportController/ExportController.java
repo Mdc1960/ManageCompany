@@ -110,19 +110,19 @@ public class ExportController {
      * */
     private void manageExportRequest() {
         switch (exportRequest) {
-            case "Save":
+            case PrincipalViewUtil.SAVE_EXPORT_DATA:
                 answerSaveAction();
                 System.out.println("Save request");
                 break;
-            case "Cancel":
+            case PrincipalViewUtil.CANCEL_EXPORT_DATA:
                 ViewExport.stage.close();
                 System.out.println("Cancel request");
                 break;
-            case "Import":
+            case PrincipalViewUtil.IMPORT_DATA:
                 answerImportAction();
                 System.out.println("Import request");
                 break;
-            case "Cancel Import":
+            case PrincipalViewUtil.CANCEL_IMPORT_DATA:
                 ViewExport.importStage.close();
                 System.out.println("Cancel Import request");
                 break;
@@ -204,13 +204,13 @@ public class ExportController {
         }
         if (!model.getFileName().isEmpty() && model.getFileName().matches(PrincipalViewUtil.EXPORT_FILE_NAME_STRING_PATTERN)) {
             switch (internalOrExternal) {
-                case "Internal Export":
+                case PrincipalViewUtil.INTERNAL_EXPORT_DATA:
                     switch (model.getFileType()){
-                        case ".ser":
+                        case PrincipalViewUtil.SER_FORMAT_DATA:
                             saveInSerFormat();
                             System.out.println("Save file in .SER");
                             break;
-                        case ".csv":
+                        case PrincipalViewUtil.CSV_FORMAT_DATA:
                             String path = "CompanyData" + File.separator + "ExportImportData" + File.separator +
                                     model.getFileName() + model.getFileType();
                             saveInCsvFormat(path);
@@ -221,8 +221,8 @@ public class ExportController {
                     }
                     System.out.println("Internal Export");
                     break;
-                case "External Export":
-                    manageExternalExport(model.getFileName() + ".csv");
+                case PrincipalViewUtil.EXTERNAL_EXPORT_DATA:
+                    manageExternalExport(model.getFileName() + PrincipalViewUtil.CSV_FORMAT_DATA);
                     System.out.println("External Export");
                     break;
                 default:

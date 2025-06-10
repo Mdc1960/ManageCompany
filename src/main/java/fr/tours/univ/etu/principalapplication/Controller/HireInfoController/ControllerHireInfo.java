@@ -76,6 +76,11 @@ public class ControllerHireInfo {
      * */
     public static final ObservableList<PaymentSlipModel> paymentSlipModelObservableList = FXCollections.observableArrayList();
 
+    private static final double CONST_HUNDRED = 100;
+    private static final int CONST_THIRTEEN = 13;
+    private static final int CONST_TWENTY_EIGHT = 28;
+    private static final int CONST_THIRTY = 30;
+
     /**
      * An instance of ControllerHireInfo.
      * <see>{@link ControllerHireInfo}</see>
@@ -87,6 +92,7 @@ public class ControllerHireInfo {
 
     /**
      * Getter for instance.
+     * return {@code instance} : ControllerHireInfo
      * */
     public static ControllerHireInfo getInstance() {
         if (instance == null) {
@@ -309,7 +315,7 @@ public class ControllerHireInfo {
         String weddingStatus = viewHireInfo.getWeddingStatusChoiceBox().getSelectionModel().getSelectedItem();
         String nbChildren = viewHireInfo.getNbChildrenTextField().getText();
         String gender = "";
-        int nbRealChildren = 0;
+        int nbRealChildren = PrincipalViewUtil.ZERO;
 
         if (viewHireInfo.getMaleRadioButton().isSelected()){
             gender = "Male";
@@ -371,7 +377,7 @@ public class ControllerHireInfo {
                 throwIssueIfMessageIsNull("Salary is zero.");
             }else{
                 realSalary = Double.parseDouble(salary);
-                hireInfoModel.setSalary(realSalary + nbRealChildren * 100);
+                hireInfoModel.setSalary(realSalary + nbRealChildren * CONST_HUNDRED);
             }
         }
         if (email == null || email.isEmpty()) {
@@ -400,7 +406,7 @@ public class ControllerHireInfo {
                     throwIssueIfMessageIsNull("Phone contains more than one + or none + signe.");
                 }
 
-                if (phone.length() != 13){
+                if (phone.length() != CONST_THIRTEEN){
                     throwIssueIfMessageIsNull("Phone number should have twelve digits and start with a + signe.");
                 }
 
@@ -485,7 +491,7 @@ public class ControllerHireInfo {
      * @return <code>count</code> : int
      * */
     private int countItem(String base, String item){
-        int count = 0;
+        int count = PrincipalViewUtil.ZERO;
         char[] values = base.toCharArray();
 
         for (char c : values) {
@@ -688,7 +694,7 @@ public class ControllerHireInfo {
 
                 if (startMonth.getYear() == endMonth.getYear()){
                     if (startMonth.getMonth() == endMonth.getMonth()){
-                        if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= 28) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= 30)){
+                        if ( ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) >= CONST_TWENTY_EIGHT) && ((endMonth.getDayOfYear() - startMonth.getDayOfYear()) <= CONST_THIRTY)){
                             System.out.println("Day ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear()));
                             stringStartMonth = startMonth.toString();
                             stringEndMonth = endMonth.toString();
@@ -700,8 +706,8 @@ public class ControllerHireInfo {
                         if (startMonth.isAfter(endMonth)){
                             throwIssueIfMessageIsNull("Start month is after end month.");
                         }else{
-                            if ((endMonth.getDayOfYear() - startMonth.getDayOfYear())/30 >= 1){
-                                System.out.println("Day Divide ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear())/30);
+                            if ((endMonth.getDayOfYear() - startMonth.getDayOfYear())/CONST_THIRTY >= PrincipalViewUtil.ONE){
+                                System.out.println("Day Divide ::: " + (endMonth.getDayOfYear() - startMonth.getDayOfYear())/CONST_THIRTY);
                                 stringStartMonth = startMonth.toString();
                                 stringEndMonth = endMonth.toString();
                                 paymentSlipModel.setDateRange(stringStartMonth + " & " + stringEndMonth);
@@ -717,7 +723,7 @@ public class ControllerHireInfo {
                         throwIssueIfMessageIsNull("Start date is after end date.");
                     }else{
                         System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
-                        if (ChronoUnit.MONTHS.between(startMonth,endMonth) > 0){
+                        if (ChronoUnit.MONTHS.between(startMonth,endMonth) > PrincipalViewUtil.ZERO){
                             System.out.println("Date range : " + ChronoUnit.MONTHS.between(endMonth,startMonth));
                             stringStartMonth = startMonth.toString();
                             stringEndMonth = endMonth.toString();

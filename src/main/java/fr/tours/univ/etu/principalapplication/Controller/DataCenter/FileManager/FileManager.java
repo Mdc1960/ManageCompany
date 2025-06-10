@@ -53,7 +53,7 @@ public class FileManager implements DataInterface {
 
     /**
      * Get the unique <i>FileManager</i> instance.
-     * @return instance : FileManager.
+     * @return <code>instance</code> : FileManager.
      * */
     public static FileManager getInstance() {
         if (instance == null) {
