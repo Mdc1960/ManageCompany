@@ -14,6 +14,12 @@ import java.util.ArrayList;
  * connect to <i>Pointing Application</i>.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 

@@ -15,6 +15,13 @@ import java.util.HashMap;
  * carry all data about a company.
  *
  * @author : SUPER CODEUR
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
+ * @version 1.0
  * */
 public class Company implements Serializable {
 

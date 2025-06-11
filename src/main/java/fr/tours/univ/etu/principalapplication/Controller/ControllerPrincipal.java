@@ -49,6 +49,12 @@ import java.util.concurrent.atomic.AtomicInteger;
  * This is a <i>Singleton</i> class.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ControllerPrincipal {

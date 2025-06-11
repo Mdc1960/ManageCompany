@@ -15,6 +15,12 @@ import javafx.stage.Stage;
 /**
  * ExportView class used to show <i>export and import</i> data interface.
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewExport {

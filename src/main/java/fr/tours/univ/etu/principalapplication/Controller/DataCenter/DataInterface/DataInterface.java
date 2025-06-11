@@ -6,6 +6,12 @@ import java.util.ArrayList;
  * Interface for managing files (i.e : Save or read file).
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public interface DataInterface {

@@ -7,6 +7,12 @@ import java.io.Serializable;
  * ModelIssue class represent a model of the issue.<br>
  * This class use TypeIssue to build the issue.
  * @author SUPER CODEUR
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ModelIssue implements Serializable {

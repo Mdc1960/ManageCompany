@@ -8,6 +8,12 @@ import java.io.Serializable;
 /**
  * ExportModel class representing <i>Export</i> data model.
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ExportModel implements Serializable {

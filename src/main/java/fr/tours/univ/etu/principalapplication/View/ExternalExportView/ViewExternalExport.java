@@ -6,6 +6,12 @@ import javafx.stage.FileChooser;
 /**
  * ExternalExportView class used to show export or import dialog pane.
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewExternalExport {

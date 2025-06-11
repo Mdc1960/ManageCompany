@@ -8,6 +8,12 @@ import java.io.Serializable;
  * Ex : Issue about an employee or department.
  *
  * @author SUPER CODEUR
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class TypeIssue implements Serializable {

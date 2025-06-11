@@ -4,6 +4,12 @@ package fr.tours.univ.etu.principalapplication.Controller.Iterators;
  * IteratorInterface class representing an <i>Interface</i> for an iterator.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public interface IteratorInterface {

@@ -9,6 +9,12 @@ import java.util.ArrayList;
  * in order to write in a file or read from a file.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public abstract class Decorator implements DataInterface {

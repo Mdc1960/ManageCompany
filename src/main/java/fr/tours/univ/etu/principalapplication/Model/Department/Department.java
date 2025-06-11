@@ -16,9 +16,16 @@ import javafx.beans.property.StringProperty;
 
 /**
  * Represents the business model of a department.
+ *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
- */
+ * */
 public class Department implements Serializable {
 
     /**

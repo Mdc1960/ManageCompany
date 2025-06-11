@@ -25,6 +25,12 @@ import java.util.UUID;
  * by <i>Pointing Application</i>. This class display employee pointing into a tableView.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewCheckInOut {

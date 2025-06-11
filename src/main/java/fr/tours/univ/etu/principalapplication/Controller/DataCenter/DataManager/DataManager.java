@@ -12,6 +12,12 @@ import java.util.ArrayList;
  * This class <i>extends</i> the abstract class <i>Decorator</i>.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class DataManager extends Decorator {

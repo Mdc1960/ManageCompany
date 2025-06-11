@@ -20,9 +20,16 @@ import java.util.UUID;
 
 /**
  * ExportController class representing a controller for <i>ExportView</i>.<br>
- * This class will manage all import and export data.
+ * This class will manage all import and export data.<br>
  * <i>ExportController</i> is a {@code Singleton} class.
+ *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ExportController {

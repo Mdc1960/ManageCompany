@@ -11,6 +11,12 @@ import java.time.LocalTime;
  * EmployeeWorkDuration class representing a model for employee work duration.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class EmployeeWorkDuration {

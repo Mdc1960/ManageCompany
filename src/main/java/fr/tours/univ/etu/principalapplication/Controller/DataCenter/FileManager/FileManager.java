@@ -14,7 +14,14 @@ import java.util.ArrayList;
  * Class representing a <i>FileManager</i> which implements the interface<br>
  * <i>DataInterface</i> to performs <i>Serialization</i> and <i>Deserialization</i> tasks.<br>
  * This class is a <b><i>Singleton</i></b> one.
+ *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class FileManager implements DataInterface {

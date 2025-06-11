@@ -10,6 +10,12 @@ import java.util.UUID;
  * PaymentSlipModel class representing a model for employee payment slip.<br>
  * This class implements the interface <i>Serializable</i>.
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class PaymentSlipModel implements Serializable {

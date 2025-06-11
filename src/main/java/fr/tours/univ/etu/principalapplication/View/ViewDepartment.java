@@ -23,9 +23,16 @@ import java.util.ArrayList;
 /**
  * This class represents the main view for managing Department in the application.
  * It handles the display, input, filtering, and interaction components related to department data.
+ *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
- */
+ * */
 public class ViewDepartment {
 
     /**

@@ -1,1 +1,0 @@
-moduleSearchIndex = [{"l":"fr.tours.univ.etu.principalapplication"}];updateSearchResults();

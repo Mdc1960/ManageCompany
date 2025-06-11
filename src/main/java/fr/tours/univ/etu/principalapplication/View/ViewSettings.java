@@ -21,6 +21,12 @@ import java.util.ResourceBundle;
  * which and <b><i>Mediator</i></b> to manage tasks related to use interaction.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewSettings implements Initializable {

@@ -28,6 +28,12 @@ import java.util.Objects;
  * and <i>ViewPaymentSlip</i>. This class is a <i>Singleton</i> one.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ControllerHireInfo {

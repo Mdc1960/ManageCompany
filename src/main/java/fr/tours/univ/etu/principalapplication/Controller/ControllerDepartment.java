@@ -20,9 +20,16 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * The ControllerDepartment class manages the business logic related to departments.<br>
  * It acts as a bridge between the user interface and the data. This class is a <i>Singleton</i> one.
+ *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
- */
+ * */
 public class ControllerDepartment {
 
     /**

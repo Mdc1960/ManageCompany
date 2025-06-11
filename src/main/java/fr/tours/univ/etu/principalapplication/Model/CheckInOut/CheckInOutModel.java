@@ -9,6 +9,12 @@ import java.util.UUID;
  * CheckInOutFirstModel class representing a model for employee pointing (<i>Check In/Out</i>).
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class CheckInOutModel implements Serializable {

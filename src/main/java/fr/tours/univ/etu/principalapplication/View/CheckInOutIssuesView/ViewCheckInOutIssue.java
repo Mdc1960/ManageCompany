@@ -19,6 +19,12 @@ import javafx.util.Callback;
  * ViewCheckInOutIssue class representing a view for employee check in/out issue.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewCheckInOutIssue {

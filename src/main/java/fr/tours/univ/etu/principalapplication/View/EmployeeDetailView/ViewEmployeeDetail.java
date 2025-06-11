@@ -20,8 +20,14 @@ import java.util.ResourceBundle;
  * which shows <i>Information</i> about <i>Employee</i> and his time balance.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
- */
+ * */
 public class ViewEmployeeDetail implements Initializable {
 
     /**

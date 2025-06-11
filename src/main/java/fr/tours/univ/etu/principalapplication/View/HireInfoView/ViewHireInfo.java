@@ -20,6 +20,12 @@ import javafx.stage.Stage;
  * ViewHireInfo class representing a view for employee hire information.
  *
  * @author SUPER CODEURS
+ * @author Mamadou Djiguissemin COULIBALY
+ * @author El hatri Ayoub
+ * @author Hachelef Mohamed
+ * @author Atouf Yahya
+ * @author Guenang Nkinndi Yvan Junior
+ *
  * @version 1.0
  * */
 public class ViewHireInfo {
