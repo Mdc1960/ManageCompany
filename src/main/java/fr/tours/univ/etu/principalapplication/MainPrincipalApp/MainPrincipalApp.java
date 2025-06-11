@@ -59,10 +59,6 @@ public class MainPrincipalApp extends Application {
      * @param args : String[]
      * */
     public static void main(String[] args) {
-        ArrayList<Company> listCompany = DataUtil.deserialize(DataUtil.ALL_COMPANY_DATA);
-        System.err.println("Deserialized Company : " + listCompany);
-
         launch(args);
-
     }
 }
