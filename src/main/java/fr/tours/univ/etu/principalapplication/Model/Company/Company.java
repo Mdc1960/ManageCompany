@@ -142,9 +142,11 @@ public class Company implements Serializable {
 
     /**
      * Add an employee to a department.
+     *
      * @param employee : Employee
-     * */
-    public void addEmployeeInDepartment(Employee employee){
+     * @return <code>throwable</code> : Throwable
+     */
+    public Throwable addEmployeeInDepartment(Employee employee){
         if (!employee.getDept().isEmpty()){
             if (isDepartmentExist(employee.getDept())){
                 listEmployeeByDept.forEach((department, employees) -> {
@@ -162,6 +164,7 @@ public class Company implements Serializable {
         }
 
 
+        return null;
     }
 
     /**

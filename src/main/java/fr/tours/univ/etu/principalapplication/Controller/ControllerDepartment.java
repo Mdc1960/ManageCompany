@@ -214,8 +214,13 @@ public class ControllerDepartment {
         ArrayList<Department> list = DataUtil.deserialize(DataUtil.DEPARTMENT_PATH);
         if (list != null && !list.isEmpty()) {
             list.remove(selected);
+            if (!list.contains(selected)){
+                DataUtil.loadAndSaveData(selected, DataUtil.COMPANY_DELETE_DEPARTMENT);
+            }
         }
         DataUtil.serialize(list, DataUtil.DEPARTMENT_PATH);
+
+
     }
 
     /**
@@ -250,6 +255,8 @@ public class ControllerDepartment {
 
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected != null) {
+
+            viewDepartment.fillTextFieldsWithSelectedDepartment(selected);
 
             counter.incrementAndGet();
 

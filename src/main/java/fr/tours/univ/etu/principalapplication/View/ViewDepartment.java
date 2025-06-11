@@ -48,6 +48,9 @@ public class ViewDepartment {
     public static final ObservableList<Department> departmentList = FXCollections.observableArrayList();
     public static final FilteredList<Department> filteredList = new FilteredList<>(departmentList, p -> true);
 
+
+
+
     private TextField textId;
     private TextField textName;
     private ComboBox<String> comboResponsible;
@@ -96,7 +99,6 @@ public class ViewDepartment {
         initializeTableView();
         initializeLabels();
         initializeButtons();
-        initializeSelectionListener();
         initializeLayouts();
         loadDepartment();
     }
@@ -125,13 +127,16 @@ public class ViewDepartment {
     private void initializeTextFields() {
         textId = new TextField();
         textId.setPromptText("ID");
+        textId.setId("TextId");
 
         textName = new TextField();
         textName.setPromptText("Name");
+        textName.setId("TextName");
         comboResponsible = new ComboBox<>();
         comboResponsible.setPromptText("Select Responsible");
         comboResponsible.setPrefWidth(widthComboresponsible);
         loadEmployeesFromFile();
+        comboResponsible.setId("ComboResponsible");
     }
 
     /**
@@ -214,16 +219,15 @@ public class ViewDepartment {
     }
 
     /**
-     * Sets listener for table row selection to update input fields
+     * Fill textFields with departments information.
+     * @param newVal : Department
      **/
-    private void initializeSelectionListener() {
-        tableDisplay.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                textId.setText(String.valueOf(newVal.getIdentifier()));
-                textName.setText(newVal.getName());
-                comboResponsible.setValue(newVal.getNameRes());
-            }
-        });
+    public void fillTextFieldsWithSelectedDepartment(Department newVal) {
+        if (newVal != null) {
+            textId.setText(String.valueOf(newVal.getIdentifier()));
+            textName.setText(newVal.getName());
+            comboResponsible.setValue(newVal.getNameRes());
+        }
     }
 
     /**
