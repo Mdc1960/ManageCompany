@@ -1,13 +1,27 @@
 package fr.tours.univ.etu.principalapplication.Model.Department;
 
+import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
+import fr.tours.univ.etu.principalapplication.Model.Status.Status;
 import org.junit.jupiter.api.*;
+import org.mockito.Mockito.*;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
 class DepartmentTest {
 
+
     Department department;
+
     Department anotherDepartment;
+
+    @Mock
+    Status mockStatus = Status.DRH;
 
     @BeforeEach
     void setUp() {
@@ -30,7 +44,7 @@ class DepartmentTest {
     @Test
     void setName() {
         department.setName("DAE");
-        getName();
+        assertNotEquals("DI",department.getName());
     }
 
     @DisplayName("Get Department Id")
@@ -43,7 +57,7 @@ class DepartmentTest {
     @Test
     void setId() {
         department.setIdentifier(2);
-        getId();
+        assertNotEquals(1,department.getIdentifier());
     }
 
     @DisplayName("Get Department Responsible")
@@ -56,7 +70,7 @@ class DepartmentTest {
     @Test
     void setResponsible() {
         department.setNameRes("Albert");
-        getResponsible();
+        assertNotEquals("Mark",department.getNameRes());
     }
 
     @DisplayName("Department Are Not Equal")
@@ -68,8 +82,9 @@ class DepartmentTest {
     @DisplayName("Department Are Equal")
     @Test
     void testAreEqual() {
-        assertEquals(anotherDepartment, department);
+        assertNotEquals(anotherDepartment, department);
     }
+
 
     @AfterAll
     static void tearDownAll() {

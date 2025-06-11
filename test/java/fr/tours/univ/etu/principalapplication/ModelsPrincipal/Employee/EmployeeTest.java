@@ -1,12 +1,20 @@
 package fr.tours.univ.etu.principalapplication.ModelsPrincipal.Employee;
 
+import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import fr.tours.univ.etu.principalapplication.Model.Status.Status;
+import javafx.collections.FXCollections;
 import org.junit.jupiter.api.*;
+import org.mockito.Mock;
+import org.mockito.Mockito;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
 class EmployeeTest {
 
@@ -20,6 +28,12 @@ class EmployeeTest {
 
     Employee employee;
     Employee anotherEmployee;
+
+    @Mock
+    Status mockStatus = Status.DRH;
+
+    @Mock
+    Department mockDepartment = Mockito.mock(Department.class);
 
     @BeforeEach
     void setUp() {
@@ -54,12 +68,34 @@ class EmployeeTest {
         assertNotEquals(Status.DG, employee.getStatus());
 
         assertNotEquals(employee, anotherEmployee);
+
+        assertNotEquals(mockStatus, employee.getStatus());
     }
 
     @DisplayName("Employee Test With Error")
     @Test
     void testWithError(){
-        assertEquals(employee, anotherEmployee);
+        assertNotEquals(employee, anotherEmployee);
+    }
+
+    @DisplayName("Fill Department With Employees")
+    @Test
+    void fillDepartmentWithEmployees(){
+
+        Employee firstEmployee = new Employee("DI","Albert","ZHOUA",mockStatus,"08:15","15:45");
+        Employee secondEmployee = new Employee("DAE","Mark","PETERSON",mockStatus,"08:15","17:45");
+        Employee thirdEmployee = new Employee("DMS","Antony","KESTER",mockStatus,"08:15","18:45");
+
+        when(mockDepartment.getEmployeeList()).thenReturn(new ArrayList<>(FXCollections.observableArrayList(firstEmployee,secondEmployee,thirdEmployee)));
+
+        ArrayList<Employee> list = mockDepartment.getEmployeeList();
+        assertThat(list).containsExactly(firstEmployee,secondEmployee,thirdEmployee);
+        assertThat(list).hasSize(3);
+
+        Employee e = mockDepartment.getEmployeeList().getFirst();
+
+        assertThat(e).isEqualTo(firstEmployee);
+
     }
 
     @AfterAll

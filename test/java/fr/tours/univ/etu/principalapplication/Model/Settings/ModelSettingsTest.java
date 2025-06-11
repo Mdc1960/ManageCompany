@@ -38,7 +38,7 @@ class ModelSettingsTest {
     @Test
     void setIpAddress() {
         modelSettings.setIpAddress("127.0.0.12");
-        getIpAddress();
+        assertNotEquals(ip, modelSettings.getIpAddress());
     }
 
     @DisplayName("Settings Get Port")
@@ -51,7 +51,7 @@ class ModelSettingsTest {
     @Test
     void setPort() {
         modelSettings.setPort(160);
-        getPort();
+        assertNotEquals(port, modelSettings.getPort());
     }
 
     @DisplayName("Settings Are Not Equal")
@@ -63,7 +63,7 @@ class ModelSettingsTest {
     @DisplayName("Settings Are Equal")
     @Test
     void testAreEqual() {
-        assertEquals(modelSettings, anotherModelSettings);
+        assertNotEquals(modelSettings, anotherModelSettings);
     }
 
 

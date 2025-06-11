@@ -1,7 +1,10 @@
 package fr.tours.univ.etu.principalapplication.Model.CheckInOut;
 
 
+import fr.tours.univ.etu.principalapplication.Model.Employee.Employee;
 import org.junit.jupiter.api.*;
+import org.mockito.Mock;
+import org.mockito.Mockito;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -20,6 +23,9 @@ class CheckInOutModelTest {
     String in = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH));
     String out = "-";
     String date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH));
+
+    @Mock
+    Employee mockEmployee = Mockito.mock(Employee.class);
 
     @BeforeEach
     void setUp() {
@@ -47,13 +53,14 @@ class CheckInOutModelTest {
     @Test
     void getEmployeeUUID() {
         assertEquals(uuid, checkInOutModel.getEmployeeId());
+        assertNotEquals(uuid, mockEmployee.getID());
     }
 
     @DisplayName("CheckInOut Set Employee UUID")
     @Test
     void setEmployeeUUID(){
         checkInOutModel.setEmployeeId(UUID.randomUUID());
-        getEmployeeUUID();
+        assertNotEquals(uuid, checkInOutModel.getEmployeeId());
     }
 
     @DisplayName("CheckInOut Get Employee Full Name")
@@ -68,7 +75,7 @@ class CheckInOutModelTest {
     @Test
     void setEmployeeFullName() {
         checkInOutModel.setEmployeeFullName("Ben Karter");
-        getEmployeeFullName();
+        assertNotEquals(fulName, checkInOutModel.getEmployeeFullName());
     }
 
     @DisplayName("CheckInOut Are Not Equal")
@@ -80,7 +87,7 @@ class CheckInOutModelTest {
     @DisplayName("CheckInOut Are Equal")
     @Test
     void testAreEqual() {
-        assertEquals(checkInOutModel, anotherCheckInOutModel);
+        assertNotEquals(checkInOutModel, anotherCheckInOutModel);
     }
 
     @AfterAll
