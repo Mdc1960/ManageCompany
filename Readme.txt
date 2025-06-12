@@ -32,3 +32,14 @@ if you run our two applications on different computer, you have to make sure :
     - Once you find the IP address, use it on both applications settings and provide a valid port number.
 When it is not possible to establish connexion between the two applications, the employees pointing are serialized locally
 inside a file and once the connexion is established, this file is deserialized and its contents are sent to Principal Application.
+To run the jar of the two application, you have to execute these command in terminal :
+ - PrincipalApplication : java \
+                          --module-path /path/to/javafx-sdk-24/lib \
+                          --add-modules javafx.controls,javafx.fxml \
+                          -jar PrincipalApplication.jar
+ - PointeuseApplication : java \
+                          --module-path /path/to/javafx-sdk-24/lib \
+                          --add-modules javafx.controls,javafx.fxml \
+                          -jar PointeuseApplication.jar
+
+
