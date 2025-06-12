@@ -5,7 +5,6 @@ import fr.tours.univ.etu.principalapplication.Model.Department.Department;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
-import org.testfx.service.query.PointQuery;
 
 import java.util.ArrayList;
 
