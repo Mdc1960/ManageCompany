@@ -1032,6 +1032,7 @@ public class PrincipalViewUtil {
                 totalEmployee = listEmployee.size();
             }
         });
+
     }
 
 
@@ -1126,6 +1127,10 @@ public class PrincipalViewUtil {
             company.addDept(di);
             company.addDept(dms);
             company.addDept(dae);
+
+            totalDepartment = company.getListDept().size();
+            totalEmployee = company.getAllEmployee().size();
+
         }catch (PrincipalException e){
             System.err.println("Error : " + e.getMessage() + " : " + e.getCause());
         }
@@ -1154,6 +1159,8 @@ public class PrincipalViewUtil {
                 }
             }
         }
+
+
 
         FileManager.clearFile(DataUtil.ALL_COMPANY_DEPARTMENT);
         FileManager.clearFile(DataUtil.ALL_COMPANY_EMPLOYEE);

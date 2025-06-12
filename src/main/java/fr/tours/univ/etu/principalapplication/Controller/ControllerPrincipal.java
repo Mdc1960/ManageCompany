@@ -335,6 +335,15 @@ public class ControllerPrincipal {
             DataUtil.serialize(PrincipalViewUtil.company.getListDept(),DataUtil.INITIAL_COMPANY_DEPARTMENT);
             DataUtil.serialize(PrincipalViewUtil.company.getAllEmployee(),DataUtil.INITIAL_COMPANY_EMPLOYEE);
 
+            PrincipalViewUtil.totalDepartment = PrincipalViewUtil.company.getListDept().size();
+            PrincipalViewUtil.totalEmployee = PrincipalViewUtil.company.getAllEmployee().size();
+
+            PrincipalViewUtil.fillDepartmentsAndEmployeesTotal();
+
+            viewPrincipalApp.fillEmployeesTotalLabel();
+            viewPrincipalApp.fillDepartmentsTotalLabel();
+
+
 
             clearAllEmployeesAndSaveDefaultEmployees(PrincipalViewUtil.company.getAllEmployee());
 
@@ -346,6 +355,8 @@ public class ControllerPrincipal {
 
             System.out.println("My company : \n" + PrincipalViewUtil.company);
             System.out.println("Dept Number : " + PrincipalViewUtil.company.getNumberDept());
+
+
         }
     }
 
