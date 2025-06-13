@@ -199,7 +199,9 @@ public class ControllerDepartment {
 
             viewDepartment.clearTextFields();
             viewDepartment.clearSelectionTableView();
+
             AlertMessage.setAlert(Alert.AlertType.INFORMATION,"Delete Department",null,"You have to update employees who were in this department.");
+
         } else {
             viewDepartment.clearSelectionTableView();
             AlertMessage.showError("Please, choose the department to delete.");
@@ -235,6 +237,9 @@ public class ControllerDepartment {
             employees.forEach(employee -> {
                 if (employee.getDept().equals(department.getName())) {
                     employee.setDept("-None-");
+
+                    employee.setDept("");
+
                     ControllerPrincipal.getInstance().takeIssueRequest(new TypeIssue(PrincipalViewUtil.ONE),employee);
                 }
             });
@@ -243,11 +248,16 @@ public class ControllerDepartment {
 
         for (Employee employee : ViewPrincipalEmployee.masterData) {
             if (employee.getDept().equals(department.getName())) {
+
                 employee.setDept("-None-");
+
+                employee.setDept("");
+
             }
         }
 
     }
+
 
     private void updateDepartmentNameInEmployee(Department deletedDepartment,Department newDepartment){
         ArrayList<Employee> employees = DataUtil.deserialize(DataUtil.EMPLOYEE_PATH);
@@ -269,6 +279,7 @@ public class ControllerDepartment {
         }
     }
 
+
     /**
      * Updates department details after confirmation and second click
      **/
@@ -276,6 +287,10 @@ public class ControllerDepartment {
 
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected != null) {
+
+
+            viewDepartment.fillTextFieldsWithSelectedDepartment(selected);
+
 
             counter.incrementAndGet();
 
@@ -287,7 +302,9 @@ public class ControllerDepartment {
                     viewDepartment.setDisableTableView(true);
                     viewDepartment.setDisableButtonsExceptUpdateButton(true);
 
+
                     viewDepartment.fillTextFieldsWithSelectedDepartment(selected);
+
 
                 }else{
                     counter.set(PrincipalViewUtil.ZERO);
@@ -321,7 +338,9 @@ public class ControllerDepartment {
                                 }
 
                                 deleteDepartment(selected);
+
                                 Department deletedDepartment = new Department(selected);
+
 
                                 selected.setName(newName);
                                 selected.setIdentifier(newId);
@@ -329,14 +348,18 @@ public class ControllerDepartment {
                                 viewDepartment.displayRefresh();
                                 viewDepartment.clearTextFields();
 
+
                                 updateDepartmentNameInEmployee(deletedDepartment,selected);
+
 
                             } catch (NumberFormatException ex) {
                                 AlertMessage.showError("DepartmentId must be a valid number.");
                             }
                         }else{
                             deleteDepartment(selected);
+
                             Department deletedDepartment = new Department(selected);
+
 
                             newId = selected.getIdentifier();
                             selected.setName(newName);
@@ -344,7 +367,9 @@ public class ControllerDepartment {
                             selected.setNameRes(newResp);
                             viewDepartment.displayRefresh();
                             viewDepartment.clearTextFields();
+
                             updateDepartmentNameInEmployee(deletedDepartment,selected);
+
                         }
 
                         DataUtil.loadAndSaveData(selected,DataUtil.DEPARTMENT_PATH);

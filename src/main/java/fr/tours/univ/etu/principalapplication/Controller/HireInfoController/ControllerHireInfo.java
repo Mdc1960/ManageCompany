@@ -79,7 +79,9 @@ public class ControllerHireInfo {
     public static final ObservableList<PaymentSlipModel> paymentSlipModelObservableList = FXCollections.observableArrayList();
 
     private static final double CONST_HUNDRED = 100;
+
     private static final int CONST_LENGTH_PHONE_NUMBER = 12;
+
     private static final int CONST_TWENTY_EIGHT = 28;
     private static final int CONST_THIRTY = 30;
 
@@ -318,92 +320,94 @@ public class ControllerHireInfo {
         String gender = "";
         int nbRealChildren = PrincipalViewUtil.ZERO;
 
-        if (viewHireInfo.getMaleRadioButton().isSelected()){
+        if (viewHireInfo.getMaleRadioButton().isSelected()) {
             gender = "Male";
         }
-        if (viewHireInfo.getFemaleRadioButton().isSelected()){
+        if (viewHireInfo.getFemaleRadioButton().isSelected()) {
             gender = "Female";
         }
 
-        if (birthDate == null){
+        if (birthDate == null) {
             throwIssueIfMessageIsNull("Birthdate is null or empty.");
-        }else{
+        } else {
             if (birthDate.isAfter(LocalDate.now())) {
                 throwIssueIfMessageIsNull("Birthdate is after current date.");
-            }else{
+            } else {
                 hireInfoModel.setBirthDate(birthDate);
             }
         }
 
-        if (gender.isEmpty()){
+        if (gender.isEmpty()) {
             throwIssueIfMessageIsNull("Gender issue, you have to choose a gender (Male/Female).");
-        }else{
+        } else {
             hireInfoModel.setGender(gender);
         }
 
-        if (weddingStatus == null || weddingStatus.isEmpty()){
+        if (weddingStatus == null || weddingStatus.isEmpty()) {
             throwIssueIfMessageIsNull("Wedding status is null or empty.");
-        }else{
+        } else {
             hireInfoModel.setWeddingStatus(weddingStatus);
         }
 
-        if (nbChildren == null || nbChildren.isEmpty()){
+        if (nbChildren == null || nbChildren.isEmpty()) {
             throwIssueIfMessageIsNull("Number of children is null or empty.");
-        }else{
-            if (nbChildren.matches("[0-9]+")){
+        } else {
+            if (nbChildren.matches("[0-9]+")) {
                 nbRealChildren = Integer.parseInt(nbChildren);
                 hireInfoModel.setNbChildren(nbRealChildren);
-            }else{
+            } else {
                 throwIssueIfMessageIsNull("Number of children doesn't match expected value.");
             }
         }
-
 
 
         double realSalary = 0;
 
         if (hireDate == null) {
             throwIssueIfMessageIsNull("Hire date is null or empty.");
-        }else{
-            if (hireDate.isBefore(birthDate)){
+        } else {
+
+            if (hireDate.isBefore(birthDate)) {
                 throwIssueIfMessageIsNull("Hire date is before birthdate.");
             }
+
+
             if (hireDate.isAfter(LocalDate.now())) {
                 throwIssueIfMessageIsNull("Hire date is after current date.");
-            }else{
+            } else {
                 hireInfoModel.setHireDate(hireDate);
             }
         }
         if (salary == null || salary.isEmpty()) {
             throwIssueIfMessageIsNull("Salary is null or empty.");
-        }else{
-            if (String.valueOf(salary.toCharArray()[PrincipalViewUtil.ZERO]).equals(String.valueOf(PrincipalViewUtil.ZERO))){
+        } else {
+            if (String.valueOf(salary.toCharArray()[PrincipalViewUtil.ZERO]).equals(String.valueOf(PrincipalViewUtil.ZERO))) {
                 throwIssueIfMessageIsNull("Salary is zero.");
-            }else{
+            } else {
                 realSalary = Double.parseDouble(salary);
                 hireInfoModel.setSalary(realSalary + nbRealChildren * CONST_HUNDRED);
             }
         }
         if (email == null || email.isEmpty()) {
             throwIssueIfMessageIsNull("Email is null or empty.");
-        }else{
+        } else {
 
-            if (!String.valueOf(email.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-z]")){
+            if (!String.valueOf(email.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-z]")) {
                 throwIssueIfMessageIsNull("Email have to start with a lower case letter.");
             }
-            if (!String.valueOf(email.toCharArray()[email.length() - PrincipalViewUtil.ONE]).matches("[a-z]")){
+            if (!String.valueOf(email.toCharArray()[email.length() - PrincipalViewUtil.ONE]).matches("[a-z]")) {
                 throwIssueIfMessageIsNull("Email have to end with a lower case letter.");
             }
-            if (countItem(email,"@") == PrincipalViewUtil.ZERO || countItem(email,"@") > PrincipalViewUtil.ONE){
+            if (countItem(email, "@") == PrincipalViewUtil.ZERO || countItem(email, "@") > PrincipalViewUtil.ONE) {
                 throwIssueIfMessageIsNull("Email contains more than one @ or none @.");
             }
-            if (email.matches("[a-z0-9.-]+@[a-z0-9.-]+")){
+            if (email.matches("[a-z0-9.-]+@[a-z0-9.-]+")) {
                 hireInfoModel.setEmail(email);
             }
         }
         if (phone == null || phone.isEmpty()) {
             throwIssueIfMessageIsNull("Phone is null or empty.");
-        }else{
+        } else {
             if (phone.matches(("[0-9+]+"))){
 
                 if (countItem(phone,"+") == PrincipalViewUtil.ZERO || countItem(phone,"+") > PrincipalViewUtil.ONE){
@@ -411,7 +415,7 @@ public class ControllerHireInfo {
                 }
 
                 if (phone.length() != CONST_LENGTH_PHONE_NUMBER){
-                    throwIssueIfMessageIsNull("Phone number should have twelve digits and start with a + signe.");
+                    throwIssueIfMessageIsNull("Phone number should have eleven digits and start with a + signe.");
                 }
 
                 if (!String.valueOf(phone.toCharArray()[PrincipalViewUtil.ZERO]).matches("[+]")){
@@ -427,66 +431,66 @@ public class ControllerHireInfo {
         }
         if (address == null || address.isEmpty()) {
             throwIssueIfMessageIsNull("Address is null or empty.");
-        }else{
-            if (address.matches("[a-z A-Z0-9-,]+")){
+        } else {
 
-                if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z0-9]")){
-                    throwIssueIfMessageIsNull("Address have to start with a letter.");
+            if (address.matches("[a-z A-Z0-9-,]+")) {
+                if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z0-9]")) {
+                    throwIssueIfMessageIsNull("Address have to start with a letter or digit.");
                 }
-                if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z0-9]")){
-                    throwIssueIfMessageIsNull("Address have to end with a letter.");
+                if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z0-9]")) {
+                    throwIssueIfMessageIsNull("Address have to end with a letter or digit.");
                 }
                 hireInfoModel.setAddress(address);
-            }else {
-                throwIssueIfMessageIsNull("Address is not correct");
+            } else {
+                throwIssueIfMessageIsNull("Address is not correct. Address should be composed only with letters and digits.");
             }
         }
         if (city == null || city.isEmpty()) {
             throwIssueIfMessageIsNull("City is null or empty.");
-        }else{
-            if (city.matches("[a-z A-Z-]+")){
+        } else {
+            if (city.matches("[a-z A-Z-]+")) {
 
-                if (!String.valueOf(city.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                if (!String.valueOf(city.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")) {
                     throwIssueIfMessageIsNull("City have to start with a letter.");
                 }
-                if (!String.valueOf(city.toCharArray()[city.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                if (!String.valueOf(city.toCharArray()[city.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")) {
                     throwIssueIfMessageIsNull("City have to end with a letter.");
                 }
 
                 hireInfoModel.setCity(city);
-            }else {
+            } else {
                 throwIssueIfMessageIsNull("City is not correct");
             }
         }
         if (state == null || state.isEmpty()) {
             throwIssueIfMessageIsNull("State is null or empty.");
-        }else{
-            if (state.matches("[a-z A-Z-]+")){
+        } else {
+            if (state.matches("[a-z A-Z-]+")) {
 
-                if (!String.valueOf(state.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                if (!String.valueOf(state.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")) {
                     throwIssueIfMessageIsNull("State have to start with a letter.");
                 }
-                if (!String.valueOf(state.toCharArray()[state.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")){
+                if (!String.valueOf(state.toCharArray()[state.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z]")) {
                     throwIssueIfMessageIsNull("State have to end with a letter.");
                 }
 
                 hireInfoModel.setState(state);
-            }else {
+            } else {
                 throwIssueIfMessageIsNull("State is not correct");
             }
         }
 
         System.out.println("Hire For Employee : " + hireInfoModel);
 
-        if (!hireInfoModelObservableList.contains(hireInfoModel)){
+        if (!hireInfoModelObservableList.contains(hireInfoModel)) {
             hireInfoModelObservableList.add(hireInfoModel);
         }
 
-        DataUtil.loadAndSaveData(hireInfoModel,DataUtil.HIRE_INFO_PATH);
+        DataUtil.loadAndSaveData(hireInfoModel, DataUtil.HIRE_INFO_PATH);
 
         clearTextFields();
-
     }
+
 
     /**
      * Count a number of time an item is in a base String.
