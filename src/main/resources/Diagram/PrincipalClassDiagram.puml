@@ -1,0 +1,260 @@
+@startuml
+
+class Department{
+  - DeptIdentifier : int
+  - DeptName : String
+  - EmployeeList : ArrayList<Employee>
+
+}
+
+class Employee <<Serializable>>{
+  - empID : UUID
+  - empDept : String
+  - empName : String
+  - empSurname : String
+  - arrivalTime : String
+  - departureTime : String
+  - status : Status
+  + Employee()
+}
+
+enum Status{
+  DG
+  DRH
+  SimpleEMP
+}
+
+
+class AddNewPointing{
+  - uuidEmployee : String
+  - inHour : int
+  - inMinute : int
+  - outHour : int
+  - outMinute : int
+
+  + AddNewPointing()
+}
+
+class ViewPrincipalEmployee{
+  - controllerPrincipal : ControllerPrincipal
+  # tableView : TableView<Employee>
+  # tableColumns : TableColumns<Employee.att1,...>
+  # addButton, deleteButton, updateButton : Button
+  # afficherButton : Button
+  - <u><i>employeeDetail : Button</i></u>
+  + initialize() : <i>void</i>
+  + showEmployeeView() : <i>void</i>
+  + handleShowPointing() : <i>void</i>
+  + handleDeleteAction() : <i>void</i>
+  + handleEmployeeDetail() : <i>void</i>
+  + handleUpdateButtonAction() : <i>void</i>
+  + handleAddButtonAction() : <i>void</i>
+}
+
+class ViewPrincipalApp <<Initializable>>{
+  - controllerPrincipal : ControllerPrincipal
+  - checkInOut, settingsButton : Button
+  - departementButton, employeButton : Button
+
+  + handleCheckInOut() : <i>void</i>
+  + handleSettings() : <i>void</i>
+  + handleDepartement() : <i>void</i>
+  + handleEmploye() : <i>void</i>
+  + showLogin() : <i>void</i>
+}
+
+class ViewDepartment{
+  - tableView : TableView<Department>
+  - idCol : TableColumn<Department\n, Integer>
+  - nameCol : TableColumn<Department\n, String>
+  - add : Button
+  - update : Button
+  - delete : Button
+  - showEmp : Button
+  + initialize() : <i>void</i>
+  + showDepartmentView() : <i>void</i>
+}
+
+class ViewAddPointing{
+  - controllerPrincipal : ControllerPrincipal
+  - comboBoxForEmployeeId : ComboBox<String>
+  - inHourSpinner : Spinner<Integer>
+  - inMinuteSpinner : Spinner<Integer>
+  - outHourSpinner : Spinner<Integer>
+  - outMinuteSpinner : Spinner<Integer>
+  - addPointingButton, closeButton : Button
+
+  + initAddPointing() : <i>void</i>
+  + showAddPointing() : <i>void</i>
+  + setOnActionAddPointingButton() : <i>void</i>
+  + setOnActionCloseButton() : <i>void</i>
+}
+
+class EmployeeDetailController <<Initializable>>{
+  - employeeInfo : TextField
+  - workDayLabels : Label
+  - plusTimeTextField : TextField
+  - dueTimeTextField : TextField
+  - durationTextField : TextField
+  - close : Button
+
+  + handleClose() : <i>void</i>
+  + fillTextsFieldAndLabels(employee : Employee) : <i>void</i>
+  + setTextFieldEditable(bool : Boolean) : <i>void</i>
+}
+
+class SettingsView <<Initializable>> {
+  - controller : ControllerPrincipal
+  - cancel, openConnexion : Button
+  - ipTextField : TextField
+  - portTextField : TextField
+  - textAreaIPAndPort : TextArea
+
+  + handleCancel() : <i>void</i>
+  + handleOpenConnexion() : <i>void</i>
+}
+
+class SettingsModel <<Serializable>>{
+  - ipAddress :  String
+  - port : int
+
+  + SettingsModel()
+  + setIpAddress(ipAddress : String) : <i>void</i>
+  + setPort(port : int) : <i>void</i>
+}
+
+class Server{
+  - serverSocket : ServerSocket
+  - clientSocket : Socket
+  - bufferedReader : BufferedReader
+  - bufferedWriter : BufferedWriter
+
+  + Server(settings : SettingsModel)
+  + sendMessageToClient(message : String) : <i>void</i>
+  + receiveMessageFromClient() : <i>void</i>
+  + isConnected() : boolean
+  + closeConnexion() : <i>void</i>
+}
+
+interface DataInterface{
+  + write(data : T, path : String) : <i>void</i> (<b><i><T></i></b>)
+  + read(String path) : ArrayList<T> (<b><i><T></i></b>)
+}
+
+abstract Decorator <<DataInterface>>{
+  - dataInterface : DataInterface
+  + Decorator(dataInterface : DataInterface)
+  + write(data : T, path : String) : <i>void</i> (<b><i><T></i></b>) <i>Override</i>
+  + read(String path) : ArrayList<T> (<b><i><T></i></b>) <i>Override</i>
+}
+
+class FileManager <<Singleton>>{
+  - bufferedInputStream : BufferedInputStream
+  - bufferedOutputStream : BufferedOutputStream
+  - objectOutputStream : ObjectOutputStream
+  - objectInputStream : ObjectInputStream
+  - <u>instance : FileManager</u>
+  - FileManager()
+  + <u>getInstance() : FileManager</u>
+  + write(data : T, path : String) : <i>void</i> (<b><i><T></i></b>) <i>Override</i>
+  + read(String path) : ArrayList<T> (<b><i><T></i></b>) <i>Override</i>
+  + <u>clearFile(path : String) : <i>void</i></u>
+}
+
+class DataManager<extends Decorator>{
+  - DataManager(dataInterface : DataInterface)
+  + serialize(data : T, path : String) : <i>void</i> (<b><i><T></i></b>)
+  + deserialize(String path) : ArrayList<T> (<b><i><T></i></b>)
+}
+
+class DataUtil <<Utility Class>>{
+  + <u>ALL_PATH_TO_SERIALIZE_DATA : String</u>
+  - <u>dataManager : DataManager</u>
+  + <u>serialize(data : T, path : String) : <i>void</i> (<b><i><T></i></b>)</u>
+  + <u>deserialize(String path) : ArrayList<T> (<b><i><T></i></b>)</u>
+  + <u>loadAndSaveData(data : T, path : String) : ArrayList<T> (<b><i><T></i></b>)</u>
+}
+
+class ConnexionView<<Initializable>>{
+  - identifiantController : TextField
+  - passwordController : PasswordField
+  + handleValidationConnexion() : <i>void</i>
+}
+
+class AlertMessage{
+  + <u>option : Optional<ButtonType></u>
+  + <u>setAlert(alertType : Alert.AlertType, title : String, \n<u>header : String, content : String) : <i>void</i></u>
+  + <u>showAlert(titles : String, message : String) : <i>void</i></u>
+}
+
+class MainPrincipalApp<extends Application>{
+  + start(primaryStage : Stage) : <i>void</i>
+  + <u>main(String[] args) : <i>void</i></u>
+}
+
+class PrincipalUtil<<Utility Class>>{
+  - ALL_CONSTANT : String
+  + <u>addIcon(stage : Stage, path : String) : <i>void</i></u>
+  + <u>initConnexionPrincipalView() : <i>void</i></u>
+  + <u>showPrincipalView(stage : Stage) : <i>void</i></u>
+  + <u>void initPrincipalView(controllerPrincipal : \n<u>ControllerPrincipal) : <i>void</i></u>
+}
+
+class SettingsUtil<<Utility Class>>{
+  - ALL_CONSTANT : String
+  + <u>initSettingsView(controllerPrincipal : \n<u>ControllerPrincipal) : <i>void</i></u>
+  + <u>showSettingsView(stage : Stage) : <i>void</i></u>
+  + <u>parseEmployeePointing(stringPointing :\n<u> String) : ArrayList<String>
+}
+
+class ControllerPrincipal <<Singleton>>{
+  - viewPrincipalApp : ViewPrincipalApp
+  - viewDepartment : ViewDepartment
+  - settingsView : SettingsView
+  - server : Server
+  - viewAddPointing : ViewAddPointing
+  - <u>instance : ControllerPrincipal</u>
+  - <u>ControllerPrincipal()</u>
+  + <u>getInstance() : ControllerPrincipal</u>
+  + <u>viewPrincipalEmployee : \n<u>ViewPrincipalEmployee</u>
+  - OpenConnexion() : <i>void</i>
+  + closeConnexion() : <i>void</i>
+}
+
+class Company{
+  - id : int
+  - name : String
+  - listDept : ArrayList<Department>
+  + Company(ParamName : String)
+}
+
+Employee "1,*"<--o "1" Department
+Department <--* Company
+Status <. Employee : <i>Uses</i>
+Employee "*"<-o "1" ViewPrincipalEmployee
+Department "*"<-o "1" ViewDepartment
+ViewPrincipalEmployee <-- ControllerPrincipal
+ViewAddPointing <- ControllerPrincipal
+ControllerPrincipal -> EmployeeDetailController
+ViewPrincipalApp <-- ControllerPrincipal
+AddNewPointing <-- ControllerPrincipal
+ControllerPrincipal --> Server
+ControllerPrincipal --> SettingsModel
+ControllerPrincipal --> SettingsView
+SettingsModel <. Server : <i>Uses</i>
+ControllerPrincipal ...> DataUtil : <i>Uses</i>
+ControllerPrincipal --> ConnexionView
+AlertMessage <... ControllerPrincipal : <i>Uses</i>
+MainPrincipalApp ...> ControllerPrincipal : <i>Uses</i>
+ControllerPrincipal <..> PrincipalUtil : <i>Uses</i>
+SettingsUtil <..> ControllerPrincipal : <i>Uses</i>
+ViewDepartment <- ControllerPrincipal
+FileManager ..> DataInterface : <b><i>Implements</i></b>
+DataInterface <.. Decorator : <b><i>Implements</i></b>
+DataInterface <-- Decorator
+Decorator <|-- DataManager
+DataManager ..> FileManager : <i>Uses</i>
+DataManager <- DataUtil
+
+
+@enduml

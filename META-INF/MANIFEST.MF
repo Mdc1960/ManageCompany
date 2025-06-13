@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: fr.tours.univ.etu.principalapplication.MainPrincipalApp.Main
+ PrincipalApp
+
