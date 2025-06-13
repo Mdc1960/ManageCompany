@@ -256,7 +256,7 @@ public class ControllerDepartment {
         Department selected = viewDepartment.getSelectedDepartment();
         if (selected != null) {
 
-            viewDepartment.fillTextFieldsWithSelectedDepartment(selected);
+
 
             counter.incrementAndGet();
 
@@ -267,6 +267,7 @@ public class ControllerDepartment {
 
                     viewDepartment.setDisableTableView(true);
                     viewDepartment.setDisableButtonsExceptUpdateButton(true);
+                    viewDepartment.fillTextFieldsWithSelectedDepartment(selected);
 
                 }else{
                     counter.set(PrincipalViewUtil.ZERO);

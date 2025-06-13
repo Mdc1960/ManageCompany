@@ -79,7 +79,7 @@ public class ControllerHireInfo {
     public static final ObservableList<PaymentSlipModel> paymentSlipModelObservableList = FXCollections.observableArrayList();
 
     private static final double CONST_HUNDRED = 100;
-    private static final int CONST_THIRTEEN = 13;
+    private static final int CONST_LENGTH_PHONE_NUMBER = 12;
     private static final int CONST_TWENTY_EIGHT = 28;
     private static final int CONST_THIRTY = 30;
 
@@ -365,6 +365,9 @@ public class ControllerHireInfo {
         if (hireDate == null) {
             throwIssueIfMessageIsNull("Hire date is null or empty.");
         }else{
+            if (hireDate.isBefore(birthDate)){
+                throwIssueIfMessageIsNull("Hire date is before birthdate.");
+            }
             if (hireDate.isAfter(LocalDate.now())) {
                 throwIssueIfMessageIsNull("Hire date is after current date.");
             }else{
@@ -407,8 +410,8 @@ public class ControllerHireInfo {
                     throwIssueIfMessageIsNull("Phone contains more than one + or none + signe.");
                 }
 
-                if (phone.length() != CONST_THIRTEEN){
-                    throwIssueIfMessageIsNull("Phone number should have twelve digits and start with a + signe.");
+                if (phone.length() != CONST_LENGTH_PHONE_NUMBER){
+                    throwIssueIfMessageIsNull("Phone number should have eleven digits and start with a + signe.");
                 }
 
                 if (!String.valueOf(phone.toCharArray()[PrincipalViewUtil.ZERO]).matches("[+]")){
@@ -425,9 +428,9 @@ public class ControllerHireInfo {
         if (address == null || address.isEmpty()) {
             throwIssueIfMessageIsNull("Address is null or empty.");
         }else{
-            if (address.matches("[a-z A-Z0-9-]+")){
+            if (address.matches("[a-z A-Z0-9-,]+")){
 
-                if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z]")){
+                if (!String.valueOf(address.toCharArray()[PrincipalViewUtil.ZERO]).matches("[a-zA-Z0-9]")){
                     throwIssueIfMessageIsNull("Address have to start with a letter.");
                 }
                 if (!String.valueOf(address.toCharArray()[address.length() - PrincipalViewUtil.ONE]).matches("[a-zA-Z0-9]")){
@@ -435,7 +438,7 @@ public class ControllerHireInfo {
                 }
                 hireInfoModel.setAddress(address);
             }else {
-                throwIssueIfMessageIsNull("Address is not correct");
+                throwIssueIfMessageIsNull("Address is not correct. Address should be composed only with letters and digits.");
             }
         }
         if (city == null || city.isEmpty()) {
