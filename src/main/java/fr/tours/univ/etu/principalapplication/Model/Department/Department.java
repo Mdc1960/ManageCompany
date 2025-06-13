@@ -68,6 +68,16 @@ public class Department implements Serializable {
             nameResponsible= nameRes;
         }
 
+        /**
+         * Comfort constructor.
+         * */
+        public Department(Department paramDepartment){
+            this.deptIdentifier = paramDepartment.deptIdentifier;
+            this.deptName = paramDepartment.deptName;
+            this.nameResponsible= paramDepartment.nameResponsible;
+            this.employeeList = paramDepartment.employeeList;
+        }
+
     /**
      * Returns the list of employees in the department
      * @return ArrayList
